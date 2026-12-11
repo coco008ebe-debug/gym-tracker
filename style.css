@@ -18,3 +18,11 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 #timer{position:fixed;bottom:calc(85px + env(safe-area-inset-bottom));margin:0;z-index:11;background:rgba(51,35,24,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 body:has(#timer:not([hidden])) main{padding-bottom:calc(180px + env(safe-area-inset-bottom))}
 @media(prefers-reduced-transparency:reduce){#nav{background:#24252b}}
+
+#nav{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;isolation:isolate}
+#nav::before{content:"";position:absolute;z-index:-1;pointer-events:none;left:var(--glass-x,30px);top:3px;bottom:3px;width:var(--glass-w,55px);border-radius:24px;transform:translateX(-50%) scale(.8);opacity:0;background:linear-gradient(145deg,#ffffff45,#ffffff12 48%,#ffffff25);border:1px solid #ffffff50;box-shadow:inset 0 2px 3px #ffffff40,0 5px 16px #0005;transition:left .28s cubic-bezier(.2,1.35,.4,1),width .25s,transform .25s,opacity .18s}
+#nav.glass-touch::before{opacity:1;transform:translateX(-50%) scale(1.09,1.05)}
+#nav.glass-touch button.active{background:none;border-color:transparent;box-shadow:none}
+#nav button.glass-preview{color:var(--accent);transform:scale(1.06)}
+#nav button strong{transition:transform .25s cubic-bezier(.2,1.4,.4,1)}
+#nav button.glass-preview strong{transform:translateY(-2px) scale(1.13)}
