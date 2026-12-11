@@ -218,3 +218,12 @@ body[data-screen=setup] #app{padding-bottom:calc(24px + env(safe-area-inset-bott
 #app .progress-segments button{min-height:44px}#app .progress-screen{width:100%;min-width:0}#app .progress-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
 #v8UpdateOverlay{z-index:11000;padding-top:calc(12px + env(safe-area-inset-top,0px))}#v8UpdateOverlay .v8-sheet{max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));width:min(100%,520px);padding:20px;overflow:auto}#v8UpdateOverlay .release-hero h1{overflow-wrap:anywhere}
 @media(max-width:350px){#app .v8-tabs-progress button{font-size:9px!important;letter-spacing:-.35px}#app .exercise68-heading>img{width:54px;height:54px;flex-basis:54px}}
+
+/* Lisibilité mobile : préserver les contrôles et les intitulés */
+#app .exercise68-heading img[hidden]{display:none!important}
+#app .exercise68-details summary{min-height:44px;display:flex;align-items:center;gap:8px}
+#app .exercise68-details summary::after{content:'⌄';margin-left:auto;color:var(--accent)}
+#app .exercise68-details[open] summary::after{content:'⌃'}
+#app .progress-kpi{overflow:hidden}#app .progress-kpi>b{overflow-wrap:anywhere;min-width:0}
+#app .ui9-entry .work86-stepper input{padding:8px 0!important;min-width:0}
+@media(max-width:375px){#app .ui9-entry .work86-fields:not(.single-field){grid-template-columns:1fr}#app .ui9-entry .work86-fields label>span{min-height:0}#app .ui9-entry .work86-stepper{grid-template-columns:44px minmax(0,1fr) 44px}}
