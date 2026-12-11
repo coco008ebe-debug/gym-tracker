@@ -26,3 +26,5 @@ body:has(#timer:not([hidden])) main{padding-bottom:calc(180px + env(safe-area-in
 #nav button.glass-preview{color:var(--accent);transform:scale(1.06)}
 #nav button strong{transition:transform .25s cubic-bezier(.2,1.4,.4,1)}
 #nav button.glass-preview strong{transform:translateY(-2px) scale(1.13)}
+
+.lib-item{display:grid;grid-template-columns:64px minmax(0,1fr) 24px;align-items:center;gap:12px;width:100%;margin:8px 0;text-align:left;padding:9px}.lib-item img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:10px}.lib-item span{min-width:0;white-space:normal}.lib-item small{display:block}.lib-item strong{color:var(--accent);font-size:22px}#libResults{max-height:55vh;overflow-y:auto;overscroll-behavior:contain}
