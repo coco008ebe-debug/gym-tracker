@@ -280,3 +280,18 @@ body:has(.gt81-shell)>header{display:none!important}
 @keyframes gt81Enter{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){.gt81-scroll{animation:none}}[data-motion=off] .gt81-scroll{animation:none}
 @media(max-height:500px){.gt81-head,.gt81-footer{padding-top:5px;padding-bottom:5px}.gt81-footer button{min-height:35px}.gt81-top{margin-bottom:4px}}
+
+/* 8.1.0 — assistant : corriger les conflits avec les styles globaux de main/header. */
+#app:has(.gt81-shell){position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;height:100dvh;max-height:100dvh;overflow:hidden;animation:none!important;transform:none!important}
+.gt81-shell{display:flex;flex-direction:column;position:relative;width:100%;height:100%;min-height:0;overflow:hidden;isolation:isolate}
+.gt81-head,.gt81-footer{flex:0 0 auto;box-sizing:border-box;width:100%;position:relative;z-index:2}
+.gt81-scroll{display:block;position:relative;flex:1 1 0;min-height:0;height:0;width:100%;max-width:none;box-sizing:border-box;overflow-x:hidden;overflow-y:auto!important;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;pointer-events:auto}
+.gt81-scroll button{pointer-events:auto;touch-action:manipulation}
+.gt81-choices button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:1px solid var(--line,#444);background:var(--surface,#24262c);color:var(--ink,#fff);transition:background .18s,border-color .18s}
+.gt81-choice-text{min-width:0;flex:1}.gt81-choice-text b{display:block;line-height:1.35}
+.gt81-choice-mark{display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;border:1px solid #8889;border-radius:50%;font-size:0}
+.gt81-choices button.chosen,.gt81-switch button.chosen,.gt81-day-toggle.chosen,.gt81-library-actions button.chosen{border-color:var(--accent,#ff8736)!important;background:color-mix(in srgb,var(--accent,#ff8736) 17%,var(--surface,#24262c))!important}
+.gt81-choices button.chosen .gt81-choice-mark{font-size:15px;background:var(--accent,#ff8736);color:#17110c;border-color:transparent;animation:gt81Check .2s ease-out}
+@keyframes gt81Check{from{transform:scale(.7)}to{transform:scale(1)}}
+.gt81-scroll{animation:gt81Enter .25s ease-out}
+@media(prefers-reduced-motion:reduce){.gt81-scroll,.gt81-choice-mark{animation:none!important}}
