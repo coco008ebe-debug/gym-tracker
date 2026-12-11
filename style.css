@@ -240,58 +240,168 @@ body[data-screen=setup] #app{padding-bottom:calc(24px + env(safe-area-inset-bott
 .ui9-session-time small{opacity:1;color:var(--muted);}
 @media(max-width:350px){.ui9-session-time #sessionClock{font-size:14px}.ui9-current .work86-dial small{font-size:9px}}
 
-/* 8.1.0 — assistant : zones fixes, contenu seul défilant */
-body:has(.gt81-shell){overflow:hidden}
-body:has(.gt81-shell)>header{display:none!important}
-#app:has(.gt81-shell){padding:0!important;margin:0 auto!important;max-width:560px;height:100dvh;overflow:hidden}
-.gt81-shell{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;min-width:0;background:var(--bg,#101114);text-align:left}
-.gt81-head,.gt81-footer{position:relative;z-index:3;background:var(--bg,#101114);padding:12px 16px;border-color:#8884}
-.gt81-head{padding-top:calc(10px + env(safe-area-inset-top,0px));border-bottom:1px solid #8884}
-.gt81-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.gt81-top button{width:44px;min-height:44px;font-size:26px;padding:0}.gt81-top b span{color:var(--accent)}
-.gt81-scroll{overflow:auto;overscroll-behavior:contain;min-height:0;min-width:0;padding:16px;animation:gt81Enter .25s ease both}
-.gt81-scroll h1{font-size:clamp(24px,7vw,30px);line-height:1.15;overflow-wrap:anywhere;margin:8px 0 12px}
-.gt81-scroll h2{font-size:20px;line-height:1.3;margin:16px 0 10px}
-.gt81-scroll p,.gt81-scroll small{line-height:1.45;overflow-wrap:anywhere}
-.gt81-scroll label{display:grid;gap:6px;margin:12px 0;font-size:14px}
-.gt81-scroll input,.gt81-scroll select{width:100%;max-width:100%;min-height:44px;box-sizing:border-box;font-size:16px}
-.gt81-card{padding:12px;border:1px solid #8883;border-radius:16px;background:var(--panel,#1c1e23);margin:10px 0;min-width:0}
-[data-appearance=light] .gt81-card{background:#fff}
-.gt81-row{display:flex;align-items:center;gap:12px;min-width:0}
-.gt81-row>div{flex:1;min-width:0;overflow-wrap:anywhere}.gt81-row small,.gt81-choices small{display:block;margin-top:5px}
-.gt81-row img,.gt81-placeholder{width:68px;height:68px;flex:0 0 68px;object-fit:contain;background:#e8f0f4;border-radius:10px;color:#444}
-.gt81-scroll>img{display:block;width:min(180px,100%);height:auto;margin:10px auto;background:#e8f0f4;border-radius:12px}
-.gt81-scroll img[hidden]{display:none!important}
-.gt81-params{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:10px 0}
-.gt81-params span{display:grid;text-align:center;gap:4px;padding:8px 3px;border-radius:8px;background:#8882;min-width:0;overflow-wrap:anywhere}
-.gt81-params small{font-size:10px}.gt81-params b{font-size:15px}
-.gt81-actions,.gt81-library-actions,.gt81-switch{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.gt81-actions button{font-size:12px;min-height:44px;padding:7px;flex:1 0 auto}
-.gt81-library-actions{border-top:1px solid #8883;margin-top:12px;padding-top:10px}
-.gt81-library-actions button,.gt81-switch button{flex:1;min-width:0;min-height:44px;font-size:14px}
-.gt81-choices{display:grid;gap:9px}.gt81-choices button{text-align:left;padding:14px;min-height:58px}.gt81-choices b{font-size:16px}
-.gt81-day-toggle{width:100%;min-height:44px}
-.gt81-hero{font-size:56px;color:var(--accent);text-align:center;padding:35px 0}
-.gt81-footer{display:grid;gap:7px;border-top:1px solid #8884;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 20px #0002}
-.gt81-footer button{width:100%;min-height:44px;margin:0;font-size:14px;white-space:normal;line-height:1.25}
-.gt81-footer .primary{min-height:48px;font-weight:700}
-.gt81-footer .gt81-cancel{min-height:36px;font-size:12px;background:transparent}
-.gt81-footer small{text-align:center}
-@keyframes gt81Enter{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
-@media(prefers-reduced-motion:reduce){.gt81-scroll{animation:none}}[data-motion=off] .gt81-scroll{animation:none}
-@media(max-height:500px){.gt81-head,.gt81-footer{padding-top:5px;padding-bottom:5px}.gt81-footer button{min-height:35px}.gt81-top{margin-bottom:4px}}
 
-/* 8.1.0 — assistant : corriger les conflits avec les styles globaux de main/header. */
-#app:has(.gt81-shell){position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;height:100dvh;max-height:100dvh;overflow:hidden;animation:none!important;transform:none!important}
-.gt81-shell{display:flex;flex-direction:column;position:relative;width:100%;height:100%;min-height:0;overflow:hidden;isolation:isolate}
-.gt81-head,.gt81-footer{flex:0 0 auto;box-sizing:border-box;width:100%;position:relative;z-index:2}
-.gt81-scroll{display:block;position:relative;flex:1 1 0;min-height:0;height:0;width:100%;max-width:none;box-sizing:border-box;overflow-x:hidden;overflow-y:auto!important;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;pointer-events:auto}
-.gt81-scroll button{pointer-events:auto;touch-action:manipulation}
-.gt81-choices button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:1px solid var(--line,#444);background:var(--surface,#24262c);color:var(--ink,#fff);transition:background .18s,border-color .18s}
-.gt81-choice-text{min-width:0;flex:1}.gt81-choice-text b{display:block;line-height:1.35}
-.gt81-choice-mark{display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;border:1px solid #8889;border-radius:50%;font-size:0}
-.gt81-choices button.chosen,.gt81-switch button.chosen,.gt81-day-toggle.chosen,.gt81-library-actions button.chosen{border-color:var(--accent,#ff8736)!important;background:color-mix(in srgb,var(--accent,#ff8736) 17%,var(--surface,#24262c))!important}
-.gt81-choices button.chosen .gt81-choice-mark{font-size:15px;background:var(--accent,#ff8736);color:#17110c;border-color:transparent;animation:gt81Check .2s ease-out}
-@keyframes gt81Check{from{transform:scale(.7)}to{transform:scale(1)}}
-.gt81-scroll{animation:gt81Enter .25s ease-out}
-@media(prefers-reduced-motion:reduce){.gt81-scroll,.gt81-choice-mark{animation:none!important}}
+/* Assistant 8.1.0 : référence graphique autonome, sans héritage du thème général. */
+body:has(.gt81-reference){overflow:hidden}
+body:has(.gt81-reference)>header,body:has(.gt81-reference)>nav,body:has(.gt81-reference)>#timer{display:none!important}
+#app:has(.gt81-reference){position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;height:100dvh;max-width:560px;max-height:100dvh;padding:0!important;margin:0 auto!important;overflow:hidden;animation:none!important;transform:none!important}
+#app .gt81-reference{--accent:#ff8736;--ink:#f5f5f7;--muted:#a9abb3;--bg:#101114;--panel:#1c1e23;--surface:#24262c;--line:#303238;color-scheme:dark;display:flex;flex-direction:column;position:relative;width:100%;height:100%;min-height:0;overflow:hidden;isolation:isolate;color:#f5f5f7;background:#101114;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;text-align:left}
+#app .gt81-reference *{box-sizing:border-box}
+#app .gt81-reference button{font:600 14px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:0;border:1px solid #36383e;color:#f5f5f7;background:#24262c;border-radius:12px;padding:12px;min-height:44px;margin:0;touch-action:manipulation;cursor:pointer;transition:background .18s,border-color .18s,scale .14s;white-space:normal;text-align:center}
+#app .gt81-reference button:active{scale:.97}
+#app .gt81-reference button:disabled{opacity:.35;cursor:default}
+#app .gt81-reference button svg{flex-shrink:0;vertical-align:middle}
+#app .gt81-reference input:not([type=checkbox]):not([type=range]){display:block;width:100%;min-height:48px;border:1px solid #393b42;background:#24262c;color:#f5f5f7;border-radius:12px;padding:12px 14px;font-size:16px;margin:0;box-shadow:none}
+#app .gt81-reference input::placeholder{color:#858891}
+#app .gt81-reference h1{font-size:clamp(26px,7vw,30px);letter-spacing:-.7px;font-weight:750;line-height:1.16;margin:0;color:#f5f5f7;overflow-wrap:anywhere}
+#app .gt81-reference h2{font-size:20px;letter-spacing:-.25px;font-weight:700;line-height:1.3;margin:0;color:#f5f5f7}
+#app .gt81-reference p{margin:0;line-height:1.55;overflow-wrap:anywhere}
+#app .gt81-reference small{display:block;color:#a9abb3;font-size:13px;font-weight:400;line-height:1.45;letter-spacing:0;overflow-wrap:anywhere}
+#app .gt81-reference b{font-weight:680;line-height:1.35;overflow-wrap:anywhere}
+#app .gt81-reference .gt81-head,#app .gt81-reference .gt81-footer{flex:0 0 auto;position:relative;z-index:3;display:flex;flex-direction:column;gap:12px;width:100%;background:#151619;padding:12px 16px}
+#app .gt81-reference .gt81-head{padding-top:calc(10px + env(safe-area-inset-top,0px));border-bottom:1px solid #ffffff14}
+#app .gt81-reference .gt81-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#app .gt81-reference .gt81-top>b{font-size:17px;font-weight:800;letter-spacing:-.5px}
+#app .gt81-reference .gt81-top>b span,#app .gt81-reference .gt81-orange{color:#ff8736!important}
+#app .gt81-reference .gt81-top>small{min-width:44px;text-align:right;font-size:12px}
+#app .gt81-reference .gt81-icon-btn{display:inline-grid;place-items:center;flex:0 0 auto;width:40px;height:40px;min-height:40px;padding:0;background:transparent;border-color:transparent;color:#b9bbc2}
+#app .gt81-reference .gt81-segments{display:flex;gap:4px;width:100%}
+#app .gt81-reference .gt81-segments i{display:block;flex:1;height:4px;background:#303238;border-radius:99px;transition:background .25s}
+#app .gt81-reference .gt81-segments i.filled{background:#ff8736}
+#app .gt81-reference .gt81-head-label{font-size:11px;letter-spacing:.5px;color:#ff8736;font-weight:650}
+#app .gt81-reference .gt81-scroll{display:flex;flex-direction:column;gap:16px;flex:1 1 0;min-height:0;height:0;width:100%;max-width:none;padding:18px 16px 24px;overflow-x:hidden;overflow-y:auto!important;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;position:relative}
+#app .gt81-reference .gt81-scroll>*{flex-shrink:0;min-width:0}
+#app .gt81-reference .gt81-enter{animation:gt81SlideNext .42s cubic-bezier(.16,1,.3,1) both}
+#app .gt81-reference .gt81-enter.gt81-back{animation-name:gt81SlideBack}
+@keyframes gt81SlideNext{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes gt81SlideBack{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+#app .gt81-reference .gt81-lead{font-size:14px;color:#a9abb3;margin-top:-7px;line-height:1.55}
+#app .gt81-reference .gt81-muted{font-size:13px;color:#a9abb3}
+#app .gt81-reference .gt81-eyebrow{font-size:11px;font-weight:650;letter-spacing:.8px;color:#ff8736;line-height:1.4}
+#app .gt81-reference .gt81-eyebrow+h1{margin-top:-7px}
+#app .gt81-reference .gt81-card{display:flex;flex-direction:column;gap:12px;border:1px solid #303238;background:#1c1e23;border-radius:16px;padding:14px;margin:0;min-width:0}
+#app .gt81-reference .gt81-card.gt81-selected{border-color:#ff873660}
+#app .gt81-reference .gt81-card h2+small,#app .gt81-reference .gt81-card small+h2{margin-top:-4px}
+#app .gt81-reference .gt81-row,#app .gt81-reference .gt81-line{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+#app .gt81-reference .gt81-line>span{display:flex;align-items:center;gap:8px;font-size:14px}
+#app .gt81-reference .gt81-line>span svg{color:#ff8736}
+#app .gt81-reference .gt81-row>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+#app .gt81-reference .gt81-row b{font-size:16px;line-height:1.35}
+#app .gt81-reference .gt81-row small{margin:0;font-size:13px;line-height:1.45}
+#app .gt81-reference .gt81-row>img,#app .gt81-reference .gt81-row>.gt81-placeholder,#app .gt81-reference .gt81-choices>button>img{width:70px;height:70px;flex:0 0 70px;border-radius:12px;object-fit:contain;background:#dcecf4}
+#app .gt81-reference img[hidden]{display:none!important}
+#app .gt81-reference .gt81-placeholder{display:grid;place-items:center;color:#6b7480;background:#dcecf4;border-radius:12px}
+#app .gt81-reference .gt81-choices{display:flex;flex-direction:column;gap:10px}
+#app .gt81-reference .gt81-choices button{display:flex;align-items:center;gap:12px;min-height:70px;text-align:left;background:#1c1e23;border:1px solid #303238;border-radius:16px;padding:12px}
+#app .gt81-reference .gt81-choices button.chosen,#app .gt81-reference .gt81-switch button.chosen{border-color:#ff8736;background:#ff873618}
+#app .gt81-reference .gt81-choice-text{display:flex;flex:1;flex-direction:column;gap:5px;min-width:0}
+#app .gt81-reference .gt81-choice-text b{font-size:16px;font-weight:680;color:#f5f5f7;line-height:1.35}
+#app .gt81-reference .gt81-choice-text small{font-size:13px;line-height:1.45;margin:0}
+#app .gt81-reference .gt81-choice-mark{display:grid;place-items:center;flex:0 0 23px;width:23px;height:23px;border:1.5px solid #64666d;border-radius:50%;color:transparent}
+#app .gt81-reference .chosen .gt81-choice-mark{background:#ff8736;border-color:#ff8736;color:#101114;animation:gt81Pop .25s cubic-bezier(.16,1,.3,1) both}
+#app .gt81-reference .gt81-icon-tile{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:#ff873614;color:#ff8736}
+#app .gt81-reference .gt81-icon-tile.gt81-large{width:62px;height:62px;border-radius:18px;flex-basis:62px}
+#app .gt81-reference .gt81-level{display:flex;align-items:flex-end;justify-content:center;gap:4px;flex:0 0 40px;height:40px}
+#app .gt81-reference .gt81-level i{width:7px;border-radius:3px}
+#app .gt81-reference .gt81-field{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:500;line-height:1.4;margin:0}
+#app .gt81-reference .gt81-private,#app .gt81-reference .gt81-feature{display:flex;align-items:center;gap:12px;font-size:14px}
+#app .gt81-reference .gt81-private svg{flex-shrink:0;color:#a9abb3}
+#app .gt81-reference .gt81-feature svg{flex-shrink:0;color:#ff8736}
+#app .gt81-reference .gt81-time{gap:12px}
+#app .gt81-reference input[type=range]{appearance:none;-webkit-appearance:none;display:block;width:100%;height:28px;min-height:28px;margin:0;padding:0;border:0;border-radius:99px;background:transparent;touch-action:pan-x;cursor:pointer;box-shadow:none}
+#app .gt81-reference input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:99px;background:linear-gradient(to right,#ff8736 var(--fill),#3b3d45 var(--fill));border:0}
+#app .gt81-reference input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#ff8736;border:2px solid #ffc096;margin-top:-8.5px;box-shadow:0 2px 6px #0005}
+#app .gt81-reference input[type=range]::-moz-range-track{height:5px;border-radius:99px;background:#3b3d45}
+#app .gt81-reference input[type=range]::-moz-range-progress{height:5px;background:#ff8736}
+#app .gt81-reference input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#ff8736;border:2px solid #ffc096}
+#app .gt81-reference .gt81-presets{display:flex;gap:6px;flex-wrap:wrap}
+#app .gt81-reference .gt81-presets button{flex:1;font-size:12px;min-height:35px;padding:6px 8px;background:transparent}
+#app .gt81-reference .gt81-presets button.chosen,#app .gt81-reference .gt81-chips button.chosen{background:#ff873620;border-color:#ff8736;color:#ff8736}
+#app .gt81-reference .gt81-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#app .gt81-reference .gt81-switch button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:82px;background:#1c1e23;border-color:#303238}
+#app .gt81-reference .gt81-switch button svg{color:#888}
+#app .gt81-reference .gt81-switch button.chosen svg{color:#ff8736}
+#app .gt81-reference .gt81-params{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#app .gt81-reference .gt81-params span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:9px 3px;border-radius:9px;background:#282a30;min-width:0;text-align:center}
+#app .gt81-reference .gt81-params b{font-size:15px;line-height:1.2;font-variant-numeric:tabular-nums}
+#app .gt81-reference .gt81-params small{font-size:11px;line-height:1.3}
+#app .gt81-reference .gt81-actions,#app .gt81-reference .gt81-library-actions{display:flex;align-items:center;gap:4px}
+#app .gt81-reference .gt81-actions button{font-size:12px;padding:6px;min-height:38px}
+#app .gt81-reference .gt81-actions .gt81-icon-btn{width:35px;height:38px}
+#app .gt81-reference .gt81-spacer{flex:1}
+#app .gt81-reference .gt81-danger{color:#ff797d!important}
+#app .gt81-reference .gt81-library-actions{padding-top:10px;border-top:1px solid #ffffff14}
+#app .gt81-reference .gt81-library-actions button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-size:13px;padding:7px 10px}
+#app .gt81-reference button.gt81-ghost{background:transparent;border-color:transparent;color:#bfc1c8}
+#app .gt81-reference button.gt81-outline{background:transparent;border-color:#484a51}
+#app .gt81-reference button.gt81-add,#app .gt81-reference button.gt81-add-main{background:#ff873615;color:#ff8736;border-color:#ff873680}
+#app .gt81-reference button.gt81-added{background:#56d9a120;color:#56d9a1;border-color:#56d9a155}
+#app .gt81-reference .gt81-search{display:flex;align-items:center;gap:9px;background:#24262c;border:1px solid #393b42;border-radius:12px;padding:0 12px;color:#aaa}
+#app .gt81-reference .gt81-search svg{flex-shrink:0}
+#app .gt81-reference .gt81-search input{border:0!important;background:transparent!important;padding-left:0!important}
+#app .gt81-reference .gt81-chips{display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x}
+#app .gt81-reference .gt81-chips::-webkit-scrollbar{display:none}
+#app .gt81-reference .gt81-chips button{white-space:nowrap;flex:0 0 auto;font-size:12px;padding:8px 12px;min-height:36px;border-radius:99px}
+#app .gt81-reference #gt81Results{display:flex;flex-direction:column;gap:12px}
+#app .gt81-reference .gt81-tags{display:flex;gap:6px;flex-wrap:wrap}
+#app .gt81-reference .gt81-tags span{font-size:12px;padding:6px 9px;border-radius:8px;background:#282a30;color:#d4d5da}
+#app .gt81-reference .gt81-tags span:first-child{color:#ff8736;background:#ff873620}
+#app .gt81-reference .anatomy{margin:0;padding:0;background:transparent;border:0}
+#app .gt81-reference .poses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#app .gt81-reference .poses figure{margin:0;min-width:0;text-align:center}
+#app .gt81-reference .poses img{width:100%;max-height:none;aspect-ratio:1;object-fit:contain;background:#dcecf4;border-radius:14px}
+#app .gt81-reference .poses figcaption{font-size:12px;color:#a9abb3;margin-top:8px}
+#app .gt81-reference .anatomy .muscles{display:none}
+#app .gt81-reference .exercise-instructions{border:0;padding:0;background:transparent}
+#app .gt81-reference .exercise-instructions summary{font-size:19px;font-weight:700;color:#f5f5f7;margin-bottom:12px}
+#app .gt81-reference .exercise-instructions ol{display:grid;gap:12px;padding-left:24px;color:#c5c6cc;font-size:14px;line-height:1.55}
+#app .gt81-reference .exercise-instructions li::marker{color:#ff8736;font-weight:bold}
+#app .gt81-reference .edit-image img,#app .gt81-reference .gt81-edit-image img{width:140px;height:140px;object-fit:contain;border-radius:14px;background:#dcecf4}
+#app .gt81-reference .gt81-stepper b{font-size:28px;font-variant-numeric:tabular-nums}
+#app .gt81-reference .gt81-stepper button{width:48px;height:46px;padding:0;display:grid;place-items:center}
+#app .gt81-reference .gt81-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid #ffffff14;padding-top:13px}
+#app .gt81-reference .gt81-stats>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+#app .gt81-reference .gt81-stats b{font-size:21px;font-weight:750}
+#app .gt81-reference .gt81-stats small{font-size:11px}
+#app .gt81-reference .gt81-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+#app .gt81-reference .gt81-week>div{display:flex;flex-direction:column;gap:6px;text-align:center}
+#app .gt81-reference .gt81-week span{display:grid;place-items:center;height:40px;background:#24262c;color:#888;border-radius:9px}
+#app .gt81-reference .gt81-week span.chosen{background:#ff8736;color:#101114}
+#app .gt81-reference .gt81-summary-ex{display:flex;align-items:center;gap:10px;background:#282a30;padding:8px;border-radius:10px}
+#app .gt81-reference .gt81-summary-ex img,#app .gt81-reference .gt81-summary-ex .gt81-placeholder{width:48px;height:48px;flex:0 0 48px;background:#dcecf4;object-fit:contain;border-radius:8px}
+#app .gt81-reference .gt81-summary-ex>div{min-width:0;display:flex;flex-direction:column;gap:4px}
+#app .gt81-reference .gt81-summary-ex b{font-size:14px}
+#app .gt81-reference .gt81-summary-ex small{font-size:12px}
+#app .gt81-reference .gt81-empty,#app .gt81-reference .gt81-rest{text-align:center;align-items:center;color:#a9abb3;padding:25px 12px}
+#app .gt81-reference .gt81-empty svg{color:#ff8736;margin-bottom:10px}
+#app .gt81-reference .gt81-hero-wrap{display:flex;flex-direction:column;align-items:center;gap:16px;padding:16px 0}
+#app .gt81-reference .gt81-logo,#app .gt81-reference .gt81-hero-mark{position:relative;display:grid;place-items:center;width:120px;height:120px;border-radius:32px;background:radial-gradient(ellipse at 50% 30%,#ff873620,transparent 70%),#1c1e23;border:1px solid #ff873650;color:#ff8736;box-shadow:0 10px 40px #ff873615;overflow:hidden;animation:gt81HeroPop .65s cubic-bezier(.16,1,.3,1) both}
+#app .gt81-reference .gt81-logo{width:136px;height:136px;border:none;background:transparent}
+#app .gt81-reference .gt81-logo svg{width:136px;height:136px}
+#app .gt81-reference .gt81-logo:after,#app .gt81-reference .gt81-hero-mark:after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 25%,#ffffff15 50%,transparent 75%);transform:translateX(-150%);animation:gt81Shine 1.3s .25s ease both;pointer-events:none}
+#app .gt81-reference .gt81-word{font-size:25px;font-weight:800;letter-spacing:-.7px}
+#app .gt81-reference .gt81-word span{color:#ff8736}
+#app .gt81-reference .gt81-analysis,#app .gt81-reference .gt81-confirm{text-align:center;display:flex;flex-direction:column;gap:12px}
+#app .gt81-reference .gt81-analysis .gt81-hero-mark{border-radius:50%;border:2px solid #ff8736;outline:6px solid #ff873615}
+#app .gt81-reference .gt81-analysis-row{flex-direction:row;align-items:center;gap:14px;animation:gt81SlideNext .42s var(--delay,0ms) both}
+#app .gt81-reference .gt81-analysis-row>div{display:flex;flex-direction:column;gap:5px}
+#app .gt81-reference .gt81-green-text{color:#56d9a1}
+#app .gt81-reference .gt81-hero-mark.gt81-green{color:#56d9a1;background:#56d9a118;border:2px solid #56d9a1;border-radius:50%;box-shadow:0 0 40px #56d9a11b}
+#app .gt81-reference .gt81-green svg path{stroke-dasharray:30;stroke-dashoffset:30;animation:gt81Draw .6s .3s ease forwards}
+#app .gt81-reference .gt81-motion{display:flex;align-items:center;gap:8px;font-size:14px}
+#app .gt81-reference .gt81-motion input{accent-color:#ff8736;width:20px;height:20px}
+@keyframes gt81HeroPop{from{opacity:0;transform:scale(.62) rotate(-8deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes gt81Pop{from{transform:scale(.7)}to{transform:scale(1)}}
+@keyframes gt81Shine{to{transform:translateX(150%)}}
+@keyframes gt81Draw{to{stroke-dashoffset:0}}
+#app .gt81-reference .gt81-footer{background:#17181c;border-top:1px solid #ffffff20;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 20px #0004}
+#app .gt81-reference .gt81-footer button{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px}
+#app .gt81-reference button.gt81-primary{background:#ff8736;color:#101114;border:1px solid #ff8736;font-weight:750;min-height:52px}
+#app .gt81-reference .gt81-footer button.gt81-ghost{min-height:35px;padding:7px;font-size:13px}
+#app .gt81-reference button.gt81-danger-btn{color:#ff8c90;background:transparent;border-color:#ff797d80}
+#app .gt81-reference .gt81-footer>small{text-align:center;font-size:12px}
+#app .gt81-reference .gt81-wide{width:100%}
+@media(max-width:350px){#app .gt81-reference .gt81-scroll{padding:14px 12px 20px}#app .gt81-reference .gt81-actions .gt81-icon-btn{width:30px}#app .gt81-reference .gt81-row>img{width:58px;height:58px;flex-basis:58px}#app .gt81-reference .gt81-library-actions button{font-size:12px}}
+@media(max-height:500px){#app .gt81-reference .gt81-head,#app .gt81-reference .gt81-footer{padding-top:5px;padding-bottom:5px;gap:4px}#app .gt81-reference .gt81-footer button{min-height:35px;padding:7px}#app .gt81-reference .gt81-footer .gt81-primary{min-height:40px}}
+@media(prefers-reduced-motion:reduce){#app .gt81-reference *,#app .gt81-reference *:after{animation:none!important;transition:none!important}#app .gt81-reference .gt81-green svg path{stroke-dashoffset:0}}
+[data-motion=off] #app .gt81-reference .gt81-green svg path{stroke-dashoffset:0}
