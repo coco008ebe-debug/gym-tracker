@@ -602,3 +602,103 @@ body[data-screen=home]:has(.hp3){background:#101114;color:#f5f5f7}
 #app .hp3 .hp3-week button.chosen>span{background:#ff8736;color:#101114}
 #app .hp3 .hp3-week button>small.hp3-today-label{font-size:clamp(7px,2.1vw,10px);color:#ff8736;font-weight:700;white-space:nowrap;line-height:1.25;min-height:12px;letter-spacing:-.3px}
 #app .hp3 .hp3-week button:not(.hp3-today)>small.hp3-today-label{visibility:hidden}
+
+/* Gym Connect V1 — isolation des styles sociaux */
+#app .gc-shell{color:#f5f5f7;background:#101114;display:flex;flex-direction:column;gap:12px;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-width:0}
+body:has(.gc-shell)>header{display:none!important}
+#app .gc-shell *{box-sizing:border-box}
+#app .gc-shell button{font:600 14px/1.35 inherit;color:inherit;background:transparent;border:0;margin:0;padding:0;cursor:pointer;touch-action:manipulation;transition:background .18s,scale .15s}
+#app .gc-shell button:active{scale:.97}
+#app .gc-shell button:disabled{opacity:.45}
+#app .gc-shell svg{flex-shrink:0;vertical-align:middle}
+#app .gc-shell h1,#app .gc-shell h2{color:#f5f5f7;margin:0;line-height:1.2;font-weight:750;letter-spacing:-.4px}
+#app .gc-shell h1{font-size:29px}#app .gc-shell h2{font-size:19px}
+#app .gc-shell small{display:block;color:#a9abb3;font-size:12px;line-height:1.45;font-weight:400;overflow-wrap:anywhere}
+#app .gc-shell b{font-weight:680;overflow-wrap:anywhere}
+#app .gc-shell .gc-orange{color:#ff8736!important}#app .gc-shell .gc-gold{color:#e9b86b!important}
+#app .gc-head{display:flex;align-items:center;gap:10px;padding:12px 0}
+#app .gc-head>b{font-size:17px;font-weight:800;letter-spacing:-.5px}
+#app .gc-head>b span{color:#ff8736}
+#app .gc-logo{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#ff873618;border:1px solid #ff873650;color:#ff8736}
+#app .gc-space{flex:1}
+#app .gc-head button{min-width:40px;height:40px;color:#ff8736;display:grid;place-items:center}
+#app .gc-head .gc-avatar{width:36px;min-width:36px;height:36px;border-radius:50%;background:#30323b;overflow:hidden}
+#app .gc-avatar svg{width:100%;height:100%}
+#app .gc-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:4px;background:#17181c;border-radius:14px}
+#app .gc-tabs button{display:flex;align-items:center;flex-direction:column;gap:6px;padding:9px 3px;border:1px solid transparent;border-radius:11px;color:#888}
+#app .gc-tabs button.chosen{color:#ff8736;background:#282a30;border-color:#ff873640}
+#app .gc-tabs button.chosen small{color:#ff8736}
+#app .gc-tabs button>span{display:flex;align-items:center;gap:5px}
+#app .gc-tabs i,.gc-shell .gc-pill{font-style:normal;display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 4px;background:#ff8736;color:#101114;border-radius:99px;font-size:11px;font-weight:750;animation:gcPop .35s ease both}
+#app .gc-content{display:flex;flex-direction:column;gap:14px;padding-bottom:12px;min-width:0}
+#app .gc-intro{display:flex;flex-direction:column;gap:7px;padding:5px 0}
+#app .gc-intro>small:first-child{font-size:10px;letter-spacing:.7px;font-weight:650}
+#app .gc-shell .gc-line{display:flex;align-items:center;justify-content:space-between;gap:9px;min-width:0}
+#app .gc-shell .gc-flex{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+#app .gc-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#app .gc-shell .gc-card{display:flex;flex-direction:column;gap:11px;background:#1c1e23;border:1px solid #303238;border-radius:16px;padding:14px;text-align:left;min-width:0;animation:gcIn .48s cubic-bezier(.16,1,.3,1) both}
+#app .gc-card strong{font-size:27px;font-weight:750;line-height:1.2}
+#app .gc-shell .gc-gold-card{background:#232018;border-color:#e9b86b35}
+#app .gc-shell .gc-orange-card{background:#211b18;border-color:#ff873650}
+#app .gc-shell .gc-link{font-size:12px;color:#ff8736;min-height:32px}
+#app .gc-partners{display:flex;align-items:start;gap:14px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+#app .gc-partners button{display:flex;flex-direction:column;align-items:center;gap:7px;flex:0 0 64px;min-width:0}
+#app .gc-partners button small{max-width:70px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .gc-shell .friend-profile-avatar{display:grid;place-items:center;width:48px;height:48px;flex:0 0 48px;overflow:hidden;border-radius:50%;margin:0}
+#app .gc-partners .friend-profile-avatar,#app .gc-add-avatar{width:58px;height:58px;flex:0 0 58px;border:2px solid #ff873650}
+#app .gc-add-avatar{display:grid;place-items:center;border-radius:50%;color:#ff8736;background:#ff873612;border-width:1px}
+#app .gc-search{display:flex;align-items:center;gap:9px;padding:0 11px;background:#24262c;border:1px solid #36383e;border-radius:12px;color:#a9abb3}
+#app .gc-shell input,#app .gc-shell textarea{box-sizing:border-box;width:100%;min-width:0;background:#24262c;border:1px solid #36383e;border-radius:12px;color:#f5f5f7;font-size:16px;padding:12px}
+#app .gc-search input{border:0;background:transparent;padding-left:0;margin:0}
+#app .gc-list{display:flex;flex-direction:column;gap:8px}
+#app .gc-shell .gc-conversation{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #303238;background:#1c1e23;border-radius:16px;text-align:left;min-width:0;animation:gcIn .45s ease both}
+#app .gc-shell .gc-conversation.gc-unread{background:#242229;border-color:#ff873635}
+#app .gc-preview{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+#app .gc-conversation .gc-line>small:not(.gc-preview){flex-shrink:0;font-size:10px}
+#app .gc-shell .gc-primary,#app .gc-shell .gc-outline{padding:12px;min-height:44px;border-radius:11px;text-align:center;border:1px solid #44464d}
+#app .gc-shell .gc-primary{background:#ff8736;border-color:#ff8736;color:#101114;font-weight:750}
+#app .gc-shell .gc-code{font-variant-numeric:tabular-nums;letter-spacing:1px;overflow-wrap:anywhere}
+#app .gc-shell label{display:flex;flex-direction:column;gap:6px;color:#a9abb3;font-size:13px}
+#app .gc-shell label.gc-search{flex-direction:row}
+#app .gc-friend .gc-line>button{flex-shrink:0}
+#app .gc-metal{position:relative;overflow:hidden;background:#23242a!important;border-color:#aab9cf55!important}
+#app .gc-metal:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff13 50%,transparent 65%);animation:gcShine 1.4s .5s both;pointer-events:none}
+#app .gc-medal svg{width:93px;height:auto}
+#app .gc-progress{height:6px;border-radius:99px;background:#ffffff15;overflow:hidden}
+#app .gc-progress i{display:block;width:var(--w);height:100%;border-radius:99px;animation:gcWidth 1s .3s both}
+#app .gc-shell .gc-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px;padding:14px 10px}
+#app .gc-podium-person{display:flex;flex-direction:column;align-items:center;justify-content:end;gap:8px;min-width:0;text-align:center}
+#app .gc-podium-person .friend-profile-avatar{border:2px solid var(--metal);width:45px;height:45px;flex:0 0 45px}
+#app .gc-podium-person b{font-size:12px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .gc-podium-person small{color:var(--metal);font-size:11px}
+#app .gc-podium-column{display:grid;place-items:center;width:100%;height:var(--height);border-radius:10px;border:1px solid var(--metal);background:color-mix(in srgb,var(--metal) 15%,#1c1e23);color:var(--metal);font-size:28px;transform-origin:bottom;animation:gcGrow .85s .25s cubic-bezier(.16,1,.3,1) both}
+#app .gc-shell .gc-rank-row{flex-direction:row;align-items:center;gap:9px}
+#app .gc-rank-row .friend-profile-avatar{width:38px;height:38px;flex:0 0 38px}
+#app .gc-rank-row>b:last-child{white-space:nowrap;font-size:13px}
+#app .gc-chat{display:flex;flex-direction:column;gap:10px;min-width:0}
+#app .gc-chat-head{display:flex;align-items:center;gap:10px;background:#1c1e23;padding:10px;border-radius:14px}
+#app .gc-chat-head>button{min-width:32px;min-height:40px;display:grid;place-items:center}
+#app .gc-chat .chat-stream{min-height:200px;max-height:48dvh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:8px 0}
+#app .gc-chat .chat-bubble{max-width:85%;border-radius:16px;padding:12px;overflow-wrap:anywhere}
+#app .gc-chat .chat-bubble.out{background:#ff8736;color:#101114;align-self:flex-end}
+#app .gc-chat .chat-bubble.out>small{color:#633d23}
+#app .gc-chat .chat-bubble.in{background:#24262c;align-self:flex-start;color:#f5f5f7}
+#app .gc-chat .chat-attachment{background:#211b18;color:#f5f5f7;border:1px solid #ff873650;border-radius:12px}
+#app .gc-chat .gc-compose{position:sticky;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:3;display:flex;flex-direction:column;gap:8px;background:#17181c;border:1px solid #303238;border-radius:14px;padding:10px}
+#app .gc-compose textarea{flex:1;min-height:48px;height:48px;resize:vertical;margin:0}
+#app .gc-compose .chat-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#app .gc-compose .chat-tools button{border:1px solid #44464d;border-radius:9px;padding:8px 3px;font-size:11px;color:#ff8736}
+#app .gc-compose #chatPicker{max-height:25dvh;overflow:auto}
+@keyframes gcIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes gcPop{from{transform:scale(.3)}to{transform:scale(1)}}
+@keyframes gcGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes gcWidth{from{width:0}to{width:var(--w)}}
+@keyframes gcShine{from{transform:translateX(-150%)}to{transform:translateX(150%)}}
+@media(prefers-reduced-motion:reduce){#app .gc-shell *,#app .gc-shell *:after{animation:none!important;transition:none!important}}
+[data-motion=off] #app .gc-shell *,[data-motion=off] #app .gc-shell *:after{animation:none!important;transition:none!important}
+
+#app .gc-shell button{font-family:inherit;font-size:14px;font-weight:600;line-height:1.35}
+#app .gc-shell.gc-no-motion *,#app .gc-shell.gc-no-motion *:after{animation:none!important;transition:none!important}
+#app .gc-shell .gc-compose #onlineSend{width:48px;flex:0 0 48px;display:grid;place-items:center}
+#app .gc-shell .gc-card b>svg{color:#ff8736}
+#app .gc-shell button:focus-visible{outline:2px solid #ff8736;outline-offset:2px}
