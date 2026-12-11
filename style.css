@@ -239,3 +239,44 @@ body[data-screen=setup] #app{padding-bottom:calc(24px + env(safe-area-inset-bott
 .ui9-session-time #sessionClock{font-size:clamp(15px,4.5vw,20px);line-height:1.2;white-space:nowrap;letter-spacing:-.025em;}
 .ui9-session-time small{opacity:1;color:var(--muted);}
 @media(max-width:350px){.ui9-session-time #sessionClock{font-size:14px}.ui9-current .work86-dial small{font-size:9px}}
+
+/* 8.1.0 — assistant : zones fixes, contenu seul défilant */
+body:has(.gt81-shell){overflow:hidden}
+body:has(.gt81-shell)>header{display:none!important}
+#app:has(.gt81-shell){padding:0!important;margin:0 auto!important;max-width:560px;height:100dvh;overflow:hidden}
+.gt81-shell{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;min-width:0;background:var(--bg,#101114);text-align:left}
+.gt81-head,.gt81-footer{position:relative;z-index:3;background:var(--bg,#101114);padding:12px 16px;border-color:#8884}
+.gt81-head{padding-top:calc(10px + env(safe-area-inset-top,0px));border-bottom:1px solid #8884}
+.gt81-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.gt81-top button{width:44px;min-height:44px;font-size:26px;padding:0}.gt81-top b span{color:var(--accent)}
+.gt81-scroll{overflow:auto;overscroll-behavior:contain;min-height:0;min-width:0;padding:16px;animation:gt81Enter .25s ease both}
+.gt81-scroll h1{font-size:clamp(24px,7vw,30px);line-height:1.15;overflow-wrap:anywhere;margin:8px 0 12px}
+.gt81-scroll h2{font-size:20px;line-height:1.3;margin:16px 0 10px}
+.gt81-scroll p,.gt81-scroll small{line-height:1.45;overflow-wrap:anywhere}
+.gt81-scroll label{display:grid;gap:6px;margin:12px 0;font-size:14px}
+.gt81-scroll input,.gt81-scroll select{width:100%;max-width:100%;min-height:44px;box-sizing:border-box;font-size:16px}
+.gt81-card{padding:12px;border:1px solid #8883;border-radius:16px;background:var(--panel,#1c1e23);margin:10px 0;min-width:0}
+[data-appearance=light] .gt81-card{background:#fff}
+.gt81-row{display:flex;align-items:center;gap:12px;min-width:0}
+.gt81-row>div{flex:1;min-width:0;overflow-wrap:anywhere}.gt81-row small,.gt81-choices small{display:block;margin-top:5px}
+.gt81-row img,.gt81-placeholder{width:68px;height:68px;flex:0 0 68px;object-fit:contain;background:#e8f0f4;border-radius:10px;color:#444}
+.gt81-scroll>img{display:block;width:min(180px,100%);height:auto;margin:10px auto;background:#e8f0f4;border-radius:12px}
+.gt81-scroll img[hidden]{display:none!important}
+.gt81-params{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:10px 0}
+.gt81-params span{display:grid;text-align:center;gap:4px;padding:8px 3px;border-radius:8px;background:#8882;min-width:0;overflow-wrap:anywhere}
+.gt81-params small{font-size:10px}.gt81-params b{font-size:15px}
+.gt81-actions,.gt81-library-actions,.gt81-switch{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gt81-actions button{font-size:12px;min-height:44px;padding:7px;flex:1 0 auto}
+.gt81-library-actions{border-top:1px solid #8883;margin-top:12px;padding-top:10px}
+.gt81-library-actions button,.gt81-switch button{flex:1;min-width:0;min-height:44px;font-size:14px}
+.gt81-choices{display:grid;gap:9px}.gt81-choices button{text-align:left;padding:14px;min-height:58px}.gt81-choices b{font-size:16px}
+.gt81-day-toggle{width:100%;min-height:44px}
+.gt81-hero{font-size:56px;color:var(--accent);text-align:center;padding:35px 0}
+.gt81-footer{display:grid;gap:7px;border-top:1px solid #8884;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 20px #0002}
+.gt81-footer button{width:100%;min-height:44px;margin:0;font-size:14px;white-space:normal;line-height:1.25}
+.gt81-footer .primary{min-height:48px;font-weight:700}
+.gt81-footer .gt81-cancel{min-height:36px;font-size:12px;background:transparent}
+.gt81-footer small{text-align:center}
+@keyframes gt81Enter{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.gt81-scroll{animation:none}}[data-motion=off] .gt81-scroll{animation:none}
+@media(max-height:500px){.gt81-head,.gt81-footer{padding-top:5px;padding-bottom:5px}.gt81-footer button{min-height:35px}.gt81-top{margin-bottom:4px}}
