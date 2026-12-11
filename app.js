@@ -519,7 +519,7 @@ function renderSetup(){
 function gt81Cancel(){
  if(!confirm('Annuler les modifications en cours ?'))return;
  let mode=gt81.mode;gt81=null;
- if(mode==='new'){gt81Init('new');gt81Render()}else{state.profile.setupComplete=true;go('program')}
+ if(mode==='new'){gt81Init('new');gt81Render()}else{state.profile.setupComplete=true;state.profile.smartReconfigure=false;save();go('program')}
 }
 function gt81Set(k,v){gt81.profile[k]=v;gt81Render()}
 function gt81Duration(i,v){gt81.times[i]=Math.max(15,Math.min(180,Math.round(Number(v)||45)));gt81Render(false)}
@@ -563,7 +563,7 @@ function gt81Next(){
  if(g.stage===2&&[['age',1,120],['height',30,250],['weight',1,500]].some(([k,min,max])=>g.profile[k]!==undefined&&g.profile[k]!==''&&(!Number.isFinite(Number(g.profile[k]))||Number(g.profile[k])<min||Number(g.profile[k])>max)))return alert('Vérifie les valeurs de ton profil.');
  if(g.stage===3&&!g.profile.goal)g.profile.goal='Remise en forme';if(g.stage===4&&!g.profile.level)g.profile.level='Débutant';if(g.stage===5&&!g.profile.equipment)g.profile.equipment='gym';
  if(g.stage===6&&!g.active.some(Boolean))return alert('Choisis au moins un jour d’entraînement.');
- if(g.stage===7)return gt81Generate();
+ if(g.stage===7){if(g.days.some((d,i)=>g.active[i]&&d.ex.length)&&!confirm('Remplacer les exercices déjà sélectionnés par la proposition ?'))return;return gt81Generate()}
  if(g.stage===8){if(g.active[g.day]&&!g.days[g.day].ex.length&&!confirm('Cette journée ne contient aucun exercice. Continuer ?'))return;if(g.returnSummary){g.returnSummary=false;g.stage=9}else if(g.day<6)g.day++;else g.stage=9}
  else if(g.stage===9)return gt81Commit();else g.stage++;gt81Render();
 }
