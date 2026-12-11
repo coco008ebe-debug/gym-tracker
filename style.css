@@ -702,3 +702,79 @@ body:has(.gc-shell)>header{display:none!important}
 #app .gc-shell .gc-compose #onlineSend{width:48px;flex:0 0 48px;display:grid;place-items:center}
 #app .gc-shell .gc-card b>svg{color:#ff8736}
 #app .gc-shell button:focus-visible{outline:2px solid #ff8736;outline-offset:2px}
+
+
+/* Gym Training V2 — compact and isolated */
+#app .gtsp-shell{display:flex;flex-direction:column;gap:10px;min-width:0;--sp-line:#303238;--sp-card:#1c1e23;--sp-soft:#282a30;--sp-text:#f5f5f7;--sp-muted:#a9abb3;color:var(--sp-text)}
+#app .gtsp-shell *{box-sizing:border-box;min-width:0}
+#app .gtsp-shell h1,#app .gtsp-shell h2,#app .gtsp-shell p{margin:0;line-height:1.35}
+#app .gtsp-shell h1{font-size:23px;letter-spacing:-.7px}
+#app .gtsp-shell h2{font-size:19px;letter-spacing:-.3px}
+#app .gtsp-shell p{font-size:13px;color:var(--sp-muted);line-height:1.5;margin:5px 0}
+#app .gtsp-shell small{font-size:11px;color:var(--sp-muted);line-height:1.4;overflow-wrap:anywhere}
+#app .gtsp-shell button{min-height:44px;font-size:13px;line-height:1.25;white-space:normal;margin:0;padding:8px;border-radius:10px}
+#app .gtsp-shell button:focus-visible{outline:2px solid #ff8736;outline-offset:2px}
+#app .gtsp-head{display:flex;align-items:center;gap:10px}
+#app .gtsp-head h1 span{color:#ff8736}
+#app .gtsp-mark{background:#38271e;color:#ff8736;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;font-size:23px}
+#app .gtsp-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;position:static;margin:0;padding:0;background:transparent}
+#app .gtsp-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--sp-card);border:1px solid var(--sp-line);color:var(--sp-muted);font-size:11px;padding:7px 2px;min-height:52px;width:auto}
+#app .gtsp-tabs button svg{width:20px;height:20px}
+#app .gtsp-tabs button.chosen,#app .gtsp-shell button.chosen{color:#ff8736;background:#38271e;border:1px solid #ff8736}
+#app .gtsp-sub button{min-height:44px}
+#app .gtsp-between{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#app .gtsp-card{background:var(--sp-card);border:1px solid var(--sp-line);border-radius:14px;padding:11px;animation:gtspIn .25s ease both}
+#app .gtsp-card>b{display:block;margin-bottom:4px}
+#app .gtsp-hero{background:linear-gradient(135deg,#38291f,var(--sp-card));border-color:#754a30}
+#app .gtsp-hero h2{font-size:25px;margin:6px 0}
+#app .gtsp-shell .primary{width:100%;min-height:48px;color:#17120e;background:#ff8736;font-weight:750;margin:5px 0}
+#app .gtsp-bar{height:5px;background:var(--sp-soft);border-radius:8px;overflow:hidden;margin:9px 0}
+#app .gtsp-bar i{display:block;height:100%;background:#ff8736;border-radius:8px}
+#app .gtsp-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#app .gtsp-days button{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--sp-soft);padding:5px 1px;min-height:62px;border:1px solid transparent;width:auto}
+#app .gtsp-days b{font-size:16px}
+#app .gtsp-days i{font-size:8px;color:#ff8736;font-style:normal}
+#app .gtsp-days i.done{color:#56d9a1}
+#app .gtsp-days i.rest{color:#777}
+#app .gtsp-days i.past{color:#a9abb3}
+#app .gtsp-row{width:100%;display:flex;align-items:center;text-align:left;gap:9px;background:transparent;border:0;border-bottom:1px solid var(--sp-line);border-radius:0!important;padding:7px 0!important}
+#app .gtsp-row:last-child{border-bottom:0}
+#app .gtsp-row>span:not(.gtsp-thumb){flex:1}
+#app .gtsp-row b,#app .gtsp-row small,#app .gtsp-tile b,#app .gtsp-tile small{display:block;overflow-wrap:anywhere}
+#app .gtsp-row small,#app .gtsp-tile small{margin-top:4px}
+#app .gtsp-row i{font-style:normal;color:#ff8736;font-size:18px}
+#app .gtsp-thumb,#app .gtsp-photo{background:#f0f0f0;border-radius:8px;overflow:hidden;display:grid;place-items:center;color:#555}
+#app .gtsp-thumb{width:54px;height:49px;flex:0 0 54px}
+#app .gtsp-photo{height:86px;width:100%;margin-bottom:5px}
+#app .gtsp-thumb img,#app .gtsp-photo img{width:100%;height:100%;object-fit:contain;display:block;margin:0}
+#app .gtsp-shell img[hidden],#app .gtsp-shell span[hidden]{display:none!important}
+#app .gtsp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#app .gtsp-tile{background:var(--sp-card);border:1px solid var(--sp-line);text-align:left;width:100%;align-self:stretch}
+#app .gtsp-tile b{font-size:13px;margin:4px 0}
+#app .gtsp-chips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:thin;padding:2px 0}
+#app .gtsp-chips button{white-space:nowrap;flex:none;width:auto;padding:7px 11px}
+#app .gtsp-actions{display:flex;gap:5px}
+#app .gtsp-actions button{width:auto}
+#app .gtsp-shell input,#app .gtsp-shell select{width:100%;font-size:16px;min-height:44px;margin:0;padding:8px}
+#app .gtsp-grid select{font-size:13px}
+#app .gtsp-coach{background:linear-gradient(135deg,#2c2440,var(--sp-card));border-color:#59466e}
+#app .gtsp-coach>b{color:#b49aff}
+#app .gtsp-wide{width:100%;text-align:left}
+#app .gtsp-title{font-size:23px!important}
+#app .gtsp-illustrations .anatomy{margin:0;padding:0;background:transparent;border:0}
+#app .gtsp-illustrations .poses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}
+#app .gtsp-illustrations .poses:has(figure:only-child){grid-template-columns:1fr}
+#app .gtsp-illustrations figure{margin:0;padding:0;min-width:0}
+#app .gtsp-illustrations figure a{display:block;height:100px;background:#f0f0f0;border-radius:8px;overflow:hidden}
+#app .gtsp-illustrations figure img{display:block;width:100%;height:100%;max-height:100px;object-fit:contain;margin:0}
+#app .gtsp-illustrations figcaption{text-align:center;font-size:11px;margin:4px 0}
+#app .gtsp-shell .exercise-instructions{margin:0;padding:0;border:0}
+#app .gtsp-shell .exercise-instructions ol{padding-left:20px;margin:7px 0;font-size:13px;line-height:1.45}
+#app .gtsp-shell .exercise-instructions li{margin:4px 0}
+#app .gtsp-footer{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:2;background:var(--sp-card);border:1px solid var(--sp-line);border-radius:12px;padding:7px;text-align:center}
+#app .gtsp-form{display:grid;gap:9px}
+#app .gtsp-form label{display:grid;gap:4px;font-size:13px}
+@keyframes gtspIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(max-width:350px){#app .gtsp-illustrations figure a,#app .gtsp-illustrations figure img{height:90px;max-height:90px}#app .gtsp-tabs button{font-size:10px}#app .gtsp-photo{height:72px}}
+@media(prefers-reduced-motion:reduce){#app .gtsp-shell *{animation:none!important;transition:none!important}}
+#app .gtsp-shell.gtsp-no-motion *,[data-motion=off] #app .gtsp-shell *{animation:none!important;transition:none!important}
