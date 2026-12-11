@@ -696,3 +696,9 @@ body:has(.gc-shell)>header{display:none!important}
 @keyframes gcShine{from{transform:translateX(-150%)}to{transform:translateX(150%)}}
 @media(prefers-reduced-motion:reduce){#app .gc-shell *,#app .gc-shell *:after{animation:none!important;transition:none!important}}
 [data-motion=off] #app .gc-shell *,[data-motion=off] #app .gc-shell *:after{animation:none!important;transition:none!important}
+
+#app .gc-shell button{font-family:inherit;font-size:14px;font-weight:600;line-height:1.35}
+#app .gc-shell.gc-no-motion *,#app .gc-shell.gc-no-motion *:after{animation:none!important;transition:none!important}
+#app .gc-shell .gc-compose #onlineSend{width:48px;flex:0 0 48px;display:grid;place-items:center}
+#app .gc-shell .gc-card b>svg{color:#ff8736}
+#app .gc-shell button:focus-visible{outline:2px solid #ff8736;outline-offset:2px}
