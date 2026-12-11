@@ -405,3 +405,7 @@ body:has(.gt81-reference)>header,body:has(.gt81-reference)>nav,body:has(.gt81-re
 @media(max-height:500px){#app .gt81-reference .gt81-head,#app .gt81-reference .gt81-footer{padding-top:5px;padding-bottom:5px;gap:4px}#app .gt81-reference .gt81-footer button{min-height:35px;padding:7px}#app .gt81-reference .gt81-footer .gt81-primary{min-height:40px}}
 @media(prefers-reduced-motion:reduce){#app .gt81-reference *,#app .gt81-reference *:after{animation:none!important;transition:none!important}#app .gt81-reference .gt81-green svg path{stroke-dashoffset:0}}
 [data-motion=off] #app .gt81-reference .gt81-green svg path{stroke-dashoffset:0}
+
+#app .gt81-reference [hidden]{display:none!important}
+#app .gt81-reference .gt81-choices>button>.gt81-placeholder{width:70px;height:70px;flex:0 0 70px}
+#app .gt81-reference .gt81-edit-image .gt81-placeholder{width:140px;height:140px}
