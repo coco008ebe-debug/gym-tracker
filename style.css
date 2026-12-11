@@ -47,3 +47,5 @@ header b{flex-shrink:0}header small{min-width:0;text-align:right}
 .edit-fields>label>input{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:10px 6px;min-height:44px;font-size:16px;text-align:center;box-sizing:border-box}
 .focus-work{padding:10px 0;min-width:0}.focus-dial{width:min(55vw,220px);margin:14px auto}.focus-work h1{overflow-wrap:anywhere}.focus-work .focus-action{margin-top:14px}.focus-work .secondary{margin-top:8px}
 @media(max-width:360px){header small{font-size:9px}.edit-fields{gap:5px}.edit-fields>label{font-size:11px}}
+
+.setup{animation:appear .25s ease-out}.setup-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.setup-days button{margin:0!important;padding:8px 2px;font-size:12px}.setup #setupResults{max-height:45vh;overflow:auto}.setup .panel{min-width:0}
