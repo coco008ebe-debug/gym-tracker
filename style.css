@@ -558,3 +558,9 @@ body[data-screen=home]:has(.hp3){background:#101114;color:#f5f5f7}
 @media(max-width:350px){#app .hp3 .hp3-ring-grid{grid-template-columns:108px minmax(0,1fr);gap:9px}#app .hp3 .hp3-ring-grid>svg{width:108px}#app .hp3 .hp3-streak{padding:7px}#app .hp3 .hp3-header{gap:4px}#app .hp3 .hp3-header>b{font-size:14px}#app .hp3 .hp3-muscle-grid{grid-template-columns:95px minmax(0,1fr)}#app .hp3 .hp3-number{font-size:22px}}
 @media(prefers-reduced-motion:reduce){#app .hp3 *,#app .hp3 *:after{animation:none!important;transition:none!important}#app .hp3 .hp3-draw{stroke-dashoffset:0}}
 [data-motion=off] #app .hp3 .hp3-draw{stroke-dashoffset:0}
+
+#app .hp3 .hp3-header{position:sticky;top:0;animation:none!important;transform:none!important}
+#app .hp3 .hp3-ring-grid>svg{max-width:100%}
+#app .hp3 .hp3-week button>span{box-shadow:none;border:0}
+#app .hp3 .hp3-card.hp3-rank>div,#app .hp3 .hp3-card.hp3-missions>div{min-width:0}
+#app .hp3 .hp3-number{overflow-wrap:anywhere}
