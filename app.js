@@ -560,6 +560,8 @@ function gt81Back(){
 }
 function gt81Next(){
  let g=gt81;if(g.stage===1&&!String(g.profile.name||'').trim())return alert('Indique ton prénom.');
+ if(g.stage===2&&[['age',1,120],['height',30,250],['weight',1,500]].some(([k,min,max])=>g.profile[k]!==undefined&&g.profile[k]!==''&&(!Number.isFinite(Number(g.profile[k]))||Number(g.profile[k])<min||Number(g.profile[k])>max)))return alert('Vérifie les valeurs de ton profil.');
+ if(g.stage===3&&!g.profile.goal)g.profile.goal='Remise en forme';if(g.stage===4&&!g.profile.level)g.profile.level='Débutant';if(g.stage===5&&!g.profile.equipment)g.profile.equipment='gym';
  if(g.stage===6&&!g.active.some(Boolean))return alert('Choisis au moins un jour d’entraînement.');
  if(g.stage===7)return gt81Generate();
  if(g.stage===8){if(g.active[g.day]&&!g.days[g.day].ex.length&&!confirm('Cette journée ne contient aucun exercice. Continuer ?'))return;if(g.returnSummary){g.returnSummary=false;g.stage=9}else if(g.day<6)g.day++;else g.stage=9}
@@ -568,13 +570,13 @@ function gt81Next(){
 function gt81Commit(){
  let g=gt81;if(!confirm('Enregistrer ce programme ?'))return;
  state.program=g.days.map((d,i)=>({...d,minutes:g.times[i],name:g.active[i]&&d.ex.length?d.name:'Repos',ex:g.active[i]?d.ex:[]}));
- if(g.mode!=='edit'){for(let k of ['name','age','height','weight','targetWeight','goal','level','equipment','sessionLength'])if(g.profile[k]!==undefined)state.profile[k]=g.profile[k];if(Number(g.profile.weight)>0&&Number(currentWeight())!==Number(g.profile.weight))state.weights.push({date:date(),kg:Number(g.profile.weight)})}
+ if(g.mode!=='edit'){for(let k of ['name','age','height','weight','targetWeight','goal','level','equipment','sessionLength'])if(g.profile[k]!==undefined)state.profile[k]=g.profile[k];if(Number(g.profile.weight)>0&&Number(state.weights?.at(-1)?.kg)!==Number(g.profile.weight))(state.weights??=[]).push({date:date(),kg:Number(g.profile.weight)})}
  state.profile.restDays=state.program.map((d,i)=>d.ex.length?-1:i).filter(i=>i>=0);state.profile.setupComplete=true;state.profile.smartReconfigure=false;state.profile.smartStage=0;gt81=null;save();go('program');
 }
 function gt81Render(reset=true){
  let g=gt81;if(!g)return;let p=g.profile,d=g.days[g.day],stage=g.stage,body='',footer='',title='',desc='',old=$('gt81Scroll')?.scrollTop||0;
  $('nav').style.display='none';document.body.dataset.screen='setup';$('app').dataset.screen='setup';
- let field=(k,n,type='text',extra='')=>'<label>'+n+'<input type="'+type+'" value="'+esc(p[k]??'')+'" '+extra+' oninput="gt81.profile.\''+k+'\'=this.value"></label>'.replace("gt81.profile.'"+k+"'","gt81.profile."+k);
+ let field=(k,n,type='text',extra='')=>'<label>'+n+'<input type="'+type+'" value="'+esc(p[k]??'')+'" '+extra+' oninput="gt81.profile.'+k+'=this.value"></label>';
  if(stage===0){title='Ton entraînement. Ton rythme.';desc='Un programme adapté à tes objectifs.';body='<div class="gt81-hero">✦</div><div class="gt81-card"><b>Un programme personnalisé</b><p>Un suivi de tes performances, séance après séance.</p><small>Conseils sportifs, non médicaux.</small></div>'}
  else if(stage===1){title='Faisons connaissance';desc='Personnalise ton profil.';body=field('name','Prénom','text','maxlength="60"')+field('age','Âge (facultatif)','number','min="1" max="120"')}
  else if(stage===2){title='Ton point de départ';desc='Informations facultatives et privées.';body=field('height','Taille (cm)','number','min="30" max="250"')+field('weight','Poids (kg)','number','min="1" max="500" step="0.1"')}
