@@ -409,3 +409,152 @@ body:has(.gt81-reference)>header,body:has(.gt81-reference)>nav,body:has(.gt81-re
 #app .gt81-reference [hidden]{display:none!important}
 #app .gt81-reference .gt81-choices>button>.gt81-placeholder{width:70px;height:70px;flex:0 0 70px}
 #app .gt81-reference .gt81-edit-image .gt81-placeholder{width:140px;height:140px}
+
+/* Performance Dashboard V3 — styles strictement limités à l'accueil. */
+body[data-screen=home]:has(.hp3)>header{display:none!important}
+#app:has(.hp3){max-width:560px;padding:0 12px calc(100px + env(safe-area-inset-bottom,0px));margin:0 auto}
+#app .hp3{--accent:#ff8736;--ink:#f5f5f7;--muted:#a9abb3;--panel:#1c1e23;--line:#303238;display:flex;flex-direction:column;gap:14px;color:#f5f5f7;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;min-width:0}
+body[data-screen=home]:has(.hp3){background:#101114;color:#f5f5f7}
+#app .hp3 *{box-sizing:border-box}
+#app .hp3 [hidden]{display:none!important}
+#app .hp3 button{font:600 14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;text-align:left;letter-spacing:0;border:1px solid transparent;background:transparent;color:inherit;padding:0;min-height:0;margin:0;touch-action:manipulation;cursor:pointer;transition:background .18s,border-color .18s,scale .15s}
+#app .hp3 button:active{scale:.97}
+#app .hp3 button svg,#app .hp3 svg{flex-shrink:0;vertical-align:middle}
+#app .hp3 small{display:block;color:#a9abb3;font-size:12px;line-height:1.45;font-weight:400;letter-spacing:0;overflow-wrap:anywhere}
+#app .hp3 b{font-weight:680;line-height:1.35;overflow-wrap:anywhere}
+#app .hp3 h1,#app .hp3 h2{color:#f5f5f7;margin:0;line-height:1.2;font-weight:750;letter-spacing:-.45px;overflow-wrap:anywhere}
+#app .hp3 h1{font-size:clamp(25px,6.6vw,30px)}
+#app .hp3 h2{font-size:19px}
+#app .hp3 .hp3-number{font-size:26px;font-weight:750;line-height:1.15;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+#app .hp3 .hp3-orange{color:#ff8736!important}
+#app .hp3 .hp3-blue{color:#69b8ff!important}
+#app .hp3 .hp3-green{color:#56d9a1!important}
+#app .hp3 .hp3-negative{color:#ff9a83!important}
+#app .hp3 .hp3-gold{color:#e9b86b!important}
+#app .hp3 .hp3-violet{color:#b49aff!important}
+#app .hp3 .hp3-flex{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+#app .hp3 .hp3-spacer{flex:1}
+#app .hp3 .hp3-header{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:8px;margin:0 -12px;padding:12px 12px 10px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:#151619f7;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff15}
+#app .hp3 .hp3-header>b{font-size:16px;letter-spacing:-.5px;white-space:nowrap}
+#app .hp3 .hp3-header>b span{color:#ff8736}
+#app .hp3 .hp3-logo{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border:1px solid #ff873660;border-radius:11px;background:#24262c;color:#f5f5f7}
+#app .hp3 .hp3-header button{display:grid;place-items:center;width:34px;height:40px;color:#a9abb3;flex:0 0 34px}
+#app .hp3 .hp3-header .hp3-avatar{width:35px;height:35px;flex-basis:35px;background:#292b31;color:#f5f5f7;border-radius:50%;overflow:hidden}
+#app .hp3 .hp3-avatar svg{width:100%;height:100%}
+#app .hp3 .hp3-greeting{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px}
+#app .hp3 .hp3-greeting>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+#app .hp3 .hp3-date{text-transform:uppercase;font-size:10px;letter-spacing:.65px;font-weight:650}
+#app .hp3 .hp3-streak{flex:0 0 auto;display:flex;flex-direction:column;gap:5px;border:1px solid #ff873650;background:#ff873615;padding:9px;border-radius:13px;text-align:center;align-items:center}
+#app .hp3 .hp3-streak>span{display:flex;align-items:center;gap:6px;color:#ff8736}
+#app .hp3 .hp3-streak small{font-size:10px;color:#ffb17a}
+#app .hp3 .hp3-streak .hp3-number{font-size:24px;color:#fff}
+#app .hp3 .hp3-card{display:flex;flex-direction:column;gap:12px;padding:13px;background:#1c1e23;border:1px solid #303238;border-radius:16px;margin:0;min-width:0;box-shadow:none;width:100%}
+#app .hp3 .hp3-line{display:flex;align-items:center;justify-content:space-between;gap:9px;min-width:0}
+#app .hp3 .hp3-line>div:not(.hp3-flex){min-width:0;display:flex;flex-direction:column;gap:5px}
+#app .hp3 .hp3-line button{display:grid;place-items:center;width:32px;height:32px;color:#a9abb3}
+#app .hp3 .hp3-divider{height:1px;width:100%;background:#ffffff12}
+#app .hp3 .hp3-ring-grid{display:grid;grid-template-columns:125px minmax(0,1fr);align-items:center;gap:15px}
+#app .hp3 .hp3-ring-grid>svg{width:125px;height:auto}
+#app .hp3 .hp3-ring-labels{display:flex;flex-direction:column;gap:13px}
+#app .hp3 .hp3-ring-labels>div{display:flex;align-items:center;gap:9px}
+#app .hp3 .hp3-ring-labels>div>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+#app .hp3 .hp3-ring-labels b{font-size:14px}
+#app .hp3 .hp3-ring-labels small{font-size:11px}
+#app .hp3 .hp3-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;padding:12px 0 0;margin:0;border:0;border-top:1px solid #ffffff12;background:transparent}
+#app .hp3 .hp3-week button{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0;background:transparent;border:0;padding:0}
+#app .hp3 .hp3-week button>small{font-size:11px;color:#a9abb3}
+#app .hp3 .hp3-week button>span{display:grid;place-items:center;width:100%;height:36px;border-radius:10px;background:#292b31;color:#888;font-size:14px}
+#app .hp3 .hp3-week button.done>span{color:#56d9a1;background:#56d9a120}
+#app .hp3 .hp3-week button.chosen>span{background:#ff8736;color:#101114}
+#app .hp3 .hp3-week button.chosen>small{color:#ff8736}
+#app .hp3 .hp3-session{background:#211b18;border-color:#ff873660;gap:13px}
+#app .hp3 .hp3-tag{display:flex;align-items:center;gap:7px;color:#ff8736;font-size:10px;font-weight:650;letter-spacing:.2px}
+#app .hp3 .hp3-tag i{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#ff8736}
+#app .hp3 .hp3-session-row{display:flex;align-items:center;gap:12px}
+#app .hp3 .hp3-session-row>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+#app .hp3 .hp3-session-row h2{font-size:21px}
+#app .hp3 .hp3-session-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#app .hp3 .hp3-session-meta span{display:flex;align-items:center;gap:5px;color:#c2aaa0;font-size:12px}
+#app .hp3 .hp3-thumb{display:grid;place-items:center;overflow:hidden;border-radius:10px;background:#dcecf4;color:#596978;flex:0 0 88px;width:88px;height:88px}
+#app .hp3 .hp3-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+#app .hp3 .hp3-fallback{display:grid;place-items:center}
+#app .hp3 .hp3-session-row>.hp3-fallback{background:#ff873610;color:#ff8736}
+#app .hp3 .hp3-ex-preview{display:flex;align-items:center;gap:7px;width:100%}
+#app .hp3 .hp3-ex-preview .hp3-thumb{width:43px;height:43px;flex:0 0 43px}
+#app .hp3 .hp3-more{display:grid;place-items:center;width:43px;height:43px;background:#ffffff10;border-radius:9px}
+#app .hp3 button.hp3-start{display:flex;align-items:center;justify-content:center;gap:9px;background:#ff8736;border-radius:12px;width:100%;min-height:50px;color:#101114;font-weight:750;text-align:center;padding:11px}
+#app .hp3 .hp3-section{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 2px;padding:0 2px}
+#app .hp3 .hp3-section h2{font-size:18px}
+#app .hp3 .hp3-section button{font-size:11px;color:#ff8736;white-space:nowrap;min-height:32px}
+#app .hp3 .hp3-metric-block,#app .hp3 .hp3-muscle-section,#app .hp3 .hp3-league-section,#app .hp3 .hp3-habits,#app .hp3 .hp3-last,#app .hp3 .hp3-shortcuts{display:flex;flex-direction:column;gap:10px}
+#app .hp3 .hp3-two,#app .hp3 .hp3-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0}
+#app .hp3 .hp3-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#app .hp3 .hp3-four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0}
+#app .hp3 .hp3-metric{gap:7px}
+#app .hp3 .hp3-metric .hp3-number{margin:2px 0 0}
+#app .hp3 .hp3-metric .hp3-line small{font-size:10px}
+#app .hp3 .hp3-spark{width:100%;height:32px}
+#app .hp3 .hp3-bar{transform-box:fill-box;transform-origin:center bottom;animation:hp3Bar .9s cubic-bezier(.16,1,.3,1) var(--delay,300ms) both}
+#app .hp3 .hp3-ring{animation:hp3Ring 1.5s cubic-bezier(.16,1,.3,1) var(--delay,300ms) both}
+#app .hp3 .hp3-draw{stroke-dasharray:100;stroke-dashoffset:100;animation:hp3Draw 1.7s .3s ease forwards}
+#app .hp3 .hp3-segments{display:flex;gap:3px;padding:3px;border-radius:10px;background:#151619;border:1px solid #303238}
+#app .hp3 .hp3-segments button{flex:1;text-align:center;min-height:30px;font-size:12px;border-radius:7px;padding:5px;color:#a9abb3;white-space:nowrap}
+#app .hp3 .hp3-segments button.chosen{background:#36383f;color:#f5f5f7}
+#app .hp3 #hp3Chart{display:flex;flex-direction:column;gap:12px;min-width:0}
+#app .hp3 .hp3-chart{width:100%;height:auto;overflow:visible}
+#app .hp3 .hp3-change{display:flex;align-items:center;gap:5px;white-space:nowrap;border-radius:8px;padding:6px;background:#56d9a115;color:#56d9a1;font-size:12px}
+#app .hp3 .hp3-change.negative{background:#ff9a8315;color:#ff9a83}
+#app .hp3 .hp3-legend{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+#app .hp3 .hp3-legend span{display:flex;align-items:center;gap:5px;color:#a9abb3;font-size:10px}
+#app .hp3 .hp3-legend i{width:7px;height:7px;border-radius:50%}
+#app .hp3 .hp3-muscle-grid{display:grid;grid-template-columns:110px minmax(0,1fr);gap:13px;align-items:center}
+#app .hp3 .hp3-body{display:flex;flex-direction:column;gap:8px}
+#app .hp3 .hp3-body>svg{width:100%;height:auto}
+#app .hp3 .hp3-muscle-list{display:flex;flex-direction:column;gap:11px}
+#app .hp3 .hp3-muscle-list button{display:flex;flex-direction:column;gap:5px}
+#app .hp3 .hp3-muscle-list button>span{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:12px;color:#d5d6dc}
+#app .hp3 .hp3-muscle-list button.chosen>span>span{color:#ff8736}
+#app .hp3 .hp3-muscle-list button>span>small{font-size:11px}
+#app .hp3 .hp3-muscle-list i,#app .hp3 .hp3-progress{display:block;width:100%;height:5px;background:#34363d;border-radius:99px;overflow:hidden}
+#app .hp3 .hp3-muscle-list em,#app .hp3 .hp3-progress i{display:block;width:var(--w);height:5px;border-radius:99px;background:#ff8736;animation:hp3Grow 1s .2s both}
+#app .hp3 .hp3-muscle-list .chosen em{background:#ffb075}
+#app .hp3 .hp3-inset{display:flex;flex-direction:column;gap:5px;background:#282a30;border-radius:11px;padding:10px;min-width:0}
+#app .hp3 .hp3-inset.hp3-line{flex-direction:row}
+#app .hp3 .hp3-inset b{font-size:14px}
+#app .hp3 .hp3-inset small{font-size:11px}
+#app .hp3 .hp3-coach{background:#201b25;border-color:#b49aff45;gap:12px}
+#app .hp3 .hp3-coach-icon{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;background:#b49aff18;color:#b49aff;border-radius:13px}
+#app .hp3 .hp3-coach-count{font-size:11px;color:#b49aff;background:#b49aff20;border-radius:20px;padding:6px;white-space:nowrap}
+#app .hp3 .hp3-coach .hp3-thumb{width:53px;height:53px;flex:0 0 53px}
+#app .hp3 .hp3-rank,#app .hp3 .hp3-missions{display:flex;flex-direction:column;gap:9px;align-items:stretch;position:relative;overflow:hidden;text-align:left}
+#app .hp3 .hp3-rank{background:#23242a;border-color:#c4cad645;--rank:#aab9cf}
+#app .hp3 .hp3-missions{background:#252018;border-color:#e9b86b40}
+#app .hp3 .hp3-rank h2,#app .hp3 .hp3-missions h2{font-size:23px}
+#app .hp3 .hp3-rank:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff10 50%,transparent 65%);animation:hp3Shine 1.4s .6s both;pointer-events:none}
+#app .hp3 .hp3-emblem{display:grid;place-items:center;padding:4px}
+#app .hp3 .hp3-reward{background:#e9b86b18;color:#e9b86b;border-radius:8px;padding:7px;font-size:11px}
+#app .hp3 .hp3-water{display:flex;align-items:center;gap:11px}
+#app .hp3 .hp3-water h2{font-size:26px}
+#app .hp3 .hp3-water-buttons{display:flex;flex-direction:column;gap:6px}
+#app .hp3 .hp3-water-buttons button{border:1px solid #45474d;border-radius:10px;padding:9px 10px;font-size:12px;color:#69b8ff;text-align:center;min-height:38px;white-space:nowrap}
+#app .hp3 .hp3-water-buttons button:last-child{border-color:transparent;color:#a9abb3}
+#app .hp3 #hp3BottleFill{transition:y .35s ease,height .35s ease}
+#app .hp3 .hp3-habits button.hp3-inset{padding:12px;background:#282a30;gap:7px}
+#app .hp3 .hp3-last-icon{display:grid;place-items:center;background:#56d9a118;color:#56d9a1;width:42px;height:42px;flex:0 0 42px;border-radius:12px}
+#app .hp3 .hp3-last .hp3-three .hp3-inset{text-align:center;padding:8px 4px;gap:5px}
+#app .hp3 .hp3-last .hp3-three b{font-size:12px}
+#app .hp3 .hp3-four button{display:flex;flex-direction:column;align-items:center;gap:9px;padding:9px 3px;text-align:center;background:#1c1e23;border:1px solid #303238;border-radius:12px;min-width:0}
+#app .hp3 .hp3-four button>span{display:grid;place-items:center;width:36px;height:36px;background:#ff873612;border-radius:10px;color:#ff8736}
+#app .hp3 .hp3-four button small{font-size:10px;color:#f5f5f7}
+#app .hp3 button.hp3-custom{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #41434b;border-radius:12px;padding:13px;color:#c6c7ce;text-align:center;margin-bottom:12px}
+#app .hp3 .hp3-notice-row{display:flex;align-items:center;gap:12px}
+#app .hp3 .hp3-notice-row>svg{color:#ff8736}
+#app .hp3 .hp3-notice-row>div{display:flex;flex-direction:column;gap:5px}
+@keyframes hp3Ring{from{stroke-dasharray:0 100}to{stroke-dasharray:var(--pct) 100}}
+@keyframes hp3Draw{to{stroke-dashoffset:0}}
+@keyframes hp3Bar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes hp3Grow{from{width:0}to{width:var(--w)}}
+@keyframes hp3Shine{from{transform:translateX(-150%)}to{transform:translateX(150%)}}
+@media(max-width:350px){#app .hp3 .hp3-ring-grid{grid-template-columns:108px minmax(0,1fr);gap:9px}#app .hp3 .hp3-ring-grid>svg{width:108px}#app .hp3 .hp3-streak{padding:7px}#app .hp3 .hp3-header{gap:4px}#app .hp3 .hp3-header>b{font-size:14px}#app .hp3 .hp3-muscle-grid{grid-template-columns:95px minmax(0,1fr)}#app .hp3 .hp3-number{font-size:22px}}
+@media(prefers-reduced-motion:reduce){#app .hp3 *,#app .hp3 *:after{animation:none!important;transition:none!important}#app .hp3 .hp3-draw{stroke-dashoffset:0}}
+[data-motion=off] #app .hp3 .hp3-draw{stroke-dashoffset:0}
