@@ -203,3 +203,18 @@ body[data-screen=setup] #app{padding-bottom:calc(24px + env(safe-area-inset-bott
 .ui9-entry .work86-stepper{grid-template-columns:32px minmax(0,1fr) 32px}
 @media(max-height:750px) and (max-width:500px){.ui9-work{gap:9px}.ui9-current .work86-dial{width:min(42vw,152px)}.ui9-current[data-phase=ready] .work86-dial{width:min(38vw,132px)}.ui9-current[data-phase=rest] .work86-dial{width:min(52vw,180px)}.ui9-phase-steps{margin-bottom:10px}.ui9-phase-help{margin:8px 0 4px}.ui9-entry{margin:8px 0;padding:9px}.ui9-current .work86-dial strong{font-size:clamp(28px,9vw,38px)}.ui9-entry .work86-fields label>span{min-height:18px}}
 @media(max-width:350px){.ui9-entry .work86-stepper{grid-template-columns:28px minmax(0,1fr) 28px}}
+
+/* Build 68 : réparation ciblée des régressions */
+#app .v8-tabs-progress{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;overflow:visible;padding:4px!important;align-items:stretch}
+#app .v8-tabs-progress button{min-width:0!important;width:100%;max-width:100%;padding:7px 1px!important;min-height:62px;font-size:clamp(9px,2.4vw,12px)!important;letter-spacing:-.25px;white-space:normal;overflow:hidden}
+#app .v8-tabs-progress button span{white-space:normal;overflow-wrap:anywhere;line-height:1.15;text-align:center}
+#app .v8-tabs-progress button svg{width:19px;height:19px}
+#app .exercise68{padding:4px 0;margin:0;border:0;display:grid;gap:10px}
+#app .exercise68-heading{display:flex;align-items:center;gap:10px;width:100%}
+#app .exercise68-heading>img{width:68px;height:68px;object-fit:contain;flex:0 0 68px;border-radius:12px;background:#d9edf5}
+#app .exercise68-heading>div{flex:1;min-width:0}#app .exercise68-heading h3{margin:0 0 4px;line-height:1.35;overflow-wrap:anywhere}
+#app .exercise68-meta{display:flex;flex-wrap:wrap;gap:6px;width:100%}#app .exercise68-meta span{font-size:12px;border-radius:8px;padding:5px 8px;background:color-mix(in srgb,var(--accent) 10%,var(--surface));line-height:1.3}
+.exercise68-details{border-top:1px solid var(--line);padding-top:10px}.exercise68-details summary{font-size:13px;font-weight:650}.exercise68-details .poses img{max-height:180px}
+#app .progress-segments button{min-height:44px}#app .progress-screen{width:100%;min-width:0}#app .progress-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+#v8UpdateOverlay{z-index:11000;padding-top:calc(12px + env(safe-area-inset-top,0px))}#v8UpdateOverlay .v8-sheet{max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));width:min(100%,520px);padding:20px;overflow:auto}#v8UpdateOverlay .release-hero h1{overflow-wrap:anywhere}
+@media(max-width:350px){#app .v8-tabs-progress button{font-size:9px!important;letter-spacing:-.35px}#app .exercise68-heading>img{width:54px;height:54px;flex-basis:54px}}
