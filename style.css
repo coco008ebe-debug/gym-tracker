@@ -1070,3 +1070,55 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,#app::-webkit-scrollbar,#app *::
 [data-motion=off] #app .av2-foldbody{animation:none}
 @media(prefers-reduced-motion:reduce){#app .av2-foldbody{animation:none}#app .av2-foldhead>svg{transition:none}}
 @media(max-width:350px){#app .ph-v3-actions button{font-size:10px}#app .av2-sizes{flex-wrap:wrap}}
+
+/* Focus Training V2.1 */
+#app .focus-work{padding-bottom:110px}
+#app .focus-top{display:flex;align-items:center;gap:12px;padding:10px 0}
+#app .focus-top>div:first-child{flex:1;min-width:0}
+#app .focus-top b{font-size:15px}#app .focus-top b span,#app .focus-top strong{color:var(--accent,#ff8736)}
+#app .focus-top small{display:block;font-size:11px}
+#app .focus-top strong{font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#app .focus-top button{width:44px;min-height:44px;padding:0;margin:0}
+#app .focus-progress{margin-bottom:12px}
+#app .focus-exercise{display:flex;align-items:center;gap:11px;padding:11px;border:1px solid #795033;border-radius:14px;background:var(--panel)}
+#app .focus-exercise>div{flex:1;min-width:0}
+#app .focus-exercise h2{font-size:19px;margin:4px 0;overflow-wrap:anywhere}
+#app .focus-exercise button{margin:5px 0 0;min-height:36px;font-size:12px;width:auto;padding:5px 10px}
+#app .focus-image,#app .focus-thumb{display:grid;place-items:center;overflow:hidden;background:#27292f;border-radius:10px;width:100px;height:90px;flex:0 0 100px}
+#app .focus-image img,#app .focus-thumb img{width:100%;height:100%;object-fit:contain;display:block;margin:0}
+#app .focus-thumb{width:57px;height:49px;flex-basis:57px}
+#app .focus-sets{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}
+#app .focus-sets button{flex:1;min-width:64px;min-height:40px;padding:5px;margin:0;font-size:12px}
+#app .focus-done{color:#56d9a1;border-color:#56d9a155;background:#56d9a116}
+#app .focus-last{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:8px 0;padding:10px;font-size:12px}
+#app .focus-current .work86-fields{margin:10px 0}
+#app .focus-current .work86-fields label{min-width:0;padding:8px}
+#app .focus-current .work86-stepper input{font-size:25px;min-width:0}
+#app .focus-timer{display:none}
+#app .focus-current[data-phase=rest] .focus-timer,#app .focus-current[data-phase=warm] .focus-timer,#app .focus-timed{display:block}
+#app .focus-current[data-phase=rest] .ui9-entry,#app .focus-current[data-phase=warm] .ui9-entry{display:none}
+#app .focus-timer .work86-dial{width:190px;height:190px;max-width:100%;margin:10px auto}
+#app .focus-rest-water{display:none;align-items:center;gap:8px;margin:10px 0}
+#app .focus-current[data-phase=rest] .focus-rest-water{display:flex}
+#app .focus-rest-water button{width:auto;margin:0}
+#app .focus-footer{position:fixed;bottom:env(safe-area-inset-bottom,0px);left:50%;transform:translateX(-50%);width:min(100%,520px);box-sizing:border-box;z-index:20;padding:10px 12px;background:var(--panel,#151619);border-top:1px solid var(--line,#34363d)}
+#app .focus-footer button{min-height:44px;margin:0}
+#app .focus-footer .primary{width:100%;min-height:52px;font-weight:800}
+#app .focus-footer .focus-validate{background:#56d9a1!important;color:#12291d!important;border-color:#56d9a1!important}
+#app .focus-secondary{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+#app .focus-secondary button{font-size:12px;padding:5px}
+#app .focus-plan{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line,#34363d)}
+#app .focus-plan>div{flex:1;min-width:0}#app .focus-plan small{display:block}
+#app .focus-plan button{width:auto;font-size:11px;margin:0;padding:6px}
+#app .focus-summary{text-align:center;padding:20px;background:radial-gradient(ellipse at 50% 0%,#284936,#1c1e23 80%);color:#f5f5f7}
+#app .focus-summary>span,#app .focus-summary>strong{display:block;color:#56d9a1;font-size:38px;font-variant-numeric:tabular-nums}
+#app .focus-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#app .focus-metrics b{display:block;font-size:20px}
+.focus-technique{max-height:85dvh;overflow-y:auto}
+.focus-technique .anatomy,.focus-technique .poses{height:auto;max-height:none;overflow:visible}
+.focus-technique .poses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.focus-technique figure{margin:0;min-width:0}
+.focus-technique figure img{display:block;width:100%;height:140px;object-fit:contain;max-height:none}
+.focus-technique [data-close]{position:static;display:block;clear:both;width:100%;margin-top:16px}
+body[data-screen=work]:has(.focus-work) #nav{display:none!important}
+@media(max-width:350px){#app .focus-image{width:80px;flex-basis:80px;height:80px}#app .focus-current .work86-stepper input{font-size:20px}}
