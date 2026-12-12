@@ -1230,3 +1230,20 @@ body[data-screen=work]:has(.focus-work) #nav{display:none!important}
 #app .flow-v3 .focus-image img{object-fit:contain;max-width:100%;max-height:100%}
 [data-appearance=light] #app .flow-v3 .flow-rest{background:#e5f1fc;color:#202128}
 @media(max-width:350px){#app .flow-v3 .work86-stepper button{width:29px;flex-basis:29px}#app .flow-v3 .work86-stepper input{font-size:19px}}
+
+/* Sport calendar navigation V1.1 */
+#app .fr-week-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 10px}
+#app .fr-week-heading h2{margin:0;font-size:20px}
+#app .fr-week-heading .fr-today{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 11px;margin:0;width:auto;border:1px solid #ff873655;border-radius:12px;background:#ff873611;color:var(--accent,#ff8736);font-weight:750;font-size:12px}
+#app .fr-week-heading .fr-today[aria-current]{background:#ff87361c}
+#app .fr-week-navigation{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;padding:10px;border:1px solid var(--line,#34363d);border-radius:15px;background:var(--panel,#1c1e23);margin:0 0 10px}
+#app .fr-week-navigation>button{display:grid;place-items:center;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;margin:0;border:1px solid #ff873644;border-radius:12px;color:var(--accent,#ff8736);background:#ff87360c;transition:background .18s ease,transform .18s ease}
+#app .fr-week-navigation>button:active{transform:scale(.94);background:#ff873622}
+#app .fr-week-navigation>button:focus-visible,#app .fr-today:focus-visible{outline:2px solid var(--accent,#ff8736);outline-offset:2px}
+#app .fr-week-navigation>div{text-align:center;min-width:0}
+#app .fr-week-navigation small{display:block;font-size:11px;margin:0 0 4px;line-height:1.3}
+#app .fr-week-navigation b{display:block;font-size:14px;line-height:1.4;overflow-wrap:normal}
+#app .gtsp-days button.fr-current-day{border-color:var(--accent,#ff8736)}
+#app .gtsp-days button.fr-current-day small{color:var(--accent,#ff8736);font-weight:800}
+@media(max-width:350px){#app .fr-week-navigation{gap:5px;padding:7px}#app .fr-week-navigation b{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#app .fr-week-navigation>button{transition:none}}
