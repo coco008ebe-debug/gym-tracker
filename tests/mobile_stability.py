@@ -247,6 +247,34 @@ with sync_playwright() as pw:
                     click(p,'button[onclick="gnAdd()"]')
                     check("single entry",p.evaluate("state.food.length")==count+1)
                 run_case(p,label+"/nutrition-math",nutrition_math)
+                def legacy_totals():
+                    p.evaluate("go('nutrition');state.food.push({date:gnDate(),name:'Historique',cal:143,pro:12,carbs:15,fat:4,meal:1});gnEdit(state.food.length-1)")
+                    p.locator("#gnQty").fill("250")
+                    check("historic macros not scaled",p.evaluate("gnValues(gnFood()).cal===143"))
+                    click(p,'button[onclick="gnAdd()"]')
+                    check("actual grams with historic totals",p.evaluate("state.food.at(-1).grams===250&&state.food.at(-1).cal===143&&state.food.at(-1).pro===12"))
+                run_case(p,label+"/legacy-totals",legacy_totals)
+                def update_keyboard():
+                    p.evaluate("go('updates');document.querySelector('#nav button').focus();discoverUpdate(releaseNotes()[0].v)")
+                    check("app inert",p.locator("#app").evaluate("e=>e.inert"))
+                    p.locator("#udTour .ud-actions button").last.focus()
+                    p.keyboard.press("Tab")
+                    check("focus wraps inside update",p.evaluate("document.activeElement===$('udTour').querySelector('button')"))
+                    p.keyboard.press("Escape")
+                    check("inert restored",p.locator("#app").evaluate("e=>!e.inert"))
+                    check("prior focus restored",p.evaluate("document.activeElement===document.querySelector('#nav button')"))
+                run_case(p,label+"/update-keyboard",update_keyboard)
+                def drop_dialog():
+                    p.evaluate("""()=>{let e=library.find(e=>e.id==='smith');state.draft={date:date(),day:(new Date().getDay()+6)%7,name:'Dégressive',ex:[e],sets:{'0-0':{kg:'40',reps:'10',drop:true}},started:Date.now()-60000,focusStarted:Date.now()-60000,seriesStarted:Date.now()-10000,flowPreview:false};go('work');completeWorkoutV86('0-0',0)}""")
+                    bounds(p,".qs-drop-actions button")
+                    check("drop accessible label",p.locator(".qs-drop-dialog").get_attribute("aria-label")=="Série dégressive")
+                    p.locator("#flowDropKg").fill("30")
+                    p.locator("#flowDropReps").fill("8")
+                    click(p,".qs-drop-actions [data-save]")
+                    check("drop stored",p.evaluate("state.draft.sets['0-0'].done&&state.draft.sets['0-0'].dropSets[0].kg===30"))
+                    p.evaluate("state.draft=null;go('home')")
+                run_case(p,label+"/drop-dialog",drop_dialog)
+
 
 
             if width==390:

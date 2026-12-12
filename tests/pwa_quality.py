@@ -30,7 +30,12 @@ try:
         page.reload(wait_until="domcontentloaded")
         page.wait_for_function("typeof releaseNotes==='function'")
         assert page.evaluate("releaseNotes()[0].v==='8.10.2'&&state.profile.name==='Athlète hors ligne'"), "offline reload failed"
+        page.evaluate("""()=>{let e=library.find(e=>e.id==='smith');state.draft={date:date(),day:(new Date().getDay()+6)%7,name:'Séance hors ligne',ex:[e],sets:{'0-0':{kg:'40',reps:'10',done:true}},started:Date.now()-120000,focusStarted:Date.now()-120000,restEnd:Date.now()+60000,flowPreview:false};save()}""")
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_function("typeof releaseNotes==='function'")
+        assert page.evaluate("state.draft?.name==='Séance hors ligne'&&state.draft.sets['0-0'].done&&state.draft.restEnd>Date.now()"), "offline draft restoration failed"
         print("PASS offline reload, persisted state, core cache and obsolete cache cleanup")
+        print("PASS offline active workout restoration")
         context.close()
         browser.close()
 finally:

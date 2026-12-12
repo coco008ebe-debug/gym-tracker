@@ -1664,3 +1664,11 @@ body.ms-short-viewport #app .av2-footer,body.ms-short-viewport #app .fr-footer,b
 #app .chat-bubble a,#app .chat-attachment,#app .gn99-qty-input,#app .el3-name{overflow-wrap:anywhere;min-width:0}
 #app .gn99-qty-input input{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){#app .chat-bubble{animation:none}}
+
+/* 8.10.2 — compact drop-set dialog and keyboard focus. */
+.gx-dialog.qs-drop-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;gap:8px;max-height:calc(var(--ms-vh,100dvh) - 12px)}
+.qs-drop-content{min-height:0;overflow-y:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+.qs-drop-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0}
+.qs-drop-actions button{margin:0;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.qs-drop-actions .primary{grid-column:1/-1}
+#app button:focus-visible,#nav button:focus-visible,.ud-overlay button:focus-visible,.v8-overlay button:focus-visible,.gx-dialog button:focus-visible{outline:2px solid var(--accent,#ff8736);outline-offset:2px}
