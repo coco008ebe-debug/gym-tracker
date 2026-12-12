@@ -1020,3 +1020,53 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,#app::-webkit-scrollbar,#app *::
 [data-appearance=light] #app .ph-hero{background:linear-gradient(135deg,#fff1e5,#fff);color:#202128;border-color:#ecc7a8}
 [data-appearance=light] #app .ph-metrics,[data-appearance=light] #app .ph-metrics>div,[data-appearance=light] #app .ph-pills span{border-color:#e1d4ca}
 @media(max-width:350px){#app .ph-hero{padding:12px}#app .ph-identity h1{font-size:22px}#app .ph-avatar{width:58px;height:58px;flex-basis:58px}#app .ph-quick button{font-size:10px}}
+
+/* Avatar Studio V2 / Personal Hub V3 */
+#app .ph-v3{text-align:center;border-radius:19px;background:radial-gradient(ellipse at 50% 5%,#583c2e,#1c1e23 70%)}
+#app .ph-v3 .ph-identity{flex-direction:column;gap:12px}
+#app .ph-v3 .ph-identity>div{flex:initial;width:100%}
+#app .ph-v3 .ph-orbit,#app .av2-orbit{display:grid;place-items:center;width:139px;height:139px;border:1px solid #ff873677;border-radius:50%;box-shadow:0 0 25px #ff87361a;margin:5px auto}
+#app .ph-v3 .ph-avatar{width:124px;height:124px;flex:0 0 124px}
+#app .ph-v3 .ph-pills{justify-content:center}
+#app .ph-v3-actions{display:flex;gap:6px;margin-top:14px}
+#app .ph-v3-actions button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;font-size:11px;padding:8px 4px;margin:0;background:#ffffff09;border:1px solid #ffffff18;color:inherit}
+#app .ph-v3-actions svg{width:17px;height:17px;flex-shrink:0}
+#app .av2-shell{display:grid;gap:10px;min-width:0}
+#app .av2-studio{padding:15px;text-align:center;border:1px solid #514052;border-radius:19px;background:radial-gradient(ellipse at 50% 40%,#42314f,#1c1e23 72%);color:#f5f5f7}
+#app .av2-orbit{width:153px;height:153px;border-color:#b49aff88;box-shadow:0 0 28px #b49aff20;margin:14px auto}
+#app .av2-tag{color:#b49aff;font-weight:750}
+#app .av2-studio>small{display:block;margin-top:5px}
+#app .av2-portrait{display:inline-grid;place-items:center;overflow:hidden;border:2px solid #ffffff44;border-radius:50%;background:var(--avatar-bg);color:white;box-sizing:border-box}
+#app .av2-portrait svg{width:100%;height:100%}
+#app .av2-sizes{display:flex;justify-content:space-between;align-items:center;gap:6px;border-top:1px solid #ffffff16;margin-top:15px;padding-top:12px}
+#app .av2-sizes>div{display:flex;align-items:center;gap:6px}
+#app .av2-fold{border:1px solid var(--line,#303238);border-radius:14px;background:var(--panel,#1c1e23);overflow:hidden}
+#app .av2-foldhead{display:flex;align-items:center;gap:10px;width:100%;min-height:65px;text-align:left;background:transparent;border:0;padding:13px;margin:0}
+#app .av2-foldhead>span{flex:1;min-width:0}
+#app .av2-foldhead b,#app .av2-foldhead small{display:block}
+#app .av2-foldhead>svg:first-child{color:#b49aff;flex-shrink:0}
+#app .av2-foldhead>svg:last-child{transform:rotate(90deg);transition:transform .22s}
+#app .av2-fold.open .av2-foldhead>svg:last-child{transform:rotate(-90deg)}
+#app .av2-foldbody{padding:0 12px 13px;animation:av2In .23s ease}
+#app .av2-strip{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:8px 3px;scroll-snap-type:x proximity}
+#app .av2-strip button{display:flex;flex-direction:column;align-items:center;gap:7px;flex:0 0 80px;min-width:0;background:transparent;border:0;padding:8px 2px;margin:0;scroll-snap-align:start}
+#app .av2-strip .chosen .av2-portrait{outline:2px solid #ff8736;outline-offset:3px}
+#app .av2-strip .chosen small{color:#ff8736}
+#app .av2-filters,#app .av2-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#app .av2-types{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app .av2-types button{display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;padding:5px}
+#app .av2-filters button,#app .av2-types button{margin:0;min-height:44px}
+#app .av2-fold .chosen{color:var(--accent,#ff8736);border-color:var(--accent,#ff8736)}
+#app .av2-palette{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+#app .av2-palette button{width:44px;height:44px;min-height:44px;border-radius:50%;padding:0;margin:0;color:white;border:2px solid transparent}
+#app .av2-palette .chosen{border-color:white;outline:1px solid #ff8736}
+#app .av2-fold input[type=color]{width:45px;height:44px;padding:3px;margin:0}
+#app .av2-footer{position:sticky;bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:3;padding:10px 0;background:var(--panel,#1c1e23);border-radius:12px}
+#app .av2-footer button{width:100%;min-height:48px;margin:0}
+[data-appearance=light] #app .ph-v3{background:radial-gradient(ellipse at 50% 5%,#ffe4d0,#fff 70%);color:#202128}
+[data-appearance=light] #app .ph-v3-actions button{border-color:#e1d4ca;background:#fff}
+[data-appearance=light] #app .av2-studio{background:radial-gradient(ellipse at 50% 40%,#e9dcff,#fff 72%);color:#202128}
+@keyframes av2In{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+[data-motion=off] #app .av2-foldbody{animation:none}
+@media(prefers-reduced-motion:reduce){#app .av2-foldbody{animation:none}#app .av2-foldhead>svg{transition:none}}
+@media(max-width:350px){#app .ph-v3-actions button{font-size:10px}#app .av2-sizes{flex-wrap:wrap}}
