@@ -1931,3 +1931,6 @@ body.de-desktop #app[data-screen=avatar] .av2-strip.de-avatar-grid>button{flex:n
 .el41-sheetfoot button{width:auto;min-height:44px;margin:0;padding:10px;font-size:12px}
 .el41-sheetfoot button.primary{flex:1;min-width:0}
 @media(max-width:350px){#app .el41-heading>b{font-size:10px;padding:6px}#app .el41-heading h1{font-size:21px}.el41-muscles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Navigation Memory: unobtrusive contextual back control. */
+#app .gym-nav-return{display:flex;align-items:center;gap:6px;max-width:100%;width:auto;min-height:44px;margin:6px 0 2px;padding:6px 11px;background:transparent;color:var(--accent,#ff8736);border:1px solid var(--sp-line,var(--line,#303238));border-radius:11px;font-size:12px;text-align:left;overflow-wrap:anywhere;white-space:normal}

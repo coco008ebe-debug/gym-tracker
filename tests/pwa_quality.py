@@ -78,11 +78,19 @@ try:
         assert page.evaluate("state.history[0].name === 'Séance restaurée'")
         assert page.evaluate("!JSON.parse(localStorage.getItem('gym-restore-recovery')).profile.setupComplete")
         print("PASS welcome backup restore with cancellation and recovery copy")
-        page.evaluate("state.profile.name='Athlète hors ligne';save()")
+        page.evaluate("state.profile.name='Athlète hors ligne';save();go('sportHistory');progressCalendarMonth='2026-10';render();navPersist()")
         context.set_offline(True)
         page.reload(wait_until="domcontentloaded")
         page.locator('html[data-gym-ready="true"]').wait_for(state="attached")
-        assert page.evaluate("releaseNotes()[0].v==='8.10.6'&&state.profile.name==='Athlète hors ligne'"), "offline reload failed"
+        assert page.evaluate("releaseNotes()[0].v==='8.10.7'&&state.profile.name==='Athlète hors ligne'"), "offline reload failed"
+        assert page.evaluate("page==='sportHistory'&&progressCalendarMonth==='2026-10'"), "last screen and calendar not restored offline"
+        page.evaluate("go('settings');openSettingsSection9('appearance');navPersist()")
+        page.reload(wait_until="domcontentloaded")
+        page.locator('html[data-gym-ready="true"]').wait_for(state="attached")
+        assert page.evaluate("page==='settings'&&settingsSection9==='appearance'"), "settings subsection not restored"
+        page.evaluate("navBack();navBack()")
+        assert page.evaluate("page==='sportHistory'"), "navigation stack not restored after reload"
+        print("PASS navigation memory: last screen, subsection and origin after offline reload")
         page.evaluate("""()=>{let e=library.find(e=>e.id==='smith');state.draft={date:date(),day:(new Date().getDay()+6)%7,name:'Séance hors ligne',ex:[e],sets:{'0-0':{kg:'40',reps:'10',done:true}},started:Date.now()-120000,focusStarted:Date.now()-120000,restEnd:Date.now()+60000,flowPreview:false};save()}""")
         page.reload(wait_until="domcontentloaded")
         page.locator('html[data-gym-ready="true"]').wait_for(state="attached")
