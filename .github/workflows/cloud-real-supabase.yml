@@ -2,7 +2,7 @@ name: Real Supabase isolated prepublication audit
 on:
   push:
     branches:
-      - 'feature/8.10.3-performance'
+      - 'feature/8.10.4-cloud-reliability'
 permissions:
   contents: read
 jobs:
