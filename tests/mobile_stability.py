@@ -2,7 +2,7 @@
 Run from the repository root: python -m pip install playwright; playwright install chromium; python tests/mobile_stability.py
 """
 import json
-import os
+import re
 import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -10,6 +10,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
+VERSION = re.search(r"function releaseNotes\(\)\{return \[\{v:'([^']+)'", (ROOT/"app.js").read_text()).group(1)
 OUT = ROOT / "test-results"
 OUT.mkdir(exist_ok=True)
 class Quiet(SimpleHTTPRequestHandler):
@@ -21,7 +22,7 @@ url = f"http://127.0.0.1:{server.server_port}/"
 exercise = {"id":"smith","n":"Développé incliné Smith — exercice de test au nom particulièrement long","s":2,"r":"10","t":60,"c":""}
 hold = {"id":"lib-kettlebell-rack-hold","n":"Maintien kettlebell aux épaules","s":1,"r":"30 s","t":60,"c":""}
 program = [{"day":d,"name":"Pectoraux et triceps — séance de test","ex":[exercise,hold]} for d in ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"]]
-seed = {"program":program,"history":[],"weights":[],"food":[],"profile":{"name":"Athlète Test Au Nom Très Long","setupComplete":True,"seenVersion":"8.10.1","motion":False,"avatar":10,"avatarColor":"#5340a0","goal":"Force","level":"Intermédiaire","sound":False,"calories":2500},"draft":None,"nutritionFoods":[{"id":"gn-custom-test","name":"Aliment personnalisé "+ "long "*12,"cat":"Personnalisés","cal":120,"pro":10,"carbs":15,"fat":2,"icon":"🍽"}]}
+seed = {"program":program,"history":[],"weights":[],"food":[],"profile":{"name":"Athlète Test Au Nom Très Long","setupComplete":True,"seenVersion":VERSION,"motion":False,"avatar":10,"avatarColor":"#5340a0","goal":"Force","level":"Intermédiaire","sound":False,"calories":2500},"draft":None,"nutritionFoods":[{"id":"gn-custom-test","name":"Aliment personnalisé "+ "long "*12,"cat":"Personnalisés","cal":120,"pro":10,"carbs":15,"fat":2,"icon":"🍽"}]}
 sizes = [(320,568),(375,667),(390,844),(430,932),(768,1024),(844,390),(320,480)]
 results=[]
 failures=[]
@@ -75,6 +76,8 @@ with sync_playwright() as pw:
                     p.evaluate("(screen)=>go(screen)",screen)
                     p.wait_for_timeout(35)
                     bounds(p,"#nav button")
+                    bounds(p,"#nav .ms-nav-label")
+                    check("nav label text fits",p.locator("#nav .ms-nav-label").evaluate_all("els=>els.every(e=>e.scrollWidth<=e.clientWidth+1)"))
                     bounds(p,"#app>.gym-unified")
                     bounds(p,"#app>.gym-unified>button")
                     check("five tabs",p.locator("#nav button").count()==5)
@@ -140,15 +143,17 @@ with sync_playwright() as pw:
                 check("avatar persisted",p.evaluate("state.profile.avatar===2&&state.profile.avatarColor==='#239b6a'"))
             run_case(p,label+"/avatar",avatar)
             def overlays():
-                p.evaluate("state.draft=null;go('updates');discoverUpdate('8.10.1')")
+                p.evaluate("state.draft=null;go('updates');discoverUpdate(releaseNotes()[0].v)")
                 p.wait_for_timeout(100)
                 bounds(p,".ud-actions button")
+                check("tour buttons visible without scrolling",p.locator(".ud-actions button").evaluate_all("els=>els.every(e=>{let r=e.getBoundingClientRect();return r.top>=-1&&r.bottom<=innerHeight+1})"))
                 click(p,".ud-actions .primary")
                 check("tour advances",p.evaluate("udStep===1"))
                 click(p,".ud-top button")
                 p.evaluate("window.msTestConfirm=0;gxAsk('Confirmation de test','Texte long '.repeat(120),()=>window.msTestConfirm++,false,'Confirmer')")
                 p.wait_for_timeout(100)
                 bounds(p,".ms-dialog-actions button")
+                check("confirmation buttons visible without scrolling",p.locator(".ms-dialog-actions button").evaluate_all("els=>els.every(e=>{let r=e.getBoundingClientRect();return r.top>=-1&&r.bottom<=innerHeight+1})"))
                 click(p,"[data-gx-confirm]")
                 check("confirmation works",p.evaluate("window.msTestConfirm===1"))
                 p.evaluate("gxToast('success','Test','Notification de test')")
