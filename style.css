@@ -1394,3 +1394,18 @@ body[data-screen=work]:has(.focus-work) #nav{display:none!important}
 .ud-content{min-height:0}
 .ud-content h2{overflow-wrap:anywhere}
 .ud-preview .ud-fields>div{overflow-wrap:anywhere}
+
+
+/* Gym Core 8.9.7 — targeted fixes, preserve existing design system */
+#app .core-resume{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:10px 0 14px;padding:13px;border:1px solid color-mix(in srgb,var(--accent,#ff8736) 55%,transparent);border-radius:16px}
+#app .core-resume>div{min-width:0;display:grid;gap:4px;overflow-wrap:anywhere}
+#app .core-resume>div>small:first-child{color:var(--accent,#ff8736);font-weight:750;font-size:10px}
+#app .core-resume>button{width:auto;margin:0;padding:10px;min-height:44px;font-size:12px}
+#app .core-resume>button:last-child:not(.primary){grid-column:1/-1;width:100%}
+#app .core-history{display:grid;gap:10px}
+#app .core-history>details{border:1px solid #8883;border-radius:12px;padding:12px}
+#app .core-history>details>summary{cursor:pointer;min-height:44px;display:grid;align-content:center;gap:4px;overflow-wrap:anywhere}
+#app .core-history>details>p{margin:8px 0;overflow-wrap:anywhere}
+#app .flow-v3 .work86-fields>.work86-dial{grid-column:1/-1}
+#app .flow-v3 .work86-fields>.focus-secondary,#app .flow-v3 .work86-fields>p{grid-column:1/-1}
+@media(max-width:350px){#app .core-resume{grid-template-columns:1fr}#app .core-resume>button{width:100%}}
