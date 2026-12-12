@@ -1895,3 +1895,39 @@ body.de-desktop #app[data-screen=avatar] .av2-strip.de-avatar-grid>button{flex:n
  body.de-desktop #app>.gym-unified>button.gym-avatar svg{width:100%;height:100%}
  body.de-desktop #app>.gym-unified-notice{width:min(100%,390px);margin-right:auto;margin-top:-10px}
 }
+
+/* Exercise Library V4.1 — compact filters, original exercise cards preserved. */
+#app .el41-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:5px 0}
+#app .el41-heading h1{margin:0;min-width:0;font-size:clamp(22px,6vw,29px)}
+#app .el41-heading>b{flex:none;padding:7px 10px;border:1px solid #ff873655;border-radius:10px;color:var(--accent);background:#ff873610;font-size:12px}
+#app .el41-subtitle{margin:0 0 14px;color:var(--sp-muted);font-size:12px}
+#app .el41-actions{display:flex;gap:7px;margin:9px 0;align-items:stretch}
+#app .el41-actions button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;width:auto;min-width:0;margin:0;padding:8px 10px;font-size:12px}
+#app #el41Filter{flex:1;justify-content:flex-start}
+#app #el41Filter b,#app #el41Filter i{margin-left:auto;font-style:normal}
+#app #el41Filter b{background:var(--accent);color:#171717;border-radius:6px;padding:2px 6px}
+#app .el41-chips,#app .el41-active{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#app .el41-chips button,#app .el41-active button{width:auto;margin:0;min-height:36px;padding:6px 10px;font-size:11px;border-radius:20px}
+#app .el41-resulthead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 5px}
+#app .el41-resulthead small{display:block;color:var(--sp-muted);margin-top:4px;font-size:11px}
+#app .el41-views{display:flex;gap:4px;padding:3px;border:1px solid var(--sp-line);border-radius:11px}
+#app .el41-views button{width:44px;min-height:44px;padding:0;display:grid;place-items:center;margin:0}
+.el41-dialog{padding:10px 0 0!important;overflow:hidden!important;max-height: min(94dvh,calc(var(--ms-vh) - 12px))!important}
+.el41-dialog[open]{display:flex;flex-direction:column}
+.el41-sheethead{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid #7774;gap:8px}
+.el41-sheethead h2{margin:0;font-size:21px}.el41-sheethead h2 span{color:var(--accent,#ff8736)}
+.el41-sheethead button{width:44px;height:44px;padding:0;margin:0;font-size:25px}
+.el41-sheetbody{padding:14px 16px;min-height:0;overflow:auto;overscroll-behavior:contain}
+.el41-sheetbody h3{margin:0 0 5px;font-size:14px}
+.el41-sheetbody label{font-size:13px;font-weight:700;display:block}
+.el41-muscles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0 20px}
+.el41-muscles button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;min-width:0;width:100%;margin:0;padding:7px 3px;min-height:66px;font-size:11px;white-space:normal;overflow-wrap:anywhere}
+.el41-muscles button small{color:inherit;font-size:11px}
+.el41-target{fill:#ff87364f;stroke:var(--accent,#ff8736)}
+.el41-equipment{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 20px}
+.el41-equipment button{width:auto;min-height:44px;margin:0;padding:8px 12px;font-size:12px}
+.el41-dialog button.chosen{color:var(--accent,#ff8736);background:#ff87361a;border-color:var(--accent,#ff8736)}
+.el41-sheetfoot{display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid #7774;flex:none}
+.el41-sheetfoot button{width:auto;min-height:44px;margin:0;padding:10px;font-size:12px}
+.el41-sheetfoot button.primary{flex:1;min-width:0}
+@media(max-width:350px){#app .el41-heading>b{font-size:10px;padding:6px}#app .el41-heading h1{font-size:21px}.el41-muscles{grid-template-columns:repeat(2,minmax(0,1fr))}}
