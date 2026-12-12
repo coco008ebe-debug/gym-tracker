@@ -151,6 +151,12 @@ with sync_playwright() as pw:
                 check("catalogue filters restored",p.evaluate("page==='library'&&gtSport.q==='curl'&&gtSport.groups[0]==='Biceps'&&gtSport.layout==='list'"))
                 p.evaluate("el41Clear();go('program');frWeekMove(-1);selected=2;render();go('settings');navBack()")
                 check("calendar state restored",p.evaluate("page==='program'&&frWeek===-1&&selected===2"))
+                p.evaluate("go('nutrition');gnTab(2);gn.q='';gnFilter();gnOpen(0)")
+                check("nutrition detail available",p.evaluate("gn.view==='detail'"))
+                p.evaluate("go('settings');navBack()")
+                check("nutrition detail origin restored",p.evaluate("page==='nutrition'&&gn.view==='detail'"))
+                p.evaluate("gnBack()")
+                check("nutrition catalogue tab restored",p.evaluate("gn.view==='main'&&gn.tab===2"))
                 p.evaluate("navClearMemory();go('home',{skip:true})")
             run_case(p,label+"/navigation-memory",navigation_memory)
             def calendar():
