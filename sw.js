@@ -1,4 +1,4 @@
-const CACHE='gym-v114',IMAGE_CACHE=CACHE+'-images',MAX_IMAGES=96;
+const CACHE='gym-v114-migration',IMAGE_CACHE=CACHE+'-images',MAX_IMAGES=96;
 const CORE=['./','./index.html','./style.css?v=114','./app.js?v=114','./boot.js?v=114','./manifest.webmanifest','./icon-192.png','./icon-512.png','./images/nutrition/foods.svg'];
 const coreURLs=new Set(CORE.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(async c=>{await c.addAll(CORE);await self.skipWaiting()})));
