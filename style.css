@@ -1294,3 +1294,68 @@ body[data-screen=work]:has(.focus-work) #nav{display:none!important}
 #app .el3-poses,#app .el3-scope{display:flex;gap:6px;padding:7px;background:var(--sp-card)}
 #app .el3-poses button,#app .el3-scope button{flex:1;min-width:0;min-height:44px;margin:0;font-size:12px;white-space:normal}
 @media(max-width:350px){#app .el3-grid{gap:7px}#app .el3-media{height:120px;padding:7px}#app .el3-body{padding:8px}#app .el3-name{font-size:12px}#app .el3-list .el3-picture{flex-basis:90px;width:90px}}
+
+
+/* Gym Profile V3 — Athlete Identity */
+#app .gp3-shell{min-width:0;display:grid;gap:12px}
+#app .gp3-hero{position:relative;overflow:hidden;text-align:left;border-radius:23px;padding:20px;background:radial-gradient(ellipse at 85% 0%,#67422b80,transparent 58%),linear-gradient(140deg,#242126,#191b20 75%);border:1px solid #3b3330;color:#f6f6f8}
+#app .gp3-hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(130deg,transparent 0 28px,#ffffff03 29px 30px);pointer-events:none}
+#app .gp3-hero .ph-tag{font-size:10px;letter-spacing:1.9px;color:#a6a8b1}
+#app .gp3-identity{display:flex;flex-direction:row;align-items:center;gap:16px;margin:23px 0 20px}
+#app .gp3-avatarwrap{position:relative;flex:0 0 95px;width:95px;height:95px;padding:5px;border:1px solid color-mix(in srgb,var(--accent,#ff934d) 50%,transparent);border-radius:50%}
+#app .gp3-avatarwrap .ph-avatar{width:83px;height:83px;min-height:0;flex:0 0 83px;padding:0;margin:0}
+#app .gp3-avatarwrap .gp3-avedit{position:absolute;bottom:-2px;right:-2px;width:31px;height:31px;min-height:0;padding:0;margin:0;border-radius:50%;background:var(--accent,#ff934d);color:#171717;border:3px solid #242126;display:grid;place-items:center}
+#app .gp3-avedit svg{width:14px;height:14px}
+#app .gp3-name{flex:1;min-width:0}
+#app .gp3-name h1{font-size:clamp(24px,7vw,31px);letter-spacing:-1.6px;line-height:1.12;margin:7px 0;overflow-wrap:anywhere}
+#app .gp3-name>small{font-size:10px;color:#b9bbc4}
+#app .gp3-name .ph-pills{justify-content:flex-start;display:flex;gap:5px;flex-wrap:wrap}
+#app .gp3-name .ph-pills span{font-size:10px;padding:5px 8px;border:1px solid #ffffff20;background:#ffffff09;border-radius:7px}
+#app .gp3-hero .ph-metrics{border-top:1px solid #ffffff12;padding-top:17px}
+#app .gp3-hero .ph-metrics b{font-size:clamp(15px,4.7vw,21px);white-space:normal;overflow-wrap:anywhere}
+#app .gp3-hero .ph-metrics small{font-size:10px;color:#a6a8b1}
+#app .gp3-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
+#app .gp3-actions button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 5px;margin:0;font-size:12px;font-weight:750;border-radius:12px}
+#app .gp3-actions button:not(.primary){background:#ffffff09;border:1px solid #ffffff16;color:inherit}
+#app .gp3-actions svg{width:17px;height:17px;flex-shrink:0}
+#app .gp3-tabs{display:flex;position:static;inset:auto;width:auto;height:auto;max-width:none;transform:none;box-shadow:none;background:transparent;border:0;border-bottom:1px solid var(--line,#303238);border-radius:0;padding:0;margin:2px 0 6px;gap:0;z-index:auto}
+#app .gp3-tabs button{flex:1;min-width:0;min-height:44px;padding:12px 0;margin:0;background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--muted,#9699a4);font-size:13px;font-weight:650}
+#app .gp3-tabs button.chosen{color:var(--accent,#ff934d);border-color:var(--accent,#ff934d)}
+#app .gp3-league{padding:16px;border:1px solid #665331;background:linear-gradient(115deg,#302719,#1b1c21 75%);border-radius:17px;color:#f6f6f8}
+#app .gp3-league .ph-icon{width:53px;height:53px;border-radius:16px}
+#app .gp3-league .ph-copy b{font-size:23px}
+#app .gp3-league small{color:#b9bbc4}
+#app .gp3-league .ph-bar{height:6px;margin:17px 0 8px}
+#app .gp3-league .ph-between>button{width:auto;min-width:44px;margin:0;font-size:12px}
+#app .gp3-shell .ph-section{font-size:11px;text-transform:uppercase;letter-spacing:1.3px;margin:10px 0 0;font-weight:750}
+#app .gp3-shell .ph-menu{border-radius:17px;overflow:hidden}
+#app .gp3-shell .ph-row{min-height:66px;padding:13px;gap:12px}
+#app .gp3-shell .ph-row .ph-icon{width:36px;height:36px;border-radius:11px}
+#app .gp3-shell .ph-row b{font-size:13px}
+#app .gp3-show-head{margin:4px 0}
+#app .gp3-show-head button{width:auto;min-height:44px;margin:0}
+#app .gp3-privacy small{display:block;line-height:1.5;margin-top:6px}
+#app .gp3-privacy .setting-row span{min-width:0;flex:1}
+#app .gp3-privacy .setting-switch{flex-shrink:0}
+#app .gp3-showcase{border-radius:23px;background:radial-gradient(ellipse at 85% 0%,#67422b80,transparent 58%),linear-gradient(140deg,#242126,#191b20 75%);text-align:center;display:grid;justify-items:center;gap:9px;color:#f6f6f8}
+#app .gp3-showcase .friend-profile-avatar{width:87px;height:87px;margin:10px auto}
+#app .gp3-showcase h1{overflow-wrap:anywhere;max-width:100%}
+#app .gp3-badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#app .gp3-badges .season-badge{min-width:0}
+#app .gp3-avatar-example{display:flex;align-items:center;gap:10px;padding:12px;margin:8px 0;border:1px solid var(--line,#303238);border-radius:14px;background:var(--panel,#1b1d22)}
+#app .gp3-avatar-example .ph-copy{flex:1;min-width:0;overflow-wrap:anywhere}
+#app .av2-studio{border-radius:22px;padding:17px;background:radial-gradient(ellipse at 50% 40%,#50406c55,transparent 70%),#1b1c22}
+#app .av2-orbit{width:160px;height:160px;border:1px dashed #ffffff30;background:#ffffff04;box-shadow:none}
+#app .av2-sizes{justify-content:center;gap:10px}
+#app .av2-strip{scrollbar-width:thin}
+#app .av2-strip button{flex:0 0 88px;padding:9px 5px 8px;border:1px solid var(--line,#30323b);border-radius:12px;background:var(--panel,#13151a)}
+#app .av2-strip button.chosen{border-color:var(--accent,#ff934d);background:color-mix(in srgb,var(--accent,#ff934d) 7%,var(--panel,#13151a))}
+#app .av2-strip .chosen .av2-portrait{outline:none}
+#app .av2-foldhead>svg:first-child{color:var(--accent,#ff934d)}
+[data-appearance=light] #app .gp3-hero,[data-appearance=light] #app .gp3-showcase{background:radial-gradient(ellipse at 85% 0%,#ffdec6,transparent 65%),#fff;color:#202128;border-color:#ecc7a8}
+[data-appearance=light] #app .gp3-hero small,[data-appearance=light] #app .gp3-showcase small{color:#62616b}
+[data-appearance=light] #app .gp3-name .ph-pills span,[data-appearance=light] #app .gp3-actions button:not(.primary){border-color:#e1d4ca;background:#fff}
+[data-appearance=light] #app .gp3-league{background:linear-gradient(115deg,#fff1d2,#fff 75%);color:#25232a;border-color:#d6bd8b}
+[data-appearance=light] #app .gp3-league small{color:#64616a}
+[data-appearance=light] #app .av2-studio{background:radial-gradient(ellipse at 50% 40%,#e9dcff,#fff 72%);color:#202128}
+@media(max-width:350px){#app .gp3-hero{padding:15px}#app .gp3-identity{gap:9px}#app .gp3-avatarwrap{width:80px;height:80px;flex-basis:80px}#app .gp3-avatarwrap .ph-avatar{width:68px;height:68px;flex-basis:68px}#app .gp3-actions button{font-size:11px}}
