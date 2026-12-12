@@ -926,3 +926,46 @@ body:has(#app>.gym-unified) #app{padding-top:0}
 [data-appearance=light] #app>.gym-unified{background:#f5f5f7f7;color:#202128;border-color:#00000018}
 [data-appearance=light] #app>.gym-unified button:not(.gym-bell):not(.gym-avatar){color:#525560}
 @media(max-width:350px){#app>.gym-unified{gap:4px;padding-left:9px;padding-right:9px}#app>.gym-unified .gym-brandmark{width:32px;height:32px;flex-basis:32px}#app>.gym-unified .gym-brandmark svg{width:23px;height:23px}#app>.gym-unified .gym-brandname{font-size:12px}#app>.gym-unified button{width:32px;flex-basis:32px}#app>.gym-unified button.gym-avatar{width:30px;height:30px;min-height:30px;flex-basis:30px}}
+
+/* Gym Experience 8.6.0 */
+html,body,#app,#app *{scrollbar-width:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar,#app::-webkit-scrollbar,#app *::-webkit-scrollbar{display:none;width:0;height:0}
+#app :is(.gn-card,.gtsp-card,.gc-card,.panel,.home-metric){border-radius:15px}
+#app button:active{scale:.98}
+#app button:focus-visible{outline:2px solid var(--accent,#ff8736);outline-offset:2px}
+.gx-dialog{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,520px);max-width:100%;max-height:85dvh;overflow:auto;scrollbar-width:none;box-sizing:border-box;background:#24262c;color:#f5f5f7;border:1px solid #45474d;border-radius:23px 23px 0 0;padding:12px 18px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:0 -16px 60px #0005;animation:gxSheetIn .3s cubic-bezier(.2,.8,.2,1)}
+.gx-dialog::backdrop{background:#0009}
+.gx-dialog h2{text-align:center;font-size:21px;margin:12px 0}
+.gx-dialog p{text-align:center;color:#b9bbc4;font-size:14px;line-height:1.55;margin:10px 0 18px}
+.gx-dialog button{display:block;width:100%;min-height:48px;margin:8px 0 0;border-radius:12px}
+.gx-dialog .gx-confirm{background:var(--accent,#ff8736);color:#17120e;font-weight:750}
+.gx-dialog .gx-danger{background:#a83c3c;color:#fff;font-weight:750}
+.gx-handle{width:33px;height:4px;background:#686a71;border-radius:4px;margin:0 auto 18px}
+.gx-sheet-icon{display:grid;place-items:center;width:53px;height:53px;border-radius:17px;margin:auto;background:#ff873619;color:#ff8736;font-size:26px;font-weight:bold}
+.gx-danger-icon{background:#ff858519;color:#ff8585}
+#gxToast{position:fixed;z-index:9999;top:calc(env(safe-area-inset-top,0px) + 72px);left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),480px);pointer-events:none}
+.gx-toast{pointer-events:auto;position:relative;display:flex;align-items:center;gap:10px;padding:12px;background:#24262c;color:#f5f5f7;border:1px solid #464850;border-radius:16px;box-shadow:0 12px 30px #0007;overflow:hidden;animation:gxToastIn .32s ease both}
+.gx-toast>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.gx-toast small{display:block;color:#a9abb3;font-size:12px;margin-top:3px}
+.gx-toast-icon{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:13px;background:#ffffff0b;color:var(--gx-tone);font-size:23px;font-weight:bold}
+.gx-toast button{width:36px;min-height:44px;background:transparent;border:0;padding:0;margin:0;color:inherit}
+.gx-toast>i{position:absolute;bottom:0;left:0;height:2px;background:var(--gx-tone);animation:gxTime 3.8s linear both}
+#app .gx-empty{padding:25px 14px;text-align:center;background:var(--panel,#1c1e23);border:1px solid var(--line,#303238);border-radius:15px;margin:10px 0}
+#app .gx-empty>span{display:grid;place-items:center;width:60px;height:60px;margin:0 auto 12px;border:1px solid #ff873644;background:#ff873611;color:var(--accent,#ff8736);border-radius:18px}
+#app .gx-empty p{font-size:13px;line-height:1.6;margin:10px 0 14px}
+#app .gx-empty button{min-height:44px}
+.gx-skeleton>div{display:flex;gap:12px;align-items:center;padding:12px 0}
+.gx-skeleton>div>i{width:44px;height:44px;border-radius:12px;flex-shrink:0}
+.gx-skeleton>div>span{flex:1}
+.gx-skeleton b,.gx-skeleton span small{display:block;height:12px;border-radius:6px;margin:8px 0;width:85%}
+.gx-skeleton span small{width:60%}
+.gx-skeleton :is(i,b,span small){background:linear-gradient(100deg,#292b31 20%,#3b3d45 50%,#292b31 80%);background-size:220% 100%;animation:gxShimmer 1.25s infinite}
+[data-appearance=light] .gx-dialog,[data-appearance=light] .gx-toast{background:#f5f5f7;color:#202128;border-color:#d8dbe2}
+[data-appearance=light] .gx-dialog p,[data-appearance=light] .gx-toast small{color:#525560}
+@keyframes gxSheetIn{from{transform:translateY(100%)}to{transform:none}}
+@keyframes gxToastIn{from{opacity:0;transform:translateY(-13px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes gxTime{from{width:100%}to{width:0}}
+@keyframes gxShimmer{from{background-position:100% 0}to{background-position:-100% 0}}
+[data-motion=off] :is(.gx-dialog,.gx-toast,.gx-toast>i,.gx-skeleton *),[data-motion=off] #app button{animation:none!important;transition:none!important}
+[data-motion=off] #app button:active{scale:1}
+@media(prefers-reduced-motion:reduce){.gx-dialog,.gx-toast,.gx-toast>i,.gx-skeleton *,#app button{animation:none!important;transition:none!important}#app button:active{scale:1}}
