@@ -1722,7 +1722,7 @@ body.ms-short-viewport #app .av2-footer,body.ms-short-viewport #app .fr-footer,b
 
 /* Desktop Experience V1 — isolated responsive layout. Mobile styles are not overridden. */
 #deSidebar,.de-crumb,.de-contacts{display:none}
-@media(min-width:1024px) and (hover:hover) and (pointer:fine){
+@media(min-width:1024px) and (not (pointer:coarse)){
  body[data-screen]:not([data-screen=setup]):not([data-screen=work]){--de-side:222px;padding-left:var(--de-side);box-sizing:border-box;min-height:100dvh;background:var(--bg);color:var(--ink)}
  body[data-screen]:not([data-screen=setup]):not([data-screen=work]) #app{width:100%;max-width:1480px;min-width:0;margin:0 auto;padding:0 clamp(20px,2.4vw,36px) 36px;box-sizing:border-box}
  body[data-screen=setup] #deSidebar,body[data-screen=work] #deSidebar{display:none}
@@ -1838,15 +1838,15 @@ body.ms-short-viewport #app .av2-footer,body.ms-short-viewport #app .fr-footer,b
  [data-appearance=light] #app .hp3 small,[data-appearance=light] #app .gc-shell small{color:#626976}
  [data-appearance=light] #app .hp3 .hp3-ring-grid svg text:first-of-type{fill:#20232b}
 }
-@media(min-width:1024px) and (hover:hover) and (pointer:fine) and (max-height:640px){
+@media(min-width:1024px) and (not (pointer:coarse)) and (max-height:640px){
  #deSidebar{padding-top:12px!important}.de-brand{padding-bottom:10px}.de-preferences{margin-top:232px}.de-release-link{display:none}.de-sidebar-foot{padding-top:6px}
  body[data-screen]:not([data-screen=setup]):not([data-screen=work]) #nav{top:78px}
 }
-@media(min-width:1500px) and (hover:hover) and (pointer:fine){
+@media(min-width:1500px) and (not (pointer:coarse)){
  body[data-screen]:not([data-screen=setup]):not([data-screen=work]){--de-side:240px}
 }
 
-@media(min-width:1024px) and (hover:hover) and (pointer:fine){
+@media(min-width:1024px) and (not (pointer:coarse)){
  #app[data-screen=program] .gtsp-shell>.de-program-detail{grid-column:1;display:grid;gap:12px;min-width:0}
  #app[data-screen=program] .gtsp-shell>.de-program-side{grid-column:2;display:grid;gap:12px;min-width:0;align-content:start}
  #app .de-program-detail>*,#app .de-program-side>*{min-width:0;margin:0}
@@ -1858,6 +1858,13 @@ body.ms-short-viewport #app .av2-footer,body.ms-short-viewport #app .fr-footer,b
  #app .gn-shell:has(>.gn-hero):has(>.gn-watercard)>.gn-hero{grid-column:1;grid-row:auto/span 2}
  #app .gn-shell:has(>.gn-hero):has(>.gn-watercard)>.gn-watercard,#app .gn-shell:has(>.gn-hero):has(>.gn-watercard)>.gn-watercard+.gn-card{grid-column:2}
 }
-@media(min-width:1024px) and (max-width:1180px) and (hover:hover) and (pointer:fine){
+@media(min-width:1024px) and (max-width:1180px) and (not (pointer:coarse)){
  #app .gn-shell:has(>.gn-hero):has(>.gn-watercard){display:flex}
+}
+
+@media(min-width:1024px) and (not (pointer:coarse))){
+ #app .av2-shell .av2-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:10px;overflow:visible;scroll-snap-type:none;min-width:0}
+ #app .av2-shell .av2-strip button{width:100%;min-width:0;max-width:100%;margin:0;scroll-snap-align:none}
+ #app .av2-shell .av2-studio{min-width:0}
+ #app .av2-shell .av2-footer button{width:auto;min-width:220px;max-width:100%}
 }
