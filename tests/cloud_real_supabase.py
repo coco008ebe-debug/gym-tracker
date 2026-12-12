@@ -136,6 +136,41 @@ try:
         expect(read(at)[1]["status"]=="quota" and read(at,1,True)[1]["status"]=="changed","real full-read budget refuses payload but permits metadata")
         sql("update gym_cloud_private.egress_budget set month=(month-interval '1 month')::date")
         expect(read(at)[1]["status"]=="ok","monthly quota resets through real API")
+        # Upgrade an already populated 8.10.3 Supabase database, not a fresh 8.10.4 install.
+        prior=read(at)[1]
+        sql("create table public.gym_profiles(id uuid primary key,showcase boolean not null); create table public.gym_rank_archive(user_id uuid not null,xp integer not null); alter table public.gym_profiles enable row level security; alter table public.gym_rank_archive enable row level security; grant select on public.gym_profiles,public.gym_rank_archive to authenticated; create policy profile_read on public.gym_profiles for select to authenticated using(id=(select auth.uid()) or showcase); create policy archive_read on public.gym_rank_archive for select to authenticated using(user_id=auth.uid() or exists(select 1 from public.gym_profiles p where p.id=gym_rank_archive.user_id and p.showcase));")
+        sql("insert into public.gym_profiles values('"+a[2]+"',false),('"+b[2]+"',true); insert into public.gym_rank_archive values('"+a[2]+"',100),('"+b[2]+"',200)")
+        sql("notify pgrst,'reload schema';")
+        for _ in range(25):
+            rc,rank=request("/rest/v1/gym_rank_archive?select=user_id,xp",token=at,method="GET")
+            if rc==200: break
+            time.sleep(1)
+        expect(rc==200 and len(rank)==2,"pre-upgrade rank visibility fixture")
+        subprocess.run(["supabase","migration","new","gym_cloud_reliability_candidate"],cwd=ROOT,check=True)
+        path=list((ROOT/"supabase"/"migrations").glob("*_gym_cloud_reliability_candidate.sql"))
+        assert len(path)==1
+        path[0].write_text((ROOT/"database/cloud-reliability-candidate.sql").read_text())
+        subprocess.run(["supabase","migration","up","--local"],cwd=ROOT,check=True)
+        sql("notify pgrst,'reload schema';")
+        for _ in range(25):
+            sc,st=rpc("gym_cloud_status",at,{})
+            if sc==200: break
+            time.sleep(1)
+        expect(sc==200 and st["status"]=="active" and st["revision"]==2 and st["saved_at"] and st["bytes"]>0 and "payload" not in st,"real upgrade status with timestamp, no payload")
+        expect(read(at)[1]==prior,"8.10.4 migration preserves populated 8.10.3 backup")
+        expect(rpc("gym_cloud_status",bt,{})[1]["status"]=="empty","real status isolated by account")
+        expect(len(request("/rest/v1/gym_rank_archive?select=user_id,xp",token=at,method="GET")[1])==2 and len(request("/rest/v1/gym_rank_archive?select=user_id,xp",token=bt,method="GET")[1])==1,"rank policy preserves visibility after optimization")
+        expect(rpc("gym_cloud_delete",None,{"p_expected":2})[0] in (401,403,404),"real anonymous deletion denied")
+        sql("update auth.sessions set created_at=clock_timestamp()-interval '6 minutes' where user_id='"+a[2]+"'")
+        expect(rpc("gym_cloud_delete",at,{"p_expected":2})[0] in (400,401,403),"real stale session cannot delete backup")
+        fresh=login(a)
+        expect(rpc("gym_cloud_delete",fresh,{"p_expected":1})[1]["status"]=="conflict","real deletion requires exact revision")
+        expect(rpc("gym_cloud_delete",fresh,{"p_expected":2})[1]=={"status":"deleted","revision":3},"real independent cloud deletion")
+        expect(rpc("gym_cloud_status",fresh,{})[1]["status"]=="deleted" and read(fresh)[1]["status"]=="empty" and sql("select count(*) from auth.users where id='"+a[2]+"'")=="1","backup deleted, account retained")
+        expect(write(at,0,prior["payload"])[1]["status"]=="conflict" and write(at,2,prior["payload"])[1]["status"]=="conflict","old 8.10.3 client cannot resurrect deleted backup")
+        expect(rpc("gym_cloud_reenable",fresh,{"p_expected":3,"p_payload":{"profile":{"setupComplete":True}}})[1]["status"]=="invalid" and rpc("gym_cloud_status",fresh,{})[1]["status"]=="deleted","failed reactivation preserves deletion marker")
+        expect(rpc("gym_cloud_reenable",fresh,{"p_expected":3,"p_payload":prior["payload"]})[1]["revision"]==4 and read(fresh)[1]["payload"]==prior["payload"],"real explicit reactivation restores full backup with monotonic revision")
+        expect(write(at,2,prior["payload"])[1]["status"]=="conflict","stale old revision blocked after reactivation")
         # Verify actual revoked session, without modifying production.
         sql("delete from auth.sessions where user_id='"+b[2]+"'")
         expect(read(bt)[0] in (400,401,403),"revoked real session denied even with existing JWT")
