@@ -1,1 +1,38 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'"><meta name="theme-color" content="#101114"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css?v=115"><title>GYM TRACKER</title></head><body><div id="gymLaunch" class="gym-launch" aria-hidden="true"><div class="gym-launch-grid"></div><div class="gym-launch-halo"></div><div class="gym-launch-core"><div class="gym-launch-mark"><svg viewBox="0 0 124 124" fill="none" aria-hidden="true"><rect x="3" y="3" width="118" height="118" rx="33" class="gym-launch-outline"/><path d="M27 62H97" class="gym-launch-bar"/><path d="M36 44V80M47 36V88M77 36V88M88 44V80" class="gym-launch-weights"/><path d="M19 97L40 97L51 105L70 93L88 93L105 81" class="gym-launch-pulse"/></svg><span class="gym-launch-sweep"></span></div><div class="gym-launch-word">GYM<span>TRACKER</span></div><div class="gym-launch-tag">CHAQUE SÉRIE COMPTE.</div><div class="gym-launch-line"><i></i></div></div></div><header><b>GYM<span>TRACKER</span></b><div class="header-tools"><button id="refreshApp" onclick="checkGymUpdate()" aria-label="Actualiser l’application" title="Actualiser">↻</button></div></header><aside id="celebration" class="celebration" hidden role="status" aria-live="polite"></aside><main id="app"></main><aside id="timer" hidden></aside><nav id="nav"></nav><script src="boot.js?v=115"></script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111216">
+  <title>Gym Tracker a changé d’adresse</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:1.25rem;background:#111216;color:#fff;font:1rem/1.5 system-ui,sans-serif}
+    main{width:min(100%,32rem);padding:clamp(1.25rem,5vw,2.25rem);border:1px solid #483225;border-radius:1.25rem;background:#1a1b20}
+    strong{color:#ff994e}h1{font-size:clamp(1.6rem,6vw,2.25rem);line-height:1.15;margin:.85rem 0}p{color:#d5d6dc}
+    a{display:inline-flex;align-items:center;min-height:3rem;padding:.65rem 1rem;margin-top:.5rem;border-radius:.65rem;background:#ff994e;color:#17100a;font-weight:700;text-decoration:none}
+    a:focus-visible{outline:2px solid white;outline-offset:3px}small{display:block;color:#d5d6dc;margin-top:.85rem;overflow-wrap:anywhere}
+  </style>
+</head>
+<body>
+  <main>
+    <strong>GYM TRACKER</strong>
+    <h1>Gym Tracker a changé d’adresse</h1>
+    <p>L’application a déménagé. Cette ancienne adresse ne permet plus d’utiliser Gym Tracker.</p>
+    <a id="open-gym" href="https://gymtracker-84u.pages.dev/">Ouvrir Gym Tracker</a>
+    <small>gymtracker-84u.pages.dev</small>
+    <p>Si tu utilisais une icône sur ton écran d’accueil, ouvre le nouveau lien pour installer l’application à cette adresse.</p>
+  </main>
+  <script>
+    if (location.hash.startsWith('#invite=')) {
+      const link = document.getElementById('open-gym');
+      const target = new URL(link.href);
+      target.hash = location.hash;
+      link.href = target.href;
+    }
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
+    }
+  </script>
+</body>
+</html>
