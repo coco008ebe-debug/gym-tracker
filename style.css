@@ -847,3 +847,59 @@ body:has(.gc-shell)>header{display:none!important}
 [data-appearance=light] #app .gn-shell .gn-hero{background:#fff5ed}
 [data-appearance=light] #app .gn-shell .gn-coach{background:#f3edff}
 [data-appearance=light] #app .gn-shell .gn-coach>b,[data-appearance=light] #app .gn-shell .gn-coach h2{color:#6948a0}
+
+
+/* Progression Hub V3 and Gym Nutrition V3.2 */
+#app .gph-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 15px}
+#app .gph-head h1{font-size:27px;letter-spacing:-.9px;margin:0}
+#app .gph-head small{font-size:10px;letter-spacing:.6px}
+#app .gph-head h1 span,#app .gph-head>svg{color:#ff8736}
+#app .gph-head>svg{width:29px;height:29px;flex-shrink:0}
+#app .gph-primary,#app .gph-secondary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#app .gph-primary button,#app .gph-secondary button{min-width:0;width:100%;margin:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 2px;font-size:12px;line-height:1.2}
+#app .gph-primary button{flex-direction:column;min-height:70px;border-radius:11px}
+#app .gph-primary svg{width:23px;height:23px;flex-shrink:0}
+#app .gph-secondary{margin:5px 0 13px;gap:4px}
+#app .gph-secondary button{min-height:44px;background:transparent;border-color:transparent;font-size:11px}
+#app .gph-secondary svg{width:15px;height:15px;flex-shrink:0}
+#app .gph-primary button.chosen,#app .gph-secondary button.chosen{color:#ff8736;background:#39291f;border:1px solid #ff8736}
+#app .gn-v32 .gn-header{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:9px;margin-bottom:3px}
+#app .gn-v32 .gn-header button{width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center}
+#app .gn-v32 .gn-header svg{width:21px;height:21px}
+#app .gn-v32 .gn-header h1{font-size:25px;line-height:1.2}
+#app .gn-v32 .gn-header small{font-size:10px}
+#app .gn-v32 .gn-tabs{gap:0;border-bottom:1px solid var(--gn-line);margin:0 0 6px}
+#app .gn-v32 .gn-tabs button{background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;min-height:52px;color:var(--gn-muted)}
+#app .gn-v32 .gn-tabs button.chosen{background:transparent;color:#ff8736;border-bottom-color:#ff8736}
+#app .gn-v32 .gn-calendar{padding:11px 9px;background:var(--gn-card);border:1px solid var(--gn-line);border-radius:15px;margin-bottom:3px}
+#app .gn-v32 .gn-weekhead{margin-bottom:10px}
+#app .gn-v32 .gn-weekhead button{flex:0 0 44px;width:44px;height:44px;padding:0;background:transparent}
+#app .gn-v32 .gn-days{gap:4px}
+#app .gn-v32 .gn-days button{background:transparent;border:1px solid transparent;border-radius:11px;gap:6px;min-height:76px;padding:5px 0}
+#app .gn-v32 .gn-days button.chosen{background:#39291f;border-color:#ff8736;color:#ff8736}
+#app .gn-v32 .gn-days button.gn-today:not(.chosen){border-color:#855536}
+#app .gn-v32 button:disabled{opacity:.35;cursor:default}
+#app .gn-v32 .gn-dot{display:block;width:5px;height:5px;border-radius:50%;background:#464850}
+#app .gn-v32 .gn-dot.filled{background:#56d9a1}
+#app .gn-v32 .gn-weekfoot{border-top:1px solid var(--gn-line);margin-top:10px;padding-top:10px}
+#app .gn-v32 .gn-current{color:#ff8736;font-weight:600;font-size:10px}
+#app .gn-v32 .gn-energy{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:13px;margin:12px 0}
+#app .gn-v32 .gn-energy .gn-ring{width:112px;max-width:100%;height:auto}
+#app .gn-v32 .gn-energy h2{font-size:25px;overflow-wrap:anywhere}
+#app .gn-v32 .gn-divider{height:1px;background:var(--gn-line);margin:10px 0}
+#app .gn-v32 .gn-watercard{background:radial-gradient(ellipse at 0% 50%,#202e3b,#1c1e23 75%);border-color:#354858}
+#app .gn-v32 .gn-water{display:grid;grid-template-columns:68px minmax(0,1fr) 85px;gap:10px;align-items:center}
+#app .gn-v32 .gn-water svg{width:68px;height:100px;display:block}
+#app .gn-v32 .gn-water h2{font-size:25px;margin:5px 0}
+#app .gn-v32 .gn-waterbuttons{display:grid;gap:6px}
+#app .gn-v32 .gn-waterbuttons button{font-size:11px;min-height:44px;padding:6px 3px}
+#app .gn-v32 .gn-waterbuttons button:first-child{color:#69b8ff;background:#233446;border-color:#3a5774}
+#app .gn-v32 #hp3BottleFill{transition:y .35s ease,height .35s ease}
+#app .gn-v32 .gn-watercard>.gn-between{margin-top:7px}
+#app .gn-v32 .gn-watercard .gn-bar{margin-top:12px}
+[data-appearance=light] #app .gn-v32 .gn-watercard{background:#edf6ff}
+@media(max-width:350px){#app .gn-v32 .gn-header h1{font-size:21px}#app .gn-v32 .gn-energy{grid-template-columns:95px minmax(0,1fr);gap:8px}#app .gn-v32 .gn-water{grid-template-columns:49px minmax(0,1fr) 72px;gap:6px}#app .gn-v32 .gn-water svg{width:49px}#app .gn-v32 .gn-water h2{font-size:21px}#app .gph-secondary button{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#app .gn-v32 #hp3BottleFill{transition:none!important}}
+#app .gn-no-motion #hp3BottleFill{transition:none!important}
+
+#app .gph-nutrition .gn-between{display:flex;align-items:center;justify-content:space-between;gap:8px}#app .gph-nutrition .gn-between button{width:auto;min-height:44px;color:#ff8736}#app .gph-nutrition small{display:block}#app .gph-nutrition-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}#app .gph-nutrition-values>div{border:1px solid #4445;border-radius:10px;padding:10px}#app .gph-nutrition-values b{display:block;font-size:20px;margin-top:5px}
