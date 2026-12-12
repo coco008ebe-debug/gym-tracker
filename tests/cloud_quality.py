@@ -19,26 +19,48 @@ writes=[]
 reads=[]
 last_patches={}
 controls={'drop_write':False,'rate':False,'quota':False}
+deleted={}
 owner="11111111-1111-4111-8111-111111111111"
 other="22222222-2222-4222-8222-222222222222"
 def route(r):
     if r.request.url.startswith(url): return r.continue_()
-    if "/rpc/gym_cloud_" not in r.request.url: return r.abort()
+    if "/rpc/gym_cloud_" not in r.request.url and "/auth/v1/token" not in r.request.url: return r.abort()
     cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization,apikey,content-type","Access-Control-Allow-Methods":"POST, OPTIONS"}
     if r.request.method=="OPTIONS": return r.fulfill(status=204,headers=cors)
+    if "/auth/v1/token" in r.request.url:
+        body=r.request.post_data_json
+        uid=owner if body.get("email")=="owner@example.com" else other
+        out={"user":{"id":uid,"email":body.get("email")},"access_token":uid,"refresh_token":"fake-refresh","expires_in":3600}
+        return r.fulfill(status=200,headers=cors,content_type="application/json",body=json.dumps(out))
     token=r.request.headers.get("authorization","").replace("Bearer ","")
     if token not in (owner,other): return r.fulfill(status=401,body='{}')
     body=r.request.post_data_json
     existing=rows.get(token)
     if r.request.url.endswith("gym_cloud_status"):
-        out={"status":"active" if existing else "empty","revision":existing["revision"] if existing else 0,"bytes":len(json.dumps(existing["payload"]).encode()) if existing else 0,"limit_bytes":524288,"saved_at":"2026-12-12T13:40:00Z" if existing else None,"storage_band":0,"egress_band":0}
+        out={"status":"deleted" if token in deleted else "active" if existing else "empty","revision":deleted[token] if token in deleted else existing["revision"] if existing else 0,"bytes":len(json.dumps(existing["payload"]).encode()) if existing else 0,"limit_bytes":524288,"saved_at":"2026-12-12T13:40:00Z" if existing else None,"storage_band":0,"egress_band":0}
+    elif r.request.url.endswith("gym_cloud_delete"):
+        rev=existing["revision"] if existing else 0
+        if token in deleted: out={"status":"deleted","revision":deleted[token]}
+        elif body["p_expected"]!=rev: out={"status":"conflict","revision":rev}
+        else:
+            deleted[token]=rev+1
+            rows.pop(token,None)
+            out={"status":"deleted","revision":rev+1}
+    elif r.request.url.endswith("gym_cloud_reenable"):
+        rev=deleted.get(token)
+        if rev is None or body["p_expected"]!=rev: out={"status":"conflict","revision":rev or 0}
+        else:
+            rows[token]={"revision":rev+1,"payload":body["p_payload"]}
+            deleted.pop(token)
+            out={"status":"ok","revision":rev+1,"saved_at":"2026-12-12T13:40:00Z","bytes":len(json.dumps(rows[token]["payload"]).encode())}
     elif r.request.url.endswith("gym_cloud_read"):
         reads.append(body)
         out={"status":"empty","revision":0} if not existing else ({"status":"unchanged","revision":existing["revision"]} if body["p_known"]==existing["revision"] else ({"status":"changed","revision":existing["revision"]} if body.get("p_metadata_only") else ({"status":"quota","revision":existing["revision"]} if controls["quota"] else {"status":"ok",**existing})))
     else:
         writes.append((token,body))
         rev=existing["revision"] if existing else 0
-        if rev>0 and body["p_expected"]==rev-1 and last_patches.get(token)==body["p_patch"]: out={"status":"ok","revision":rev,"quota":1}
+        if token in deleted: out={"status":"conflict","revision":deleted[token]}
+        elif rev>0 and body["p_expected"]==rev-1 and last_patches.get(token)==body["p_patch"]: out={"status":"ok","revision":rev,"quota":1}
         elif body["p_expected"]!=rev: out={"status":"conflict","revision":rev}
         elif controls["rate"]: out={"status":"rate","retry_after":30}
         else:
@@ -61,7 +83,7 @@ def open_page(browser):
     p.locator('html[data-gym-ready="true"]').wait_for(state="attached")
     return ctx,p
 def login(p,id):
-    p.evaluate("(id)=>persistGymSession({user:{id},access_token:id,refresh_token:'fake-refresh',expires_at:9999999999})",id)
+    p.evaluate("(id)=>persistGymSession({user:{id,email:id==='11111111-1111-4111-8111-111111111111'?'owner@example.com':'other@example.com'},access_token:id,refresh_token:'fake-refresh',expires_at:9999999999})",id)
 try:
     with sync_playwright() as pw:
         browser=getattr(pw,os.getenv("GYM_BROWSER","chromium")).launch(headless=True)
@@ -138,6 +160,58 @@ try:
         expect(p.evaluate("""()=>{let html=chart(Array.from({length:200000},(_,i)=>i===100000?300000:i%100));return html.includes('300000 kg')&&html.includes('200000 mesures')&&(html.match(/<circle /g)||[]).length<=300}"""),"large history chart preserves extrema and bounds DOM nodes")
         q.bring_to_front()
         expect(not q.evaluate("cloudSyncNow(false,true)") and q.evaluate("state.cloudSync.conflict&&state.profile.goal==='Force'") and reads[-1].get("p_metadata_only") is True,"remote change notice uses metadata-only lookup")
+        p.bring_to_front()
+        p.evaluate("go('profileBackup')")
+        p.locator("#cloudCenter").wait_for()
+        p.wait_for_timeout(500)
+        expect(p.evaluate("!!state.cloudSync.savedAt&&state.cloudSync.bytes>0") and "Non confirmée" not in p.locator("#cloudSavedAt").inner_text(),"last confirmed server timestamp displayed")
+        expect(p.evaluate("document.querySelector('.cloud-center [role=progressbar]').getAttribute('aria-valuenow')!==null"),"own storage meter uses confirmed bytes")
+        q.bring_to_front()
+        q.evaluate("go('profileBackup')")
+        q.wait_for_timeout(500)
+        q.locator("#cloudCompareOpen").click()
+        q.locator("#cloudConfirmChoice").wait_for()
+        expect(q.locator("#cloudConfirmButton").is_disabled(),"comparison requires explicit selection and confirmation")
+        q.locator('input[name=cloudChoice][value=remote]').check()
+        q.locator("#cloudConfirmChoice").check()
+        expect(q.locator("#cloudConfirmButton").is_enabled(),"comparison enables explicit confirmation")
+        # A newer remote revision between comparison and action must not overwrite local edits.
+        rows[owner]["revision"]+=1
+        q.locator("#cloudConfirmButton").click()
+        q.locator("#cloudCenter #cloudStatus").wait_for()
+        expect(q.evaluate("state.cloudSync.conflict&&state.profile.goal==='Force'"),"stale comparison refuses replacement")
+        q.locator("#cloudCompareOpen").click()
+        q.locator('input[name=cloudChoice][value=remote]').check()
+        q.locator("#cloudConfirmChoice").check()
+        q.locator("#cloudConfirmButton").click()
+        q.wait_for_timeout(500)
+        expect(q.evaluate("!state.cloudSync.conflict&&state.profile.goal==='Force'"),"confirmed comparison restores selected revision")
+        p.bring_to_front()
+        p.evaluate("go('profileBackup')")
+        p.wait_for_timeout(500)
+        p.locator("#cloudDelete").click()
+        expect(p.locator("#cloudPassword").get_attribute("type")=="password" and p.locator("#cloudAuthSubmit").is_disabled(),"delete dialog masks password and requires confirmation")
+        p.locator("#cloudAuthCancel").click()
+        expect(owner in rows,"cancel does not delete backup")
+        p.locator("#cloudDelete").click()
+        p.locator("#cloudPassword").fill("Test-Only-Password")
+        p.locator("#cloudAuthConfirm").check()
+        p.locator("#cloudAuthSubmit").click()
+        p.locator("#cloudReenable").wait_for()
+        expect(owner not in rows and p.evaluate("state.cloudSync.deleted&&!state.cloudSync.enabled&&state.food.length>0&&state.photos.length===1&&!!gymSession"),"independent deletion keeps local data photos and account")
+        q.bring_to_front()
+        q.evaluate("go('profileBackup')")
+        q.wait_for_timeout(500)
+        q.evaluate("cloudUiRefresh(true)")
+        expect(q.evaluate("state.cloudSync.deleted&&!state.cloudSync.enabled"),"second device observes deletion and stops sync")
+        p.bring_to_front()
+        p.locator("#cloudReenable").click()
+        p.locator("#cloudPassword").fill("Test-Only-Password")
+        p.locator("#cloudAuthConfirm").check()
+        p.locator("#cloudAuthSubmit").click()
+        p.locator("#cloudSyncButton").wait_for()
+        expect(owner in rows and p.evaluate("state.cloudSync.enabled&&!state.cloudSync.deleted&&!!state.cloudSync.savedAt&&state.photos.length===1"),"explicit reactivation creates confirmed backup without photos")
+        expect("data:image" not in json.dumps(rows[owner]),"reactivated backup excludes photos")
         a.close();b.close();c.close();d.close();browser.close()
 finally:
     server.shutdown()
