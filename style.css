@@ -901,3 +901,5 @@ body:has(.gc-shell)>header{display:none!important}
 @media(max-width:350px){#app .gn-v32 .gn-header h1{font-size:21px}#app .gn-v32 .gn-energy{grid-template-columns:95px minmax(0,1fr);gap:8px}#app .gn-v32 .gn-water{grid-template-columns:49px minmax(0,1fr) 72px;gap:6px}#app .gn-v32 .gn-water svg{width:49px}#app .gn-v32 .gn-water h2{font-size:21px}#app .gph-secondary button{font-size:10px}}
 @media(prefers-reduced-motion:reduce){#app .gn-v32 #hp3BottleFill{transition:none!important}}
 #app .gn-no-motion #hp3BottleFill{transition:none!important}
+
+#app .gph-nutrition .gn-between{display:flex;align-items:center;justify-content:space-between;gap:8px}#app .gph-nutrition .gn-between button{width:auto;min-height:44px;color:#ff8736}#app .gph-nutrition small{display:block}#app .gph-nutrition-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}#app .gph-nutrition-values>div{border:1px solid #4445;border-radius:10px;padding:10px}#app .gph-nutrition-values b{display:block;font-size:20px;margin-top:5px}
