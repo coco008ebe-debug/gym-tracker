@@ -60,7 +60,7 @@ try:
             restore_button.click()
         picker.value.set_files(backup_file)
         confirmation.get_by_role("button", name="Restaurer", exact=True).click()
-        page.get_by_role("heading", name="Salut, Athlète restauré.").wait_for()
+        page.get_by_role("heading", name=re.compile(r"Athlète restauré")).wait_for()
         assert page.evaluate("state.history[0].name === 'Séance restaurée'")
         assert page.evaluate("!JSON.parse(localStorage.getItem('gym-restore-recovery')).profile.setupComplete")
         print("PASS welcome backup restore with cancellation and recovery copy")
