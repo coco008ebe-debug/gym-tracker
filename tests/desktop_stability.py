@@ -37,6 +37,8 @@ with sync_playwright() as pw:
             check(p.evaluate("""()=>{let a=$('app').getBoundingClientRect(),n=$('nav').getBoundingClientRect();return a.left>=n.right&&a.right<=innerWidth+1&&n.left>=0&&n.bottom<=innerHeight+1&&a.width>500}"""),"main/sidebar geometry "+screen)
             check(p.evaluate("""()=>Array.from(document.querySelectorAll('#app button,#app input,#app select')).filter(e=>e.getClientRects().length).every(e=>{let r=e.getBoundingClientRect();return r.left>=-1.5&&r.right<=innerWidth+1.5})"""),"control outside viewport "+screen)
             if screen=="home":check(p.locator(".hp3").evaluate("e=>getComputedStyle(e).display==='grid'"),"dashboard grid")
+            if screen=="program":check(p.locator(".de-program-detail").count()==1 and p.locator(".de-program-side").count()==1,"training columns")
+            if screen=="settings":check(p.locator(".de-settings-group").count()==3,"settings groups")
             if screen=="messages":check(p.locator("#gymEmail").evaluate("e=>e.getBoundingClientRect().width<500"),"login width")
             if screen in ["home","program","stats","messages","profile","settings"] and w in [1366,1920]:
               p.screenshot(path=str(OUT/f"desktop-{label}-{screen}.png"),full_page=True,timeout=5000)
@@ -47,7 +49,9 @@ with sync_playwright() as pw:
           check(p.locator("#v8UpdateOverlay .ie-release-actions button").count()==1,"release final button")
           check(p.locator("#deSidebar").evaluate("e=>e.inert"),"modal sidebar inert")
           p.locator("#v8UpdateOverlay .primary").click();check(p.evaluate("page==='home'&&!$('deSidebar').inert"),"release returns")
+          p.evaluate("go('messages')");p.locator("#gymEmail").fill("resize-test@example.invalid")
           p.set_viewport_size({"width":390,"height":844});p.wait_for_timeout(100)
+          check(p.locator("#gymEmail").input_value()=="resize-test@example.invalid","resize preserves typed field")
           check(not p.locator("#deSidebar").count() or not p.locator("#deSidebar").is_visible(),"sidebar hidden on narrow")
           check(p.locator("#nav").evaluate("e=>e.getBoundingClientRect().bottom>innerHeight-60"),"mobile dock returns")
           check(not errors,str(errors));passed.append(label);print("PASS desktop",label,flush=True)

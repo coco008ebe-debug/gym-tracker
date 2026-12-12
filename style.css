@@ -1844,5 +1844,20 @@ body.ms-short-viewport #app .av2-footer,body.ms-short-viewport #app .fr-footer,b
 }
 @media(min-width:1500px) and (hover:hover) and (pointer:fine){
  body[data-screen]:not([data-screen=setup]):not([data-screen=work]){--de-side:240px}
- #app .ie-settings>.ie-section:nth-of-type(1){grid-column:1}
+}
+
+@media(min-width:1024px) and (hover:hover) and (pointer:fine){
+ #app[data-screen=program] .gtsp-shell>.de-program-detail{grid-column:1;display:grid;gap:12px;min-width:0}
+ #app[data-screen=program] .gtsp-shell>.de-program-side{grid-column:2;display:grid;gap:12px;min-width:0;align-content:start}
+ #app .de-program-detail>*,#app .de-program-side>*{min-width:0;margin:0}
+ #app .gp3-shell>.de-profile-group,#app .ie-settings>.de-settings-group{grid-column:auto;min-width:0}
+ #app .de-profile-group>.ph-section,#app .de-settings-group>.ie-section{margin:8px 0 10px!important}
+ #app .de-profile-group>.ph-menu,#app .de-settings-group>.ie-setting-group{margin:0}
+ #app .gn-shell:has(>.gn-hero):has(>.gn-watercard){display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start;gap:15px}
+ #app .gn-shell:has(>.gn-hero):has(>.gn-watercard)>*{min-width:0;grid-column:1/-1}
+ #app .gn-shell:has(>.gn-hero):has(>.gn-watercard)>.gn-hero{grid-column:1;grid-row:auto/span 2}
+ #app .gn-shell:has(>.gn-hero):has(>.gn-watercard)>.gn-watercard,#app .gn-shell:has(>.gn-hero):has(>.gn-watercard)>.gn-watercard+.gn-card{grid-column:2}
+}
+@media(min-width:1024px) and (max-width:1180px) and (hover:hover) and (pointer:fine){
+ #app .gn-shell:has(>.gn-hero):has(>.gn-watercard){display:flex}
 }

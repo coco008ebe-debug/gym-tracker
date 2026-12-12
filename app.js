@@ -94,7 +94,7 @@ function coreRecoveryExport(){let raw=localStorage.getItem('gym-restore-recovery
 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn);
 
 ;(()=>{const nav=document.getElementById('nav');let pointer=null,target=null;function preview(x,y){const b=document.elementFromPoint(x,y)?.closest('#nav button');if(!b)return;target=b;nav.style.setProperty('--glass-x',Math.max(b.offsetWidth/2,Math.min(nav.clientWidth-b.offsetWidth/2,x-nav.getBoundingClientRect().left))+'px');nav.style.setProperty('--glass-w',b.offsetWidth+'px');nav.classList.add('glass-touch');nav.querySelectorAll('button').forEach(el=>el.classList.toggle('glass-preview',el===b))}
-nav.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))return;pointer=e.pointerId;preview(e.clientX,e.clientY);nav.setPointerCapture(pointer);e.preventDefault()});
+nav.addEventListener('pointerdown',e=>{if(deMedia()&&e.pointerType==='mouse')return;if(!e.target.closest('button'))return;pointer=e.pointerId;preview(e.clientX,e.clientY);nav.setPointerCapture(pointer);e.preventDefault()});
 nav.addEventListener('pointermove',e=>{if(e.pointerId===pointer)preview(e.clientX,e.clientY)});
 function clear(){pointer=null;target=null;nav.classList.remove('glass-touch');nav.querySelectorAll('.glass-preview').forEach(b=>b.classList.remove('glass-preview'))}
 nav.addEventListener('pointerup',e=>{if(e.pointerId!==pointer)return;const b=target;clear();if(b&&document.elementFromPoint(e.clientX,e.clientY)?.closest('#nav'))b.click()});
@@ -477,7 +477,7 @@ function updatesScreen(){return phBack('Mises à jour')+updateCard()+'<div class
 
 var qsModal=null;
 function qsModalOpen(el,prior=document.activeElement){if(!el)return;let items=[...document.body.children].filter(n=>n!==el&&n.tagName!=='SCRIPT'&&n.id!=='gxToast').map(n=>[n,n.inert]);for(let [n] of items)n.inert=true;let key=e=>{if(e.key!=='Tab')return;let buttons=[...el.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex="0"]')].filter(n=>n.getClientRects().length);if(!buttons.length){e.preventDefault();return}let first=buttons[0],last=buttons.at(-1),active=document.activeElement;if(e.shiftKey&&(active===first||!el.contains(active))){e.preventDefault();last.focus()}else if(!e.shiftKey&&(active===last||!el.contains(active))){e.preventDefault();first.focus()}};qsModal={el,prior,items,key};document.addEventListener('keydown',key);el.querySelector('button')?.focus({preventScroll:true})}
-function qsModalClose(el){if(!qsModal||qsModal.el!==el)return;let {prior,items,key}=qsModal;qsModal=null;document.removeEventListener('keydown',key);for(let [n,inert] of items)n.inert=inert;if(prior?.isConnected)prior.focus({preventScroll:true})}
+function qsModalClose(el){if(!qsModal||qsModal.el!==el)return;let {prior,items,key}=qsModal;qsModal=null;document.removeEventListener('keydown',key);for(let [n,inert] of items)n.inert=inert;if(prior?.isConnected)prior.focus({preventScroll:true});if(state.profile.setupComplete)deRender()}
 function maybeShowUpdate(){if(!state.profile.setupComplete||state.draft||v8UpdateShown||state.profile.seenVersion===releaseNotes()[0].v||!document.body||!document.createElement||qsModal)return;ieReleaseOpen();}
 
 var udStep=0,udTimer=0,udOrigin=null,udActiveGuide=null;
@@ -1163,13 +1163,24 @@ function ieReleasePaint(details){let el=$('v8UpdateOverlay');if(!el)return;let n
 function deMedia(){return window.matchMedia('(min-width:1024px) and (hover:hover) and (pointer:fine)').matches}
 function deRender(){
  let desk=deMedia()&&state.profile.setupComplete&&page!=='work',side=$('deSidebar');
- if(!desk){if(side)side.remove();return}
+ if(!desk){if(side)side.remove();document.querySelectorAll('#app .de-crumb,#app .de-contacts').forEach(el=>el.remove());deUnwrap();return}
+ if(qsModal&&!side)return;
  if(!side){side=document.createElement('aside');side.id='deSidebar';side.setAttribute('aria-label','Espace Gym Tracker');document.body.insertBefore(side,$('nav'))}
  let p=state.profile,html='<div class="de-brand"><span class="de-mark">'+ieIcon('program')+'</span><b>GYM<span>TRACKER</span></b></div><div class="de-caption">ESPACE SPORTIF</div><div class="de-preferences"><div class="de-caption">PRÉFÉRENCES</div><button class="'+(page==='settings'?'chosen':'')+'" onclick="go(\'settings\')">'+hp3Icon('settings')+' Réglages</button><button class="'+(page==='profileBackup'?'chosen':'')+'" onclick="go(\'profileBackup\')">'+phIcon('cloud')+' Gym Cloud</button></div><div class="de-sidebar-foot"><div class="de-release-link"><small>DESKTOP EXPERIENCE</small><b>Version '+esc(releaseNotes()[0].v)+'</b><button onclick="discoverUpdate()">Nouveautés '+hp3Icon('chevron',16)+'</button></div><button class="de-identity" onclick="go(\'profile\')"><span class="de-avatar">'+esc((p.name||'G').slice(0,1).toUpperCase())+'</span><span><b>'+esc(p.name||'Mon profil')+'</b><small>'+esc(p.goal||'Mon objectif')+'</small></span>'+hp3Icon('chevron',16)+'</button></div>';
- if(side.innerHTML!==html)side.innerHTML=html;
+ if(side._deMarkup!==html){side.innerHTML=html;side._deMarkup=html}
  let header=document.querySelector('#app>.gym-unified');if(header&&!header.querySelector('.de-crumb')){let crumb=document.createElement('div');crumb.className='de-crumb';let name=navs.find(x=>x[0]===v8Group(page))?.[2]||'Gym Tracker';crumb.innerHTML='<small>Gym Tracker /</small> <b>'+esc(name)+'</b>';header.insertBefore(crumb,header.querySelector('.gym-brandspace'))}
+ deArrange();
  if(page==='messages'&&chatFriend()){
   let shell=document.querySelector('.gc-chat-mode');if(shell&&!shell.querySelector('.de-contacts')){let list=document.createElement('aside');list.className='de-contacts';list.setAttribute('aria-label','Conversations');list.innerHTML='<h2>Conversations</h2><button class="de-contact-back" onclick="onlineBack()">'+hp3Icon('chevron',16)+' Toutes les conversations</button>'+onlineFriends.map((f,i)=>f.accepted?'<button class="de-contact '+(f.id===chatFriendId?'chosen':'')+'" onclick="openConversation('+i+')">'+friendAvatar(f)+'<span>'+esc(f.name)+'</span></button>':'').join('');shell.prepend(list)}
  }
 }
-if(typeof window!=='undefined'&&window.matchMedia){let deQuery=window.matchMedia('(min-width:1024px) and (hover:hover) and (pointer:fine)');deQuery.addEventListener?.('change',()=>{if(state.profile.setupComplete&&!state.draft&&!qsModal)render();else if(!qsModal)deRender()})}
+if(typeof window!=='undefined'&&window.matchMedia){let deQuery=window.matchMedia('(min-width:1024px) and (hover:hover) and (pointer:fine)');deQuery.addEventListener?.('change',()=>{if(state.profile.setupComplete&&!qsModal)deRender();msSchedule()})}
+
+function deUnwrap(){document.querySelectorAll('#app [data-de-wrap]').forEach(w=>{while(w.firstChild)w.parentNode.insertBefore(w.firstChild,w);w.remove()})}
+function deWrap(nodes,cls){if(!nodes.length)return;let w=document.createElement('div');w.className=cls;w.dataset.deWrap='1';nodes[0].before(w);nodes.forEach(n=>w.appendChild(n));return w}
+function deArrange(){
+ let app=$('app');if(!app||app.querySelector('[data-de-wrap]'))return;
+ if(page==='program'){let host=app.querySelector('.gtsp-shell'),coach=host?.querySelector(':scope>.gtsp-coach'),calendar=host?.querySelector(':scope>.fr-week-navigation')?.nextElementSibling;if(calendar&&coach){let nodes=[],n=calendar.nextElementSibling;while(n&&n!==coach){nodes.push(n);n=n.nextElementSibling}deWrap(nodes,'de-program-detail');let side=[coach];n=coach.nextElementSibling;if(n?.classList.contains('gtsp-card')){side.push(n);n=n.nextElementSibling}if(n?.matches('button.gtsp-card'))side.push(n);deWrap(side,'de-program-side')}}
+ if(page==='profile'){let host=app.querySelector('.gp3-shell');if(host)Array.from(host.querySelectorAll(':scope>.ph-section')).forEach(h=>{if(h.nextElementSibling?.classList.contains('ph-menu'))deWrap([h,h.nextElementSibling],'de-profile-group')})}
+ if(page==='settings'){let host=app.querySelector('.ie-settings');if(host)Array.from(host.querySelectorAll(':scope>.ie-section')).forEach(h=>{if(h.nextElementSibling?.classList.contains('ie-setting-group'))deWrap([h,h.nextElementSibling],'de-settings-group')})}
+}
