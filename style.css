@@ -1205,3 +1205,28 @@ body[data-screen=work]:has(.focus-work) #nav{display:none!important}
 [data-appearance=light] #app .c2-compare span:last-child{color:#24764b}
 @keyframes c2Grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @media(prefers-reduced-motion:reduce){#app .c2-bars i{animation:none}}
+
+/* Performance Flow V3 */
+#app .flow-v3{padding-bottom:132px}
+#app .flow-v3 .flow-sticky{position:sticky;top:0;z-index:5;background:var(--bg,#101114);padding:4px 0 10px}
+#app .flow-v3 .focus-top{position:static}
+#app .flow-v3 .focus-exercise{margin:8px 0}
+#app .flow-v3 .focus-sets{display:flex;flex-wrap:wrap;gap:6px}
+#app .flow-v3 .focus-sets button{min-height:44px;flex:1 0 72px}
+#app .flow-v3 .flow-skipped{border-style:dashed;opacity:.65}
+#app .flow-v3 .work86-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+#app .flow-v3 .work86-fields.single-field{grid-template-columns:minmax(0,1fr)}
+#app .flow-v3 .work86-fields>label{padding:10px 6px;border:1px solid var(--line,#34363d);border-radius:12px;text-align:center;min-width:0}
+#app .flow-v3 .work86-stepper{display:flex;align-items:center;gap:3px}
+#app .flow-v3 .work86-stepper button{width:36px;flex:0 0 36px;padding:0;min-height:44px}
+#app .flow-v3 .work86-stepper input{width:100%;min-width:0;font-size:23px;text-align:center;padding:6px 0}
+#app .flow-v3 .flow-rest{border:1px solid #45617b;border-radius:15px;padding:12px;margin:9px 0 14px;background:radial-gradient(ellipse at 50% 0%,#253649,#1c1e23 85%);color:#f5f5f7}
+#app .flow-v3 .work86-dial{display:grid!important;width:180px;max-width:100%;margin:12px auto;aspect-ratio:1}
+#app .flow-v3 .work86-rest-actions{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:7px}
+#app .flow-v3 .focus-footer{z-index:8;background:var(--bg,#101114);padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+#app .flow-v3 .focus-footer .primary{min-height:52px;width:100%}
+#app .flow-v3 .focus-validate{background:#56d9a1!important;color:#12291d!important;border-color:#56d9a1!important}
+#app .flow-v3 .focus-image img[hidden]{display:none!important}
+#app .flow-v3 .focus-image img{object-fit:contain;max-width:100%;max-height:100%}
+[data-appearance=light] #app .flow-v3 .flow-rest{background:#e5f1fc;color:#202128}
+@media(max-width:350px){#app .flow-v3 .work86-stepper button{width:29px;flex-basis:29px}#app .flow-v3 .work86-stepper input{font-size:19px}}
