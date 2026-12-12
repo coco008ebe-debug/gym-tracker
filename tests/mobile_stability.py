@@ -1,0 +1,178 @@
+"""Read-only browser regression tests. All accounts and data are fictional.
+Run from the repository root: python -m pip install playwright; playwright install chromium; python tests/mobile_stability.py
+"""
+import json
+import os
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "test-results"
+OUT.mkdir(exist_ok=True)
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *_): pass
+
+server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT)))
+threading.Thread(target=server.serve_forever, daemon=True).start()
+url = f"http://127.0.0.1:{server.server_port}/"
+exercise = {"id":"smith","n":"Développé incliné Smith — exercice de test au nom particulièrement long","s":2,"r":"10","t":60,"c":""}
+hold = {"id":"lib-kettlebell-rack-hold","n":"Maintien kettlebell aux épaules","s":1,"r":"30 s","t":60,"c":""}
+program = [{"day":d,"name":"Pectoraux et triceps — séance de test","ex":[exercise,hold]} for d in ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"]]
+seed = {"program":program,"history":[],"weights":[],"food":[],"profile":{"name":"Athlète Test Au Nom Très Long","setupComplete":True,"seenVersion":"8.10.1","motion":False,"avatar":10,"avatarColor":"#5340a0","goal":"Force","level":"Intermédiaire","sound":False,"calories":2500},"draft":None,"nutritionFoods":[{"id":"gn-custom-test","name":"Aliment personnalisé "+ "long "*12,"cat":"Personnalisés","cal":120,"pro":10,"carbs":15,"fat":2,"icon":"🍽"}]}
+sizes = [(320,568),(375,667),(390,844),(430,932),(768,1024),(844,390),(320,480)]
+results=[]
+failures=[]
+def check(name, value):
+    if not value: raise AssertionError(name)
+def bounds(p, selector):
+    # Compare actual rendered border boxes, not document scrollWidth (which CSS may conceal).
+    data=p.locator(selector).evaluate_all("""els=>els.filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').map(e=>{let r=e.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,height:r.height,text:e.getAttribute('aria-label')||e.textContent.slice(0,60)}})""")
+    width=p.evaluate("document.documentElement.clientWidth")
+    check(selector+" has visible elements",bool(data))
+    for r in data:
+        check(f"{selector} outside viewport {r}",r["left"]>=-1.5 and r["right"]<=width+1.5)
+def click(p, selector):
+    l=p.locator(selector).first
+    l.evaluate("(e)=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})")
+    l.click(timeout=3500)
+def layout(p, selector, action):
+    check(selector+" has no horizontal clipping",p.locator(selector).evaluate("(e)=>e.scrollWidth<=e.clientWidth+2"))
+    if action: bounds(p,action)
+def run_case(p, name, fn):
+    try:
+        fn()
+        results.append(name)
+        print("PASS",name,flush=True)
+    except Exception as e:
+        failures.append({"case":name,"error":str(e)})
+        print("FAIL",name,str(e),flush=True)
+        try: p.screenshot(path=str(OUT/(name.replace("/","_").replace(" ","_")+".png")),full_page=True,timeout=3000)
+        except Exception: pass
+
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(headless=True)
+    for width,height in sizes:
+      for theme in ["dark","light"]:
+        label=f"{width}x{height}-{theme}"
+        context=browser.new_context(viewport={"width":width,"height":height},device_scale_factor=1,has_touch=True,is_mobile=True,reduced_motion="reduce",service_workers="block")
+        context.route("**/*",lambda route: route.continue_() if route.request.url.startswith(url) else route.abort())
+        data=json.loads(json.dumps(seed))
+        data["profile"]["appearance"]=theme
+        context.add_init_script("localStorage.setItem('gym-v1',"+json.dumps(json.dumps(data,ensure_ascii=False))+");")
+        p=context.new_page()
+        errors=[]
+        p.on("pageerror",lambda e: errors.append(str(e)))
+        p.on("dialog",lambda d:d.accept())
+        try:
+            p.goto(url,wait_until="domcontentloaded")
+            p.locator("#nav button").first.wait_for()
+            p.wait_for_timeout(120)
+            def navigation():
+                for screen in ["home","program","stats","profile","settings","updates","missions","coach","body","nutrition","library","messages"]:
+                    p.evaluate("(screen)=>go(screen)",screen)
+                    p.wait_for_timeout(35)
+                    bounds(p,"#nav button")
+                    bounds(p,"#app>.gym-unified")
+                    bounds(p,"#app>.gym-unified>button")
+                    check("five tabs",p.locator("#nav button").count()==5)
+                p.evaluate("go('profile')")
+                rect=p.locator(".gp3-avatarwrap").bounding_box()
+                check("avatar ring square",abs(rect["width"]-rect["height"])<=1)
+            run_case(p,label+"/navigation-profile",navigation)
+            def food():
+                p.evaluate("go('nutrition');gnChooseMeal(1)")
+                p.wait_for_timeout(50)
+                check("21 foods",p.locator(".gn100-food").count()==21)
+                bounds(p,".gn100-categories button")
+                bounds(p,".gn100-add")
+                bounds(p,".gn100-info .gn4-art")
+                b=p.locator(".gn100-filters").bounding_box(); r=p.locator(".gn100-results").bounding_box()
+                check("filter above results",b["y"]+b["height"]<=r["y"]+1)
+                check("all images square",p.locator(".gn100-info .gn4-art").evaluate_all("els=>els.every(e=>Math.abs(e.getBoundingClientRect().width-e.getBoundingClientRect().height)<1)"))
+                click(p,'.gn100-add[aria-label="Ajouter Banane"]')
+                check("selected Banana",p.evaluate("gnFood().name")== "Banane")
+                click(p,'button[onclick="gnAdd(true)"]')
+                check("saved meal",p.evaluate("state.food.length===1 && state.food[0].meal===1 && gn.tab===2"))
+                p.evaluate("gn.q='poulet';gnFilter()")
+                check("search",p.locator(".gn100-food").count()==1)
+                click(p,".gn100-add")
+                click(p,'button[onclick="gnAdd()"]')
+                check("second entry",p.evaluate("state.food.length===2 && state.food[1].meal===1"))
+            run_case(p,label+"/nutrition",food)
+            def library():
+                p.evaluate("go('library');gtSport.layout='grid';render()")
+                bounds(p,".el3-groups button")
+                bounds(p,".el3-actions .el3-add")
+                p.evaluate("gtSport.layout='list';render()")
+                bounds(p,".el3-actions .el3-add")
+                p.evaluate("gtSport.q='kettlebell';gtSportFilter()")
+                click(p,".el3-actions .el3-add")
+                check("exercise add workflow",p.evaluate("page==='sportDetail' && gtSport.stage===1"))
+                p.evaluate("gtSportCancel();go('program')")
+            run_case(p,label+"/exercise-library",library)
+            def calendar():
+                p.evaluate("go('program');frWeekMove(1)")
+                bounds(p,".fr-week-navigation button")
+                bounds(p,".gtsp-days button")
+                p.evaluate("frToday();go('stats')")
+                bounds(p,".progress-kpi")
+                p.evaluate("go('body')")
+            run_case(p,label+"/calendar-stats",calendar)
+            def workout():
+                p.evaluate("state.draft={date:date(),day:(new Date().getDay()+6)%7,name:'Séance longue de test',ex:[library.find(e=>e.id==='smith')||state.program[0].ex[0],library.find(e=>e.id==='lib-kettlebell-rack-hold')],sets:{'0-0':{kg:'40',reps:'10'}},started:Date.now(),focusStarted:0,flowPreview:false};go('work')")
+                p.wait_for_timeout(100)
+                bounds(p,".work86-stepper button")
+                check("44px targets",p.locator(".work86-stepper button").evaluate_all("els=>els.every(e=>e.getBoundingClientRect().width>=43&&e.getBoundingClientRect().height>=43)"))
+                click(p,".focus-footer .primary")
+                check("series started",p.evaluate("!!state.draft.seriesStarted"))
+                click(p,".focus-footer .primary")
+                check("series saved",p.evaluate("state.draft.sets['0-0'].done===true"))
+                p.evaluate("state.draft=null;go('home')")
+            run_case(p,label+"/workout",workout)
+            def avatar():
+                p.evaluate("go('avatar')")
+                bounds(p,".av2-footer button")
+                p.evaluate("av2Color('#239b6a');av2Set(2)")
+                click(p,".av2-footer button")
+                check("avatar persisted",p.evaluate("state.profile.avatar===2&&state.profile.avatarColor==='#239b6a'"))
+            run_case(p,label+"/avatar",avatar)
+            def overlays():
+                p.evaluate("state.draft=null;go('updates');discoverUpdate('8.10.1')")
+                p.wait_for_timeout(100)
+                bounds(p,".ud-actions button")
+                click(p,".ud-actions .primary")
+                check("tour advances",p.evaluate("udStep===1"))
+                click(p,".ud-top button")
+                p.evaluate("window.msTestConfirm=0;gxAsk('Confirmation de test','Texte long '.repeat(120),()=>window.msTestConfirm++,false,'Confirmer')")
+                p.wait_for_timeout(100)
+                bounds(p,".ms-dialog-actions button")
+                click(p,"[data-gx-confirm]")
+                check("confirmation works",p.evaluate("window.msTestConfirm===1"))
+                p.evaluate("gxToast('success','Test','Notification de test')")
+                check("toast pass-through",p.locator("#gxToast .gx-toast").evaluate("e=>getComputedStyle(e).pointerEvents")==="none")
+                p.evaluate("gxCloseToast()")
+            run_case(p,label+"/overlays",overlays)
+            def chat():
+                # Fake friend; never contact Supabase. Call existing renderer with fixture only.
+                p.evaluate("""()=>{gymSession={user:{id:'test-self'},access_token:'test',expires_at:9999999999};onlineFriends=[{id:'test-friend',name:'Partenaire '+ 'nom très long '.repeat(4),accepted:true,xp:300,avatar:2,avatar_color:'#5340a0'}];chatFriendId='test-friend';onlineRows=[{sender:'test-friend',body:'Message '+ 'long '.repeat(40),created_at:new Date().toISOString()}];page='messages';render()}""")
+                p.wait_for_timeout(100)
+                bounds(p,".gc-chat-head")
+                bounds(p,".gc-compose #onlineSend")
+                p.locator("#chatText").fill("Message de test")
+                p.evaluate("msMeasure()")
+                bounds(p,".gc-compose #onlineSend")
+                check("draft text preserved",p.locator("#chatText").input_value()=="Message de test")
+                p.evaluate("gymSession=null;onlineFriends=[];chatFriendId='';onlineRows=[];go('home')")
+            run_case(p,label+"/chat",chat)
+            run_case(p,label+"/runtime",lambda: check("no browser errors",not errors))
+        except Exception as e: failures.append({"case":label+"/boot","error":str(e)})
+        finally: context.close()
+    browser.close()
+server.shutdown()
+report={"passed":len(results),"failed":len(failures),"successes":results,"failures":failures}
+(OUT/"mobile-stability.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+print(json.dumps(report,ensure_ascii=False),flush=True)
+if failures: raise SystemExit(1)
