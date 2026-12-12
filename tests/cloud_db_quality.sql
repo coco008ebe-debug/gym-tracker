@@ -17,7 +17,8 @@ begin
  if public.gym_cloud_write(2,'{"profile":{"setupComplete":true,"photos":[]}}')->>'status'<>'invalid' then raise exception 'photo key allowed'; end if;
  if public.gym_cloud_write(2,'{"profile":{"setupComplete":true,"name":"data:image/jpeg;base64,AAAA"}}')->>'status'<>'invalid' then raise exception 'photo data allowed'; end if;
  if public.gym_cloud_write(2,'{"profile":{"setupComplete":true,"access_token":"fake"}}')->>'status'<>'invalid' then raise exception 'token allowed'; end if;
- raise notice 'PASS photos and credentials rejected';
+ if public.gym_cloud_write(2,'{"profile":{"setupComplete":true,"unknown":true}}')->>'status'<>'invalid' then raise exception 'unknown field allowed'; end if;
+ raise notice 'PASS photos, credentials and unknown fields rejected';
  if public.gym_cloud_write(2,jsonb_build_object('profile',jsonb_build_object('setupComplete',true,'name',repeat('x',530000))))->>'status'<>'invalid' then raise exception 'large write'; end if;
  raise notice 'PASS size cap';
  begin perform count(*) from gym_cloud_private.backups; raise exception 'direct table read allowed'; exception when insufficient_privilege then null; end;

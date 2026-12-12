@@ -32,6 +32,13 @@ begin
  if exists(select 1 from jsonb_each(p_patch) e(k,v) where k not in ('program','profile','history','nutrition','metrics','custom') or jsonb_typeof(v)<>'object')
  or p_patch::text ~* '"(photos|nutritionPhotos|access_token|refresh_token|password|token|email|chatRead|messages|rankFriends|avatarSyncPending|cloudSync)"[[:space:]]*:'
  or p_patch::text ~* 'data:[[:space:]]*(image|video|audio|application)/' then return jsonb_build_object('status','invalid'); end if;
+ if exists(select 1 from jsonb_each(p_patch) e(k,v), lateral jsonb_object_keys(v) f(name) where not (name=any(case k
+ when 'program' then array['program','flexSessions']
+ when 'profile' then array['name','age','height','weight','targetWeight','goal','level','equipment','equipmentChoices','sessionLength','smartFrequency','frequency','hours','restDays','smartOnboarding','setupComplete','calories','protein','waterGoal','avatar','avatarColor','theme','appearance','sound','motion','haptics','skeleton','keepAwake','notifications','celebrations','homeHidden','audio','performanceMode','progressSameLoad']
+ when 'history' then array['history']
+ when 'nutrition' then array['food','water','nutritionFoods','nutritionMeals','nutritionPortions','nutritionFavorites']
+ when 'metrics' then array['weights','measures']
+ when 'custom' then array['favorites','sharedPrograms','coach2'] end))) then return jsonb_build_object('status','invalid'); end if;
  perform pg_advisory_xact_lock(8103,1);
  select * into r from gym_cloud_private.backups where user_id=u;
  rev:=coalesce(r.revision,0); old_n:=coalesce(r.bytes,0);
@@ -48,7 +55,7 @@ begin
  select coalesce(sum(bytes),0) into total from gym_cloud_private.backups;
  db_bytes:=pg_database_size(current_database());
  quota:=least(100,ceil(100*greatest(n::numeric/524288,(total-old_n+n)::numeric/350000000,db_bytes::numeric/425000000))::integer);
- if n>524288 or (n>old_n and (total-old_n+n>350000000 or db_bytes>=425000000)) then return jsonb_build_object('status','quota','quota',100); end if;
+ if n>524288 or total-old_n+n>350000000 or db_bytes>=425000000 then return jsonb_build_object('status','quota','quota',100); end if;
  insert into gym_cloud_private.backups(user_id,revision,payload,bytes) values(u,rev+1,merged,n)
  on conflict(user_id) do update set revision=excluded.revision,payload=excluded.payload,bytes=excluded.bytes,updated_at=now();
  return jsonb_build_object('status','ok','revision',rev+1,'quota',quota);

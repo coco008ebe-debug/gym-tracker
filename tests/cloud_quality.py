@@ -20,6 +20,8 @@ other="22222222-2222-4222-8222-222222222222"
 def route(r):
     if r.request.url.startswith(url): return r.continue_()
     if "/rpc/gym_cloud_" not in r.request.url: return r.abort()
+    cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization,apikey,content-type","Access-Control-Allow-Methods":"POST, OPTIONS"}
+    if r.request.method=="OPTIONS": return r.fulfill(status=204,headers=cors)
     token=r.request.headers.get("authorization","").replace("Bearer ","")
     if token not in (owner,other): return r.fulfill(status=401,body='{}')
     body=r.request.post_data_json
@@ -34,12 +36,13 @@ def route(r):
             merged={**(existing["payload"] if existing else {}),**body["p_patch"]}
             rows[token]={"revision":rev+1,"payload":merged}
             out={"status":"ok","revision":rev+1,"quota":1}
-    r.fulfill(status=200,content_type="application/json",body=json.dumps(out))
+    r.fulfill(status=200,headers=cors,content_type="application/json",body=json.dumps(out))
 def open_page(browser):
     ctx=browser.new_context(service_workers="block",viewport={"width":390,"height":844},reduced_motion="reduce")
     ctx.route("**/*",route)
     p=ctx.new_page()
     p.on("dialog",lambda d:d.accept())
+    p.on("console",lambda m: print("BROWSER",m.text,flush=True) if m.type=="warning" and "Gym Cloud" in m.text else None)
     p.goto(url,wait_until="domcontentloaded")
     p.locator('html[data-gym-ready="true"]').wait_for(state="attached")
     return ctx,p
@@ -52,7 +55,10 @@ try:
         login(p,owner)
         p.evaluate("""()=>{let e=library.find(e=>e.id==='smith');state.program[0].ex=[e];state.program[0].name='Cloud force';state.profile.setupComplete=true;state.profile.name='Athlète';state.profile.seenVersion=releaseNotes()[0].v;state.profile.rankHistoryOwner=gymSession.user.id;state.photos=[{date:date(),src:'data:image/jpeg;base64,AAAA'}];state.nutritionPhotos={'x':'data:image/png;base64,AAAA'};save();go('home')}""")
         expect(p.evaluate("cloudOnLogin()")=="continue","cloud opt-in with local programme")
-        expect(p.evaluate("cloudSyncNow()"),"initial upload confirmed")
+        print("DEBUG opt-in",p.evaluate("JSON.stringify({meta:state.cloudSync,status:cloudStatus,hidden:document.hidden,busy:cloudBusy})"),flush=True)
+        result=p.evaluate("cloudSyncNow()")
+        print("DEBUG initial",p.evaluate("JSON.stringify({meta:state.cloudSync,status:cloudStatus,hidden:document.hidden,busy:cloudBusy})"),"writes",len(writes),flush=True)
+        expect(result,"initial upload confirmed")
         expect(len(writes)==1 and len(writes[0][1]["p_patch"])==6 and "data:image" not in json.dumps(rows),"all approved sections uploaded without photos")
         expect(p.evaluate("cloudSyncNow()") and len(writes)==1,"unchanged data causes no write")
         p.evaluate("state.food.push({date:date(),name:'Test',cal:100,pro:2,carbs:5,fat:1});save()")
@@ -71,6 +77,14 @@ try:
         c,z=open_page(browser)
         login(z,other)
         expect(z.evaluate("cloudRead(gymSession.user.id,cloudGeneration,null)")["status"]=="empty","different account receives no other data")
+        p.evaluate("state.profile.goal='Force';save()")
+        expect(p.evaluate("cloudSyncNow()"),"unchanged or confirmed state before offline test")
+        a.set_offline(True)
+        p.evaluate("state.food.push({date:date(),name:'Offline',cal:10});save()")
+        n=len(writes)
+        expect(not p.evaluate("cloudSyncNow()") and len(writes)==n,"offline change stays local")
+        a.set_offline(False)
+        expect(p.evaluate("cloudSyncNow()") and len(writes)==n+1,"offline change uploaded after reconnection")
         p.evaluate("state.draft={date:date(),day:0,name:'Active',ex:state.program[0].ex,sets:{}};save()")
         n=len(writes)
         expect(not p.evaluate("cloudSyncNow()") and len(writes)==n,"active workout never uploaded or overwritten")
