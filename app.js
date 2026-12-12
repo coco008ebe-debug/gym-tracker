@@ -1163,6 +1163,7 @@ function ieReleasePaint(details){let el=$('v8UpdateOverlay');if(!el)return;let n
 function deMedia(){return window.matchMedia('(min-width:1024px) and (not (pointer:coarse))').matches}
 function deRender(){
  let desk=deMedia()&&state.profile.setupComplete&&page!=='work',side=$('deSidebar');
+ document.body.classList.toggle('de-desktop',desk);
  if(!desk){if(side)side.remove();document.querySelectorAll('#app .de-crumb,#app .de-contacts').forEach(el=>el.remove());deUnwrap();return}
  if(qsModal&&!side)return;
  if(!side){side=document.createElement('aside');side.id='deSidebar';side.setAttribute('aria-label','Espace Gym Tracker');document.body.insertBefore(side,$('nav'))}
@@ -1176,10 +1177,11 @@ function deRender(){
 }
 if(typeof window!=='undefined'&&window.matchMedia){let deQuery=window.matchMedia('(min-width:1024px) and (not (pointer:coarse))');deQuery.addEventListener?.('change',()=>{if(state.profile.setupComplete&&!qsModal)deRender();msSchedule()})}
 
-function deUnwrap(){document.querySelectorAll('#app [data-de-wrap]').forEach(w=>{while(w.firstChild)w.parentNode.insertBefore(w.firstChild,w);w.remove()})}
+function deUnwrap(){document.querySelectorAll('#app .de-avatar-grid').forEach(e=>e.classList.remove('de-avatar-grid'));document.querySelectorAll('#app [data-de-wrap]').forEach(w=>{while(w.firstChild)w.parentNode.insertBefore(w.firstChild,w);w.remove()})}
 function deWrap(nodes,cls){if(!nodes.length)return;let w=document.createElement('div');w.className=cls;w.dataset.deWrap='1';nodes[0].before(w);nodes.forEach(n=>w.appendChild(n));return w}
 function deArrange(){
  let app=$('app');if(!app||app.querySelector('[data-de-wrap]'))return;
+ if(page==='avatar'){let strip=app.querySelector('.av2-strip');if(strip)strip.classList.add('de-avatar-grid')}
  if(page==='program'){let host=app.querySelector('.gtsp-shell'),coach=host?.querySelector(':scope>.gtsp-coach'),calendar=host?.querySelector(':scope>.fr-week-navigation')?.nextElementSibling;if(calendar&&coach){let nodes=[],n=calendar.nextElementSibling;while(n&&n!==coach){nodes.push(n);n=n.nextElementSibling}deWrap(nodes,'de-program-detail');let side=[coach];n=coach.nextElementSibling;if(n?.classList.contains('gtsp-card')){side.push(n);n=n.nextElementSibling}if(n?.matches('button.gtsp-card'))side.push(n);deWrap(side,'de-program-side')}}
  if(page==='profile'){let host=app.querySelector('.gp3-shell');if(host)Array.from(host.querySelectorAll(':scope>.ph-section')).forEach(h=>{if(h.nextElementSibling?.classList.contains('ph-menu'))deWrap([h,h.nextElementSibling],'de-profile-group')})}
  if(page==='settings'){let host=app.querySelector('.ie-settings');if(host)Array.from(host.querySelectorAll(':scope>.ie-section')).forEach(h=>{if(h.nextElementSibling?.classList.contains('ie-setting-group'))deWrap([h,h.nextElementSibling],'de-settings-group')})}

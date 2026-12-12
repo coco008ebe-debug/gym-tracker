@@ -1868,3 +1868,10 @@ body.ms-short-viewport #app .av2-footer,body.ms-short-viewport #app .fr-footer,b
  #app .av2-shell .av2-studio{min-width:0}
  #app .av2-shell .av2-footer button{width:auto;min-width:220px;max-width:100%}
 }
+
+/* Avatar grid must remain width-constrained even inside the open accordion. */
+body.de-desktop #app[data-screen=avatar] .av2-shell{grid-template-columns:minmax(0,1fr);width:100%;max-width:100%}
+body.de-desktop #app[data-screen=avatar] .av2-fold,body.de-desktop #app[data-screen=avatar] .av2-foldbody{min-width:0;max-width:100%;box-sizing:border-box}
+body.de-desktop #app[data-screen=avatar] .av2-strip.de-avatar-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:visible!important;scroll-snap-type:none;gap:8px}
+body.de-desktop #app[data-screen=avatar] .av2-strip.de-avatar-grid>button{flex:none!important;width:100%!important;min-width:0;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;scroll-snap-align:none}
+@media(min-width:1450px){body.de-desktop #app[data-screen=avatar] .av2-strip.de-avatar-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}}

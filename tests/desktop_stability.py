@@ -40,6 +40,7 @@ with sync_playwright() as pw:
             if screen=="home":check(p.locator(".hp3").evaluate("e=>getComputedStyle(e).display==='grid'"),"dashboard grid")
             if screen=="program":check(p.locator(".de-program-detail").count()==1 and p.locator(".de-program-side").count()==1,"training columns")
             if screen=="settings":check(p.locator(".de-settings-group").count()==3,"settings groups")
+            if screen=="avatar" and p.locator(".av2-strip").count():check(p.locator(".av2-strip").evaluate("e=>getComputedStyle(e).display==='grid'&&e.scrollWidth<=e.clientWidth+2"),"avatar grid constrained")
             if screen=="messages":check(p.locator("#gymEmail").evaluate("e=>e.getBoundingClientRect().width<500"),"login width")
             if screen in ["home","program","stats","messages","profile","settings"] and w in [1366,1920]:
               p.screenshot(path=str(OUT/f"desktop-{label}-{screen}.png"),full_page=True,timeout=5000)
