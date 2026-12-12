@@ -231,7 +231,33 @@ with sync_playwright() as pw:
                     img.evaluate("e=>e.dispatchEvent(new Event('error'))")
                     check("fallback shown",img.evaluate("e=>e.hidden&&!e.nextElementSibling.hidden"))
                 run_case(p,label+"/image-fallback",image_fallback)
+                def timed_workout():
+                    p.evaluate("""()=>{state.draft={date:date(),day:(new Date().getDay()+6)%7,name:'Gainage de test',ex:[{...library.find(e=>e.id==='plank'),s:2}],sets:{},started:Date.now(),focusStarted:0,flowPreview:false};go('work');beginSeries()}""")
+                    result=p.evaluate("""()=>{let d=state.draft;d.seriesStarted=Date.now()-10500;flowPauseHold();let a=flowHeld(d,d.flowHoldPausedAt+5000);flowPauseHold();flowStopHold();let held=d.flowHoldActual;completeWorkoutV86('0-0',0);let saved=d.sets['0-0'];completeWorkoutV86('0-0',0);return a>=10&&a<=11&&held>=10&&held<=11&&saved.done&&Number(saved.kg)===0&&Number(saved.reps)===held&&completed(d).length===1}""")
+                    check("hold pause, measured duration, no charge, no duplicate",result)
+                    p.evaluate("state.draft=null;go('home')")
+                run_case(p,label+"/timed-workout",timed_workout)
+                def nutrition_math():
+                    p.evaluate("go('nutrition');gnChooseMeal(1);gnOpen(gnAll().findIndex(f=>f.name==='Banane'))")
+                    p.locator("#gnQty").fill("0.5")
+                    p.evaluate("gnSetUnit('g')")
+                    check("portion conversion",p.evaluate("gn.qty===gnPortion(gnFood())/2"))
+                    check("macro calculation",p.evaluate("Object.entries(gnValues(gnFood())).every(([k,v])=>v===Math.round(gnFood()[k]*gn.qty/100*10)/10)"))
+                    count=p.evaluate("state.food.length")
+                    click(p,'button[onclick="gnAdd()"]')
+                    check("single entry",p.evaluate("state.food.length")==count+1)
+                run_case(p,label+"/nutrition-math",nutrition_math)
 
+
+            if width==390:
+                def visual_snapshot():
+                    p.evaluate("state.draft=null;av2Draft=null")
+                    for screen in ["home","program","stats","profile","nutrition","library","messages","coach","settings","updates","body"]:
+                        p.evaluate("(screen)=>go(screen)",screen)
+                        p.wait_for_timeout(60)
+                        check("main within viewport "+screen,p.locator("#app").evaluate("e=>{let r=e.getBoundingClientRect();return r.left>=-1.5&&r.right<=document.documentElement.clientWidth+1.5}"))
+                        p.screenshot(path=str(OUT/(label+"-"+screen+".png")),full_page=True,timeout=5000)
+                run_case(p,label+"/visual-snapshots",visual_snapshot)
             run_case(p,label+"/runtime",lambda: check("no browser errors",not errors))
         except Exception as e: failures.append({"case":label+"/boot","error":str(e)})
         finally: context.close()
