@@ -903,3 +903,26 @@ body:has(.gc-shell)>header{display:none!important}
 #app .gn-no-motion #hp3BottleFill{transition:none!important}
 
 #app .gph-nutrition .gn-between{display:flex;align-items:center;justify-content:space-between;gap:8px}#app .gph-nutrition .gn-between button{width:auto;min-height:44px;color:#ff8736}#app .gph-nutrition small{display:block}#app .gph-nutrition-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}#app .gph-nutrition-values>div{border:1px solid #4445;border-radius:10px;padding:10px}#app .gph-nutrition-values b{display:block;font-size:20px;margin-top:5px}
+
+/* Unified Identity 8.5.2 — same header for all sections */
+body:has(#app>.gym-unified)>header{display:none!important}
+body:has(#app>.gym-unified) #app{padding-top:0}
+#app>.gym-unified{position:sticky;top:0;z-index:5;display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:8px;margin:0 -16px 14px;padding:calc(10px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 10px max(12px,env(safe-area-inset-left,0px));background:#151619f7;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff15;color:#f5f5f7;box-sizing:border-box}
+#app>.gym-unified .gym-brandmark{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border:1px solid #ff873660;border-radius:11px;background:#24262c;color:#f5f5f7}
+#app>.gym-unified .gym-brandname{font-size:clamp(12px,3.8vw,16px);font-weight:800;letter-spacing:-.5px;white-space:nowrap;min-width:0;line-height:1.2}
+#app>.gym-unified .gym-brandname span{color:#ff8736}
+#app>.gym-unified .gym-brandspace{flex:1;min-width:0}
+#app>.gym-unified button{display:grid;place-items:center;background:transparent;border:0;box-shadow:none;width:36px;height:44px;min-height:44px;flex:0 0 36px;padding:0;margin:0;color:#a9abb3}
+#app>.gym-unified button.gym-bell{color:#ff8736}
+#app>.gym-unified button.gym-avatar{width:35px;height:35px;min-height:35px;flex:0 0 35px;background:#292b31;color:#f5f5f7;border-radius:50%;overflow:hidden}
+#app>.gym-unified button:focus-visible{outline:2px solid #ff8736;outline-offset:2px}
+#app>.gym-unified-notice{margin:0 0 12px;background:var(--panel);border:1px solid var(--line,#303238);border-radius:14px;padding:12px}
+#app>.gym-unified-notice[hidden]{display:none!important}
+#app .gym-notice-line,#app>.gym-unified-notice .hp3-notice-row{display:flex;align-items:center;gap:9px}
+#app .gym-notice-line{justify-content:space-between}
+#app .gym-notice-line button{width:44px;min-height:44px;padding:0;margin:0}
+#app>.gym-unified-notice .hp3-notice-row{padding:9px 0}
+#app>.gym-unified-notice small{display:block}
+[data-appearance=light] #app>.gym-unified{background:#f5f5f7f7;color:#202128;border-color:#00000018}
+[data-appearance=light] #app>.gym-unified button:not(.gym-bell):not(.gym-avatar){color:#525560}
+@media(max-width:350px){#app>.gym-unified{gap:4px;padding-left:9px;padding-right:9px}#app>.gym-unified .gym-brandmark{width:32px;height:32px;flex-basis:32px}#app>.gym-unified .gym-brandmark svg{width:23px;height:23px}#app>.gym-unified .gym-brandname{font-size:12px}#app>.gym-unified button{width:32px;flex-basis:32px}#app>.gym-unified button.gym-avatar{width:30px;height:30px;min-height:30px;flex-basis:30px}}
