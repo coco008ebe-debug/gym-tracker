@@ -1518,7 +1518,7 @@ body[data-screen=work]:has(.focus-work) #nav{display:none!important}
 @media(min-width:700px){:root{--ms-gutter:24px}}
 @media(max-width:350px){:root{--ms-gutter:10px}}
 #app{padding-left:max(var(--ms-gutter),env(safe-area-inset-left,0px));padding-right:max(var(--ms-gutter),env(safe-area-inset-right,0px));min-width:0}
-#app>.gym-unified{margin-inline:calc(-1 * max(var(--ms-gutter),env(safe-area-inset-left,0px))) calc(-1 * max(var(--ms-gutter),env(safe-area-inset-right,0px)));min-width:0;max-width:none;gap:6px;top:var(--ms-island-height);padding-inline:max(10px,env(safe-area-inset-left,0px)) max(10px,env(safe-area-inset-right,0px))}
+#app>.gym-unified{margin-inline:0;min-width:0;max-width:none;gap:6px;top:var(--ms-island-height);padding-inline:max(10px,env(safe-area-inset-left,0px)) max(10px,env(safe-area-inset-right,0px))}
 #app>.gym-unified .gym-brandname{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.15}
 #app>.gym-unified .gym-brandspace{flex:0 0 0}
 #app>.gym-unified button:not(.gym-avatar){width:44px;min-width:44px;flex:0 0 44px}
@@ -1654,3 +1654,6 @@ body.ms-short-viewport #app .av2-footer,body.ms-short-viewport #app .fr-footer,b
 .ud-overlay{top:var(--ms-vtop);bottom:auto;height:var(--ms-vh)}
 #app .gn-v4 .gn100-foodtext>small{overflow-wrap:anywhere}
 @media(max-width:350px){#app .el3-list .el3-card{flex-direction:column}#app .el3-list .el3-picture{width:100%;flex:0 0 auto}#app .el3-list .el3-name,#app .el3-list .el3-muscles{padding-right:0}}
+
+/* Keep the sticky header within the measured parent, including legacy home paddings. */
+#app>.gym-unified{width:100%;margin-left:0;margin-right:0;max-width:100%;border-radius:0}
