@@ -1485,3 +1485,29 @@ body[data-screen=work]:has(.focus-work) #nav{display:none!important}
 #app .gn-v4 .gn-flex>div{flex:1 1 0;min-width:0}
 #app .gn-v4 input[type=file]{min-width:0;max-width:100%;width:100%}
 @media(max-width:350px){#app .gn-v4 .gn99-food-row>.gn-food{grid-template-columns:46px minmax(0,1fr);gap:6px}#app .gn-v4 .gn99-food-row>.gn-food>.gn4-art{width:46px;min-width:46px;max-width:46px;height:46px;min-height:46px;max-height:46px}#app .gn-v4 .gn4-entry{grid-template-columns:46px minmax(0,1fr) 44px 44px;gap:4px}#app .gn-v4 .gn99-stepper{gap:5px}}
+
+
+/* 8.10.0 — catalogue only: independent, non-overlapping filters and food rows */
+#app .gn-v4 .gn100-library{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%;max-width:100%;min-width:0;position:relative;isolation:isolate}
+#app .gn-v4 .gn100-library>input{display:block;width:100%;max-width:100%;min-width:0;margin:0}
+#app .gn-v4 .gn100-heading,#app .gn-v4 .gn100-listhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;min-width:0;max-width:100%}
+#app .gn-v4 .gn100-heading>div,#app .gn-v4 .gn100-listhead>div{min-width:0;overflow-wrap:anywhere}
+#app .gn-v4 .gn100-heading>button,#app .gn-v4 .gn100-listhead>button{margin:0;max-width:100%;min-height:44px;padding:8px 10px;white-space:normal}
+#app .gn-v4 .gn100-filters{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;position:static;width:100%;min-width:0;max-width:100%;padding:12px;background:var(--gn-card);border:1px solid var(--gn-line);border-radius:14px;overflow:visible}
+#app .gn-v4 .gn100-filterhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#app .gn-v4 .gn100-categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0;width:100%;max-width:100%;position:static;overflow:visible}
+#app .gn-v4 .gn100-categories>button{width:100%;max-width:100%;min-width:0;min-height:44px;height:auto;padding:7px 4px;margin:0;font-size:12px;white-space:normal;overflow-wrap:anywhere}
+#app .gn-v4 .gn100-listhead{margin-top:4px;padding-top:10px;border-top:1px solid var(--gn-line)}
+#app .gn-v4 .gn100-results{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;position:static;width:100%;max-width:100%;min-width:0;height:auto;max-height:none;overflow:visible;transform:none}
+#app .gn-v4 .gn100-food{display:grid;grid-template-columns:minmax(0,1fr) 60px;align-items:center;gap:8px;padding:10px;background:var(--gn-card);border:1px solid var(--gn-line);border-radius:14px;width:100%;max-width:100%;min-width:0;height:auto;overflow:visible;position:static}
+#app .gn-v4 .gn100-food>.gn100-info{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:9px;text-align:left;background:transparent;border:0;border-radius:8px;padding:0;margin:0;width:100%;min-width:0;max-width:100%;height:auto;min-height:56px;white-space:normal;overflow:visible}
+#app .gn-v4 .gn100-info>.gn4-art{box-sizing:border-box;width:56px;min-width:56px;max-width:56px;height:56px;min-height:56px;max-height:56px;aspect-ratio:1/1}
+#app .gn-v4 .gn100-foodtext{display:block;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+#app .gn-v4 .gn100-foodtext>b{display:block;font-size:13px;margin:0 0 4px}
+#app .gn-v4 .gn100-foodtext>small{font-size:11px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+#app .gn-v4 .gn100-food>.gn100-add{display:grid;justify-items:center;align-content:center;gap:2px;box-sizing:border-box;width:60px;min-width:60px;max-width:60px;min-height:56px;height:auto;margin:0;padding:5px 2px;border-radius:11px;border:1px solid #56d9a155;background:#56d9a112;color:#56d9a1;position:static;transform:none;white-space:normal}
+#app .gn-v4 .gn100-add>span{display:block;font-size:24px;line-height:1;color:inherit}
+#app .gn-v4 .gn100-add>small{font-size:10px;color:inherit;line-height:1.2}
+[data-appearance=light] #app .gn-v4 .gn100-food>.gn100-add{color:#176748;background:#e6f4eb;border-color:#8fc7aa}
+@media(min-width:650px){#app .gn-v4 .gn100-categories{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:350px){#app .gn-v4 .gn100-food{grid-template-columns:minmax(0,1fr) 56px;padding:8px;gap:6px}#app .gn-v4 .gn100-food>.gn100-add{width:56px;min-width:56px;max-width:56px}#app .gn-v4 .gn100-food>.gn100-info{grid-template-columns:44px minmax(0,1fr);gap:6px}#app .gn-v4 .gn100-info>.gn4-art{width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;max-height:44px}#app .gn-v4 .gn100-categories{grid-template-columns:repeat(2,minmax(0,1fr))}}
