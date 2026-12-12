@@ -1140,3 +1140,15 @@ body[data-screen=work]:has(.focus-work) #nav{display:none!important}
 @keyframes udSlide{from{transform:translateY(100%)}to{transform:none}}@keyframes udFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@keyframes udGrow{from{width:0}to{width:20%}}
 [data-motion=off] .ud-sheet,[data-motion=off] .ud-content,[data-motion=off] .ud-ring,[data-motion=off] .ud-progress i{animation:none}
 @media(prefers-reduced-motion:reduce){.ud-sheet,.ud-content,.ud-ring,.ud-progress i{animation:none!important}}
+
+/* Discovery V1.1 — stable sheet, soft crossfade */
+.ud-sheet{animation:udSlide .48s cubic-bezier(.22,.7,.25,1) both}
+.ud-content{animation:udSoftIn .48s cubic-bezier(.22,.7,.25,1) both;min-height:320px}
+.ud-content.ud-leaving{animation:udSoftOut .24s ease-in-out both;pointer-events:none}
+.ud-ring{animation:none}
+.ud-progress i{animation:udGrow .85s ease both}
+@keyframes udSoftIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+@keyframes udSoftOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-2px)}}
+#app .gt81-footer .onboarding-music-toggle{display:block;width:auto;min-height:36px;margin:2px auto 0;padding:4px 12px;border:0;background:transparent;color:var(--muted,#a9abb3);font-size:11px;font-weight:500}
+[data-motion=off] .ud-content,[data-motion=off] .ud-sheet{animation:none!important}
+@media(prefers-reduced-motion:reduce){.ud-content,.ud-content.ud-leaving,.ud-sheet{animation:none!important}}
