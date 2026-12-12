@@ -36,11 +36,39 @@ try:
             const matches = await Promise.all(assets.map(path => cache.match(new URL(path, location.href))));
             return matches.every(Boolean);
         }""", [cache_name, required_assets]), "required PWA files missing"
+        restore_button = page.get_by_role("button", name="Restaurer une sauvegarde", exact=True)
+        restore_button.wait_for()
+        backup_json = page.evaluate("""() => {
+            const restored = JSON.parse(JSON.stringify(state));
+            restored.profile.name = 'Athlète restauré';
+            restored.profile.setupComplete = true;
+            const exercise = library.find(item => item.id === 'smith');
+            restored.history = [{
+                date: date(), day: (new Date().getDay()+6)%7, name: 'Séance restaurée',
+                ex: [exercise], sets: {'0-0': {kg: 40, reps: 10, done: true}}
+            }];
+            return JSON.stringify(restored);
+        }""")
+        backup_file = {"name": "gym-backup.json", "mimeType": "application/json", "buffer": backup_json.encode()}
+        with page.expect_file_chooser() as picker:
+            restore_button.click()
+        picker.value.set_files(backup_file)
+        confirmation = page.get_by_role("dialog", name="Restaurer cette sauvegarde ?")
+        confirmation.get_by_role("button", name="Annuler").click()
+        assert page.evaluate("!state.profile.setupComplete && state.history.length === 0")
+        with page.expect_file_chooser() as picker:
+            restore_button.click()
+        picker.value.set_files(backup_file)
+        confirmation.get_by_role("button", name="Restaurer", exact=True).click()
+        page.get_by_role("heading", name="Salut, Athlète restauré.").wait_for()
+        assert page.evaluate("state.history[0].name === 'Séance restaurée'")
+        assert page.evaluate("!JSON.parse(localStorage.getItem('gym-restore-recovery')).profile.setupComplete")
+        print("PASS welcome backup restore with cancellation and recovery copy")
         page.evaluate("state.profile.name='Athlète hors ligne';save()")
         context.set_offline(True)
         page.reload(wait_until="domcontentloaded")
         page.locator('html[data-gym-ready="true"]').wait_for(state="attached")
-        assert page.evaluate("releaseNotes()[0].v==='8.10.5.1'&&state.profile.name==='Athlète hors ligne'"), "offline reload failed"
+        assert page.evaluate("releaseNotes()[0].v==='8.10.5.2'&&state.profile.name==='Athlète hors ligne'"), "offline reload failed"
         page.evaluate("""()=>{let e=library.find(e=>e.id==='smith');state.draft={date:date(),day:(new Date().getDay()+6)%7,name:'Séance hors ligne',ex:[e],sets:{'0-0':{kg:'40',reps:'10',done:true}},started:Date.now()-120000,focusStarted:Date.now()-120000,restEnd:Date.now()+60000,flowPreview:false};save()}""")
         page.reload(wait_until="domcontentloaded")
         page.locator('html[data-gym-ready="true"]').wait_for(state="attached")
