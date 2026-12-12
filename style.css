@@ -1511,3 +1511,138 @@ body[data-screen=work]:has(.focus-work) #nav{display:none!important}
 [data-appearance=light] #app .gn-v4 .gn100-food>.gn100-add{color:#176748;background:#e6f4eb;border-color:#8fc7aa}
 @media(min-width:650px){#app .gn-v4 .gn100-categories{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:350px){#app .gn-v4 .gn100-food{grid-template-columns:minmax(0,1fr) 56px;padding:8px;gap:6px}#app .gn-v4 .gn100-food>.gn100-add{width:56px;min-width:56px;max-width:56px}#app .gn-v4 .gn100-food>.gn100-info{grid-template-columns:44px minmax(0,1fr);gap:6px}#app .gn-v4 .gn100-info>.gn4-art{width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;max-height:44px}#app .gn-v4 .gn100-categories{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Mobile Stability 8.10.1 — retain existing visual identity; never hide horizontal overflow as a fix. */
+:root{--ms-gutter:16px;--ms-vh:100dvh;--ms-vtop:0px;--ms-nav-height:62px;--ms-footer-height:132px;--ms-timer-height:0px;--ms-island-height:0px;--ms-toast-top:76px}
+@media(min-width:700px){:root{--ms-gutter:24px}}
+@media(max-width:350px){:root{--ms-gutter:10px}}
+#app{padding-left:max(var(--ms-gutter),env(safe-area-inset-left,0px));padding-right:max(var(--ms-gutter),env(safe-area-inset-right,0px));min-width:0}
+#app>.gym-unified{margin-inline:calc(-1 * max(var(--ms-gutter),env(safe-area-inset-left,0px))) calc(-1 * max(var(--ms-gutter),env(safe-area-inset-right,0px)));min-width:0;max-width:none;gap:6px;top:var(--ms-island-height);padding-inline:max(10px,env(safe-area-inset-left,0px)) max(10px,env(safe-area-inset-right,0px))}
+#app>.gym-unified .gym-brandname{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.15}
+#app>.gym-unified .gym-brandspace{flex:0 0 0}
+#app>.gym-unified button:not(.gym-avatar){width:44px;min-width:44px;flex:0 0 44px}
+#app>.gym-unified .gym-avatar{flex-shrink:0}
+#nav button{white-space:normal;min-width:0;max-width:100%;padding-inline:1px;line-height:1.15}
+#nav .ms-nav-label{display:block;max-width:100%;font-size:clamp(9px,2.65vw,11px);white-space:normal;overflow-wrap:anywhere}
+#nav .nav-alert{right:1px;top:0;max-width:100%;font-size:9px}
+body:not([data-screen=work]):not([data-screen=setup]) #app{padding-bottom:calc(max(100px,var(--ms-nav-height) + 32px) + var(--ms-timer-height) + env(safe-area-inset-bottom,0px))}
+#app .gym-unified-notice .hp3-notice-row>div,#app .gym-notice-line>b{min-width:0;flex:1;overflow-wrap:anywhere}
+#app .gym-unified-notice .hp3-notice-row>svg{flex-shrink:0}
+#app .settings-head{min-width:0;gap:10px}
+#app .settings-head>button{flex:0 0 44px;min-width:44px}
+#app .settings-head>h1{min-width:0;overflow-wrap:anywhere}
+@media(max-width:350px){#app>.gym-unified{gap:4px}#app>.gym-unified .gym-brandmark{width:30px;flex-basis:30px}#app>.gym-unified .gym-brandname{font-size:12px}#nav .ms-nav-label{font-size:9px;letter-spacing:-.25px}}
+/* Session controls: measured footer, full-size touch targets, responsive fields. */
+#app .flow-v3{padding-bottom:calc(max(132px,var(--ms-footer-height) + 16px) + env(safe-area-inset-bottom,0px))}
+#app .flow-v3 .focus-footer{width:min(100%,620px);max-width:100%;padding-inline:max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-right,0px))}
+#app .flow-v3 .work86-fields{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
+#app .flow-v3 .work86-fields.single-field{grid-template-columns:minmax(0,1fr)}
+#app .flow-v3 .work86-fields>label{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#app .flow-v3 .work86-stepper{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:4px;min-width:0}
+#app .flow-v3 .work86-stepper>button{width:44px;min-width:44px;max-width:44px;min-height:44px;padding:0;margin:0}
+#app .flow-v3 .work86-stepper>input{width:100%;min-width:0;max-width:100%;margin:0;padding:6px 2px;font-size:16px!important;text-align:center}
+#app .flow-v3 .focus-secondary{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app .flow-v3 .focus-secondary button{min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+#app .flow-v3 .focus-top>div:first-child,#app .flow-v3 .focus-plan>div{min-width:0;overflow-wrap:anywhere}
+#app .flow-v3 .focus-top>button,#app .flow-v3 .focus-plan>button{flex:none}
+#app .flow-v3 .focus-exercise>div{overflow-wrap:anywhere}
+#app .flow-v3 .ph-between{flex-wrap:wrap}
+#app .flow-v3 .work86-rest-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+#app .flow-v3 .work86-rest-actions>button{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:480px){#app .flow-v3 .work86-fields{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:500px){#app .flow-v3 .focus-footer,#app .flow-v3 .flow-sticky{position:static;transform:none;width:100%;padding:10px 0}#app .flow-v3{padding-bottom:16px}}
+body.ms-keyboard[data-screen=work] #app .flow-v3 .focus-footer,body.ms-keyboard[data-screen=work] #app .flow-v3 .flow-sticky{position:static;transform:none;width:100%}
+body.ms-keyboard[data-screen=work] #app .flow-v3{padding-bottom:16px}
+/* Food library, exercise library: natural flow with separate action tracks. */
+#app .gn-v4 .gn100-library,#app .gn-v4 .gn100-filters,#app .gn-v4 .gn100-results{min-width:0;max-width:100%;position:relative;inset:auto;transform:none}
+#app .gn-v4 .gn100-filters,#app .gn-v4 .gn100-results{overflow:visible}
+#app .gn-v4 .gn100-heading,#app .gn-v4 .gn100-listhead{grid-template-columns:minmax(0,1fr) minmax(0,max-content)}
+#app .gn-v4 .gn100-listhead>button{max-width:136px;overflow-wrap:anywhere}
+#app .gn-v4 .gn100-foodtext{min-width:0;overflow-wrap:anywhere}
+#app .gn-v4 .gn100-info>.gn4-art{flex-shrink:0}
+#app .gn-v4 .gn100-food>.gn100-add{min-height:56px;align-self:center}
+#app .gn-v4 .gn-between>div,#app .gn-v4 .gn4-copy{min-width:0}
+#app .gn-v4 .gn-macro .gn-between{gap:6px}
+#app .gn-v4 .gn-macro .gn-between>b{min-width:0;text-align:right;overflow-wrap:anywhere}
+#app .gn-v32 .gn-water{grid-template-columns:68px minmax(0,1fr) minmax(72px,85px)}
+#app .gn-v32 .gn-water>div{min-width:0;overflow-wrap:anywhere}
+#app .el3-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;overflow:visible;padding:10px 0}
+#app .el3-groups>button{min-width:0;width:100%;min-height:60px;padding:6px 3px;white-space:normal}
+#app .el3-groups>button>small{white-space:normal;overflow-wrap:anywhere}
+#app .el3-tools{flex-wrap:wrap}
+#app .el3-actions{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:5px}
+#app .el3-actions>button{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#app .el3-actions>.el3-add{width:44px;min-width:44px;max-width:44px;padding:0}
+#app .el3-list .el3-card{min-width:0}
+#app .el3-list .el3-body{min-width:0}
+#app .el3-list .el3-name,#app .el3-list .el3-muscles{overflow-wrap:anywhere}
+#app .el3-media img[hidden],#app .el3-fallback[hidden]{display:none!important}
+#app .el3-fallback{max-width:100%;min-width:0;overflow-wrap:anywhere}
+@media(min-width:650px){#app .el3-groups{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:350px){#app .el3-groups{grid-template-columns:repeat(2,minmax(0,1fr))}#app .el3-grid{grid-template-columns:minmax(0,1fr)}#app .gn-v32 .gn-water{grid-template-columns:49px minmax(0,1fr)}#app .gn-v32 .gn-waterbuttons{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Chat: messages own their scroll area, composer is in normal flow. */
+#app .gc-chat{display:flex;flex-direction:column;min-width:0;max-width:100%;gap:10px}
+#app .gc-chat-head{display:grid;grid-template-columns:44px 48px minmax(0,1fr) 44px;gap:6px;padding:8px;min-width:0}
+#app .gc-chat-head>button{min-width:0;min-height:44px;padding:0;margin:0}
+#app .gc-chat-head .gc-flex{min-width:0;overflow-wrap:anywhere}
+#app .gc-chat .chat-stream{min-height:80px;max-height:clamp(80px,calc(var(--ms-vh) - 330px),48dvh);overflow-y:auto;overscroll-behavior:contain}
+#app .gc-chat .gc-compose{position:static;bottom:auto;min-width:0;max-width:100%;margin:0}
+#app .gc-compose #chatPicker{max-height:min(25dvh,calc(var(--ms-vh) * .25));overflow-y:auto;overscroll-behavior:contain}
+#app .gc-compose .chat-tools>button{min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+#app .gc-compose .ms-chat-send{display:grid;grid-template-columns:minmax(0,1fr) 48px;align-items:end;gap:8px}
+#app .gc-compose .ms-chat-send>textarea{width:100%;min-width:0;max-width:100%;min-height:48px;max-height:120px;resize:vertical}
+#app .gc-compose .ms-chat-send>#onlineSend{width:48px;min-width:48px;max-width:48px;height:48px;margin:0;padding:0}
+#app .gc-chat .chat-bubble,#app .gc-chat .chat-attachment{min-width:0;overflow-wrap:anywhere}
+body.ms-keyboard:has(.gc-chat-mode) #nav{display:none!important}
+body.ms-keyboard:has(.gc-chat-mode) #app{padding-bottom:16px}
+body.ms-keyboard #app .gc-chat .chat-stream{max-height:clamp(80px,calc(var(--ms-vh) - 240px),220px)}
+/* Profile, avatar and calendar: retain all identities, prevent long labels pushing actions. */
+#app .gp3-identity>.gp3-avatarwrap{flex-shrink:0;aspect-ratio:1/1}
+#app .gp3-identity>.gp3-name,#app .gp3-name .ph-pills,#app .ph-copy{min-width:0;overflow-wrap:anywhere}
+#app .av2-orbit,#app .av2-portrait{aspect-ratio:1/1}
+#app .av2-portrait{flex-shrink:0;overflow:hidden;border-radius:50%}
+#app .av2-foldhead>span{min-width:0;overflow-wrap:anywhere}
+#app .av2-foldhead>svg{flex-shrink:0}
+#app .av2-types>button{min-width:0;white-space:normal;overflow-wrap:anywhere;flex-wrap:wrap}
+#app .av2-footer,#app .fr-footer,#app .gtsp-footer{bottom:calc(var(--ms-nav-height) + 12px + var(--ms-timer-height) + env(safe-area-inset-bottom,0px))}
+#app .fr-week-heading{flex-wrap:wrap}
+#app .fr-week-heading>h2{min-width:0;overflow-wrap:anywhere}
+#app .fr-week-navigation b,#app .gn-weekhead b{overflow-wrap:anywhere;white-space:normal}
+#app .gtsp-days,#app .gn-days,#app .hp3-week{min-width:0;max-width:100%}
+#app .gtsp-days>button,#app .gn-days>button{min-width:0;max-width:100%}
+#app .progress-kpi>b,#app .progress-kpi small,#app .progress-kpi>div{min-width:0;overflow-wrap:anywhere}
+#app .progress-photo-grid>div{min-width:0}
+#app .progress-photo-grid select{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+#app .progress-card svg.chart{max-width:100%;height:auto}
+@media(max-width:350px){#app .progress-kpi{padding:10px!important}#app .progress-photo-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:500px){#app .av2-footer,#app .fr-footer,#app .gtsp-footer{position:static}}
+/* Dialogs: content scrolls independently; landscape keeps primary controls reachable. */
+.ud-overlay{align-items:flex-end}
+.ud-sheet{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;max-height:calc(var(--ms-vh) - 12px);overflow:hidden;min-width:0}
+.ud-top{min-width:0}
+.ud-top small{min-width:0;overflow-wrap:anywhere}
+.ud-top button{flex:0 0 44px}
+.ud-content{min-height:0;overflow-y:auto;overscroll-behavior:contain;overflow-wrap:anywhere;padding-right:2px}
+.ud-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.ud-actions>.primary{grid-column:1/-1}
+.ud-actions>button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.gx-dialog{max-height:calc(var(--ms-vh) - 12px);overflow-y:auto;overscroll-behavior:contain}
+.gx-dialog.ms-confirm-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;gap:8px}
+.ms-dialog-content{min-height:0;overflow-y:auto;overflow-wrap:anywhere;overscroll-behavior:contain}
+.ms-dialog-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ms-dialog-actions>button{margin:0;min-width:0;white-space:normal;overflow-wrap:anywhere}
+@media(max-height:420px){.ud-sheet{padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}.ud-dots{margin:4px 0 8px}.ud-actions{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:5px}.ud-actions>.primary{grid-column:auto}.ud-actions button{font-size:12px;padding:5px}.gx-dialog.ms-confirm-dialog{padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}}
+/* Floating overlays and timer: independent height/position, no swallowed clicks. */
+body:has(#gymIsland:not([hidden])) #app{padding-top:var(--ms-island-height)}
+body:has(#gymIsland:not([hidden])) #app>.gym-unified{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+body:has(#gymIsland:not([hidden])) #app header:not(.gym-unified){padding-top:inherit}
+#timer:not([hidden]){bottom:calc(var(--ms-nav-height) + 16px + env(safe-area-inset-bottom,0px));max-width:600px;margin-inline:auto;max-height:calc(var(--ms-vh) * .65);overflow-y:auto}
+#timer .rest-controls{min-width:0}
+#gxToast{top:var(--ms-toast-top);max-height:calc(var(--ms-vh) * .35);pointer-events:none}
+#gxToast .gx-toast{pointer-events:none;max-height:inherit;overflow-y:auto}
+#gxToast .gx-toast>button{pointer-events:auto;flex:0 0 36px}
+.gx-dialog #gxToast{position:static;transform:none;width:100%;max-height:none;margin-top:8px;pointer-events:auto}
+.gx-dialog #gxToast .gx-toast{pointer-events:auto}
+.gx-dialog.ms-confirm-dialog:has(#gxToast:not(:empty)){grid-template-rows:auto minmax(0,1fr) auto auto}
+@media(max-height:500px){#gxToast{top:calc(var(--ms-vtop) + 8px)}}
