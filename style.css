@@ -1409,3 +1409,42 @@ body[data-screen=work]:has(.focus-work) #nav{display:none!important}
 #app .flow-v3 .work86-fields>.work86-dial{grid-column:1/-1}
 #app .flow-v3 .work86-fields>.focus-secondary,#app .flow-v3 .work86-fields>p{grid-column:1/-1}
 @media(max-width:350px){#app .core-resume{grid-template-columns:1fr}#app .core-resume>button{width:100%}}
+
+
+/* Gym Nutrition V4 only — Food & Meal Studio */
+#app .gn-v4{--gn4-accent:#56d9a1;min-width:0}
+#app .gn-v4 .gn4-summary{border:1px solid #56d9a144;background:linear-gradient(145deg,#56d9a112,transparent 70%),var(--panel,#1b1d22);border-radius:20px;display:grid;gap:12px}
+#app .gn-v4 .gn4-summary .gn-ring{width:80px;height:80px;flex-shrink:0}
+#app .gn-v4 .gn4-summary h2{color:var(--gn4-accent);font-size:clamp(22px,6vw,29px);margin:7px 0}
+#app .gn-v4 .gn4-summary .gn-ring>circle:nth-child(2){stroke:var(--gn4-accent)}
+#app .gn-v4 .gn4-accent{color:var(--gn4-accent);white-space:nowrap;font-size:15px}
+#app .gn-v4 .gn4-meals,#app .gn-v4 .gn4-unit{display:flex;gap:5px;border:1px solid #8883;border-radius:13px;padding:4px;min-width:0}
+#app .gn-v4 .gn4-meals button,#app .gn-v4 .gn4-unit button{flex:1 1 0;min-width:0;width:auto;padding:9px 3px;min-height:44px;margin:0;font-size:12px;border:0;border-radius:9px}
+#app .gn-v4 .gn4-meals button.chosen,#app .gn-v4 .gn4-unit button.chosen{color:var(--gn4-accent);background:#56d9a11c;outline:1px solid #56d9a155}
+#app .gn-v4 .gn4-meal,#app .gn-v4 .gn4-template{display:grid;gap:11px;border-radius:17px}
+#app .gn-v4 .gn4-primary{background:var(--gn4-accent);color:#11251c;border:0;font-weight:800;min-height:44px}
+#app .gn-v4 .gn4-wide{min-height:44px}
+#app .gn-v4 .gn4-wide:disabled{opacity:.55}
+.gn4-art{position:relative;display:grid;place-items:center;isolation:isolate;width:58px;height:58px;min-width:58px;min-height:58px;flex:0 0 58px;box-sizing:border-box;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#eceee8;border:1px solid #8883}
+.gn4-art>svg,.gn4-art>img{display:block;width:100%;height:100%;aspect-ratio:1/1;object-fit:contain;object-position:center}
+.gn4-art>img{position:absolute;inset:0;background:#eceee8}
+.gn4-art.gn4-mini{width:37px;height:37px;min-width:37px;min-height:37px;flex:0 0 37px;border-radius:8px}
+#app .gn-v4 .gn4-art.gn4-large{width:108px;height:108px;min-width:108px;min-height:108px;flex:0 0 108px;border-radius:17px}
+#app .gn-v4 .gn-food{min-height:76px;text-align:left;gap:10px}
+#app .gn-v4 .gn-food>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
+#app .gn-v4 .gn-food .gn4-art{flex:0 0 58px}
+#app .gn-v4 .gn4-entry{display:flex;align-items:center;gap:8px;padding:9px 0}
+#app .gn-v4 .gn4-copy{flex:1;min-width:0;overflow-wrap:anywhere}
+#app .gn-v4 .gn4-entry button{width:36px;min-width:36px;min-height:44px;padding:5px;margin:0;flex:0 0 36px}
+#app .gn-v4 .gn4-entry b,#app .gn-v4 .gn4-entry small{display:block}
+#app .gn-v4 .gn4-template .gn-between>button{flex:none;width:auto;margin:0;padding:9px 12px}
+.gn4-mini-arts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#app .gn-v4 .gn4-portion{border-top:1px solid #8883;padding-top:10px}
+#app .gn-v4 .gn4-portion summary{cursor:pointer;min-height:32px;color:var(--gn4-accent);font-weight:650}
+#app .gn-v4 .gn4-portion label{display:grid;gap:7px;margin:8px 0}
+#app .gn-v4 .gn4-photo-tools{display:grid;gap:8px}
+#app .gn-v4 .gn4-upload{display:grid;gap:8px;cursor:pointer;font-size:13px;font-weight:650}
+#app .gn-v4 .gn4-upload input{max-width:100%;font-size:12px}
+#app .gn-v4 .gn-flex{min-width:0}
+#app .gn-v4 .gn-flex>div{min-width:0;overflow-wrap:anywhere}
+@media(max-width:350px){#app .gn-v4 .gn4-art.gn4-large{width:84px;height:84px;min-width:84px;min-height:84px;flex-basis:84px}#app .gn-v4 .gn4-entry{gap:5px}#app .gn-v4 .gn4-entry .gn4-art{width:46px;height:46px;min-width:46px;min-height:46px;flex-basis:46px}#app .gn-v4 .gn4-entry button{width:32px;min-width:32px;flex-basis:32px}}
