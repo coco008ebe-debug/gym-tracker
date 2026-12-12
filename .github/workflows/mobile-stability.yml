@@ -42,3 +42,26 @@ jobs:
           name: mobile-stability-report-${{ matrix.browser }}
           path: test-results/
           retention-days: 7
+
+  cloud-db:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: local-test-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGPASSWORD: local-test-only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: psql -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 -f tests/cloud_db_fixture.sql -f database/cloud-sync-candidate.sql -f tests/cloud_db_quality.sql
