@@ -1,5 +1,6 @@
 """Browser tests for private section-delta synchronization; mock API, no production requests."""
 import os, threading, json
+from datetime import datetime, timezone
 from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
@@ -29,7 +30,9 @@ def route(r):
     if token not in (owner,other): return r.fulfill(status=401,body='{}')
     body=r.request.post_data_json
     existing=rows.get(token)
-    if r.request.url.endswith("gym_cloud_read"):
+    if r.request.url.endswith("gym_cloud_status"):
+        out={"status":"active" if existing else "empty","revision":existing["revision"] if existing else 0,"bytes":len(json.dumps(existing["payload"]).encode()) if existing else 0,"limit_bytes":524288,"saved_at":"2026-12-12T13:40:00Z" if existing else None,"storage_band":0,"egress_band":0}
+    elif r.request.url.endswith("gym_cloud_read"):
         reads.append(body)
         out={"status":"empty","revision":0} if not existing else ({"status":"unchanged","revision":existing["revision"]} if body["p_known"]==existing["revision"] else ({"status":"changed","revision":existing["revision"]} if body.get("p_metadata_only") else ({"status":"quota","revision":existing["revision"]} if controls["quota"] else {"status":"ok",**existing})))
     else:
@@ -46,6 +49,7 @@ def route(r):
             if controls["drop_write"]:
                 controls["drop_write"]=False
                 return r.abort()
+    if r.request.url.endswith("gym_cloud_write") and out["status"]=="ok": out.update(saved_at="2026-12-12T13:40:00Z",bytes=len(json.dumps(rows[token]["payload"]).encode()))
     r.fulfill(status=200,headers=cors,content_type="application/json",body=json.dumps(out))
 def open_page(browser):
     ctx=browser.new_context(service_workers="block",viewport={"width":390,"height":844},reduced_motion="reduce")
