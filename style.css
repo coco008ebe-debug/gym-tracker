@@ -1636,7 +1636,7 @@ body.ms-keyboard #app .gc-chat .chat-stream{max-height:clamp(80px,calc(var(--ms-
 /* Floating overlays and timer: independent height/position, no swallowed clicks. */
 body:has(#gymIsland:not([hidden])) #app{padding-top:var(--ms-island-height)}
 body:has(#gymIsland:not([hidden])) #app>.gym-unified{padding-top:calc(10px + env(safe-area-inset-top,0px))}
-body:has(#gymIsland:not([hidden])) #app header:not(.gym-unified){padding-top:inherit}
+body:has(#gymIsland:not([hidden])) #app .gn-header{padding-top:0}
 #timer:not([hidden]){bottom:calc(var(--ms-nav-height) + 16px + env(safe-area-inset-bottom,0px));max-width:600px;margin-inline:auto;max-height:calc(var(--ms-vh) * .65);overflow-y:auto}
 #timer .rest-controls{min-width:0}
 #gxToast{top:var(--ms-toast-top);max-height:calc(var(--ms-vh) * .35);pointer-events:none}
@@ -1646,3 +1646,11 @@ body:has(#gymIsland:not([hidden])) #app header:not(.gym-unified){padding-top:inh
 .gx-dialog #gxToast .gx-toast{pointer-events:auto}
 .gx-dialog.ms-confirm-dialog:has(#gxToast:not(:empty)){grid-template-rows:auto minmax(0,1fr) auto auto}
 @media(max-height:500px){#gxToast{top:calc(var(--ms-vtop) + 8px)}}
+
+body.ms-short-viewport[data-screen=work] #app .flow-v3 .focus-footer,body.ms-short-viewport[data-screen=work] #app .flow-v3 .flow-sticky{position:static;transform:none;width:100%}
+body.ms-short-viewport[data-screen=work] #app .flow-v3{padding-bottom:16px}
+body.ms-short-viewport #app .av2-footer,body.ms-short-viewport #app .fr-footer,body.ms-short-viewport #app .gtsp-footer{position:static}
+.gx-dialog{bottom:var(--ms-keyboard-inset,0px)}
+.ud-overlay{top:var(--ms-vtop);bottom:auto;height:var(--ms-vh)}
+#app .gn-v4 .gn100-foodtext>small{overflow-wrap:anywhere}
+@media(max-width:350px){#app .el3-list .el3-card{flex-direction:column}#app .el3-list .el3-picture{width:100%;flex:0 0 auto}#app .el3-list .el3-name,#app .el3-list .el3-muscles{padding-right:0}}
