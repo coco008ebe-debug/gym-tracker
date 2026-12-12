@@ -152,7 +152,7 @@ with sync_playwright() as pw:
                 click(p,"[data-gx-confirm]")
                 check("confirmation works",p.evaluate("window.msTestConfirm===1"))
                 p.evaluate("gxToast('success','Test','Notification de test')")
-                check("toast pass-through",p.locator("#gxToast .gx-toast").evaluate("e=>getComputedStyle(e).pointerEvents")==="none")
+                check("toast pass-through",p.locator("#gxToast .gx-toast").evaluate("e=>getComputedStyle(e).pointerEvents")=="none")
                 p.evaluate("gxCloseToast()")
             run_case(p,label+"/overlays",overlays)
             def chat():
