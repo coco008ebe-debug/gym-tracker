@@ -212,6 +212,12 @@ try:
         p.locator("#cloudSyncButton").wait_for()
         expect(owner in rows and p.evaluate("state.cloudSync.enabled&&!state.cloudSync.deleted&&!!state.cloudSync.savedAt&&state.photos.length===1"),"explicit reactivation creates confirmed backup without photos")
         expect("data:image" not in json.dumps(rows[owner]),"reactivated backup excludes photos")
+        q.bring_to_front()
+        q.evaluate("cloudUiRefresh(true)")
+        expect(q.evaluate("state.cloudSync.conflict&&!state.cloudSync.deleted&&!state.cloudSync.enabled"),"reactivation on another device requires explicit comparison")
+        p.bring_to_front()
+        p.evaluate("state.profile.goal='Test pending';save()")
+        expect("à vérifier" in p.locator("#cloudPendingNotice").inner_text(),"local change does not pretend to be backed up")
         a.close();b.close();c.close();d.close();browser.close()
 finally:
     server.shutdown()
