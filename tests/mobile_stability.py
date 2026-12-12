@@ -2,6 +2,7 @@
 Run from the repository root: python -m pip install playwright; playwright install chromium; python tests/mobile_stability.py
 """
 import json
+import os
 import re
 import threading
 from functools import partial
@@ -54,11 +55,12 @@ def run_case(p, name, fn):
         except Exception: pass
 
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(headless=True)
+    engine=os.environ.get('GYM_BROWSER','chromium')
+    browser=getattr(pw,engine).launch(headless=True)
     for width,height in sizes:
       for theme in ["dark","light"]:
         label=f"{width}x{height}-{theme}"
-        context=browser.new_context(viewport={"width":width,"height":height},device_scale_factor=1,has_touch=True,is_mobile=True,reduced_motion="reduce",service_workers="block")
+        context=browser.new_context(viewport={"width":width,"height":height},device_scale_factor=1,has_touch=True,is_mobile=engine!='firefox',reduced_motion="reduce",service_workers="block")
         context.route("**/*",lambda route: route.continue_() if route.request.url.startswith(url) else route.abort())
         data=json.loads(json.dumps(seed))
         data["profile"]["appearance"]=theme
@@ -172,6 +174,36 @@ with sync_playwright() as pw:
                 check("draft text preserved",p.locator("#chatText").input_value()=="Message de test")
                 p.evaluate("gymSession=null;onlineFriends=[];chatFriendId='';onlineRows=[];go('home')")
             run_case(p,label+"/chat",chat)
+            if width==390 and theme=="dark":
+                def historical_quantity():
+                    p.evaluate("go('nutrition');state.food.push({date:gnDate(),name:'Ancienne entrée',cal:143,pro:12,carbs:15,fat:4,meal:1});gnEdit(state.food.length-1)")
+                    check("unknown is blank",p.locator("#gnQty").input_value()=="")
+                    click(p,'button[onclick="gnAdd()"]')
+                    check("unknown stays unknown",p.evaluate("state.food.at(-1).grams==null&&state.food.at(-1).cal===143"))
+                    p.evaluate("gnEdit(state.food.length-1)")
+                    p.locator("#gnQty").fill("100")
+                    click(p,'button[onclick="gnAdd()"]')
+                    check("explicit 100 g",p.evaluate("state.food.at(-1).grams===100&&state.food.at(-1).cal===143"))
+                run_case(p,label+"/legacy-nutrition",historical_quantity)
+                def failed_workout_save():
+                    p.evaluate("""()=>{state.draft={date:date(),day:(new Date().getDay()+6)%7,name:'Séance test stockage',ex:[library.find(e=>e.id==='smith')],sets:{'0-0':{kg:'40',reps:'10',done:true}},started:Date.now()-60000,focusStarted:Date.now()-60000,completedAt:Date.now(),focusFinished:true};go('work')}""")
+                    result=p.evaluate("""()=>{let old=Storage.prototype.setItem,count=state.history.length;Storage.prototype.setItem=function(k,v){if(k==='gym-v1')throw new Error('test quota');return old.call(this,k,v)};try{finish(state.draft);return !!state.draft&&state.history.length===count&&state.draft.sets['0-0'].done}finally{Storage.prototype.setItem=old}}""")
+                    check("session retained on quota failure",result)
+                    p.evaluate("state.draft=null;go('home')")
+                run_case(p,label+"/failed-workout-save",failed_workout_save)
+                def chat_race():
+                    p.evaluate("""()=>{window.qsOriginal=[gymFetch,ensureGymSession,refreshOnline];gymSession={user:{id:'test-self'},access_token:'test',expires_at:9999999999};onlineFriends=[{id:'test-friend',name:'Ami test',accepted:true,xp:300,avatar:2,avatar_color:'#5340a0'}];chatFriendId='test-friend';onlineRows=[];chatAttachment=null;page='messages';render();ensureGymSession=async()=>true;refreshOnline=async()=>{};gymFetch=()=>new Promise(resolve=>{window.qsResolve=resolve})}""")
+                    try:
+                        p.locator("#chatText").fill("Premier message")
+                        p.evaluate("window.qsSendTask=sendOnlineChat();undefined")
+                        p.wait_for_function("typeof window.qsResolve==='function'")
+                        p.locator("#chatText").fill("Deuxième message")
+                        p.evaluate("window.qsResolve(null);window.qsSendTask")
+                        check("next draft retained",p.locator("#chatText").input_value()=="Deuxième message")
+                        check("send unlocked",p.locator("#onlineSend").is_enabled())
+                    finally:
+                        p.evaluate("[gymFetch,ensureGymSession,refreshOnline]=window.qsOriginal;gymSession=null;onlineFriends=[];chatFriendId='';onlineRows=[];go('home')")
+                run_case(p,label+"/chat-send-race",chat_race)
             run_case(p,label+"/runtime",lambda: check("no browser errors",not errors))
         except Exception as e: failures.append({"case":label+"/boot","error":str(e)})
         finally: context.close()

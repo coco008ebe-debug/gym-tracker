@@ -1657,3 +1657,10 @@ body.ms-short-viewport #app .av2-footer,body.ms-short-viewport #app .fr-footer,b
 
 /* Keep the sticky header within the measured parent, including legacy home paddings. */
 #app>.gym-unified{width:100%;margin-left:0;margin-right:0;max-width:100%;border-radius:0}
+
+/* 8.10.2 — targeted quality guards, preserve existing design. */
+#app .qs-image-fallback:not([hidden]){display:block;max-width:100%;overflow-wrap:anywhere;text-align:center;padding:8px}
+#app .qs-image-fallback[hidden]{display:none}
+#app .chat-bubble a,#app .chat-attachment,#app .gn99-qty-input,#app .el3-name{overflow-wrap:anywhere;min-width:0}
+#app .gn99-qty-input input{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){#app .chat-bubble{animation:none}}
