@@ -1,0 +1,19 @@
+name: Public release verification
+on:
+  push:
+    branches:
+      - 'verify/8.10.3-public'
+permissions:
+  contents: read
+jobs:
+  public-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tests/public_release.py
