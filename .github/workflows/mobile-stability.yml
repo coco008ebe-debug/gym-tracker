@@ -66,4 +66,4 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: psql -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 -f tests/cloud_db_fixture.sql -f database/cloud-sync-candidate.sql -f tests/cloud_db_quality.sql
+      - run: psql -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 -f tests/cloud_db_fixture.sql -f database/cloud-sync-candidate.sql -f tests/cloud_db_quality.sql -f database/cloud-reliability-candidate.sql -f tests/cloud_reliability_quality.sql
