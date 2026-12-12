@@ -1247,3 +1247,50 @@ body[data-screen=work]:has(.focus-work) #nav{display:none!important}
 #app .gtsp-days button.fr-current-day small{color:var(--accent,#ff8736);font-weight:800}
 @media(max-width:350px){#app .fr-week-navigation{gap:5px;padding:7px}#app .fr-week-navigation b{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#app .fr-week-navigation>button{transition:none}}
+
+/* Exercise Library V3 */
+#app .el3-shell{min-width:0}
+#app .el3-tag,#app .el3-shell h1 span{color:var(--accent,#ff8736)}
+#app .el3-tag{letter-spacing:1.5px;font-weight:800;font-size:10px}
+#app .el3-hero{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px;margin:12px 0 16px;border:1px solid #795033;border-radius:15px;background:radial-gradient(ellipse at 100% 0%,#513524,#1c1e23 80%);color:#f5f5f7}
+#app .el3-hero h2{font-size:19px;margin:0}#app .el3-hero p{font-size:12px;color:#c8c0bb;margin:6px 0 0}
+#app .el3-hero>div:last-child{text-align:right}#app .el3-hero b{display:block;color:#ff8736;font-size:32px;line-height:1.15}
+#app .el3-search{display:flex;gap:8px;align-items:center}
+#app .el3-search label{display:flex;align-items:center;gap:8px;flex:1;min-width:0;padding:0 10px;background:var(--sp-card);border:1px solid var(--sp-line);border-radius:12px}
+#app .el3-search input{min-width:0;width:100%;margin:0;padding:12px 0;background:transparent;border:0;box-shadow:none;font-size:16px}
+#app .el3-search>button{width:47px;height:47px;flex:0 0 47px;padding:0;display:grid;place-items:center;margin:0}
+#app .el3-groups{display:flex;overflow-x:auto;scrollbar-width:none;gap:7px;padding:12px 0}
+#app .el3-groups button{display:grid;justify-items:center;align-content:center;gap:5px;flex:0 0 auto;min-width:77px;min-height:65px;margin:0;padding:8px;border-radius:11px}
+#app .el3-groups small{font-size:11px;white-space:nowrap;color:inherit}
+#app .el3-tools{display:flex;align-items:center;gap:6px;margin:10px 0}
+#app .el3-tools button{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:auto;min-width:44px;min-height:44px;margin:0;padding:8px;font-size:12px}
+#app .el3-spacer{flex:1}
+#app .el3-results{min-width:0;display:grid;gap:10px;margin:12px 0}
+#app .el3-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app .el3-list{grid-template-columns:minmax(0,1fr)}
+#app .el3-card{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--sp-line);background:var(--sp-card);border-radius:15px}
+#app .el3-picture{display:block;min-width:0;width:100%;margin:0;padding:0;border:0;border-radius:0;background:#f0f0f2}
+#app .el3-media{display:grid;place-items:center;position:relative;width:100%;height:142px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#fff,#e4e5e9);padding:11px;color:#555}
+#app .el3-media img{display:block!important;box-sizing:border-box;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;min-width:0;min-height:0;object-fit:contain!important;object-position:center!important;margin:0!important;border:0!important;border-radius:0!important;transform:none!important;aspect-ratio:auto!important;background:transparent!important}
+#app .el3-media img[hidden],#app .el3-fallback[hidden]{display:none!important}
+#app .el3-fallback{display:grid;place-items:center;gap:6px;text-align:center;padding:5px;font-size:11px;color:#555}
+#app .el3-fallback small{color:#555;font-size:10px}
+#app .el3-heart{position:absolute;z-index:1;top:7px;right:7px;width:44px;height:44px;min-height:44px;padding:0;margin:0;border-radius:10px;background:#16171be8;color:white;border:1px solid #ffffff30;display:grid;place-items:center}
+#app .el3-heart.chosen{color:#ff8736;background:#16171be8}
+#app .el3-heart.chosen svg{fill:currentColor}
+#app .el3-body{padding:10px;display:flex;flex-direction:column;flex:1;min-width:0}
+#app .el3-muscles{font-size:10px;color:var(--accent,#ff8736);font-weight:750}
+#app .el3-name{background:none;border:0;padding:4px 0;min-height:40px;margin:0;width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:13px;font-weight:750;line-height:1.4}
+#app .el3-actions{display:flex;align-items:center;justify-content:space-between;gap:5px;border-top:1px solid var(--sp-line);margin-top:auto;padding-top:8px}
+#app .el3-actions button{width:auto;margin:0;min-height:44px;padding:5px 7px;font-size:11px}
+#app .el3-actions .el3-add{color:var(--accent,#ff8736);background:#ff873611;border-color:#ff873644;display:grid;place-items:center;min-width:44px}
+#app .el3-list .el3-card{flex-direction:row}
+#app .el3-list .el3-picture{width:112px;flex:0 0 112px}
+#app .el3-list .el3-media{height:100%;min-height:135px;padding:7px}
+#app .el3-list .el3-body{padding-right:10px}
+#app .el3-list .el3-name,#app .el3-list .el3-muscles{padding-right:43px}
+#app .el3-detail-media{margin:13px 0;overflow:hidden;border-radius:16px;border:1px solid var(--sp-line)}
+#app .el3-detail-media .el3-media{height:265px;padding:20px}
+#app .el3-poses,#app .el3-scope{display:flex;gap:6px;padding:7px;background:var(--sp-card)}
+#app .el3-poses button,#app .el3-scope button{flex:1;min-width:0;min-height:44px;margin:0;font-size:12px;white-space:normal}
+@media(max-width:350px){#app .el3-grid{gap:7px}#app .el3-media{height:120px;padding:7px}#app .el3-body{padding:8px}#app .el3-name{font-size:12px}#app .el3-list .el3-picture{flex-basis:90px;width:90px}}
