@@ -1448,3 +1448,11 @@ body[data-screen=work]:has(.focus-work) #nav{display:none!important}
 #app .gn-v4 .gn-flex{min-width:0}
 #app .gn-v4 .gn-flex>div{min-width:0;overflow-wrap:anywhere}
 @media(max-width:350px){#app .gn-v4 .gn4-art.gn4-large{width:84px;height:84px;min-width:84px;min-height:84px;flex-basis:84px}#app .gn-v4 .gn4-entry{gap:5px}#app .gn-v4 .gn4-entry .gn4-art{width:46px;height:46px;min-width:46px;min-height:46px;flex-basis:46px}#app .gn-v4 .gn4-entry button{width:32px;min-width:32px;flex-basis:32px}}
+
+
+/* Explicitly override the legacy nutrition row flex rule for image containers. */
+#app .gn-v4 .gn-row>.gn4-art{flex:0 0 58px;width:58px;min-width:58px;max-width:58px;height:58px;min-height:58px;max-height:58px;aspect-ratio:1/1}
+#app .gn-v4 .gn-row>.gn4-art.gn4-mini{flex:0 0 37px;width:37px;min-width:37px;max-width:37px;height:37px;min-height:37px;max-height:37px}
+#app .gn-v4 .gn4-art.gn4-large{max-width:108px;max-height:108px}
+#app .gn-v4 .gn-row>.gn4-copy,#app .gn-v4 .gn-food>span:nth-child(2){flex:1 1 0;min-width:0}
+@media(max-width:350px){#app .gn-v4 .gn4-entry>.gn4-art{flex:0 0 46px;width:46px;min-width:46px;max-width:46px;height:46px;min-height:46px;max-height:46px}#app .gn-v4 .gn4-art.gn4-large{max-width:84px;max-height:84px}}
