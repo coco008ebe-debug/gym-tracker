@@ -1,1 +1,65 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'"><meta name="theme-color" content="#101114"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css?v=114"><title>GYM TRACKER</title></head><body><div id="gymLaunch" class="gym-launch" aria-hidden="true"><div class="gym-launch-grid"></div><div class="gym-launch-halo"></div><div class="gym-launch-core"><div class="gym-launch-mark"><svg viewBox="0 0 124 124" fill="none" aria-hidden="true"><rect x="3" y="3" width="118" height="118" rx="33" class="gym-launch-outline"/><path d="M27 62H97" class="gym-launch-bar"/><path d="M36 44V80M47 36V88M77 36V88M88 44V80" class="gym-launch-weights"/><path d="M19 97L40 97L51 105L70 93L88 93L105 81" class="gym-launch-pulse"/></svg><span class="gym-launch-sweep"></span></div><div class="gym-launch-word">GYM<span>TRACKER</span></div><div class="gym-launch-tag">CHAQUE SÉRIE COMPTE.</div><div class="gym-launch-line"><i></i></div></div></div><header><b>GYM<span>TRACKER</span></b><div class="header-tools"><button id="refreshApp" onclick="checkGymUpdate()" aria-label="Actualiser l’application" title="Actualiser">↻</button></div></header><aside id="celebration" class="celebration" hidden role="status" aria-live="polite"></aside><main id="app"></main><aside id="timer" hidden></aside><nav id="nav"></nav><script src="boot.js?v=114"></script></body></html>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'"><meta name="theme-color" content="#101114"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css?v=114"><title>GYM TRACKER</title><style>
+#pagesMigration[hidden]{display:none}
+#pagesMigration{position:fixed;z-index:90;top:calc(env(safe-area-inset-top,0px) + 4.5rem);right:max(1rem,env(safe-area-inset-right,0px));width:min(27rem,calc(100% - 2rem));max-height:calc(100dvh - 10rem);overflow:auto;box-sizing:border-box;padding:.85rem 1rem;border:1px solid #81512f;border-radius:1rem;background:#1a1b20;color:#fff;box-shadow:0 .6rem 2rem #0008;font-size:.95rem;line-height:1.4}
+#pagesMigration summary{cursor:pointer;font-weight:700;color:#ffad75}
+#pagesMigration p,#pagesMigration ol{margin:.65rem 0}
+#pagesMigration ol{padding-left:1.25rem}
+#pagesMigrationClock{font-variant-numeric:tabular-nums;font-weight:700}
+#pagesMigration p:has(time[hidden]){display:none}
+.pages-migration-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.pages-migration-actions button,.pages-migration-actions a{display:inline-flex;align-items:center;min-height:44px;padding:.45rem .7rem;border:1px solid #a86536;border-radius:.65rem;background:#29221f;color:#fff;text-decoration:none;font:inherit;cursor:pointer}
+</style></head><body><div id="gymLaunch" class="gym-launch" aria-hidden="true"><div class="gym-launch-grid"></div><div class="gym-launch-halo"></div><div class="gym-launch-core"><div class="gym-launch-mark"><svg viewBox="0 0 124 124" fill="none" aria-hidden="true"><rect x="3" y="3" width="118" height="118" rx="33" class="gym-launch-outline"/><path d="M27 62H97" class="gym-launch-bar"/><path d="M36 44V80M47 36V88M77 36V88M88 44V80" class="gym-launch-weights"/><path d="M19 97L40 97L51 105L70 93L88 93L105 81" class="gym-launch-pulse"/></svg><span class="gym-launch-sweep"></span></div><div class="gym-launch-word">GYM<span>TRACKER</span></div><div class="gym-launch-tag">CHAQUE SÉRIE COMPTE.</div><div class="gym-launch-line"><i></i></div></div></div><header><b>GYM<span>TRACKER</span></b><div class="header-tools"><button id="refreshApp" onclick="checkGymUpdate()" aria-label="Actualiser l’application" title="Actualiser">↻</button></div></header><aside id="celebration" class="celebration" hidden role="status" aria-live="polite"></aside><main id="app"></main><aside id="timer" hidden></aside><nav id="nav"></nav><script src="boot.js?v=114"></script>
+<details id="pagesMigration" open hidden>
+  <summary>Gym Tracker change d’adresse</summary>
+  <p id="pagesMigrationStatus" role="status">Temps restant avant la fin de la période de transition.</p>
+  <p><time id="pagesMigrationClock" aria-label="Temps restant au format heures, minutes et secondes"></time></p>
+  <ol>
+    <li>Télécharge la sauvegarde depuis cette adresse.</li>
+    <li>Sur le nouveau site, ouvre <strong>Profil → Programme et sauvegarde → Restaurer une sauvegarde</strong> et choisis le fichier téléchargé.</li>
+    <li>Vérifie ton historique et reconnecte-toi au même compte si tu utilisais Gym Cloud.</li>
+  </ol>
+  <p>Si tu as déjà des données sur le nouveau site, exporte-les aussi avant de restaurer un fichier.</p>
+  <div class="pages-migration-actions">
+    <button id="pagesMigrationExport" type="button">Exporter mes données</button>
+    <a href="https://gymtracker-84u.pages.dev/" target="_blank" rel="noopener">Ouvrir la nouvelle adresse ↗</a>
+  </div>
+</details>
+<script>
+(() => {
+  if (location.hostname !== 'coco008ebe-debug.github.io' ||
+      !location.pathname.startsWith('/gym-tracker/')) return;
+
+  const deadline = Date.parse('2026-12-12T19:16:00Z');
+  const notice = document.getElementById('pagesMigration');
+  const clock = document.getElementById('pagesMigrationClock');
+  const status = document.getElementById('pagesMigrationStatus');
+
+  function updateCountdown() {
+    const seconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    if (seconds === 0) {
+      clock.hidden = true;
+      status.textContent = 'Période de transition terminée. Cette adresse reste accessible pour récupérer tes données.';
+      return false;
+    }
+    const parts = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60];
+    clock.textContent = parts.map(value => String(value).padStart(2, '0')).join(' : ');
+    return true;
+  }
+
+  notice.hidden = false;
+  document.getElementById('pagesMigrationExport').addEventListener('click', () => {
+    if (typeof backup === 'function') {
+      backup();
+    } else {
+      status.textContent = 'Attends le chargement de Gym Tracker ou utilise le bouton d’export de l’écran de récupération.';
+    }
+  });
+
+  if (updateCountdown()) {
+    const timer = setInterval(() => {
+      if (!updateCountdown()) clearInterval(timer);
+    }, 1000);
+  }
+})();
+</script>
+</body></html>
