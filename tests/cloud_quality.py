@@ -15,6 +15,7 @@ def expect(ok,label):
     print("PASS "+label,flush=True)
 rows={}
 writes=[]
+reads=[]
 last_patches={}
 controls={'drop_write':False,'rate':False,'quota':False}
 owner="11111111-1111-4111-8111-111111111111"
@@ -29,7 +30,8 @@ def route(r):
     body=r.request.post_data_json
     existing=rows.get(token)
     if r.request.url.endswith("gym_cloud_read"):
-        out={"status":"empty","revision":0} if not existing else ({"status":"unchanged","revision":existing["revision"]} if body["p_known"]==existing["revision"] else ({"status":"quota","revision":existing["revision"]} if controls["quota"] else {"status":"ok",**existing}))
+        reads.append(body)
+        out={"status":"empty","revision":0} if not existing else ({"status":"unchanged","revision":existing["revision"]} if body["p_known"]==existing["revision"] else ({"status":"changed","revision":existing["revision"]} if body.get("p_metadata_only") else ({"status":"quota","revision":existing["revision"]} if controls["quota"] else {"status":"ok",**existing})))
     else:
         writes.append((token,body))
         rev=existing["revision"] if existing else 0
@@ -69,6 +71,8 @@ try:
         expect(result,"initial upload confirmed")
         expect(len(writes)==1 and len(writes[0][1]["p_patch"])==6 and "data:image" not in json.dumps(rows),"all approved sections uploaded without photos")
         expect(p.evaluate("cloudSyncNow()") and len(writes)==1,"unchanged data causes no write")
+        nread=len(reads)
+        expect(p.evaluate("cloudSyncNow(false,false)") and len(reads)==nread,"unchanged local-only save makes no API request")
         expect(p.evaluate("state.food.push({date:date(),name:'Test',cal:100,pro:2,carbs:5,fat:1});save()"),"nutrition fixture persisted")
         print("DEBUG before delta",p.evaluate("""async()=>{let x=cloudDisk(),h=await cloudHashes(cloudPayload(x));return {dirty:CLOUD_KEYS.filter(k=>h[k]!==x.cloudSync?.hashes?.[k]),food:x.food.length,meta:x.cloudSync,status:cloudStatus,hidden:document.hidden,busy:cloudBusy,online:navigator.onLine,draft:!!state.draft,setup:state.profile.setupComplete}}"""),flush=True)
         result=p.evaluate("cloudSyncNow()")
@@ -127,6 +131,9 @@ try:
         p.bring_to_front()
         expect(p.evaluate("""async()=>{let raw=qsDiskRaw,stamp=JSON.stringify(state),remote=await cloudRead(gymSession.user.id,cloudGeneration,null),screen=page;page='nutrition';try{await cloudApply(remote,gymSession.user.id,cloudGeneration,raw,stamp,screen);return false}catch{return state.profile.goal==='Force'}finally{page=screen}}"""),"screen change prevents stale restore")
         expect(p.evaluate("""()=>{let x=cloudPayload(state);x.program.program[0].ex=[{}];return !cloudProjectValid(x,gymSession.user.id)}"""),"malformed cloud programme rejected")
+        expect(p.evaluate("""()=>{let html=chart(Array.from({length:200000},(_,i)=>i===100000?300000:i%100));return html.includes('300000 kg')&&html.includes('200000 mesures')&&(html.match(/<circle /g)||[]).length<=300}"""),"large history chart preserves extrema and bounds DOM nodes")
+        q.bring_to_front()
+        expect(not q.evaluate("cloudSyncNow(false,true)") and q.evaluate("state.cloudSync.conflict&&state.profile.goal==='Force'") and reads[-1].get("p_metadata_only") is True,"remote change notice uses metadata-only lookup")
         a.close();b.close();c.close();d.close();browser.close()
 finally:
     server.shutdown()

@@ -65,6 +65,8 @@ select set_config('request.jwt.claim.session_id','aaaaaaaa-aaaa-4aaa-8aaa-aaaaaa
 do $$ begin
  if public.gym_cloud_read(null)->>'status'<>'quota' then raise exception 'full read exceeded egress budget'; end if;
  if public.gym_cloud_read(2)->>'status'<>'unchanged' then raise exception 'conditional read blocked by full-read budget'; end if;
+ if public.gym_cloud_read(1,true)->>'status'<>'changed' or public.gym_cloud_read(1,true) ? 'payload' then raise exception 'metadata read leaked payload'; end if;
+ raise notice 'PASS metadata-only lookup without payload under egress cap';
  raise notice 'PASS full read quota and lightweight conditional read';
 end $$;
 reset role;

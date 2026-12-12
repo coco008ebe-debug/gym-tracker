@@ -23,12 +23,13 @@ begin
  if u is null or not exists(select 1 from auth.sessions s where s.user_id=u and s.id::text=auth.jwt()->>'session_id') then raise exception 'Session invalide' using errcode='28000'; end if;
  return u;
 end $$;
-create function gym_cloud_private.read_backup(p_known bigint default null) returns jsonb language plpgsql security definer set search_path='' as $$
+create function gym_cloud_private.read_backup(p_known bigint default null,p_metadata_only boolean default false) returns jsonb language plpgsql security definer set search_path='' as $$
 declare u uuid:=gym_cloud_private.owner_id(); r gym_cloud_private.backups%rowtype; m date:=date_trunc('month',now() at time zone 'UTC')::date; spent bigint; charge bigint;
 begin
  select * into r from gym_cloud_private.backups where user_id=u;
  if not found then return jsonb_build_object('status','empty','revision',0); end if;
  if p_known=r.revision then return jsonb_build_object('status','unchanged','revision',r.revision); end if;
+ if p_metadata_only is true then return jsonb_build_object('status','changed','revision',r.revision); end if;
  charge:=r.bytes+2048;
  select case when month=m then bytes else 0 end into spent from gym_cloud_private.egress_budget where id=true for update;
  if spent+charge>2000000000 then return jsonb_build_object('status','quota','revision',r.revision,'quota',100); end if;
@@ -80,9 +81,9 @@ begin
  on conflict(user_id) do update set revision=excluded.revision,payload=excluded.payload,bytes=excluded.bytes,last_patch_sha=excluded.last_patch_sha,updated_at=excluded.updated_at;
  return jsonb_build_object('status','ok','revision',rev+1,'quota',quota);
 end $$;
-create function public.gym_cloud_read(p_known bigint default null) returns jsonb language sql security invoker set search_path='' as $$ select gym_cloud_private.read_backup(p_known) $$;
+create function public.gym_cloud_read(p_known bigint default null,p_metadata_only boolean default false) returns jsonb language sql security invoker set search_path='' as $$ select gym_cloud_private.read_backup(p_known,p_metadata_only) $$;
 create function public.gym_cloud_write(p_expected bigint,p_patch jsonb) returns jsonb language sql security invoker set search_path='' as $$ select gym_cloud_private.write_backup(p_expected,p_patch) $$;
 revoke all on function gym_cloud_private.owner_id() from public,anon,authenticated;
-revoke all on function gym_cloud_private.read_backup(bigint),gym_cloud_private.write_backup(bigint,jsonb),public.gym_cloud_read(bigint),public.gym_cloud_write(bigint,jsonb) from public,anon,authenticated;
-grant execute on function gym_cloud_private.read_backup(bigint),gym_cloud_private.write_backup(bigint,jsonb),public.gym_cloud_read(bigint),public.gym_cloud_write(bigint,jsonb) to authenticated;
+revoke all on function gym_cloud_private.read_backup(bigint,boolean),gym_cloud_private.write_backup(bigint,jsonb),public.gym_cloud_read(bigint,boolean),public.gym_cloud_write(bigint,jsonb) from public,anon,authenticated;
+grant execute on function gym_cloud_private.read_backup(bigint,boolean),gym_cloud_private.write_backup(bigint,jsonb),public.gym_cloud_read(bigint,boolean),public.gym_cloud_write(bigint,jsonb) to authenticated;
 commit;
