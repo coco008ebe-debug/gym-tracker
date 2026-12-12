@@ -1719,3 +1719,130 @@ body.ms-short-viewport #app .av2-footer,body.ms-short-viewport #app .fr-footer,b
 @media(max-height:420px){#v8UpdateOverlay.ie-release .ie-release-actions{padding:6px 12px;gap:5px}#v8UpdateOverlay.ie-release .ie-release-actions button{min-height:44px;padding:6px} .ie-release-scroll{padding:10px 12px}}
 @media(prefers-reduced-motion:reduce){#v8UpdateOverlay.ie-release .v8-sheet{animation:none!important}}
 [data-motion=off] #v8UpdateOverlay.ie-release .v8-sheet{animation:none!important}
+
+/* Desktop Experience V1 — isolated responsive layout. Mobile styles are not overridden. */
+#deSidebar,.de-crumb,.de-contacts{display:none}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine){
+ body[data-screen]:not([data-screen=setup]):not([data-screen=work]){--de-side:222px;padding-left:var(--de-side);box-sizing:border-box;min-height:100dvh;background:var(--bg);color:var(--ink)}
+ body[data-screen]:not([data-screen=setup]):not([data-screen=work]) #app{width:100%;max-width:1480px;min-width:0;margin:0 auto;padding:0 clamp(20px,2.4vw,36px) 36px;box-sizing:border-box}
+ body[data-screen=setup] #deSidebar,body[data-screen=work] #deSidebar{display:none}
+ body[data-screen]:not([data-screen=setup]):not([data-screen=work]) #deSidebar{position:fixed;inset:0 auto 0 0;width:var(--de-side);background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:9;padding:24px 14px 14px;box-sizing:border-box;overflow-y:auto}
+ .de-brand{display:flex;align-items:center;gap:9px;white-space:nowrap;font-size:17px;font-weight:850;letter-spacing:-.7px;padding:0 2px 24px}
+ .de-brand b span,.de-mark{color:var(--accent)}
+ .de-mark{width:36px;height:36px;flex:none;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line));border-radius:11px;background:color-mix(in srgb,var(--accent) 10%,transparent)}
+ .de-caption{font-size:10px;font-weight:750;letter-spacing:1.4px;color:var(--muted);padding:3px 10px 8px}
+ .de-preferences{margin-top:264px;display:grid;gap:4px}
+ .de-preferences button,.de-identity{display:flex;gap:10px;align-items:center;text-align:left;background:transparent;border:0;box-shadow:none;padding:11px 9px;border-radius:10px;min-height:44px;color:var(--muted);font-size:13px;font-weight:650;width:100%;margin:0}
+ .de-preferences button:hover,.de-identity:hover,.de-contact:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+ .de-preferences button.chosen,.de-contact.chosen{color:var(--accent);background:color-mix(in srgb,var(--accent) 11%,transparent)}
+ .de-sidebar-foot{margin-top:auto;display:grid;gap:10px;padding-top:20px}
+ .de-release-link{border:1px solid color-mix(in srgb,var(--accent) 20%,var(--line));background:color-mix(in srgb,var(--accent) 5%,var(--panel));border-radius:12px;padding:12px;display:grid;gap:5px}
+ .de-release-link small{font-size:9px;letter-spacing:.8px;color:var(--accent);font-weight:750}
+ .de-release-link b{font-size:13px}.de-release-link button{display:flex;align-items:center;gap:5px;justify-content:space-between;padding:4px 0;margin:0;background:transparent;border:0;color:var(--accent);font-size:12px;text-align:left}
+ .de-identity{border-top:1px solid var(--line);border-radius:0;padding:12px 0 0}
+ .de-avatar{width:36px;height:36px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 18%,var(--panel));color:var(--accent);border-radius:10px;font-weight:800;flex:none}
+ .de-identity>span:nth-child(2){min-width:0;flex:1;display:grid;gap:2px}.de-identity b,.de-identity small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.de-identity b{color:var(--ink)}.de-identity small{font-size:11px}
+ body[data-screen]:not([data-screen=setup]):not([data-screen=work]) #nav{position:fixed;top:104px;bottom:auto;left:14px;right:auto;transform:none;width:calc(var(--de-side) - 28px);max-width:none;min-height:0;display:grid;grid-template-columns:minmax(0,1fr)!important;gap:4px;padding:0;border:0;border-radius:0;background:transparent;backdrop-filter:none;box-shadow:none;z-index:10;touch-action:pan-y}
+ body[data-screen]:not([data-screen=setup]):not([data-screen=work]) #nav button{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:11px;padding:10px 11px;min-height:45px;height:45px;text-align:left;font-size:13px;color:var(--muted);border-radius:9px}
+ body[data-screen]:not([data-screen=setup]):not([data-screen=work]) #nav button strong{margin:0}
+ body[data-screen]:not([data-screen=setup]):not([data-screen=work]) #nav .ms-nav-label{font-size:13px;letter-spacing:0;white-space:nowrap}
+ body[data-screen]:not([data-screen=setup]):not([data-screen=work]) #nav button.active{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+ body[data-screen]:not([data-screen=setup]):not([data-screen=work]) #nav button.active::before{width:3px;height:auto;left:0;top:10px;bottom:10px;transform:none}
+ #nav button:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+ #nav .nav-alert{top:12px;right:9px}
+ body[data-screen]:not([data-screen=setup]):not([data-screen=work]) #app>.gym-unified{min-height:66px;padding:12px 0;gap:12px;margin:0 0 24px;background:var(--bg);color:var(--ink)}
+ #app>.gym-unified .gym-brandmark,#app>.gym-unified .gym-brandname{display:none}
+ .de-crumb{display:flex;align-items:center;gap:7px;min-width:0;font-size:13px}.de-crumb small{color:var(--muted);font-size:12px}
+ #app>.gym-unified>button{width:38px;height:38px;min-height:38px;border:1px solid var(--line);background:var(--panel);border-radius:10px}
+ #app>.gym-unified>button.gym-avatar{border-radius:50%}
+ #app h1{font-size:clamp(26px,2.4vw,35px);letter-spacing:-.9px}
+ #app .hp3{max-width:none;width:100%;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start;background:transparent}
+ #app .hp3>*{min-width:0;margin:0;max-width:none}
+ #app .hp3 .hp3-greeting,#app .hp3 .hp3-metric-block,#app .hp3 .hp3-shortcuts,#app .hp3 .hp3-custom{grid-column:1/-1}
+ #app .hp3 .hp3-metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+ #app .hp3 .hp3-metric{padding:16px}
+ #app .hp3 .hp3-card{border-radius:15px}
+ #app .hp3 .home-activity,#app .hp3 .hp3-session{align-self:stretch}
+ #app .hp3 .home-activity>.hp3-ring-grid{grid-template-columns:minmax(120px,42%) minmax(0,1fr);gap:18px}
+ #app .hp3 .home-activity>.hp3-ring-grid>svg{max-width:168px}
+ #app .hp3 .hp3-session{display:flex;flex-direction:column;justify-content:space-between}
+ #app .hp3 .hp3-start{width:auto;min-width:180px;align-self:flex-start;padding-inline:16px}
+ #app .hp3 .hp3-four{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #app .gtsp-shell,#app .gc-shell,#app .gn-shell,#app .ph-shell,#app .progress-screen{width:100%;max-width:none;min-width:0;margin:0}
+ #app .gtsp-tabs,#app .gc-tabs,#app .gph-primary,#app .gph-secondary{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:0 0 8px;margin:0 0 12px;background:transparent;border-radius:0}
+ #app .gtsp-tabs>button,#app .gc-tabs>button,#app .gph-primary>button,#app .gph-secondary>button{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;width:auto;min-width:120px;max-width:100%;min-height:44px;padding:10px 16px;margin:0;font-size:13px;border-radius:9px}
+ #app .gtsp-tabs>button span,#app .gc-tabs>button small{font-size:13px}
+ #app[data-screen=program] .gtsp-shell{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+ #app[data-screen=program] .gtsp-shell>*{grid-column:1/-1;min-width:0;margin:0}
+ #app[data-screen=program] .gtsp-shell>.fr-hero,#app[data-screen=program] .gtsp-shell>.gtsp-coach{grid-column:1;align-self:stretch}
+ #app[data-screen=program] .gtsp-shell>.fr-hero{grid-column:1/-1}
+ #app[data-screen=program] .gtsp-shell>.gtsp-coach+ .gtsp-card{grid-column:2;align-self:stretch}
+ #app .fr-week-navigation{width:min(100%,520px);justify-self:start}
+ #app .gtsp-days>button{min-height:80px}
+ #app .fr-hero button,#app .gtsp-coach button,#app .gtsp-footer>button,#app .fr-footer>button{width:auto;max-width:100%;min-height:44px;padding-inline:18px;margin-right:8px}
+ #app .el3-grid{grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+ #app .el3-hero{min-height:110px}
+ #app .el3-groups{grid-template-columns:repeat(auto-fit,minmax(85px,1fr))}
+ #app[data-screen=sportDetail] .gtsp-shell,#app[data-screen=flexTraining] .fr-shell{max-width:1000px;margin-inline:auto}
+ #app .progress-segments{display:flex;max-width:520px;gap:5px}
+ #app .progress-segments button{flex:1;min-width:0}
+ #app #progressContent{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:start}
+ #app #progressContent>*{min-width:0;max-width:100%;margin:0}
+ #app #progressContent>.progress-kpis{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+ #app #progressContent>.progress-kpis .progress-kpi{padding:18px;min-height:125px}
+ #app #progressContent>.progress-kpis .progress-kpi b{font-size:clamp(21px,2vw,29px)}
+ #app #progressContent>.progress-card:not(.weight87):last-child{grid-column:1/-1}
+ #app #progressContent>.progress-card button{width:auto;max-width:100%;min-height:42px}
+ #app .progress-card .progress-graph svg{width:100%;max-height:300px}
+ #app .gn-v4 .gn100-results{grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+ #app .gn-v4 .gn100-categories{display:flex;flex-wrap:wrap;gap:7px}
+ #app .gn-shell{max-width:1100px;margin-inline:auto}
+ #app .gn-shell>.gn-card{padding:18px}
+ #app .gn-shell .gn-hero{max-width:none}
+ #app[data-screen=messages] .gc-shell:not(.gc-chat-mode)> .settings-hero,#app[data-screen=messages] .gc-shell:not(.gc-chat-mode)> .form{width:min(100%,440px);max-width:440px;margin-inline:auto}
+ #app[data-screen=messages] .gc-shell:not(.gc-chat-mode)> .form{padding:24px}
+ #app[data-screen=messages] .gc-shell:not(.gc-chat-mode)> .settings-head{width:min(100%,440px);margin-inline:auto}
+ #app .gc-content{max-width:100%;min-width:0;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+ #app .gc-content>*{grid-column:1/-1;min-width:0}
+ #app .gc-content .gc-podium{max-width:650px;width:100%;justify-self:center}
+ #app .gc-content .gc-metal{max-width:650px;width:100%;justify-self:center}
+ #app .gc-content .gc-friend,#app .gc-content .gc-orange-card:not(.gc-rank-row){grid-column:auto}
+ #app .gc-content .gc-list{max-width:none}
+ #app .gc-chat-mode{display:grid;grid-template-columns:minmax(190px,255px) minmax(0,1fr);gap:16px;align-items:start}
+ #app .de-contacts{display:flex;flex-direction:column;gap:8px;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+ #app .de-contact,#app .de-contact-back{display:flex;align-items:center;gap:9px;width:100%;min-width:0;text-align:left;border:0;background:transparent;color:var(--ink);padding:9px;border-radius:9px;margin:0;font-size:13px}
+ #app .de-contact span{min-width:0;overflow-wrap:anywhere}#app .de-contact.chosen{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+ #app .gc-chat .chat-stream{min-height:220px;max-height:calc(100dvh - 260px);padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+ #app .gc-chat .chat-bubble{max-width:min(75%,560px)}
+ #app .gp3-shell{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:start}
+ #app .gp3-shell>*{grid-column:1/-1;min-width:0}
+ #app .gp3-shell>.gp3-hero{padding:24px}
+ #app .gp3-shell>.gp3-hero .gp3-actions{max-width:450px}
+ #app .gp3-shell>.gp3-tabs{justify-content:flex-start;gap:18px}
+ #app .gp3-shell>.gp3-tabs button{flex:0 1 130px}
+ #app .gp3-shell>.ph-menu{grid-column:1/-1}
+ #app .gp3-shell>.ph-menu .ph-row{min-height:64px}
+ #app .ie-settings{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;align-items:start}
+ #app .ie-settings>*{grid-column:1/-1}
+ #app .ie-settings>.ie-profile-card{max-width:none}
+ #app .ie-settings>.ie-section{margin:8px 0 0!important}
+ #app .ie-settings>.ie-setting-group{max-width:none}
+ #app[data-screen=settings],#app[data-screen=updates],#app[data-screen=personal],#app[data-screen=audio],#app[data-screen=profileBackup],#app[data-screen=profileShare],#app[data-screen=avatar],#app[data-screen=body],#app[data-screen=search],#app[data-screen=customhome],#app[data-screen=coach],#app[data-screen=sportCoach],#app[data-screen=missions],#app[data-screen=sharedPrograms],#app[data-screen=importProgram],#app[data-screen=showcase],#app[data-screen=history],#app[data-screen=sportHistory]{max-width:1120px!important}
+ #app .settings-card,#app .personal-card,#app .audio-group{max-width:100%;padding:20px}
+ #app .settings-card button,#app .personal-card button,#app .ph-menu .ph-row{min-height:44px}
+ body[data-screen=work] #app{max-width:820px;padding-inline:24px}
+ body[data-screen=work] #app .focus-work{max-width:780px}
+ body[data-screen=work] #app .flow-v3 .focus-footer{width:min(100%,820px)}
+ [data-appearance=light] #app .hp3,[data-appearance=light] #app .gc-shell{--ink:#20232b;--panel:#fff;--line:#dce0e7;--muted:#626976;color:#20232b;background:transparent}
+ [data-appearance=light] #app .hp3 .hp3-card,[data-appearance=light] #app .hp3 .hp3-inset,[data-appearance=light] #app .gc-card{background:#fff;color:#20232b;border-color:#dce0e7}
+ [data-appearance=light] #app .hp3 small,[data-appearance=light] #app .gc-shell small{color:#626976}
+ [data-appearance=light] #app .hp3 .hp3-ring-grid svg text:first-of-type{fill:#20232b}
+}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine) and (max-height:640px){
+ #deSidebar{padding-top:12px!important}.de-brand{padding-bottom:10px}.de-preferences{margin-top:232px}.de-release-link{display:none}.de-sidebar-foot{padding-top:6px}
+ body[data-screen]:not([data-screen=setup]):not([data-screen=work]) #nav{top:78px}
+}
+@media(min-width:1500px) and (hover:hover) and (pointer:fine){
+ body[data-screen]:not([data-screen=setup]):not([data-screen=work]){--de-side:240px}
+ #app .ie-settings>.ie-section:nth-of-type(1){grid-column:1}
+}

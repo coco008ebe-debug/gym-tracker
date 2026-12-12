@@ -24,8 +24,8 @@ try:
         page.locator('html[data-gym-ready="true"]').wait_for(state="attached")
         page.evaluate("navigator.serviceWorker.ready")
         page.evaluate("""()=>new Promise((resolve,reject)=>{if(navigator.serviceWorker.controller)return resolve();let timer=setTimeout(()=>reject(Error('controller timeout')),5000);navigator.serviceWorker.addEventListener('controllerchange',()=>{clearTimeout(timer);resolve()},{once:true})})""")
-        assert page.evaluate("caches.keys().then(k=>k.includes('gym-v112')&&!k.includes('gym-v100'))"), "old cache not removed"
-        assert page.evaluate("""async()=>{let c=await caches.open('gym-v112');return (await Promise.all(['app.js?v=112','boot.js?v=112','style.css?v=112','icon-192.png','images/nutrition/foods.svg'].map(p=>c.match(new URL(p,location.href))))).every(Boolean)}"""), "required PWA files missing"
+        assert page.evaluate("caches.keys().then(k=>k.includes('gym-v113')&&!k.includes('gym-v100'))"), "old cache not removed"
+        assert page.evaluate("""async()=>{let c=await caches.open('gym-v113');return (await Promise.all(['app.js?v=113','boot.js?v=113','style.css?v=113','icon-192.png','images/nutrition/foods.svg'].map(p=>c.match(new URL(p,location.href))))).every(Boolean)}"""), "required PWA files missing"
         page.evaluate("state.profile.name='Athlète hors ligne';save()")
         context.set_offline(True)
         page.reload(wait_until="domcontentloaded")

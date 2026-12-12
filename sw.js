@@ -1,5 +1,5 @@
-const CACHE='gym-v112',IMAGE_CACHE=CACHE+'-images',MAX_IMAGES=96;
-const CORE=['./','./index.html','./style.css?v=112','./app.js?v=112','./boot.js?v=112','./manifest.webmanifest','./icon-192.png','./icon-512.png','./images/nutrition/foods.svg'];
+const CACHE='gym-v113',IMAGE_CACHE=CACHE+'-images',MAX_IMAGES=96;
+const CORE=['./','./index.html','./style.css?v=113','./app.js?v=113','./boot.js?v=113','./manifest.webmanifest','./icon-192.png','./icon-512.png','./images/nutrition/foods.svg'];
 const coreURLs=new Set(CORE.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(async c=>{await c.addAll(CORE);await self.skipWaiting()})));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('gym-')&&x!==CACHE&&x!==IMAGE_CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
