@@ -145,7 +145,7 @@ with sync_playwright() as pw:
                 check("avatar persisted",p.evaluate("state.profile.avatar===2&&state.profile.avatarColor==='#239b6a'"))
             run_case(p,label+"/avatar",avatar)
             def overlays():
-                p.evaluate("state.draft=null;go('updates');discoverUpdate(releaseNotes()[0].v)")
+                p.evaluate("state.draft=null;go('updates');discoverUpdate('8.10.2')")
                 p.wait_for_timeout(100)
                 bounds(p,".ud-actions button")
                 check("tour buttons visible without scrolling",p.locator(".ud-actions button").evaluate_all("els=>els.every(e=>{let r=e.getBoundingClientRect();return r.top>=-1&&r.bottom<=innerHeight+1})"))
@@ -162,6 +162,23 @@ with sync_playwright() as pw:
                 check("toast pass-through",p.locator("#gxToast .gx-toast").evaluate("e=>getComputedStyle(e).pointerEvents")=="none")
                 p.evaluate("gxCloseToast()")
             run_case(p,label+"/overlays",overlays)
+            def release_v2():
+                p.evaluate("state.draft=null;go('settings');discoverUpdate(releaseNotes()[0].v)")
+                check("same app visible and inert",p.evaluate("page==='settings'&&$('app').inert&&!!$('app').getClientRects().length"))
+                check("two initial actions",p.locator("#v8UpdateOverlay .ie-release-actions button").count()==2)
+                bounds(p,"#v8UpdateOverlay .ie-release-actions button")
+                click(p,"#v8UpdateOverlay .primary")
+                check("details in original overlay",p.evaluate("page==='settings'&&$('v8UpdateOverlay').dataset.step==='details'&&!$('udTour')"))
+                check("one final action",p.locator("#v8UpdateOverlay .ie-release-actions button").count()==1)
+                bounds(p,"#v8UpdateOverlay .ie-release-actions button")
+                check("final action fits viewport",p.locator("#v8UpdateOverlay .ie-release-actions button").evaluate("e=>e.getBoundingClientRect().bottom<=innerHeight+1"))
+                click(p,"#v8UpdateOverlay .primary")
+                check("returns to same screen",p.evaluate("page==='settings'&&!$('app').inert&&!$('v8UpdateOverlay')"))
+                check("settings groups and icons",p.locator(".ie-setting-row").count()==7 and p.locator("#nav button strong svg").count()==5)
+                bounds(p,".ie-setting-row")
+                check("current version in settings",p.locator(".ie-version").inner_text().endswith(VERSION))
+            run_case(p,label+"/release-v2",release_v2)
+
             def chat():
                 # Fake friend; never contact Supabase. Call existing renderer with fixture only.
                 p.evaluate("""()=>{gymSession={user:{id:'test-self'},access_token:'test',expires_at:9999999999};onlineFriends=[{id:'test-friend',name:'Partenaire '+ 'nom très long '.repeat(4),accepted:true,xp:300,avatar:2,avatar_color:'#5340a0'}];chatFriendId='test-friend';onlineRows=[{sender:'test-friend',body:'Message '+ 'long '.repeat(40),created_at:new Date().toISOString()}];page='messages';render()}""")
@@ -255,7 +272,7 @@ with sync_playwright() as pw:
                     check("actual grams with historic totals",p.evaluate("state.food.at(-1).grams===250&&state.food.at(-1).cal===143&&state.food.at(-1).pro===12"))
                 run_case(p,label+"/legacy-totals",legacy_totals)
                 def update_keyboard():
-                    p.evaluate("go('updates');document.querySelector('#nav button').focus();discoverUpdate(releaseNotes()[0].v)")
+                    p.evaluate("go('updates');document.querySelector('#nav button').focus();discoverUpdate('8.10.2')")
                     check("app inert",p.locator("#app").evaluate("e=>e.inert"))
                     p.locator("#udTour .ud-actions button").last.focus()
                     p.keyboard.press("Tab")

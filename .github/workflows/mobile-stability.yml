@@ -31,6 +31,8 @@ jobs:
       - name: Cloud browser quality (mock API)
         run: python tests/cloud_quality.py
       - run: python tests/mobile_stability.py
+      - name: Desktop stability and responsive navigation
+        run: python tests/desktop_stability.py
       - name: Data and privacy quality
         run: python tests/data_quality.py
       - name: Performance quality
