@@ -4,11 +4,11 @@ const coreURLs=new Set(CORE.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(async c=>{await c.addAll(CORE);await self.skipWaiting()})));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('gym-')&&x!==CACHE&&x!==IMAGE_CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 let imageWrite=Promise.resolve();
-function storeImage(req,res){const copy=res.clone();imageWrite=imageWrite.catch(()=>{}).then(async()=>{let c=await caches.open(IMAGE_CACHE);await c.put(req,copy);let keys=await c.keys();await Promise.all(keys.slice(0,Math.max(0,keys.length-MAX_IMAGES)).map(k=>c.delete(k)))});return imageWrite.catch(()=>{})}
+function storeImage(req,res){const copy=res.clone();imageWrite=imageWrite.catch(()=>{}).then(async()=>{let c=await caches.open(IMAGE_CACHE);let keys=await c.keys();if(!await c.match(req))await Promise.all(keys.slice(0,Math.max(0,keys.length-MAX_IMAGES+1)).map(k=>c.delete(k)));await c.put(req,copy)});return imageWrite.catch(()=>{})}
 self.addEventListener('fetch',e=>{
  const req=e.request,u=new URL(req.url),image=u.hostname==='exercise-dataset.com'&&u.pathname.startsWith('/images/'),local=u.origin===location.origin&&u.href.startsWith(self.registration.scope);
  if(req.method!=='GET'||(!image&&!local))return;
- if(image){e.respondWith((async()=>{let c=await caches.open(IMAGE_CACHE),old=await c.match(req);if(old)return old;let r=await fetch(req);if(r.ok||r.type==='opaque')await storeImage(req,r);return r})());return}
+ if(image){e.respondWith((async()=>{try{let c=await caches.open(IMAGE_CACHE),old=await c.match(req);if(old)return old}catch{}let r=await fetch(req);if(r.ok||r.type==='opaque')await storeImage(req,r);return r})());return}
  if(req.mode==='navigate'){e.respondWith((async()=>{try{let r=await fetch(req,{cache:'no-store'});if(r.ok)return r;return (await caches.match(new URL('./index.html',self.registration.scope).href,{cacheName:CACHE}))||r}catch{return (await caches.match(new URL('./index.html',self.registration.scope).href,{cacheName:CACHE}))||Response.error()}})());return}
- if(coreURLs.has(u.href)){e.respondWith((async()=>{let c=await caches.open(CACHE);return (await c.match(req))||fetch(req)})())}
+ if(coreURLs.has(u.href)){e.respondWith((async()=>{try{let c=await caches.open(CACHE),old=await c.match(req);if(old)return old}catch{}return fetch(req)})())}
 });

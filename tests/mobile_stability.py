@@ -198,12 +198,40 @@ with sync_playwright() as pw:
                         p.evaluate("window.qsSendTask=sendOnlineChat();undefined")
                         p.wait_for_function("typeof window.qsResolve==='function'")
                         p.locator("#chatText").fill("Deuxième message")
+                        p.evaluate("render()")
+                        check("draft survives re-render",p.locator("#chatText").input_value()=="Deuxième message")
                         p.evaluate("window.qsResolve(null);window.qsSendTask")
                         check("next draft retained",p.locator("#chatText").input_value()=="Deuxième message")
                         check("send unlocked",p.locator("#onlineSend").is_enabled())
                     finally:
                         p.evaluate("[gymFetch,ensureGymSession,refreshOnline]=window.qsOriginal;gymSession=null;onlineFriends=[];chatFriendId='';onlineRows=[];go('home')")
                 run_case(p,label+"/chat-send-race",chat_race)
+                def exercise_types():
+                    result=p.evaluate("""()=>{let ids=library.map(e=>e.id);return new Set(ids).size===ids.length&&library.every(e=>typeof exerciseTimed(e)==='boolean'&&typeof exerciseWeighted(e)==='boolean')&&[['plank',true,false],['smith',false,true],['lib-push-up',false,false],['lib-band-assisted-pull-ups',false,false],['lib-assisted-pull-ups',false,true],['lib-kettlebell-rack-hold',true,true]].every(([id,t,w])=>{let e=library.find(x=>x.id===id);return e&&exerciseTimed(e)===t&&exerciseWeighted(e)===w})}""")
+                    check("catalogue type fixtures",result)
+                run_case(p,label+"/exercise-types",exercise_types)
+                def calendar_math():
+                    check("year and leap transitions",p.evaluate("hp3DateShift('2026-12-31',1)==='2027-01-01'&&hp3DateShift('2028-02-28',1)==='2028-02-29'&&hp3DateShift('2028-03-01',-1)==='2028-02-29'"))
+                    check("invalid chart safe",p.evaluate("!chart([NaN,Infinity,null]).includes('NaN')&&chart([NaN,Infinity,null]).includes('Pas encore')"))
+                run_case(p,label+"/calendar-math",calendar_math)
+                def avatar_quota():
+                    p.evaluate("go('avatar');av2Set(2);av2Color('#239b6a')")
+                    result=p.evaluate("""async()=>{let old=Storage.prototype.setItem,before=JSON.stringify(state.profile);Storage.prototype.setItem=function(k,v){if(k==='gym-v1')throw new Error('test quota');return old.call(this,k,v)};try{await av2Save();return JSON.stringify(state.profile)===before&&!!av2Draft&&!av2Busy}finally{Storage.prototype.setItem=old}}""")
+                    check("avatar draft retained on failure",result)
+                    p.evaluate("av2Draft=null;go('home')")
+                run_case(p,label+"/avatar-quota",avatar_quota)
+                def coach_recovery():
+                    result=p.evaluate("""()=>{let i=(new Date().getDay()+6)%7;state.draft=null;let original=state.program[i].ex[0].s;c2Data().checkins[date()]={score:65,pain:false};let plan=c2RecoveryPlan();if(!plan.r)return false;c2ReviewShow(plan.r);c2Apply('once');let applied=frDay(i,date()).ex[0].s===Math.max(1,Number(original)-1)&&state.program[i].ex[0].s===original;let index=c2Data().actions.length-1;c2Undo(index);return applied&&frDay(i,date()).ex[0].s===original}""")
+                    check("coach adaptation and undo",result)
+                run_case(p,label+"/coach-recovery",coach_recovery)
+                def image_fallback():
+                    p.evaluate("go('library');gtSport.layout='grid';render()")
+                    img=p.locator(".el3-media img").first
+                    img.wait_for(state="attached")
+                    img.evaluate("e=>e.dispatchEvent(new Event('error'))")
+                    check("fallback shown",img.evaluate("e=>e.hidden&&!e.nextElementSibling.hidden"))
+                run_case(p,label+"/image-fallback",image_fallback)
+
             run_case(p,label+"/runtime",lambda: check("no browser errors",not errors))
         except Exception as e: failures.append({"case":label+"/boot","error":str(e)})
         finally: context.close()

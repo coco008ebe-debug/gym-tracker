@@ -29,6 +29,9 @@ jobs:
       - run: python -m playwright install --with-deps ${{ matrix.browser }}
       - run: node --check app.js && node --check sw.js
       - run: python tests/mobile_stability.py
+      - name: PWA offline quality
+        if: matrix.browser == 'chromium'
+        run: python tests/pwa_quality.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
