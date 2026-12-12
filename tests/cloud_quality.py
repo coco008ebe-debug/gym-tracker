@@ -169,6 +169,8 @@ try:
         q.bring_to_front()
         q.evaluate("go('profileBackup')")
         q.wait_for_timeout(500)
+        if q.locator("#v8UpdateOverlay").is_visible():
+            q.get_by_role("button",name="Accéder à l’application").click()
         q.locator("#cloudCompareOpen").click()
         q.locator("#cloudConfirmChoice").wait_for()
         expect(q.locator("#cloudConfirmButton").is_disabled(),"comparison requires explicit selection and confirmation")
