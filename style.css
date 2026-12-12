@@ -1934,3 +1934,8 @@ body.de-desktop #app[data-screen=avatar] .av2-strip.de-avatar-grid>button{flex:n
 
 /* Navigation Memory: unobtrusive contextual back control. */
 #app .gym-nav-return{display:flex;align-items:center;gap:6px;max-width:100%;width:auto;min-height:44px;margin:6px 0 2px;padding:6px 11px;background:transparent;color:var(--accent,#ff8736);border:1px solid var(--sp-line,var(--line,#303238));border-radius:11px;font-size:12px;text-align:left;overflow-wrap:anywhere;white-space:normal}
+
+/* Gym Connect: CSS owns entrance animations. Refreshes and filtered lists remain static. */
+#app .gc-shell.gc-stable :is(.gc-card,.gc-conversation,.gc-podium-column,.gc-progress i,.gc-tabs i,.gc-pill,.rank-hero,.rank-medal,.settings-hero),#app .gc-shell .gc-live-list .gc-conversation{animation:none!important}
+#app .gc-shell.gc-stable .gc-metal:after{animation:none!important;opacity:0}
+#app .gc-shell .rank-medal{animation-iteration-count:1}
