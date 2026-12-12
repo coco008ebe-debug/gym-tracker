@@ -33,6 +33,8 @@ jobs:
         run: python tests/data_quality.py
       - name: Performance quality
         run: python tests/performance_quality.py
+      - name: Cloud browser quality (mock API)
+        run: python tests/cloud_quality.py
       - name: PWA offline quality
         if: matrix.browser == 'chromium'
         run: python tests/pwa_quality.py
