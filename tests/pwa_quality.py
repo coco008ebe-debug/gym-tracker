@@ -1,5 +1,7 @@
 """Offline PWA smoke test with isolated storage, no real accounts or remote API calls."""
 import re
+import json
+import struct
 import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -10,7 +12,14 @@ root = Path(__file__).resolve().parents[1]
 cache_version = re.search(r"\bCACHE='gym-v(\d+)'", (root / "sw.js").read_text()).group(1)
 cache_name = f"gym-v{cache_version}"
 required_assets = [f"{name}?v={cache_version}" for name in ("app.js", "boot.js", "style.css")]
-required_assets += ["icon-192.png", "images/nutrition/foods.svg"]
+required_assets += ["gym-icon.svg", "gym-icon-180.png", "gym-icon-192.png", "gym-icon-512.png", f"manifest.webmanifest?v={cache_version}", "images/nutrition/foods.svg"]
+manifest = json.loads((root / "manifest.webmanifest").read_text())
+assert [(icon["src"], icon["sizes"]) for icon in manifest["icons"]] == [(f"gym-icon-{size}.png", f"{size}x{size}") for size in (192, 512)]
+for size in (180, 192, 512):
+    raw = (root / f"gym-icon-{size}.png").read_bytes()
+    assert raw[:8] == b"\x89PNG\r\n\x1a\n"
+    assert struct.unpack(">II", raw[16:24]) == (size, size)
+
 
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *_): pass
@@ -27,6 +36,11 @@ try:
         page.goto(url+"manifest.webmanifest")
         page.evaluate("caches.open('gym-v100')")
         page.goto(url, wait_until="domcontentloaded")
+        assert page.locator('link[rel="apple-touch-icon"]').get_attribute("href") == "gym-icon-180.png"
+        assert page.locator('link[rel="icon"][type="image/svg+xml"]').get_attribute("href") == "gym-icon.svg"
+        for size in (180, 192, 512):
+            assert page.evaluate("""async size => { const img = new Image(); img.src = `gym-icon-${size}.png`; await img.decode(); return img.naturalWidth === size && img.naturalHeight === size; }""", size)
+        print("PASS current brand icons and browser image decoding")
         page.locator('html[data-gym-ready="true"]').wait_for(state="attached")
         page.evaluate("navigator.serviceWorker.ready")
         page.evaluate("""()=>new Promise((resolve,reject)=>{if(navigator.serviceWorker.controller)return resolve();let timer=setTimeout(()=>reject(Error('controller timeout')),5000);navigator.serviceWorker.addEventListener('controllerchange',()=>{clearTimeout(timer);resolve()},{once:true})})""")
