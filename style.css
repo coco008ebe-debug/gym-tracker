@@ -1672,3 +1672,6 @@ body.ms-short-viewport #app .av2-footer,body.ms-short-viewport #app .fr-footer,b
 .qs-drop-actions button{margin:0;min-width:0;white-space:normal;overflow-wrap:anywhere}
 .qs-drop-actions .primary{grid-column:1/-1}
 #app button:focus-visible,#nav button:focus-visible,.ud-overlay button:focus-visible,.v8-overlay button:focus-visible,.gx-dialog button:focus-visible{outline:2px solid var(--accent,#ff8736);outline-offset:2px}
+
+/* 8.10.2 — recovery and simultaneous-window safety. */
+.qs-recovery{max-width:520px;margin:40px auto;padding:20px;overflow-wrap:anywhere}.qs-recovery button{display:block;width:100%;margin:8px 0}.qs-conflict{position:fixed;z-index:10001;left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:550px;margin:auto;padding:12px;background:var(--panel,#1c1e23);border:1px solid var(--accent,#ff8736);border-radius:14px;box-shadow:0 6px 24px #0005;color:var(--text,#eee);overflow-wrap:anywhere}.qs-conflict small{display:block;margin:6px 0}.qs-conflict>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.qs-conflict button{margin:0;white-space:normal;min-width:0}

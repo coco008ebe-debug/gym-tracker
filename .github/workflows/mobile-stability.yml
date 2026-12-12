@@ -27,8 +27,10 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install playwright==1.51.0
       - run: python -m playwright install --with-deps ${{ matrix.browser }}
-      - run: node --check app.js && node --check sw.js
+      - run: node --check app.js && node --check sw.js && node --check boot.js
       - run: python tests/mobile_stability.py
+      - name: Data and privacy quality
+        run: python tests/data_quality.py
       - name: PWA offline quality
         if: matrix.browser == 'chromium'
         run: python tests/pwa_quality.py

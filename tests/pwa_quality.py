@@ -21,10 +21,11 @@ try:
         page.goto(url+"manifest.webmanifest")
         page.evaluate("caches.open('gym-v100')")
         page.goto(url, wait_until="domcontentloaded")
+        page.wait_for_function("typeof releaseNotes===\'function\'")
         page.evaluate("navigator.serviceWorker.ready")
         page.wait_for_function("!!navigator.serviceWorker.controller")
-        assert page.evaluate("caches.keys().then(k=>k.includes('gym-v102')&&!k.includes('gym-v100'))"), "old cache not removed"
-        assert page.evaluate("""async()=>{let c=await caches.open('gym-v102');return (await Promise.all(['app.js?v=102','style.css?v=102','icon-192.png','images/nutrition/foods.svg'].map(p=>c.match(new URL(p,location.href))))).every(Boolean)}"""), "required PWA files missing"
+        assert page.evaluate("caches.keys().then(k=>k.includes('gym-v103')&&!k.includes('gym-v100'))"), "old cache not removed"
+        assert page.evaluate("""async()=>{let c=await caches.open('gym-v103');return (await Promise.all(['app.js?v=103','boot.js?v=103','style.css?v=103','icon-192.png','images/nutrition/foods.svg'].map(p=>c.match(new URL(p,location.href))))).every(Boolean)}"""), "required PWA files missing"
         page.evaluate("state.profile.name='Athlète hors ligne';save()")
         context.set_offline(True)
         page.reload(wait_until="domcontentloaded")
