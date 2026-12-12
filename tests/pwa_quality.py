@@ -82,7 +82,7 @@ try:
         context.set_offline(True)
         page.reload(wait_until="domcontentloaded")
         page.locator('html[data-gym-ready="true"]').wait_for(state="attached")
-        assert page.evaluate("releaseNotes()[0].v==='8.10.5.2'&&state.profile.name==='Athlète hors ligne'"), "offline reload failed"
+        assert page.evaluate("releaseNotes()[0].v==='8.10.6'&&state.profile.name==='Athlète hors ligne'"), "offline reload failed"
         page.evaluate("""()=>{let e=library.find(e=>e.id==='smith');state.draft={date:date(),day:(new Date().getDay()+6)%7,name:'Séance hors ligne',ex:[e],sets:{'0-0':{kg:'40',reps:'10',done:true}},started:Date.now()-120000,focusStarted:Date.now()-120000,restEnd:Date.now()+60000,flowPreview:false};save()}""")
         page.reload(wait_until="domcontentloaded")
         page.locator('html[data-gym-ready="true"]').wait_for(state="attached")
