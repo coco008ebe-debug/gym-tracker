@@ -15,6 +15,8 @@ def expect(ok,label):
     print("PASS "+label,flush=True)
 rows={}
 writes=[]
+last_patches={}
+controls={'drop_write':False,'rate':False,'quota':False}
 owner="11111111-1111-4111-8111-111111111111"
 other="22222222-2222-4222-8222-222222222222"
 def route(r):
@@ -27,15 +29,21 @@ def route(r):
     body=r.request.post_data_json
     existing=rows.get(token)
     if r.request.url.endswith("gym_cloud_read"):
-        out={"status":"empty","revision":0} if not existing else ({"status":"unchanged","revision":existing["revision"]} if body["p_known"]==existing["revision"] else {"status":"ok",**existing})
+        out={"status":"empty","revision":0} if not existing else ({"status":"unchanged","revision":existing["revision"]} if body["p_known"]==existing["revision"] else ({"status":"quota","revision":existing["revision"]} if controls["quota"] else {"status":"ok",**existing}))
     else:
         writes.append((token,body))
         rev=existing["revision"] if existing else 0
-        if body["p_expected"]!=rev: out={"status":"conflict","revision":rev}
+        if rev>0 and body["p_expected"]==rev-1 and last_patches.get(token)==body["p_patch"]: out={"status":"ok","revision":rev,"quota":1}
+        elif body["p_expected"]!=rev: out={"status":"conflict","revision":rev}
+        elif controls["rate"]: out={"status":"rate","retry_after":30}
         else:
             merged={**(existing["payload"] if existing else {}),**body["p_patch"]}
             rows[token]={"revision":rev+1,"payload":merged}
+            last_patches[token]=body["p_patch"]
             out={"status":"ok","revision":rev+1,"quota":1}
+            if controls["drop_write"]:
+                controls["drop_write"]=False
+                return r.abort()
     r.fulfill(status=200,headers=cors,content_type="application/json",body=json.dumps(out))
 def open_page(browser):
     ctx=browser.new_context(service_workers="block",viewport={"width":390,"height":844},reduced_motion="reduce")
@@ -96,6 +104,29 @@ try:
         expect(not p.evaluate("cloudSyncNow()") and len(writes)==n,"active workout never uploaded or overwritten")
         p.evaluate("state.draft=null;state.food.push({date:date(),name:'x'.repeat(530000),cal:1});save()")
         expect(not p.evaluate("cloudSyncNow()") and len(writes)==n,"oversized payload stays local")
-        a.close();b.close();c.close();browser.close()
+        p.evaluate("state.food.pop();save()")
+        expect(p.evaluate("cloudSyncNow()"),"oversized entry removal resumes sync")
+        p.evaluate("state.profile.goal='Hypertrophie';save()")
+        controls["drop_write"]=True
+        expect(not p.evaluate("cloudSyncNow()"),"lost acknowledgement preserves local data")
+        revision=rows[owner]["revision"]
+        expect(p.evaluate("cloudSyncNow()") and rows[owner]["revision"]==revision,"exact retry acknowledges same revision without new write")
+        p.evaluate("state.profile.goal='Force';save()")
+        controls["rate"]=True
+        expect(not p.evaluate("cloudSyncNow()") and p.evaluate("cloudRetryAt>Date.now()&&state.profile.goal==='Force'"),"server rate limit preserves pending local update")
+        count=len(writes)
+        expect(not p.evaluate("cloudSyncNow()") and len(writes)==count,"client respects retry window")
+        controls["rate"]=False
+        p.evaluate("cloudRetryAt=0")
+        expect(p.evaluate("cloudSyncNow()"),"pending data syncs after rate limit")
+        controls["quota"]=True
+        d,v=open_page(browser)
+        login(v,owner)
+        expect(v.evaluate("cloudOnLogin()")=="blocked" and v.evaluate("!state.profile.setupComplete"),"read budget never creates replacement programme")
+        controls["quota"]=False
+        p.bring_to_front()
+        expect(p.evaluate("""async()=>{let raw=qsDiskRaw,stamp=JSON.stringify(state),remote=await cloudRead(gymSession.user.id,cloudGeneration,null),screen=page;page='nutrition';try{await cloudApply(remote,gymSession.user.id,cloudGeneration,raw,stamp,screen);return false}catch{return state.profile.goal==='Force'}finally{page=screen}}"""),"screen change prevents stale restore")
+        expect(p.evaluate("""()=>{let x=cloudPayload(state);x.program.program[0].ex=[{}];return !cloudProjectValid(x,gymSession.user.id)}"""),"malformed cloud programme rejected")
+        a.close();b.close();c.close();d.close();browser.close()
 finally:
     server.shutdown()
