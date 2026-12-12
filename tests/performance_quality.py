@@ -24,6 +24,35 @@ try:
         p.locator('html[data-gym-ready="true"]').wait_for(state="attached")
         p.evaluate("state.profile.setupComplete=true;state.profile.seenVersion=releaseNotes()[0].v;state.profile.motion=false;save();go('home')")
         expect(p.evaluate("perfClockTimer===null&&perfSocialTimer===null"),"idle workout and social timers stopped")
+        # Explicitly enable motion: reduced-motion tests cannot detect replayed entrance animations.
+        p.emulate_media(reduced_motion="no-preference")
+        p.evaluate("""()=>{state.profile.motion=true;state.profile.performanceMode=false;
+            gymSession={user:{id:'social-motion-fixture'},access_token:'fake',refresh_token:'fake',expires_at:9999999999};
+            onlineFriends=[{id:'motion-friend',name:'Ami test',accepted:true,xp:5,xp_month:rankMonth()}];
+            onlineMe={id:gymSession.user.id,name:'Test',xp:0,xp_month:rankMonth(),code:'ABCDEF123456'};
+            onlineLoaded=true;onlineError='';window.motionOriginal=refreshOnline;refreshOnline=async()=>{};
+            go('messages')}""")
+        expect(p.evaluate("!!document.querySelector('.gc-entry')"),"first Social visit enables entrance")
+        expect(p.evaluate("getComputedStyle(document.querySelector('.gc-card')).animationName==='gcIn'"),"Social CSS entrance enabled")
+        expect(p.evaluate("""()=>{let card=document.querySelector('.gc-card');return !card.getAnimations().some(a=>!(a instanceof CSSAnimation))}"""),"no duplicate JavaScript card animation")
+        p.evaluate("render();render()")
+        expect(p.evaluate("!!document.querySelector('.gc-stable')&&getComputedStyle(document.querySelector('.gc-card')).animationName==='none'"),"same-screen renders never replay entrance")
+        expect(p.evaluate("""()=>{let row=document.querySelector('.gc-conversation');return !!row&&!gcPaintList()&&row===document.querySelector('.gc-conversation')}"""),"unchanged conversations preserve DOM")
+        p.evaluate("go('ranks')")
+        expect(p.evaluate("!!document.querySelector('.gc-entry')&&getComputedStyle(document.querySelector('.gc-podium-column')).animationName==='gcGrow'"),"podium animates on genuine entry")
+        p.evaluate("render();render()")
+        expect(p.evaluate("getComputedStyle(document.querySelector('.gc-podium-column')).animationName==='none'&&getComputedStyle(document.querySelector('.gc-metal'),'::after').animationName==='none'"),"podium and shine do not restart on refresh")
+        p.evaluate("go('friends')")
+        expect(p.evaluate("!!document.querySelector('.gc-entry')"),"friends has independent entrance")
+        p.evaluate("render()")
+        expect(p.evaluate("!!document.querySelector('.gc-stable')"),"friends refresh remains static")
+        p.evaluate("go('home');go('messages')")
+        expect(p.evaluate("!!document.querySelector('.gc-entry')"),"returning to Social plays once again")
+        p.evaluate("state.profile.motion=false;go('friends')")
+        expect(p.evaluate("getComputedStyle(document.querySelector('.gc-card')).animationName==='none'"),"motion preference respected")
+        p.evaluate("refreshOnline=window.motionOriginal;gymSession=null;onlineFriends=[];onlineMe=null;onlineLoaded=false;chatFriendId='';go('home')")
+        p.emulate_media(reduced_motion="reduce")
+
         expect(p.evaluate("""()=>{let n=$('nav').firstElementChild;render();return n===$('nav').firstElementChild}"""),"unchanged navigation DOM preserved")
         expect(p.evaluate("""()=>{let e=library.find(e=>e.id==='smith');state.draft={date:date(),day:(new Date().getDay()+6)%7,name:'Perf',ex:[{...e,s:2}],sets:{'0-0':{kg:'40',reps:'10',done:true}},started:Date.now()-10000,focusStarted:Date.now()-10000,restEnd:Date.now()+1000,restDuration:1,flowPreview:false};go('work');return perfClockTimer!==null}"""),"workout scheduler active during session")
         p.wait_for_timeout(1750)
