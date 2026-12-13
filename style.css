@@ -1977,3 +1977,7 @@ body.de-desktop #app[data-screen=avatar] .av2-strip.de-avatar-grid>button{flex:n
 #app .c3-day-status,#app .c3-rest-goal{display:grid;gap:4px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:11px;background:color-mix(in srgb,var(--accent) 8%,var(--panel));color:var(--ink)}
 #app .c3-day-status small,#app .c3-rest-goal small{font-size:11px;color:var(--muted)}
 #app .c3-rest-goal b{color:var(--ink)}
+
+/* Rest goal: quiet informational card, not a locked form control. */
+#app .c3-rest-goal{border-color:var(--line);background:var(--panel)}
+#app .c3-rest-goal b{font-size:14px;font-weight:650}
