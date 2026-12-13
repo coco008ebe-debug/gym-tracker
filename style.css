@@ -1992,3 +1992,9 @@ body.de-desktop #app[data-screen=avatar] .av2-strip.de-avatar-grid>button{flex:n
 #app .c3-empty-message p{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.5}
 #app .c3-empty-message button{width:100%;min-height:46px}
 @media(prefers-reduced-motion:reduce){#app .c3-empty-message{scroll-behavior:auto}}
+
+/* Clear planner actions: move, duplicate, or exchange. */
+#app .plan-tools>summary{font-weight:800;font-size:16px;cursor:pointer}
+#app .plan-tools>p,#app .plan-tools>small{grid-column:1/-1}
+#app .plan-tools-actions{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+#app .plan-tools-actions button{min-height:44px;white-space:normal}
