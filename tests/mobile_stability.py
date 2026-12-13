@@ -150,6 +150,14 @@ with sync_playwright() as pw:
                 finally:
                     p.evaluate("(v)=>{frWeek=v.week;selected=v.day;render();go('home')}",calendar_before)
             run_case(p,label+"/training-machines",training_machines)
+            def glutes_no_equipment():
+                check("87 unique new glute exercises",p.evaluate("""()=>{let a=library.filter(e=>anatomy[e.id]?.gt92New);return a.length===87&&new Set(library.map(e=>e.id)).size===library.length&&a.every(e=>smartMatch(e,'Fessiers'))}"""))
+                check("40 new glute exercises strictly no equipment",p.evaluate("""()=>{let a=library.filter(e=>anatomy[e.id]?.gt92New&&smartMatch(e,'sans matériel'));return a.length===40&&a.every(e=>!exerciseWeighted(e)&&smartMatch(e,'Fessiers')&&gt81Compatible(e,{equipment:'bodyweight'}))}"""))
+                check("22 repetition and 18 timed movements",p.evaluate("""()=>{let a=library.filter(e=>anatomy[e.id]?.gt92New&&smartMatch(e,'sans matériel'));return a.filter(e=>exerciseTimed(e)).length===18&&a.filter(e=>!exerciseTimed(e)).length===22}"""))
+                check("exclude bench ball TRX and machine",p.evaluate("""()=>['lib-single-leg-hip-thrust','lib-box-squat','lib-balance-dome-glute-bridge','lib-stability-ball-hip-bridge','lib-trx-squat','lib-cable-kickback','lib-smith-machine-hip-thrust'].every(id=>{let e=library.find(e=>e.id===id);return e&&!smartMatch(e,'sans matériel')})"""))
+                check("two combined filters include all 40",p.evaluate("""()=>{let old={q:gtSport.q,fav:gtSport.fav};try{gtSport.q='';gtSport.fav=false;let a=el41Rows({g:['Fessiers'],e:['sans matériel'],sort:'name'});return a.filter(e=>anatomy[e.id]?.gt92New).length===40&&a.every(e=>smartMatch(e,'Fessiers')&&smartMatch(e,'sans matériel'))}finally{Object.assign(gtSport,old)}}"""))
+                check("demonstration preference does not change workouts",p.evaluate("""()=>{let old=state.profile.exerciseModel,program=JSON.stringify(state.program);try{state.profile.exerciseModel='female';let a=gt92Image('images/flat/single-leg-glute-bridge-start.webp'),b=gt92Image('images/flat/bench-press-start.webp');state.profile.exerciseModel='male';let c=gt92Image('images/flat/bench-press-start.webp');return a.includes('wikimedia.org')&&b==='about:blank'&&c.includes('exercise-dataset.com')&&JSON.stringify(state.program)===program}finally{if(old===undefined)delete state.profile.exerciseModel;else state.profile.exerciseModel=old}}"""))
+            run_case(p,label+"/glutes-no-equipment",glutes_no_equipment)
             def navigation_memory():
                 p.evaluate("navClearMemory();go('home',{skip:true});go('settings')")
                 click(p,'.ui9-head button[aria-label="Retour"]')

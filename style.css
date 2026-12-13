@@ -2060,3 +2060,10 @@ body:has(.gn-no-motion) .gu-card *,body:has(.gn-no-motion) .gu-empty *{animation
 #app .fr-hero .gt91-planhero>button.gt91-mapbutton{width:100%;max-width:100%;min-width:0;margin:0;padding:4px;justify-self:stretch}
 #app .fr-hero .gt91-planhero .gt91-mapbutton>svg{display:block;width:100%;height:auto;max-height:118px}
 @media(max-width:350px){#app .fr-hero .gt91-planhero{gap:6px;grid-template-columns:minmax(0,1fr) 84px}}
+
+/* GT 9.1.1 — model-specific exercise previews */
+#app img[src="about:blank"]{display:none!important}
+#app .gt92-no-female{padding:10px 0;display:grid;gap:6px}
+#app .anatomy>figure img{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:12px}
+#app .anatomy>figure{margin:0}
+#app .gt81-choices[data-model] button{min-width:0}
