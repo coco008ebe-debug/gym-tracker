@@ -67,7 +67,7 @@ with sync_playwright() as pw:
         context.add_init_script("localStorage.setItem('gym-v1',"+json.dumps(json.dumps(data,ensure_ascii=False))+");")
         p=context.new_page()
         errors=[]
-        p.on("pageerror",lambda e: errors.append(str(e)))
+        p.on("pageerror",lambda e: (errors.append(str(e)), print("BROWSER ERROR",label,str(e),flush=True)))
         p.on("dialog",lambda d:d.accept())
         try:
             p.goto(url,wait_until="domcontentloaded")
@@ -414,7 +414,7 @@ with sync_playwright() as pw:
                     finally:
                         p.evaluate("(raw)=>{state=JSON.parse(raw);save();go('home')}",before)
                 run_case(p,label+"/progression-ultimate",progression_ultimate)
-            run_case(p,label+"/runtime",lambda: check("no browser errors",not errors))
+            run_case(p,label+"/runtime",lambda: check("no browser errors: "+" | ".join(errors),not errors))
         except Exception as e: failures.append({"case":label+"/boot","error":str(e)})
         finally: context.close()
     browser.close()
