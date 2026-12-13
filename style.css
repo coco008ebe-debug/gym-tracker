@@ -1991,3 +1991,54 @@ body.de-desktop #app[data-screen=avatar] .av2-strip.de-avatar-grid>button{flex:n
 #app .c3-control-note small{line-height:1.45}
 @media(min-width:1000px){#app .gn-v4 .gn100-results{grid-template-columns:repeat(2,minmax(0,1fr))}#app .gn-v4 .gn100-categories>button{flex-basis:125px}}
 @media(max-width:520px){#app .gn-v4 .gn100-categories>button{flex-basis:calc(50% - 8px);max-width:calc(50% - 4px)}#app .gn-v4 .gn99-stepper{grid-template-columns:40px minmax(0,1fr) 40px;gap:6px}#app .gn-v4 .gn99-stepper>button{width:40px;min-width:40px;max-width:40px;height:40px;min-height:40px;max-height:40px}}
+
+/* Scoped to progression and added components; no home styles changed. */
+#app .gph-secondary>button:not(.chosen){border:1px solid var(--line,#77777766);background:var(--panel);box-shadow:inset 0 1px 0 #ffffff0d}
+#app .gph-secondary>button.chosen{border:1px solid var(--accent)}
+#app .gu-card,#app .gu-empty{min-width:0;overflow:hidden}
+#app .gu-empty{position:relative;isolation:isolate;min-height:390px;padding:18px}
+#app .gu-blur{position:absolute;inset:8px;filter:blur(1.8px);opacity:.34;pointer-events:none;z-index:-1;overflow:hidden;mask-image:linear-gradient(#000 0%,#000 60%,transparent 100%)}
+#app .gu-empty-content{position:relative;text-align:center;display:grid;justify-items:center;gap:12px;padding:12px 0 0;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--panel) 95%,transparent),transparent 80%)}
+#app .gu-empty-content h2,#app .gu-empty-content p{margin:0;max-width:37ch;overflow-wrap:anywhere}
+#app .gu-empty-content button{width:100%;margin:0}
+#app .gu-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#app .gu-kpis .panel{margin:0;min-height:75px;display:grid;gap:6px}
+#app .gu-kpis b{font-size:24px;filter:blur(2px)}
+#app .gu-orb{position:relative;width:140px;height:140px;flex-shrink:0;border-radius:50%;border:5px solid color-mix(in srgb,currentColor 13%,var(--panel));outline:1px solid color-mix(in srgb,var(--accent) 15%,transparent);outline-offset:9px;background:var(--panel);box-shadow:0 0 30px #ff87361a;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;box-sizing:border-box}
+#app .gu-orb svg{width:51px;height:44px;display:block}
+#app .gu-orb b{font-size:19px;line-height:1.15;max-width:100%;text-align:center}
+#app .gu-orb small{font-size:9px;letter-spacing:.25px;line-height:1.2;max-width:91px;text-align:center;white-space:normal}
+#app .gu-orb-plus{position:absolute;right:-5px;bottom:0;background:var(--accent);color:#17110c;border:3px solid var(--panel);border-radius:50%;width:31px;height:31px;display:grid;place-items:center;font-size:19px;font-weight:800}
+#app .gu-next{display:grid;text-align:left;width:100%;gap:3px;padding:12px;border:1px solid var(--line,#77777755);border-radius:14px;background:var(--panel)}
+#app .gu-next span{font-size:13px;color:var(--accent)}
+#app .gu-graph svg{width:100%;height:auto;display:block}
+#app .gu-points{display:flex;overflow:auto;gap:5px;padding:6px 0;overscroll-behavior-inline:contain}
+#app .gu-points button{min-width:44px;min-height:44px;padding:5px;font-size:12px}
+#app .gu-coach{margin-top:12px;padding:12px;border:1px solid var(--line,#77777755);border-radius:12px}
+#app .gu-coach summary{min-height:44px;display:list-item;padding:8px 0}
+#app .gu-card .record-row{gap:10px;overflow-wrap:anywhere;align-items:start}
+#app .gu-card .record-row span{min-width:0;flex:1}
+#app .gu-card .record-row b{flex-shrink:0;text-align:right}
+#app .gu-rings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#app .gu-ring{text-align:center;min-width:0}
+#app .gu-ring svg{width:100%;max-width:150px;display:block;margin:auto}
+#app .gu-links{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+#app .gu-links button{flex:1;min-width:0;padding:8px;font-size:12px;min-height:44px}
+#app .gu-links button.chosen{border-color:var(--accent);color:var(--accent)}
+#app .gu-bar{height:8px;border-radius:6px;overflow:hidden;background:color-mix(in srgb,currentColor 12%,transparent);margin:5px 0}
+#app .gu-bar i{display:block;background:var(--accent);height:100%;transition:width .25s ease}
+#app .gu-bar.old i{background:#858891}
+#app .gu-session-graph{display:flex;align-items:end;gap:4px;overflow-x:auto;min-height:135px;padding:8px 0}
+#app .gu-session-graph button{flex:1 0 44px;max-width:70px;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px;border:0;background:transparent;padding:4px;min-height:125px}
+#app .gu-session-graph i{display:block;width:100%;max-width:35px;border-radius:5px;background:var(--accent);animation:gu-rise .25s ease-out;transform-origin:bottom}
+#app .gu-session-graph small{font-size:10px;white-space:nowrap}
+#app .gu-map{display:block;width:100%;max-width:260px;margin:auto}
+#app .gu-card input{max-width:100%;width:100%;font-size:16px}
+#app .gu-card button:focus-visible,#app .gu-empty button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@keyframes gu-rise{from{transform:scaleY(.1);opacity:.4}to{transform:scaleY(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){#app .gu-card *,#app .gu-empty *{animation:none!important;transition:none!important}}
+body:has(.gn-no-motion) .gu-card *,body:has(.gn-no-motion) .gu-empty *{animation:none!important;transition:none!important}
+@media(max-width:350px){#app .gu-empty{padding:10px}#app .gu-links button{flex:1 0 42%}#app .gu-ring small{font-size:10px}}
+
+#app .gu-weight-delta{display:block;color:var(--muted,currentColor);font-weight:400;font-size:12px;margin-top:3px}
+
