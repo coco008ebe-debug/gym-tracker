@@ -11,6 +11,7 @@ from playwright.sync_api import sync_playwright
 root = Path(__file__).resolve().parents[1]
 cache_version = re.search(r"\bCACHE='gym-v(\d+)'", (root / "sw.js").read_text()).group(1)
 cache_name = f"gym-v{cache_version}"
+release_version = re.search(r"function releaseNotes\(\)\{return \[\{v:'([^']+)'", (root / "app.js").read_text()).group(1)
 required_assets = [f"{name}?v={cache_version}" for name in ("app.js", "boot.js", "style.css")]
 required_assets += ["gym-icon.svg", "gym-icon-180.png", "gym-icon-192.png", "gym-icon-512.png", f"manifest.webmanifest?v={cache_version}", "images/nutrition/foods.svg"]
 manifest = json.loads((root / "manifest.webmanifest").read_text())
@@ -82,7 +83,8 @@ try:
         context.set_offline(True)
         page.reload(wait_until="domcontentloaded")
         page.locator('html[data-gym-ready="true"]').wait_for(state="attached")
-        assert page.evaluate("releaseNotes()[0].v==='8.10.8.1'&&state.profile.name==='Athlète hors ligne'"), "offline reload failed"
+        assert page.evaluate("v => releaseNotes()[0].v===v", release_version), "offline release version mismatch"
+        assert page.evaluate("state.profile.name==='Athlète hors ligne'"), "offline data reload failed"
         assert page.evaluate("page==='sportHistory'&&progressCalendarMonth==='2026-10'"), "last screen and calendar not restored offline"
         page.evaluate("go('settings');openSettingsSection9('appearance');navPersist()")
         page.reload(wait_until="domcontentloaded")

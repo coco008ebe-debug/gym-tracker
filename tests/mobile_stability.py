@@ -67,7 +67,7 @@ with sync_playwright() as pw:
         context.add_init_script("localStorage.setItem('gym-v1',"+json.dumps(json.dumps(data,ensure_ascii=False))+");")
         p=context.new_page()
         errors=[]
-        p.on("pageerror",lambda e: errors.append(str(e)))
+        p.on("pageerror",lambda e: (errors.append(str(e)), print("BROWSER ERROR",label,str(e),flush=True)))
         p.on("dialog",lambda d:d.accept())
         try:
             p.goto(url,wait_until="domcontentloaded")
@@ -163,8 +163,17 @@ with sync_playwright() as pw:
                 p.evaluate("go('program');frWeekMove(1)")
                 bounds(p,".fr-week-navigation button")
                 bounds(p,".gtsp-days button")
+                check("seven planning rows",p.locator(".gt91-daycard").count()==7)
+                check("alternating backgrounds",p.locator(".gt91-daycard.even").count()==4 and p.locator(".gt91-daycard.odd").count()==3)
+                bounds(p,".gt91-daycard")
                 p.evaluate("frToday();go('stats')")
-                bounds(p,".progress-kpi")
+                if p.locator(".gu-empty").count():
+                    check("empty-state background exists",p.locator(".gu-empty .gu-kpis .panel").count()==4)
+                    check("empty-state background not interactive",p.locator(".gu-empty .gu-blur").get_attribute("inert") is not None)
+                    bounds(p,".gu-empty .gu-orb")
+                    bounds(p,".gu-empty .gu-empty-content button")
+                else:
+                    bounds(p,".progress-kpi")
                 p.evaluate("go('body')")
             run_case(p,label+"/calendar-stats",calendar)
             def workout():
@@ -174,6 +183,8 @@ with sync_playwright() as pw:
                 check("44px targets",p.locator(".work86-stepper button").evaluate_all("els=>els.every(e=>e.getBoundingClientRect().width>=43&&e.getBoundingClientRect().height>=43)"))
                 click(p,".focus-footer .primary")
                 check("series started",p.evaluate("!!state.draft.seriesStarted"))
+                check("effort screen displayed",p.locator(".gt91-effort #seriesClock").count()==1)
+                bounds(p,".gt91-effort")
                 click(p,".focus-footer .primary")
                 check("series saved",p.evaluate("state.draft.sets['0-0'].done===true"))
                 p.evaluate("state.draft=null;go('home')")
@@ -403,7 +414,50 @@ with sync_playwright() as pw:
                     finally:
                         p.evaluate("(raw)=>{state=JSON.parse(raw);save();go('home')}",before)
                 run_case(p,label+"/progression-ultimate",progression_ultimate)
-            run_case(p,label+"/runtime",lambda: check("no browser errors",not errors))
+                if theme=="dark":
+                    def next_planning():
+                        before=p.evaluate("JSON.stringify(state)")
+                        try:
+                            p.evaluate("state.draft=null;state.program=JSON.parse(JSON.stringify(base));state.flexSessions={};state.coach2={actions:[],checkins:{}};go('program');frWeekMove(1);gt91SelectDay(0)")
+                            original=p.evaluate("JSON.stringify(state.program)")
+                            key=p.evaluate("frDate(0)")
+                            click(p,'button[onclick="gt91OpenPlanEdit(\'hour\')"]')
+                            p.locator("#gt91PlanHour").fill("18:25")
+                            click(p,'button[onclick="gt91ConfirmPlan()"]')
+                            check("one-time hour preserved",p.evaluate("(k)=>state.program[0].calendarOverrides[k].hour==='18:25'",key))
+                            check("regular hour unchanged",p.evaluate("!state.profile.hours||state.profile.hours[0]!=='18:25'"))
+                            click(p,'button[onclick="gt91OpenPlanEdit(\'move\')"]')
+                            p.locator("#gt91PlanTarget").select_option("3")
+                            click(p,'button[onclick="gt91ConfirmPlan()"]')
+                            check("moved date now rests",p.evaluate("!frDay(0,frDate(0)).ex.length"))
+                            check("target has session",p.evaluate("frDay(3,frDate(3)).ex.length>0"))
+                            check("regular exercise list unchanged",p.evaluate("(raw)=>state.program.every((d,i)=>JSON.stringify(d.ex)===JSON.stringify(JSON.parse(raw)[i].ex))",original))
+                            check("backup accepts schedule",p.evaluate("validateGymBackup(state)"))
+                            check("cloud payload retains date-specific schedule",p.evaluate("(k)=>cloudPayload(state).program.program[0].calendarOverrides[k].hour!=null",key))
+                        finally:
+                            p.evaluate("(raw)=>{state=JSON.parse(raw);save();go('home')}",before)
+                    run_case(p,label+"/next-planning",next_planning)
+                    def detached_images():
+                        p.evaluate("go('library')")
+                        check("late image error safe",p.evaluate("""()=>{let holder=document.createElement('div');holder.innerHTML=smartThumb(library.find(e=>e.id==='smith'));let img=holder.querySelector('img');if(!img)return false;img.remove();img.dispatchEvent(new Event('error'));return img.hidden}"""))
+                    run_case(p,label+"/detached-image-fallback",detached_images)
+                    def next_workout():
+                        before=p.evaluate("JSON.stringify(state)")
+                        try:
+                            p.evaluate("""()=>{state.draft={date:date(),day:0,name:'Pause de test',ex:[{...library.find(e=>e.id==='smith'),s:2}],sets:{'0-0':{kg:'30',reps:'12'}},started:Date.now()-60000,focusStarted:Date.now()-60000,seriesStarted:Date.now()-10000,flowPreview:false};go('work')}""")
+                            click(p,'button[onclick="gt91PauseWorkout()"]')
+                            check("paused screen",p.locator(".gt91-paused").count()==1)
+                            check("session clock frozen",p.evaluate("sessionElapsed(state.draft,state.draft.gt91PauseAt+5000)===sessionElapsed(state.draft,state.draft.gt91PauseAt)"))
+                            check("pause persisted",p.evaluate("JSON.parse(localStorage.getItem('gym-v1')).draft.gt91PauseAt>0"))
+                            p.evaluate("state.draft.gt91PauseAt=Date.now()-5000")
+                            click(p,'button[onclick="gt91ResumeWorkout()"]')
+                            check("effort resumes",p.locator(".gt91-effort").count()==1)
+                            check("paused duration excluded",p.evaluate("!state.draft.gt91PauseAt&&state.draft.gt91PauseMs>=5000"))
+                            check("series input retained",p.evaluate("state.draft.sets['0-0'].kg==='30'&&state.draft.sets['0-0'].reps==='12'"))
+                        finally:
+                            p.evaluate("(raw)=>{state=JSON.parse(raw);save();go('home')}",before)
+                    run_case(p,label+"/next-workout",next_workout)
+            run_case(p,label+"/runtime",lambda: check("no browser errors: "+" | ".join(errors),not errors))
         except Exception as e: failures.append({"case":label+"/boot","error":str(e)})
         finally: context.close()
     browser.close()
