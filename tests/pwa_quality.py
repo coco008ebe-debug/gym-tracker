@@ -82,7 +82,7 @@ try:
         context.set_offline(True)
         page.reload(wait_until="domcontentloaded")
         page.locator('html[data-gym-ready="true"]').wait_for(state="attached")
-        assert page.evaluate("releaseNotes()[0].v==='8.10.8'&&state.profile.name==='Athlète hors ligne'"), "offline reload failed"
+        assert page.evaluate("releaseNotes()[0].v==='8.10.8.1'&&state.profile.name==='Athlète hors ligne'"), "offline reload failed"
         assert page.evaluate("page==='sportHistory'&&progressCalendarMonth==='2026-10'"), "last screen and calendar not restored offline"
         page.evaluate("go('settings');openSettingsSection9('appearance');navPersist()")
         page.reload(wait_until="domcontentloaded")
