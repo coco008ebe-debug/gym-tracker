@@ -437,6 +437,10 @@ with sync_playwright() as pw:
                         finally:
                             p.evaluate("(raw)=>{state=JSON.parse(raw);save();go('home')}",before)
                     run_case(p,label+"/next-planning",next_planning)
+                    def detached_images():
+                        p.evaluate("go('library')")
+                        check("late image error safe",p.evaluate("""()=>{let holder=document.createElement('div');holder.innerHTML=smartThumb(library.find(e=>e.id==='smith'));let img=holder.querySelector('img');if(!img)return false;const handler=img.getAttribute('onerror');img.remove();new Function(handler).call(img);return img.hidden}"""))
+                    run_case(p,label+"/detached-image-fallback",detached_images)
             run_case(p,label+"/runtime",lambda: check("no browser errors: "+" | ".join(errors),not errors))
         except Exception as e: failures.append({"case":label+"/boot","error":str(e)})
         finally: context.close()
