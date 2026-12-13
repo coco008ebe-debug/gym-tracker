@@ -414,6 +414,29 @@ with sync_playwright() as pw:
                     finally:
                         p.evaluate("(raw)=>{state=JSON.parse(raw);save();go('home')}",before)
                 run_case(p,label+"/progression-ultimate",progression_ultimate)
+                if theme=="dark":
+                    def next_planning():
+                        before=p.evaluate("JSON.stringify(state)")
+                        try:
+                            p.evaluate("state.draft=null;state.program=JSON.parse(JSON.stringify(base));state.flexSessions={};state.coach2={actions:[],checkins:{}};go('program');frWeekMove(1);gt91SelectDay(0)")
+                            original=p.evaluate("JSON.stringify(state.program)")
+                            key=p.evaluate("frDate(0)")
+                            click(p,'button[onclick="gt91OpenPlanEdit(\'hour\')"]')
+                            p.locator("#gt91PlanHour").fill("18:25")
+                            click(p,'button[onclick="gt91ConfirmPlan()"]')
+                            check("one-time hour preserved",p.evaluate("(k)=>state.program[0].calendarOverrides[k].hour==='18:25'",key))
+                            check("regular hour unchanged",p.evaluate("!state.profile.hours||state.profile.hours[0]!=='18:25'"))
+                            click(p,'button[onclick="gt91OpenPlanEdit(\'move\')"]')
+                            p.locator("#gt91PlanTarget").select_option("3")
+                            click(p,'button[onclick="gt91ConfirmPlan()"]')
+                            check("moved date now rests",p.evaluate("!frDay(0,frDate(0)).ex.length"))
+                            check("target has session",p.evaluate("frDay(3,frDate(3)).ex.length>0"))
+                            check("regular exercise list unchanged",p.evaluate("(raw)=>state.program.every((d,i)=>JSON.stringify(d.ex)===JSON.stringify(JSON.parse(raw)[i].ex))",original))
+                            check("backup accepts schedule",p.evaluate("validateGymBackup(state)"))
+                            check("cloud payload retains date-specific schedule",p.evaluate("(k)=>cloudPayload(state).program.program[0].calendarOverrides[k].hour!=null",key))
+                        finally:
+                            p.evaluate("(raw)=>{state=JSON.parse(raw);save();go('home')}",before)
+                    run_case(p,label+"/next-planning",next_planning)
             run_case(p,label+"/runtime",lambda: check("no browser errors: "+" | ".join(errors),not errors))
         except Exception as e: failures.append({"case":label+"/boot","error":str(e)})
         finally: context.close()

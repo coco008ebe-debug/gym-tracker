@@ -2049,3 +2049,5 @@ body:has(.gn-no-motion) .gu-card *,body:has(.gn-no-motion) .gu-empty *{animation
 
 
 .gt91-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}.gt91-planhero>div>small{display:block}.gt91-coach-panel label{display:grid;gap:6px;margin:12px 0}.gt91-coach-panel>small{display:block;margin:8px 0}.gt91-coach-panel>.big{display:block}.gt91-coach-panel .chosen{border-color:var(--accent);color:var(--accent)}.gt91-foodquick h3{margin:0 0 10px}.gt91-daycard.even{background:color-mix(in srgb,var(--panel) 84%,#888 16%)}.gt91-daycard.odd{background:color-mix(in srgb,var(--panel) 93%,#000 7%)}
+
+.gt91-plan-controls{margin:8px 0}.gt91-plan-form{display:grid;gap:8px;border:1px solid #ff873644;border-radius:14px;padding:12px;margin:10px 0;background:var(--panel)}.gt91-plan-form label{display:grid;gap:5px}.gt91-plan-form select,.gt91-plan-form input{width:100%;min-width:0}.gt91-next{display:grid;gap:4px;padding:12px;margin:10px 0;border:1px solid #7773;border-radius:12px}.gt91-next small:first-child{color:var(--accent);font-weight:700}
