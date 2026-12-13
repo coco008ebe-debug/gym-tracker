@@ -1975,3 +1975,19 @@ body.de-desktop #app[data-screen=avatar] .av2-strip.de-avatar-grid>button{flex:n
 
 /* Coach final: restrained transitions; respect reduced motion. */
 #app .c3-options button{transition:background .18s ease,border-color .18s ease,transform .18s ease}#app .c3-options button:active{transform:scale(.97)}#app .c3-check .c3-head h2,#app .c3-advice h2{animation:c3-soft-enter .28s ease both}@keyframes c3-soft-enter{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){#app .c3-options button,#app .c3-check .c3-head h2,#app .c3-advice h2{animation:none;transition:none;transform:none}}
+
+
+/* Gym Nutrition 9.0.0.1 — responsive cards, portion fields and catalog art */
+#app .gn-v4 .gn-food-emoji{display:grid;place-items:center;width:100%;height:100%;border-radius:inherit;background:linear-gradient(145deg,#fff1d844,#ff873626);font-size:clamp(28px,5vw,46px);line-height:1}
+#app .gn-v4 .gn99-quantity,#app .gn-v4 .gn99-quantity>*{min-width:0;max-width:100%}
+#app .gn-v4 .gn99-qty-input,#app .gn-v4 .gn99-qty-input input,#app .gn-v4 .gn4-portion,#app .gn-v4 .gn4-portion label,#app .gn-v4 .gn4-portion input{min-width:0;max-width:100%}
+#app .gn-v4 .gn4-portion summary{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+#app .gn-v4 .gn100-categories{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;min-width:0;width:100%;max-width:100%;overflow:visible}
+#app .gn-v4 .gn100-categories>button{flex:1 1 105px;width:auto;min-width:0;max-width:190px;white-space:normal;overflow-wrap:anywhere}
+#app .gn-v4 .gn100-results{grid-template-columns:minmax(0,1fr);min-width:0;width:100%;max-width:100%}
+#app .gn-v4 .gn100-food,#app .gn-v4 .gn100-food>.gn100-info,#app .gn-v4 .gn100-foodtext{min-width:0;max-width:100%}
+#app .c3-control-note{margin:12px 0;border-color:#ff873644;background:linear-gradient(135deg,#ff873612,var(--card,#191c21))}
+#app .c3-control-note p{margin:7px 0 10px}
+#app .c3-control-note small{line-height:1.45}
+@media(min-width:1000px){#app .gn-v4 .gn100-results{grid-template-columns:repeat(2,minmax(0,1fr))}#app .gn-v4 .gn100-categories>button{flex-basis:125px}}
+@media(max-width:520px){#app .gn-v4 .gn100-categories>button{flex-basis:calc(50% - 8px);max-width:calc(50% - 4px)}#app .gn-v4 .gn99-stepper{grid-template-columns:40px minmax(0,1fr) 40px;gap:6px}#app .gn-v4 .gn99-stepper>button{width:40px;min-width:40px;max-width:40px;height:40px;min-height:40px;max-height:40px}}
