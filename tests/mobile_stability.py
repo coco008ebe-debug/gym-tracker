@@ -310,6 +310,23 @@ with sync_playwright() as pw:
                     check("dark selection persisted",p.evaluate("state.profile.appearance==='dark'&&document.documentElement.dataset.appearance==='dark'"))
                     p.evaluate("go('home')")
                 run_case(p,label+"/coach-v3-appearance",coach_v3)
+                def coach_rest_day():
+                    p.evaluate("""()=>{window.c3RestFixture=JSON.parse(JSON.stringify(state));let i=(new Date().getDay()+6)%7;state.draft=null;state.history=state.history.filter(h=>h.date!==date());state.program[i].ex=[];state.program[i].name='Repos';if(state.flexSessions)delete state.flexSessions[date()];state.profile.goal='Force';c3Draft=null;c2Tab='home';go('coach')}""")
+                    try:
+                        check("rest is automatic",p.evaluate("c3DayContext().rest&&c3GetDraft().goal==='Repos'&&!!document.querySelector('[data-c3-rest-goal]')"))
+                        check("training goals hidden on rest day",p.locator('[data-c3-field="goal"]').count()==0)
+                        p.evaluate("c3Choose('goal','Muscle')")
+                        check("training goal cannot be forced on rest day",p.evaluate("c3GetDraft().goal==='Repos'"))
+                        p.evaluate("c3Choose('energy','5');c3Choose('recovery','5');c3Choose('pain','no');c3SaveQuick()")
+                        check("rest saved and no workout adaptation",p.evaluate("c2Check().quick.goal==='Repos'&&c2RecoveryPlan().reason==='rest'&&!document.querySelector('.c3-advice .primary')"))
+                        check("rest advice displayed",p.locator('.c3-advice h2').inner_text()=="Priorité au repos et à la récupération")
+                        p.evaluate("state.flexSessions=state.flexSessions||{};state.flexSessions[date()]=[library.find(e=>e.id==='smith')];render()")
+                        check("exceptional session overrides rest",p.evaluate("!c3DayContext().rest&&c3GetDraft().goal==='Force'&&!!document.querySelector('[data-c3-field=goal]')"))
+                        p.evaluate("delete state.flexSessions[date()];render()")
+                        check("removing exceptional session restores rest",p.evaluate("c3DayContext().rest&&c3GetDraft().goal==='Repos'"))
+                    finally:
+                        p.evaluate("state=window.c3RestFixture;c3Draft=null;save();go('home')")
+                run_case(p,label+"/coach-rest-day",coach_rest_day)
                 def image_fallback():
                     p.evaluate("go('library');gtSport.layout='grid';render()")
                     img=p.locator(".el3-media img").first
