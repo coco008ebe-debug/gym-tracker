@@ -439,8 +439,24 @@ with sync_playwright() as pw:
                     run_case(p,label+"/next-planning",next_planning)
                     def detached_images():
                         p.evaluate("go('library')")
-                        check("late image error safe",p.evaluate("""()=>{let holder=document.createElement('div');holder.innerHTML=smartThumb(library.find(e=>e.id==='smith'));let img=holder.querySelector('img');if(!img)return false;const handler=img.getAttribute('onerror');img.remove();new Function(handler).call(img);return img.hidden}"""))
+                        check("late image error safe",p.evaluate("""()=>{let holder=document.createElement('div');holder.innerHTML=smartThumb(library.find(e=>e.id==='smith'));let img=holder.querySelector('img');if(!img)return false;img.remove();img.dispatchEvent(new Event('error'));return img.hidden}"""))
                     run_case(p,label+"/detached-image-fallback",detached_images)
+                    def next_workout():
+                        before=p.evaluate("JSON.stringify(state)")
+                        try:
+                            p.evaluate("""()=>{state.draft={date:date(),day:0,name:'Pause de test',ex:[{...library.find(e=>e.id==='smith'),s:2}],sets:{'0-0':{kg:'30',reps:'12'}},started:Date.now()-60000,focusStarted:Date.now()-60000,seriesStarted:Date.now()-10000,flowPreview:false};go('work')}""")
+                            click(p,'button[onclick="gt91PauseWorkout()"]')
+                            check("paused screen",p.locator(".gt91-paused").count()==1)
+                            check("session clock frozen",p.evaluate("sessionElapsed(state.draft,state.draft.gt91PauseAt+5000)===sessionElapsed(state.draft,state.draft.gt91PauseAt)"))
+                            check("pause persisted",p.evaluate("JSON.parse(localStorage.getItem('gym-v1')).draft.gt91PauseAt>0"))
+                            p.evaluate("state.draft.gt91PauseAt=Date.now()-5000")
+                            click(p,'button[onclick="gt91ResumeWorkout()"]')
+                            check("effort resumes",p.locator(".gt91-effort").count()==1)
+                            check("paused duration excluded",p.evaluate("!state.draft.gt91PauseAt&&state.draft.gt91PauseMs>=5000"))
+                            check("series input retained",p.evaluate("state.draft.sets['0-0'].kg==='30'&&state.draft.sets['0-0'].reps==='12'"))
+                        finally:
+                            p.evaluate("(raw)=>{state=JSON.parse(raw);save();go('home')}",before)
+                    run_case(p,label+"/next-workout",next_workout)
             run_case(p,label+"/runtime",lambda: check("no browser errors: "+" | ".join(errors),not errors))
         except Exception as e: failures.append({"case":label+"/boot","error":str(e)})
         finally: context.close()
