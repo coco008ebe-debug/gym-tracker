@@ -1998,3 +1998,11 @@ body.de-desktop #app[data-screen=avatar] .av2-strip.de-avatar-grid>button{flex:n
 #app .plan-tools>p,#app .plan-tools>small{grid-column:1/-1}
 #app .plan-tools-actions{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 #app .plan-tools-actions button{min-height:44px;white-space:normal}
+
+/* Empty states: explain missing training data and keep the next action visible. */
+#app .progress-first-run{display:grid;gap:10px;border-color:color-mix(in srgb,var(--accent) 35%,var(--line));background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 10%,var(--panel)),var(--panel) 64%)}
+#app .progress-first-run p,#app .c3-empty-guidance p{color:var(--muted);line-height:1.55}
+#app .progress-first-run button{width:100%;min-height:44px}
+#app .progress-empty-hint{font-size:12px;line-height:1.5;color:var(--muted)}
+#app .c3-empty-guidance{border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
+#app .c3-empty-guidance button{min-height:44px}
