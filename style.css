@@ -2052,3 +2052,11 @@ body:has(.gn-no-motion) .gu-card *,body:has(.gn-no-motion) .gu-empty *{animation
 .gt91-plan-controls{margin:8px 0}.gt91-plan-form{display:grid;gap:8px;border:1px solid #ff873644;border-radius:14px;padding:12px;margin:10px 0;background:var(--panel)}.gt91-plan-form label{display:grid;gap:5px}.gt91-plan-form select,.gt91-plan-form input{width:100%;min-width:0}.gt91-next{display:grid;gap:4px;padding:12px;margin:10px 0;border:1px solid #7773;border-radius:12px}.gt91-next small:first-child{color:var(--accent);font-weight:700}
 
 .gt91-paused{text-align:center;padding:24px}.gt91-paused strong{display:block;color:var(--accent);font-size:clamp(34px,10vw,50px);font-variant-numeric:tabular-nums}.gt91-replace label{display:grid;gap:6px;margin:10px 0}.gt91-replace select{width:100%;min-width:0}#app .flow-v3 .focus-top .gt91-pause{color:var(--accent);font-size:19px}@media(max-width:350px){#app .flow-v3 .focus-top{gap:5px}#app .flow-v3 .focus-top button{width:44px}}
+
+/* GT 9.1.0.2 — Training & Machines */
+#app .fr-hero .gt91-planhero{display:grid;grid-template-columns:minmax(0,1fr) clamp(84px,30%,136px);align-items:center;gap:12px;min-width:0}
+#app .fr-hero .gt91-planhero>div{min-width:0}
+#app .fr-hero .gt91-planhero>div>h2,#app .fr-hero .gt91-planhero>div>small{white-space:normal;word-break:normal;overflow-wrap:anywhere;writing-mode:horizontal-tb}
+#app .fr-hero .gt91-planhero>button.gt91-mapbutton{width:100%;max-width:100%;min-width:0;margin:0;padding:4px;justify-self:stretch}
+#app .fr-hero .gt91-planhero .gt91-mapbutton>svg{display:block;width:100%;height:auto;max-height:118px}
+@media(max-width:350px){#app .fr-hero .gt91-planhero{gap:6px;grid-template-columns:minmax(0,1fr) 84px}}
