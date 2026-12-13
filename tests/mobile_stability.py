@@ -327,6 +327,32 @@ with sync_playwright() as pw:
                     finally:
                         p.evaluate("state=window.c3RestFixture;c3Draft=null;save();go('home')")
                 run_case(p,label+"/coach-rest-day",coach_rest_day)
+                def coach_final():
+                    p.evaluate("""()=>{window.c3FinalFixture=JSON.parse(JSON.stringify(state));state.draft=null;let i=(new Date().getDay()+6)%7;state.history=state.history.filter(h=>h.date!==date());state.program[i].ex=[{...library.find(e=>e.id==='smith'),s:2}];state.profile.motion=true;state.profile.performanceMode=false;c3Draft=null;c2Tab='home';go('coach')}""")
+                    p.emulate_media(reduced_motion="no-preference")
+                    try:
+                        check("branding simplified",p.locator('.c3-final').inner_text().find("PERSONAL INTELLIGENCE")==-1)
+                        p.evaluate("go('home');go('coach')")
+                        check("coach entry animation armed",p.evaluate("!!document.querySelector('.c3-entry')"))
+                        p.evaluate("render();render()")
+                        check("no repeat animation on rerender",p.evaluate("!document.querySelector('.c3-entry')&&getComputedStyle(document.querySelector('.c3-hero')).animationName==='none'"))
+                        check("selection preserves card DOM",p.evaluate("""()=>{let card=document.querySelector('.c3-check');c3Choose('energy','4');return card===document.querySelector('.c3-check')}"""))
+                        p.evaluate("c3Choose('recovery','4');c3Choose('pain','no');c3SaveQuick()")
+                        check("advice appears without entry replay",p.evaluate("!!document.querySelector('.c3-reveal')&&!document.querySelector('.c3-entry')"))
+                        p.evaluate("c3Choose('energy','2')")
+                        check("stale advice hidden after edit",p.evaluate("document.querySelector('#c3-result').hidden"))
+                        p.evaluate("c3SelectTab('history')")
+                        check("local daily reports visible",p.locator('.c3-bilans').count()==1)
+                        p.evaluate("""()=>{let e={...library.find(e=>e.id==='smith'),s:2};state.history=[40,45,50].map((kg,j)=>({date:hp3DateShift(date(),-3+j),day:0,name:'Coach graph',ex:[e],sets:{'0-0':{done:true,kg,reps:8},'0-1':{done:true,kg,reps:8}}}));c3ExerciseId=e.id;c3GraphPoint='';c3SelectTab('home')}""")
+                        check("real comparable chart points",p.locator('[data-c3-point]').count()==3)
+                        p.evaluate("c3SelectPoint(0)")
+                        check("selected point reads historical load",p.locator('.c3-chart-read b').inner_text()=="40 kg")
+                        p.evaluate("state.profile.motion=false;render()")
+                        check("reduced motion preference respected",p.evaluate("getComputedStyle(document.querySelector('.c3-hero')).animationName==='none'"))
+                    finally:
+                        p.emulate_media(reduced_motion="reduce")
+                        p.evaluate("state=window.c3FinalFixture;c3Draft=null;c2Tab='home';save();go('home')")
+                run_case(p,label+"/coach-final",coach_final)
                 def image_fallback():
                     p.evaluate("go('library');gtSport.layout='grid';render()")
                     img=p.locator(".el3-media img").first
