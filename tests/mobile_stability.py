@@ -163,8 +163,17 @@ with sync_playwright() as pw:
                 p.evaluate("go('program');frWeekMove(1)")
                 bounds(p,".fr-week-navigation button")
                 bounds(p,".gtsp-days button")
+                check("seven planning rows",p.locator(".gt91-daycard").count()==7)
+                check("alternating backgrounds",p.locator(".gt91-daycard.even").count()==4 and p.locator(".gt91-daycard.odd").count()==3)
+                bounds(p,".gt91-daycard")
                 p.evaluate("frToday();go('stats')")
-                bounds(p,".progress-kpi")
+                if p.locator(".gu-empty").count():
+                    check("empty-state background exists",p.locator(".gu-empty .gu-kpis .panel").count()==4)
+                    check("empty-state background not interactive",p.locator(".gu-empty .gu-blur").get_attribute("inert") is not None)
+                    bounds(p,".gu-empty .gu-orb")
+                    bounds(p,".gu-empty .gu-empty-content button")
+                else:
+                    bounds(p,".progress-kpi")
                 p.evaluate("go('body')")
             run_case(p,label+"/calendar-stats",calendar)
             def workout():
@@ -174,6 +183,8 @@ with sync_playwright() as pw:
                 check("44px targets",p.locator(".work86-stepper button").evaluate_all("els=>els.every(e=>e.getBoundingClientRect().width>=43&&e.getBoundingClientRect().height>=43)"))
                 click(p,".focus-footer .primary")
                 check("series started",p.evaluate("!!state.draft.seriesStarted"))
+                check("effort screen displayed",p.locator(".gt91-effort #seriesClock").count()==1)
+                bounds(p,".gt91-effort")
                 click(p,".focus-footer .primary")
                 check("series saved",p.evaluate("state.draft.sets['0-0'].done===true"))
                 p.evaluate("state.draft=null;go('home')")
