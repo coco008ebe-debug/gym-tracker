@@ -1975,3 +1975,20 @@ body.de-desktop #app[data-screen=avatar] .av2-strip.de-avatar-grid>button{flex:n
 
 /* Coach final: restrained transitions; respect reduced motion. */
 #app .c3-options button{transition:background .18s ease,border-color .18s ease,transform .18s ease}#app .c3-options button:active{transform:scale(.97)}#app .c3-check .c3-head h2,#app .c3-advice h2{animation:c3-soft-enter .28s ease both}@keyframes c3-soft-enter{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){#app .c3-options button,#app .c3-check .c3-head h2,#app .c3-advice h2{animation:none;transition:none;transform:none}}
+
+/* Coach empty-state: blurred preview, clear next step and real workout entry. */
+#app .c3-empty-state{position:relative;margin:12px 0;min-height:340px}
+#app .c3-empty-preview{filter:blur(4px);opacity:.42;pointer-events:none;user-select:none}
+#app .c3-empty-preview>.panel{margin:10px 0}
+#app .c3-empty-chart{height:105px;margin-top:12px;color:var(--accent);background:repeating-linear-gradient(to bottom,transparent 0 25px,color-mix(in srgb,var(--line) 75%,transparent) 26px 27px);border-radius:13px;overflow:hidden}
+#app .c3-empty-chart svg{width:100%;height:100%;display:block}
+#app .c3-empty-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#app .c3-empty-metrics>.panel{margin:0;display:grid;gap:4px}
+#app .c3-empty-metrics b{font-size:20px}
+#app .c3-empty-overlay{position:absolute;inset:25px 8px 8px;display:grid;place-items:center}
+#app .c3-empty-message{width:100%;padding:20px 17px;border-radius:20px;background:color-mix(in srgb,var(--panel) 95%,var(--accent) 5%);border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));box-shadow:0 16px 42px #0007;text-align:center}
+#app .c3-empty-mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;margin:0 auto 10px;background:color-mix(in srgb,var(--accent) 16%,var(--panel));color:var(--accent);font-size:20px}
+#app .c3-empty-message h2{margin:0 0 6px;font-size:18px}
+#app .c3-empty-message p{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.5}
+#app .c3-empty-message button{width:100%;min-height:46px}
+@media(prefers-reduced-motion:reduce){#app .c3-empty-message{scroll-behavior:auto}}
