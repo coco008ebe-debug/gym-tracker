@@ -22,3 +22,27 @@ body.ms-keyboard[data-screen=work] #app .g915-work .g915-float{position:static;t
 @media(max-width:365px){#app .g915-work .g915-float{grid-template-columns:52px minmax(0,1fr) 52px}#app .g915-work .g915-float.compact{width:calc(100% - 36px)}#app .g915-work .g915-float .g915-main{font-size:12px}#app .g915-panel{padding:11px}.g915-thumb{width:65px;height:65px}}
 @media(max-height:500px){#app .g915-work .g915-float{bottom:6px}#app .g915-work .g915-head{position:static}}
 @media(prefers-reduced-motion:reduce){#app .g915-float,#app .g915-float *{transition:none!important}}
+
+/* Restore the original round timer faces and preserve existing clock IDs. */
+#app .g915-work .gt91-clock{width:min(100%,260px,34dvh);min-width:145px;margin:6px auto}
+#app .g915-work .work86-dial{width:min(100%,230px,32dvh);min-width:130px;margin:6px auto;aspect-ratio:1}
+#app .g915-work .gt91-clock strong{font-size:clamp(28px,8vw,48px)}
+#app .g915-work .work86-dial[data-phase=rest] .work86-ring{stroke:#56d9a1}
+#app .g915-work .g915-session-item .g915-thumb{width:56px;height:56px;border-radius:11px}
+.g915-image-frame{width:100%;height:100%;display:grid;place-items:center;position:relative;overflow:hidden;background:#fafafa;border-radius:inherit;color:#57575e}
+.g915-image-frame img{display:block;width:100%;height:100%;object-fit:contain;max-width:100%;max-height:100%}
+.g915-image-frame [hidden]{display:none!important}.g915-image-label{position:absolute;bottom:0;left:0;right:0;font-size:8px!important;line-height:1.2;background:#ffffffe8;color:#34343b!important;text-align:center;padding:2px}.g915-image-missing{font-size:10px!important;line-height:1.3;text-align:center;color:#57575e!important;padding:5px}
+.g915-opt-header{display:flex;align-items:center;justify-content:space-between;gap:8px}.g915-opt-header h2{margin:0}.g915-opt-header button{width:44px!important;min-height:44px;margin:0;padding:0;border-radius:50%;font-size:21px}
+.g915-opt-group{display:grid;gap:6px}.g915-opt-group h3{margin:0;color:var(--muted,#adaeb7);font-size:11px;text-transform:uppercase;letter-spacing:.065em;font-weight:650}
+.g915-opt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.g915-dialog.g915-compact-options[open]{gap:12px;padding:12px 14px 15px}
+.g915-dialog .g915-option{justify-content:flex-start;align-items:center;min-height:44px;min-width:0;gap:7px;padding:7px;text-align:left;border-radius:12px;white-space:normal}
+.g915-opt-icon{width:29px;height:29px;flex-shrink:0;display:grid;place-items:center;background:#ff903e19;border-radius:8px}.g915-opt-icon svg{width:17px;height:17px;color:#ff903e}
+.g915-opt-title{min-width:0;overflow-wrap:anywhere;line-height:1.2}.g915-opt-title b,.g915-end-option b{font-size:13px;font-weight:650}.g915-opt-title small{font-size:11px}
+.g915-dialog .g915-end-option{color:#ffad95;border:1px solid #bd674a55;background:#bd674a12}
+body[data-screen=work]>#gxToast .gx-toast>button{display:none;pointer-events:none}
+body.ms-short-viewport[data-screen=work] #app .flow-v3.g915-work .focus-footer.g915-float{position:fixed;left:50%;bottom:6px;transform:translateX(-50%);width:min(calc(100% - 24px),510px);margin:0}
+body.ms-short-viewport[data-screen=work] #app .flow-v3.g915-work .focus-footer.g915-float.compact{width:min(calc(100% - 36px),390px)}
+body.ms-keyboard[data-screen=work] #app .flow-v3.g915-work .focus-footer.g915-float{position:static;transform:none;width:100%;margin:0 auto}
+@media(max-height:500px){#app .g915-work .gt91-clock{width:min(100%,180px);min-width:0}#app .g915-work .work86-dial{width:min(100%,150px);min-width:0}}
+@media(max-width:350px){.g915-opt-title b{font-size:12px}.g915-opt-icon{width:25px;height:25px}.g915-dialog .g915-option{gap:5px;padding:5px}}
