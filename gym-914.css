@@ -1,0 +1,14 @@
+
+/* Gym Workout 9.1.4 — compact glass controls; existing clocks retained */
+#app .gw914-tools{margin:12px 0;padding:12px;border:1px solid rgba(140,145,155,.32);border-radius:20px;background:var(--panel,#24262c);background:color-mix(in srgb,var(--panel,#24262c) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:grid;gap:9px;min-width:0}
+#app .gw914-toolhead{display:grid;gap:4px;min-width:0}#app .gw914-toolhead span{font-size:.83rem;overflow-wrap:anywhere}
+#app .gw914-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#app .gw914-grid button{min-height:44px;min-width:0;font-size:.82rem;padding:8px;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+#app .gw914-undo{width:100%;min-height:44px}
+.gw914-dialog{width:min(94vw,540px);max-height:85dvh;overflow:auto;box-sizing:border-box;display:grid;gap:10px}
+.gw914-dialog:not([open]){display:none}
+.gw914-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.gw914-dialog-head h2{margin:0;min-width:0;overflow-wrap:anywhere}.gw914-dialog-head button{min-width:44px;min-height:44px}
+.gw914-dialog input,.gw914-dialog select{width:100%;min-width:0;box-sizing:border-box}.gw914-dialog label{display:grid;gap:6px}
+.gw914-results{display:grid;gap:7px}.gw914-result{display:grid;grid-template-columns:48px minmax(0,1fr) 24px;align-items:center;gap:9px;text-align:left;min-height:60px;width:100%;white-space:normal}.gw914-result span{min-width:0}.gw914-result small,.gw914-order small{display:block;overflow-wrap:anywhere}.gw914-result img{max-width:48px;max-height:48px;object-fit:contain}
+.gw914-order{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;gap:6px;align-items:center;border-bottom:1px solid rgba(140,145,155,.3);padding:8px 0}.gw914-order span{overflow-wrap:anywhere}.gw914-order button{min-height:44px;min-width:0;padding:5px}.gw914-order [data-set]{grid-column:1/-1}
+.gw914-history{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:8px 0;border-bottom:1px solid rgba(140,145,155,.3)}
+@media(min-width:650px){#app .gw914-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
