@@ -72,7 +72,8 @@ with sync_playwright() as pw:
         try:
             p.goto(url,wait_until="domcontentloaded")
             p.locator("#nav button").first.wait_for()
-            p.wait_for_function("document.documentElement.dataset.gymReady==='true' && !!window.gym913Ready")
+            p.locator('html[data-gym-ready="true"]').wait_for(state="attached")
+            check("9.1.4 modules loaded",p.evaluate("!!window.gym913Ready && !!window.gym914Ready"))
             p.wait_for_timeout(120)
             def navigation():
                 for screen in ["home","program","stats","profile","settings","updates","missions","coach","body","nutrition","library","messages"]:
@@ -110,7 +111,7 @@ with sync_playwright() as pw:
             run_case(p,label+"/nutrition",food)
 
             def gym913():
-                p.wait_for_function("window.gym913Ready && window.gym913Ready.foods === 74")
+                check("nutrition module loaded",p.evaluate("window.gym913Ready && window.gym913Ready.foods === 74"))
                 check("candidate counts",p.evaluate("gym913Ready.recipes===8 && gym913Ready.machines===15 && new Set(gnAll().map(x=>x.id)).size===gnAll().length"))
                 p.evaluate("window.gt913Prior={food:state.food.slice(),fav:gnFavs().slice()};go('nutrition');gnTab(4)")
                 try:
@@ -250,6 +251,38 @@ with sync_playwright() as pw:
                 check("series saved",p.evaluate("state.draft.sets['0-0'].done===true"))
                 p.evaluate("state.draft=null;go('home')")
             run_case(p,label+"/workout",workout)
+
+            def workout914():
+                prior=p.evaluate("JSON.stringify(state)")
+                prior_end=p.evaluate("end")
+                try:
+                    p.evaluate("""()=>{state.draft={date:date(),day:0,name:'Séance 9.1.4',ex:[{...library.find(e=>e.id==='smith'),s:3},{...library.find(e=>e.id==='lib-belt-squat'),s:2}],sets:{'0-0':{done:true,kg:'42.5',reps:'10'},'1-0':{kg:'20',reps:'9'}},started:Date.now()-60000,focusStarted:Date.now()-60000,flowPreview:false,flowLast:'0-0',restOverride:{0:45},focusNotes:{1:'note'}};end=0;go('work')}""")
+                    bounds(p,".gw914-grid button")
+                    p.evaluate("window.__gw914Clock=document.getElementById('sessionClock');window.__gw914Start=state.draft.focusStarted;focusPrevious()")
+                    check("correction dialog",p.locator(".gw914-dialog[open]").count()==1)
+                    p.locator("#correctionKg").fill("42.75")
+                    p.locator("#correctionReps").fill("9.5")
+                    click(p,'.gw914-dialog [data-save]')
+                    check("fractional correction, no full render",p.evaluate("state.draft.sets['0-0'].reps==='9.5'&&state.draft.sets['0-0'].kg==='42.75'&&document.getElementById('sessionClock')===window.__gw914Clock"))
+                    check("add set",p.evaluate("gw914.addSet(0)&&state.draft.ex[0].s===4&&state.draft.sets['0-0'].done"))
+                    check("move to next exercise without skipping",p.evaluate("gw914.next()&&state.draft.ex[0].id==='lib-belt-squat'&&state.draft.sets['1-0'].done&&state.draft.sets['0-0'].kg==='20'&&state.draft.restOverride[1]===45&&state.draft.focusNotes[0]==='note'"))
+                    p.evaluate("gw914.undo()")
+                    check("undo reorder",p.evaluate("state.draft.ex[0].id==='smith'&&state.draft.ex[0].s===4&&state.draft.sets['0-0'].done"))
+                    p.evaluate("gw914.pick(false)")
+                    check("exercise picker",p.locator(".gw914-dialog[open] #gw914Search").count()==1)
+                    p.locator("#gw914Search").fill("Belt squat")
+                    check("search results",p.locator(".gw914-result").count()>=1)
+                    click(p,".gw914-result")
+                    check("exercise appended",p.evaluate("state.draft.ex.length===3&&state.draft.sets['0-0'].done&&state.draft.focusStarted===window.__gw914Start"))
+                    p.evaluate("gw914.undo()")
+                    check("undo addition",p.evaluate("state.draft.ex.length===2&&state.draft.focusStarted===window.__gw914Start"))
+                    p.evaluate("gw914.history(0)")
+                    check("individual history",p.locator(".gw914-dialog[open] .gw914-history").count()>=1)
+                    click(p,'.gw914-dialog [data-close]')
+                finally:
+                    p.evaluate("([raw,oldEnd])=>{if(gxDialog?.classList.contains('gw914-dialog'))gxDialog.querySelector('[data-close]').click();state=JSON.parse(raw);end=oldEnd;save();go('home')}",[prior,prior_end])
+            run_case(p,label+"/workout-9.1.4",workout914)
+
             def avatar():
                 p.evaluate("go('avatar')")
                 bounds(p,".av2-footer button")
