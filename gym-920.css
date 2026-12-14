@@ -462,3 +462,17 @@ body[data-screen=library] #app .g92-library .el3-grid .el3-media{aspect-ratio:5/
 @media(min-width:900px){body.de-desktop #app .g97-back,body.de-desktop #app .gn-header>button:first-child{left:auto;right:24px;bottom:24px}body.de-desktop[data-screen=library] #app .g92-library .el3-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}}
 @media(max-width:899px){body:not([data-screen=home]):not([data-screen=setup]):not([data-screen=work]):not([data-screen=profileBackup]) #app{padding-bottom:calc(130px + env(safe-area-inset-bottom,0px))}}
 @media(prefers-reduced-motion:reduce){.g97-zone,.g97-back{transition:none!important}}
+
+/* Compact follow-up: preserve accessible targets, repair recipe overflow. */
+#app .gn-v7 .gn6-filters{display:flex;flex-wrap:wrap;overflow:visible;gap:5px}
+#app .gn-v7 .gn6-filters button{width:auto;max-width:100%;flex:0 1 auto;min-width:0;white-space:normal}
+#app .g97-records{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+#app .g97-records button{min-width:0;display:grid;gap:5px;padding:7px;text-align:left;border-radius:14px;background:var(--g92-raised)}
+#app .g97-records .el3-media{min-height:0;height:85px;aspect-ratio:auto}
+#app .g97-records span{font-size:11px;overflow-wrap:anywhere}
+#app .g97-records b{color:var(--g92-accent-text)}
+body:not([data-screen=home]):not([data-screen=work]):not([data-screen=setup]):not([data-screen=profileBackup]) #app>.gym-unified{transition:min-height .18s,height .18s,padding .18s}
+body.g97-scrolled:not([data-screen=home]):not([data-screen=work]):not([data-screen=setup]):not([data-screen=profileBackup]) #app>.gym-unified{min-height:48px;height:48px;padding-block:2px}
+@media(min-width:900px){body.de-desktop:not([data-screen=home]):not([data-screen=profileBackup]) #app>.gym-unified .gym-brandmark{display:grid}body.de-desktop:not([data-screen=home]):not([data-screen=profileBackup]) #app>.gym-unified .gym-brandname{display:block;flex:0 1 auto}body.de-desktop:not([data-screen=home]):not([data-screen=profileBackup]) #app>.gym-unified .de-crumb{display:none}body.de-desktop:not([data-screen=home]):not([data-screen=profileBackup]) #app>.gym-unified .gym-brandspace{display:block;flex:1}}
+@media(prefers-reduced-motion:reduce){body #app>.gym-unified{transition:none!important}}
+[data-motion=off] #app>.gym-unified{transition:none!important}
