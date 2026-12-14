@@ -1,5 +1,5 @@
-const CACHE='gym-v142',IMAGE_CACHE=CACHE+'-images',MAX_IMAGES=96;
-const CORE=['./','./index.html','./style.css?v=142','./app.js?v=142','./gym-913-data.js?v=142','./gym-913.js?v=142','./gym-913.css?v=142','./gym-914.js?v=142','./gym-914.css?v=142','./gym-915.js?v=142','./gym-915.css?v=142','./boot.js?v=142','./manifest.webmanifest','./manifest.webmanifest?v=142','./gym-icon.svg','./gym-icon-180.png','./gym-icon-192.png','./gym-icon-512.png','./images/nutrition/foods.svg'];
+const CACHE='gym-v143',IMAGE_CACHE=CACHE+'-images',MAX_IMAGES=96;
+const CORE=['./','./index.html','./style.css?v=143','./app.js?v=143','./gym-913-data.js?v=143','./gym-913.js?v=143','./gym-913.css?v=143','./gym-914.js?v=143','./gym-914.css?v=143','./gym-915.js?v=143','./gym-915.css?v=143','./gym-920.css?v=143','./boot.js?v=143','./manifest.webmanifest','./manifest.webmanifest?v=143','./gym-icon.svg','./gym-icon-180.png','./gym-icon-192.png','./gym-icon-512.png','./images/nutrition/foods.svg'];
 const coreURLs=new Set(CORE.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(async c=>{await c.addAll(CORE.map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'})));await self.skipWaiting()})));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('gym-')&&x!==CACHE&&x!==IMAGE_CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
