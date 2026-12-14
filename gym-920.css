@@ -415,3 +415,50 @@ body[data-screen=sportDetail] #app .gtsp-footer button{min-height:48px;border-ra
 @media(max-width:350px){#app .gn-v7 .gn6-recipe{grid-template-columns:64px minmax(0,1fr) 38px;gap:6px;padding:8px}#app .gn-v7 .gn7-recipe-media{width:64px;height:76px}#app .gn-v7 .gn7-recipe-actions button{width:38px}#app .gn-v7 .gn7-tabs button{font-size:9px}}
 @media(prefers-reduced-motion:reduce){#app .gn-v7 *{transition:none!important;animation:none!important}}
 [data-motion=off] #app .gn-v7 *{transition:none!important;animation:none!important}
+
+/* 9.7.0 Compact Premium — deliberately excludes home, workout and cloud */
+body:not([data-screen=home]):not([data-screen=work]):not([data-screen=setup]):not([data-screen=profileBackup]) #app>.gym-unified{min-height:60px;height:60px;padding:5px 0;margin-bottom:8px;gap:7px;box-shadow:none}
+body[data-screen=library] #app>.gym-unified .gym-brandname,body[data-screen=sportDetail] #app>.gym-unified .gym-brandname{font-size:clamp(12px,4vw,18px)}
+body:not([data-screen=home]):not([data-screen=work]):not([data-screen=setup]):not([data-screen=profileBackup]) #app>.gym-unified .gym-bell{display:none}
+body:not([data-screen=home]):not([data-screen=work]):not([data-screen=setup]):not([data-screen=profileBackup]) #app>.gym-unified>button{width:36px;height:36px;min-height:36px;padding:5px}
+#app .g97-back,#app .gn-header>button:first-child{position:fixed;left:14px;bottom:calc(79px + env(safe-area-inset-bottom,0px));z-index:25;display:grid;place-items:center;width:57px;min-width:57px;height:36px;min-height:36px;padding:0;margin:0;border-radius:20px;border:1px solid var(--g92-glass-edge);background:linear-gradient(145deg,#ffffff16,transparent),var(--g92-glass);color:var(--g92-accent-text);box-shadow:0 6px 18px #0003,inset 0 1px 0 #ffffff25;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+body[data-screen=nutrition] #app .gn-header{grid-template-columns:1fr auto}
+body[data-screen=nutrition] #app .gn-header>div{grid-column:1}
+body[data-screen=nutrition] #app .gn-header>button:last-child{grid-column:2}
+body[data-screen=library] #app .g92-library .el3-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body[data-screen=library] #app .g92-library .el3-card{min-width:0;padding:7px;border-radius:17px}
+body[data-screen=library] #app .g92-library .el3-grid .el3-media{aspect-ratio:5/4;max-height:180px;padding:4px}
+#app .g92-library .el41-heading{margin-top:0}
+#app .g92-library .el41-subtitle{margin:3px 0 8px}
+#app .g92-library .el41-actions{gap:7px}
+#app .g92-library .el3-body{padding:5px 2px}
+#app .g92-library .el3-name{font-size:13px;line-height:1.25}
+.g97-bodymap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:330px;margin:10px auto;text-align:center}
+.g97-bodymap figure{margin:0;min-width:0}
+.g97-bodymap svg{width:100%;height:185px;display:block;margin:auto}
+.g97-bodymap figcaption{font-size:11px;color:var(--muted)}
+.g97-zone{fill:#858b95;stroke:#303238;stroke-width:1.2;transition:fill .16s}
+.g97-zone[role=button]{cursor:pointer}
+.g97-zone.chosen{fill:#ff914d}
+.g97-zone:focus-visible{outline:none;stroke:#ffb877;stroke-width:3}
+.g97-poses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.g97-poses figure{min-width:0;margin:0;padding:6px;border-radius:15px;background:var(--g92-surface)}
+.g97-poses .el3-media{height:auto;min-height:0;aspect-ratio:4/3;max-height:240px;padding:4px}
+.g97-poses figcaption{text-align:center;font-size:12px;padding:6px}
+#app .g92-progress #progressCalendarHost{margin:4px 0 9px}
+#app .g92-progress .progress-calendar{gap:3px}
+#app .g92-progress .progress-calendar button{min-height:30px;padding:4px}
+#app .g92-progress .g97-cal-toggle{display:block;width:100%;min-height:34px;padding:5px;color:var(--g92-accent-text);background:transparent}
+#app .g92-progress .gph-nutrition{margin:8px 0 12px;border-radius:18px;background:linear-gradient(130deg,color-mix(in srgb,var(--g92-accent) 11%,transparent),transparent),var(--g92-surface)}
+#app .g92-progress .progress-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.g97-monthline{display:grid;gap:4px;padding:9px 0;border-bottom:1px solid var(--g92-border)}
+.g97-record-link{width:100%;min-height:44px}
+.g97-search-result{display:flex;align-items:center;text-align:left;width:100%;gap:10px;margin:6px 0;padding:8px;border-radius:14px}
+.g97-search-result .el3-media{width:60px;height:56px;min-height:0;flex-shrink:0;padding:2px}
+.g97-search-result .gn4-art{width:50px;height:50px;flex-shrink:0}
+.g97-search-result span{min-width:0;overflow-wrap:anywhere}
+.g97-recent{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}
+.g97-recent button{min-height:36px;border-radius:12px}
+@media(min-width:900px){body.de-desktop #app .g97-back,body.de-desktop #app .gn-header>button:first-child{left:auto;right:24px;bottom:24px}body.de-desktop[data-screen=library] #app .g92-library .el3-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}}
+@media(max-width:899px){body:not([data-screen=home]):not([data-screen=setup]):not([data-screen=work]):not([data-screen=profileBackup]) #app{padding-bottom:calc(130px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){.g97-zone,.g97-back{transition:none!important}}
