@@ -295,6 +295,24 @@ with sync_playwright() as pw:
                     p.evaluate("([raw,oldEnd])=>{if(gxDialog?.classList.contains('gw914-dialog'))gxDialog.querySelector('[data-close]').click();state=JSON.parse(raw);end=oldEnd;save();go('home')}",[prior,prior_end])
             run_case(p,label+"/workout-9.1.4",workout914)
 
+            def workout_preview_layout():
+                prior=p.evaluate("JSON.stringify(state)")
+                old_end=p.evaluate("end")
+                try:
+                    p.evaluate("""()=>{let e=library.find(e=>e.id==='smith');state.draft={date:date(),day:0,name:'Pectoraux et triceps',ex:Array.from({length:8},(_,i)=>({...e,n:i===3?'Extension triceps à la poulie barre en V — intitulé long':e.n,s:3})),sets:{},started:Date.now(),focusStarted:0,flowPreview:true};workoutDetails=false;end=0;go('work')}""")
+                    p.wait_for_timeout(100)
+                    bounds(p,".g915-preview-footer button")
+                    check("preview actions on one row",p.evaluate("""()=>{let a=document.querySelector('.g915-preview-cancel').getBoundingClientRect(),b=document.querySelector('.g915-preview-start').getBoundingClientRect();return a.right<=b.left+1&&Math.abs(a.top-b.top)<=1&&Math.abs(a.bottom-b.bottom)<=1}"""))
+                    check("preview list content fits",p.evaluate("""()=>[...document.querySelectorAll('.g915-preview .focus-plan')].every(e=>{let r=e.getBoundingClientRect(),a=e.children[0].getBoundingClientRect(),b=e.children[1].getBoundingClientRect(),c=e.children[2].getBoundingClientRect();return a.right<=b.left+1&&b.right<=c.left+1&&c.right<=r.right+1&&b.bottom<=r.bottom+1})"""))
+                    p.evaluate("window.scrollTo(0,document.documentElement.scrollHeight)")
+                    p.wait_for_timeout(100)
+                    check("last exercise not hidden by footer",p.evaluate("""()=>{let a=document.querySelector('.g915-preview .focus-plan:last-child').getBoundingClientRect(),b=document.querySelector('.g915-preview-footer').getBoundingClientRect();return a.bottom<=b.top+1}"""))
+                    click(p,".g915-preview-start")
+                    check("prepare does not start clock",p.evaluate("!state.draft.flowPreview&&!state.draft.seriesStarted&&state.draft.focusStarted===0&&document.querySelector('.g915-work')!==null"))
+                finally:
+                    p.evaluate("([raw,oldEnd])=>{state=JSON.parse(raw);end=oldEnd;save();go('home')}",[prior,old_end])
+            run_case(p,label+"/workout-preview-layout",workout_preview_layout)
+
             def workout915():
                 prior=p.evaluate("JSON.stringify(state)")
                 old_end=p.evaluate("end")
