@@ -348,3 +348,70 @@ body[data-screen=sportDetail] #app .gtsp-footer button{min-height:48px;border-ra
 @media(min-width:900px){#app .g92-nutrition .gn6-columns{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}}
 @media(max-width:350px){#app .g92-nutrition .gn6-foodgrid{grid-template-columns:repeat(2,minmax(0,1fr))}#app .g92-nutrition .gn6-macros{gap:5px}#app .g92-nutrition .gn6-macros .gn-macro span{font-size:10px}}
 @media(prefers-reduced-motion:reduce){#app .g92-nutrition *{transition:none!important;animation:none!important}}
+
+
+/* Nutrition V7 — shared Liquid Glass across all five tabs. */
+#app .gn-v7{gap:12px;min-width:0;padding-bottom:calc(24px + var(--ms-nav-height,72px) + env(safe-area-inset-bottom,0px))}
+#app .gn-v7 .gn-header{gap:10px;padding-block:6px;margin:0;border-bottom:0}
+#app .gn-v7 .gn-header>div{flex:1;min-width:0;text-align:left}
+#app .gn-v7 .gn-header>div b{font-size:clamp(21px,5.6vw,27px);letter-spacing:-.7px}
+#app .gn-v7 .gn-header>div small{font-size:10px;color:var(--g92-muted);letter-spacing:.07em}
+#app .gn-v7 .gn-header>button{flex:0 0 42px;width:42px;height:42px;min-height:42px;border-radius:14px;padding:0}
+#app .g92-nutrition .gn-tabs.gn7-tabs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px;padding:4px;border:1px solid var(--g92-border);border-radius:18px;background:color-mix(in srgb,var(--g92-surface) 85%,transparent);backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 #ffffff0d;min-width:0}
+#app .gn-v7 .gn7-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:52px;min-width:0;border-radius:13px;border:1px solid transparent;padding:6px 0;white-space:nowrap;overflow-wrap:normal;color:var(--g92-muted);background:transparent;box-shadow:none;font-size:clamp(9px,2.7vw,12px);line-height:1.15}
+#app .gn-v7 .gn7-tabs button.chosen,#app .gn-v7 .gn6-filters button.chosen,#app .gn-v7 .gn6-favline button.chosen{color:var(--g92-accent-text);border-color:color-mix(in srgb,var(--g92-accent) 35%,transparent);background:color-mix(in srgb,var(--g92-accent) 13%,var(--g92-surface));box-shadow:none}
+#app .gn-v7 :is(.gn-card,.gn-calendar,.gn100-food,.gn100-filters,.gn7-kitchen-intro){border:1px solid var(--g92-border);border-radius:19px;background:linear-gradient(145deg,color-mix(in srgb,var(--g92-surface) 94%,white 6%),var(--g92-surface));box-shadow:inset 0 1px 0 #ffffff0c;min-width:0}
+#app .gn-v7 .gn-calendar{padding:10px;gap:8px}
+#app .gn-v7 .gn-weekhead button{width:38px;min-width:38px;min-height:38px;padding:0;border-radius:12px}
+#app .gn-v7 .gn-weekhead b{font-size:14px}
+#app .gn-v7 .gn-days{gap:3px;margin:6px 0}
+#app .gn-v7 .gn-days button{min-width:0;min-height:54px;padding:5px 0;border-radius:11px;gap:3px}
+#app .gn-v7 .gn-weekfoot{padding-top:8px;margin-top:3px}
+#app .gn-v7 .gn-weekfoot b{font-size:13px}
+#app .gn-v7 .gn-weekfoot small{font-size:10px}
+#app .gn-v7 .gn-energy{background:none!important;border:0!important;box-shadow:none!important}
+#app .gn-v7 svg.gn-ring,#app .gn-v7 svg.gn6-jug,#app .gn-v7 .gn-water>svg{background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important;padding:0!important}
+#app .gn-v7 .gn-watercard{background:linear-gradient(145deg,color-mix(in srgb,var(--g92-surface) 94%,white 6%),var(--g92-surface));border-color:var(--g92-border)}
+#app .gn-v7 .gn-water{grid-template-columns:70px minmax(0,1fr);gap:10px;align-items:center}
+#app .gn-v7 .gn-waterbuttons{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+#app .gn-v7 .gn-waterbuttons button{flex:1;min-height:40px;padding:5px;font-size:12px}
+#app .gn-v7 .gn6-jug{height:88px!important;width:70px!important}
+#app .gn-v7 .gn6-dock{position:static;bottom:auto}
+#app .gn-v7 .gn6-macros{gap:6px}
+#app .gn-v7 .gn6-macros .gn-macro{padding:9px 6px;background:color-mix(in srgb,var(--g92-surface) 85%,transparent);border:1px solid var(--g92-border);border-radius:13px;min-width:0}
+#app .gn-v7 .gn6-kitchen{display:grid;gap:9px;min-width:0}
+#app .gn-v7 .gn7-kitchen-intro{padding:15px;background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--g92-accent) 17%,transparent),transparent 74%),var(--g92-surface)}
+#app .gn-v7 .gn7-kitchen-intro>small{font-size:10px;letter-spacing:.13em;color:var(--g92-accent-text);font-weight:750}
+#app .gn-v7 .gn7-kitchen-intro h2{font-size:24px;margin:5px 0}
+#app .gn-v7 .gn7-kitchen-intro p{font-size:12px;margin:0;color:var(--g92-muted)}
+#app .gn-v7 .gn6-filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin:2px 0;padding:2px 0 5px}
+#app .gn-v7 .gn6-filters::-webkit-scrollbar{display:none}
+#app .gn-v7 .gn6-filters button,#app .gn-v7 .gn6-favline button{flex:0 0 auto;min-height:40px;padding:7px 12px;border-radius:999px;font-size:12px;white-space:nowrap;border:1px solid var(--g92-border);background:var(--g92-surface)}
+#app .gn-v7 .gn6-favline{margin:0 0 2px}
+#app .gn-v7 .gn6-grid{gap:8px;grid-template-columns:minmax(0,1fr)}
+#app .gn-v7 .gn6-recipe{display:grid;grid-template-columns:88px minmax(0,1fr) 40px;gap:8px;padding:10px;align-items:center;margin:0}
+#app .gn-v7 .gn7-recipe-media{position:relative;width:88px;height:88px;overflow:hidden;border-radius:12px;background:var(--g92-raised)}
+#app .gn-v7 .gn6-heroimg{display:block;width:100%;height:100%;max-height:88px;object-fit:cover;aspect-ratio:1;border-radius:12px;background:transparent}
+#app .gn-v7 [hidden]{display:none!important}
+#app .gn-v7 .gn7-photo-fallback{height:100%;display:grid;place-items:center;text-align:center;padding:5px;font-size:10px;color:var(--g92-muted)}
+#app .gn-v7 .gn7-recipe-copy{display:grid;gap:3px;text-align:left;justify-items:start;min-width:0;background:transparent;border:0;box-shadow:none;padding:0;min-height:44px}
+#app .gn-v7 .gn7-recipe-copy h3{margin:0;font-size:14px;line-height:1.25;color:var(--ink);overflow-wrap:anywhere}
+#app .gn-v7 .gn7-recipe-copy small{color:var(--g92-muted);font-size:10px}
+#app .gn-v7 .gn7-recipe-copy small:first-child{color:var(--g92-accent-text)}
+#app .gn-v7 .gn7-recipe-copy span{color:var(--g92-muted);font-size:11px}
+#app .gn-v7 .gn7-recipe-copy strong{font-size:11px;color:var(--ink)}
+#app .gn-v7 .gn7-recipe-actions{display:grid;gap:5px;align-self:center}
+#app .gn-v7 .gn7-recipe-actions button{width:40px;height:40px;min-height:40px;padding:0;border-radius:12px;background:var(--g92-raised);border:1px solid var(--g92-border);color:var(--g92-muted);font-size:19px}
+#app .gn-v7 .gn7-recipe-actions button.chosen{color:var(--g92-accent-text)}
+#app .gn-v7 .gn7-recipe-credit{grid-column:1/-1;padding-top:5px;border-top:1px solid var(--g92-border)}
+#app .gn-v7 .gn7-recipe-credit small{font-size:9px;color:var(--g92-muted);line-height:1.35}
+#app .gn-v7 .gn7-empty{padding:20px;text-align:center;color:var(--g92-muted)}
+#app .gn-v7 .gn100-categories{display:flex;gap:6px;overflow:auto;scrollbar-width:none}
+#app .gn-v7 .gn100-categories button{flex:0 0 auto;white-space:nowrap;border-radius:999px}
+#app .gn-v7 .gn4-art img[src*="food-icons"]{background:transparent}
+#app .gn-v7 button:not(:disabled){transition:background .18s ease,border-color .18s ease,transform .15s ease}
+#app .gn-v7 button:not(:disabled):active{transform:scale(.97)}
+@media(min-width:700px){#app .gn-v7 .gn6-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:350px){#app .gn-v7 .gn6-recipe{grid-template-columns:64px minmax(0,1fr) 38px;gap:6px;padding:8px}#app .gn-v7 .gn7-recipe-media{width:64px;height:76px}#app .gn-v7 .gn7-recipe-actions button{width:38px}#app .gn-v7 .gn7-tabs button{font-size:9px}}
+@media(prefers-reduced-motion:reduce){#app .gn-v7 *{transition:none!important;animation:none!important}}
+[data-motion=off] #app .gn-v7 *{transition:none!important;animation:none!important}
