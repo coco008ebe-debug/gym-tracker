@@ -2088,3 +2088,29 @@ body:has(.gn-no-motion) .gu-card *,body:has(.gn-no-motion) .gu-empty *{animation
 #app .gn-v4 .gn-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 #app .gn-v4 .gn-tabs button{min-width:0;white-space:normal;overflow-wrap:anywhere;min-height:44px}
 @media(min-width:700px){#app .gn-v4 .gn-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* 9.1.5.4 — Exercise Display Fix: isolated catalogue layout. */
+body[data-screen=library] #app .el41-shell{min-width:0;max-width:100%;padding-top:4px;padding-bottom:8px}
+body[data-screen=library] #app #gtspResults{display:grid;min-width:0;gap:12px;margin:12px 0}
+body[data-screen=library] #app .el3-results{min-width:0;gap:12px;margin:0;align-items:stretch}
+body[data-screen=library] #app .el3-card{isolation:isolate;min-width:0;max-width:100%;height:auto;border-radius:16px;overflow:hidden}
+body[data-screen=library] #app .el3-grid .el3-picture{flex:0 0 auto;display:block;width:100%;min-height:0;padding:0;margin:0;border:0;border-radius:0}
+body[data-screen=library] #app .el3-grid .el3-media{height:auto;aspect-ratio:4/3;min-height:0;max-height:210px;padding:8px;border-radius:0}
+body[data-screen=library] #app .el3-grid .el3-media img{width:100%!important;height:100%!important;object-fit:contain!important}
+body[data-screen=library] #app .el3-body{min-width:0;gap:5px;padding:10px;overflow-wrap:anywhere}
+body[data-screen=library] #app .el3-body>small{display:block;min-width:0;white-space:normal;overflow-wrap:anywhere}
+body[data-screen=library] #app .el3-body .el3-name{display:block;text-align:left;width:100%;min-height:0;height:auto;padding:3px 0;margin:0;border:0;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+body[data-screen=library] #app .el3-actions{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:stretch;gap:6px;padding-top:8px;margin-top:auto}
+body[data-screen=library] #app .el3-actions>button{min-height:44px;min-width:0;max-width:100%;margin:0;line-height:1.25;white-space:normal}
+body[data-screen=library] #app .el3-list .el3-heart{left:7px;right:auto}
+body[data-screen=library] #app .el3-list .el3-muscles,body[data-screen=library] #app .el3-list .el3-name{padding-right:0}
+body[data-screen=library] #app .el41-shell>.gtsp-wide,body[data-screen=library] #app #gtspResults>.gtsp-wide,body[data-screen=library] #app .el41-shell>.gtsp-coach{margin:0;min-width:0}
+body[data-screen=library] #app .el41-shell>.gtsp-coach{margin-top:12px}
+@media(max-width:899px){
+ body[data-screen=library]:not(.de-desktop) #app>.gym-unified{position:relative;top:auto;margin-bottom:16px;backdrop-filter:none;-webkit-backdrop-filter:none}
+ body[data-screen=library] #app .el3-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:350px){
+ body[data-screen=library] #app .el3-grid{grid-template-columns:minmax(0,1fr)}
+ body[data-screen=library] #app .el3-grid .el3-media{max-height:190px}
+}
