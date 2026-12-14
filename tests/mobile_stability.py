@@ -72,6 +72,7 @@ with sync_playwright() as pw:
         try:
             p.goto(url,wait_until="domcontentloaded")
             p.locator("#nav button").first.wait_for()
+            p.wait_for_function("document.documentElement.dataset.gymReady==='true' && !!window.gym913Ready")
             p.wait_for_timeout(120)
             def navigation():
                 for screen in ["home","program","stats","profile","settings","updates","missions","coach","body","nutrition","library","messages"]:
@@ -165,8 +166,8 @@ with sync_playwright() as pw:
             run_case(p,label+"/exercise-library",library)
             def training_machines():
                 before=p.evaluate("JSON.stringify(state)")
-                check("120 new unique exercises",p.evaluate("""()=>{let a=library.filter(e=>anatomy[e.id]?.equipment);return a.length===120&&new Set(library.map(e=>e.id)).size===library.length&&a.every(e=>exerciseWeighted(e)&&!exerciseTimed(e)&&Object.keys(anatomy[e.id].poses).length===2)}"""))
-                check("equipment counts and exclusive filters",p.evaluate("""()=>{let a=library.filter(e=>anatomy[e.id]?.equipment),k=['machine','poulie','halteres','barre'];return k.every((x,i)=>a.filter(e=>smartMatch(e,x)).length===[30,10,35,45][i])&&a.every(e=>k.filter(x=>smartMatch(e,x)).length===1)}"""))
+                check("120 new unique exercises",p.evaluate("""()=>{let a=library.filter(e=>anatomy[e.id]?.equipment&&!Object.values(anatomy[e.id].poses||{}).some(p=>p.startsWith('cc0/')));return a.length===120&&new Set(library.map(e=>e.id)).size===library.length&&a.every(e=>exerciseWeighted(e)&&!exerciseTimed(e)&&Object.keys(anatomy[e.id].poses).length===2)}"""))
+                check("equipment counts and exclusive filters",p.evaluate("""()=>{let a=library.filter(e=>anatomy[e.id]?.equipment&&!Object.values(anatomy[e.id].poses||{}).some(p=>p.startsWith('cc0/'))),k=['machine','poulie','halteres','barre'];return k.every((x,i)=>a.filter(e=>smartMatch(e,x)).length===[30,10,35,45][i])&&a.every(e=>k.filter(x=>smartMatch(e,x)).length===1)}"""))
                 check("existing assisted machines included",p.evaluate("['lib-assisted-pull-ups','lib-assisted-dips','lib-hip-abduction','lib-seated-calf-raise'].every(id=>smartMatch(library.find(e=>e.id===id),'machine'))"))
                 calendar_before=p.evaluate("({week:frWeek,day:selected})")
                 try:

@@ -1,0 +1,14 @@
+/
+  Cache-Control: no-cache, must-revalidate
+/index.html
+  Cache-Control: no-cache, must-revalidate
+/sw.js
+  Cache-Control: no-store, max-age=0, must-revalidate
+/boot.js
+  Cache-Control: no-cache, must-revalidate
+/app.js
+  Cache-Control: no-cache, must-revalidate
+/gym-913.js
+  Cache-Control: no-cache, must-revalidate
+/gym-913-data.js
+  Cache-Control: no-cache, must-revalidate
