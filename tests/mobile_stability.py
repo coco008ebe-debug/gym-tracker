@@ -141,6 +141,9 @@ with sync_playwright() as pw:
             def library():
                 p.evaluate("go('library');gtSport.layout='grid';render()")
                 check("muscle icons hidden in catalogue",p.locator(".el3-groups button").count()==0)
+                check("catalogue mobile header stays in normal flow",p.evaluate("""()=>innerWidth>=900||getComputedStyle(document.querySelector('#app>.gym-unified')).position==='relative'"""))
+                check("exercise grid cards and controls do not overlap",p.evaluate("""()=>{let cards=[...document.querySelectorAll('.el3-card')],inside=(a,b)=>a.left>=b.left-1&&a.right<=b.right+1&&a.top>=b.top-1&&a.bottom<=b.bottom+1;return cards.length>0&&cards.every((c,i)=>{let r=c.getBoundingClientRect(),m=c.querySelector('.el3-media').getBoundingClientRect(),b=c.querySelector('.el3-body').getBoundingClientRect(),buttons=[...c.querySelectorAll('.el3-actions button')].map(e=>e.getBoundingClientRect());return inside(m,r)&&inside(b,r)&&m.bottom<=b.top+1&&buttons.every(x=>inside(x,r))&&buttons[0].right<=buttons[1].left+1&&cards.slice(i+1).every(o=>{let s=o.getBoundingClientRect();return Math.min(r.right,s.right)-Math.max(r.left,s.left)<=1||Math.min(r.bottom,s.bottom)-Math.max(r.top,s.top)<=1})})}"""))
+                check("no header overlay when scrolling catalogue",p.evaluate("""()=>{if(innerWidth>=900)return true;let h=document.querySelector('#app>.gym-unified'),c=document.querySelectorAll('.el3-card')[4];if(!c)return false;let y=window.scrollY;window.scrollTo(0,c.getBoundingClientRect().top+y-8);let hr=h.getBoundingClientRect(),cr=c.getBoundingClientRect(),ok=hr.bottom<=cr.top+1;window.scrollTo(0,y);return ok}"""))
                 before=p.evaluate("JSON.stringify(state)")
                 click(p,"#el41Filter")
                 bounds(p,".el41-muscles button")
@@ -160,6 +163,7 @@ with sync_playwright() as pw:
                 bounds(p,".el3-actions .el3-add")
                 p.evaluate("gtSport.layout='list';render()")
                 bounds(p,".el3-actions .el3-add")
+                check("list actions remain within cards",p.evaluate("""()=>[...document.querySelectorAll('.el3-card')].every(c=>{let r=c.getBoundingClientRect();return [...c.querySelectorAll('.el3-actions button')].every(b=>{let x=b.getBoundingClientRect();return x.left>=r.left-1&&x.right<=r.right+1&&x.bottom<=r.bottom+1})})"""))
                 p.evaluate("gtSport.q='kettlebell';gtSportFilter()")
                 click(p,".el3-actions .el3-add")
                 check("exercise add workflow",p.evaluate("page==='sportDetail' && gtSport.stage===1"))
