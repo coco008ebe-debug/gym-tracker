@@ -107,6 +107,35 @@ with sync_playwright() as pw:
                 click(p,'button[onclick="gnAdd()"]')
                 check("second entry",p.evaluate("state.food.length===2 && state.food[1].meal===1"))
             run_case(p,label+"/nutrition",food)
+
+            def gym913():
+                p.wait_for_function("window.gym913Ready && window.gym913Ready.foods === 74")
+                check("candidate counts",p.evaluate("gym913Ready.recipes===8 && gym913Ready.machines===15 && new Set(gnAll().map(x=>x.id)).size===gnAll().length"))
+                p.evaluate("window.gt913Prior={food:state.food.slice(),fav:gnFavs().slice()};go('nutrition');gnTab(4)")
+                try:
+                    check("all recipes",p.locator(".gn6-recipe").count()==8)
+                    bounds(p,".gn6-filters button")
+                    bounds(p,".gn6-favline button")
+                    check("filters do not overlap",p.locator(".gn6-filters button").evaluate_all("els=>els.every((a,i)=>els.slice(i+1).every(b=>{let x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return x.right<=y.left+1||y.right<=x.left+1||x.bottom<=y.top+1||y.bottom<=x.top+1}))"))
+                    p.evaluate("gn6SetFilter(0)")
+                    check("breakfast recipes",p.locator(".gn6-recipe").count()==2)
+                    p.evaluate("gn6ToggleFav('gn6-recipe-porridge');gn6OnlyFav()")
+                    check("recipe favorites",p.locator(".gn6-recipe").count()==1)
+                    p.evaluate("gn6OnlyFav();gn6SetFilter(-1);gn6OpenRecipe('gn6-recipe-porridge')")
+                    check("recipe detail",p.locator(".gn6-recipe-detail").count()==1)
+                    p.locator("#gnQty").fill("0.5")
+                    click(p,'button[onclick="gnAdd()"]')
+                    check("half portion saved",p.evaluate("state.food.at(-1).foodId==='gn6-recipe-porridge'&&state.food.at(-1).meal===0&&Math.abs(state.food.at(-1).cal-239)<2"))
+                    p.evaluate("gnChooseMeal(1);gnOpen(gnAll().findIndex(f=>f.id==='gn6-cola'))")
+                    check("drink volume",p.evaluate("gn.unit==='ml'&&Math.abs(gnDisplayQty()-330)<.01"))
+                    click(p,'button[onclick="gnAdd()"]')
+                    check("drink calories",p.evaluate("state.food.at(-1).foodId==='gn6-cola'&&Math.abs(state.food.at(-1).cal-138.6)<.2"))
+                    check("coach context",p.locator(".gn-coach").last.inner_text().find("boissons sucrées")>=0)
+                    check("machine type",p.evaluate("smartMatch(library.find(x=>x.id==='lib-belt-squat'),'machine')&&exerciseWeighted(library.find(x=>x.id==='lib-belt-squat'))"))
+                finally:
+                    p.evaluate("gnPersist('food',window.gt913Prior.food);gnPersist('nutritionFavorites',window.gt913Prior.fav);go('home')")
+            run_case(p,label+"/gym913-recipes",gym913)
+
             def library():
                 p.evaluate("go('library');gtSport.layout='grid';render()")
                 check("muscle icons hidden in catalogue",p.locator(".el3-groups button").count()==0)

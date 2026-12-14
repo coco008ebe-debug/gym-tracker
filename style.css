@@ -2067,3 +2067,24 @@ body:has(.gn-no-motion) .gu-card *,body:has(.gn-no-motion) .gu-empty *{animation
 #app .anatomy>figure img{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:12px}
 #app .anatomy>figure{margin:0}
 #app .gt81-choices[data-model] button{min-width:0}
+
+/* Gym Kitchen V6.1 candidate */
+#app .gn6-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+#app .gn6-filters button,#app .gn6-favorite button{min-width:0;width:100%;min-height:44px;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+#app .gn6-favorite{margin-bottom:14px}
+#app .gn6-recipes{display:grid;gap:12px;min-width:0}
+#app .gn6-recipe{overflow:hidden;min-width:0}
+#app .gn6-recipe-photo{aspect-ratio:16/9;overflow:hidden;border-radius:12px;position:relative;background:var(--panel,#24262b)}
+#app .gn6-recipe-photo img,#app .gn6-photo img{width:100%;height:100%;object-fit:cover;display:block}
+#app .gn6-recipe-photo img[hidden],#app .gn6-photo img[hidden]{display:none}
+#app .gn6-photo[data-image-missing=true]::after,#app .gn6-recipe-photo[data-image-missing=true]::after{content:"Image non chargée";font-size:10px;display:grid;place-items:center;height:100%}
+#app .gn6-missing{display:grid;place-items:center;font-size:10px;line-height:1.15;text-align:center;padding:4px;height:100%}
+#app .gn6-credit{display:block;overflow-wrap:anywhere;font-size:11px;margin:6px 0;line-height:1.35}
+#app .gn6-credit a{color:inherit;text-decoration:underline}
+#app .gn6-recipe-detail{display:grid;gap:9px;min-width:0}
+#app .gn6-stepper{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;margin-top:8px}
+#app .gn6-stepper input{width:100%;min-width:0;text-align:center}
+#app .gn6-stepper button{min-height:44px}
+#app .gn-v4 .gn-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#app .gn-v4 .gn-tabs button{min-width:0;white-space:normal;overflow-wrap:anywhere;min-height:44px}
+@media(min-width:700px){#app .gn-v4 .gn-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}}
