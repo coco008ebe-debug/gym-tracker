@@ -77,9 +77,9 @@ function imageSources(e,poseIndex=null){
  let pose=Object.values(anatomy[e.id]?.poses||{}).filter(x=>typeof x==='string');if(poseIndex!==null)pose=pose[poseIndex]?[pose[poseIndex]]:[];let out=[],female=gt92Model()==='female';
  const add=(url,standard=false)=>{if(url&&url!=='about:blank'&&!out.some(x=>x.url===url))out.push({url,standard})};
  for(const p of pose){let src=gt92Image(p);if(female)add(src,false)}
- for(const p of pose){if(/^images\/flat\/[a-z0-9-]+\.webp$/.test(p)){add('https://exercise-dataset.com/'+p,female);add('https://raw.githubusercontent.com/RepDB/exercise-dataset/'+imagePin+'/'+p,female);add('https://cdn.jsdelivr.net/gh/RepDB/exercise-dataset@'+imagePin+'/'+p,female)}
+ for(const p of pose){if(/^images\/flat\/[a-z0-9-]+\.webp$/.test(p)){let pin=anatomy[e.id]?.gt100Source==='repdb'?gt100RepPin:imagePin;if(anatomy[e.id]?.gt100Source==='repdb')add('https://raw.githubusercontent.com/RepDB/exercise-dataset/'+pin+'/'+p,female);add('https://exercise-dataset.com/'+p,female);add('https://raw.githubusercontent.com/RepDB/exercise-dataset/'+pin+'/'+p,female);add('https://cdn.jsdelivr.net/gh/RepDB/exercise-dataset@'+pin+'/'+p,female)}
  else if(/^cc0\/[a-z0-9-]+\/(?:start|end)\.webp$/.test(p)){add('https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/'+p.slice(4),female);add('https://cdn.jsdelivr.net/gh/MarvinNazari/exercise-images@main/images/'+p.slice(4),female)}
- else if(!female)add(gt92Image(p),false)}
+ else if(/^fedb\/[A-Za-z0-9_-]+\/[01]\.jpg$/.test(p)){add(gt100PhotoUrl(p),female);add('https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@'+gt100PhotoPin+'/exercises/'+p.slice(5),female)}else if(!female)add(gt92Image(p),false)}
  return out;
 }
 function imageLabel(img,standard){let box=img.parentElement;if(!box)return;let label=box.querySelector('.g915-image-label');if(label){label.hidden=!standard;label.textContent=standard?'Visuel standard':''}}
