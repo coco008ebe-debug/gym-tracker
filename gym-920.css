@@ -193,3 +193,99 @@ body[data-screen=avatar] #app .av2-fold{border-radius:var(--g92-r-md)}
 #app .g92-progress .record-row{gap:8px;min-width:0}
 #app .g92-progress .record-row>*{min-width:0;overflow-wrap:anywhere}
 #app .g92-progress .gu-session-graph button:focus-visible{outline-offset:-2px}
+
+/* 9.2.0 — finishing pass. Tokens, native interactions and phase-specific hierarchy. */
+:root{--g92-space-1:4px;--g92-space-2:8px;--g92-space-3:12px;--g92-space-4:16px;--g92-space-5:24px;--g92-space-6:32px;--g92-touch:44px;--g92-fast:160ms;--g92-normal:240ms;--g92-glass-edge:color-mix(in srgb,var(--ink) 23%,transparent)}
+/* Layered glass uses a single backdrop per floating surface, no filter animation. */
+@media(max-width:1023px),(pointer:coarse){
+ body:not([data-screen=setup]):not([data-screen=work]) #nav{background:linear-gradient(155deg,#ffffff12,transparent 45%),var(--g92-glass);border-color:var(--g92-glass-edge);box-shadow:0 10px 24px #0003,inset 0 1px 0 #ffffff28,inset 0 -1px 0 #ffffff08}
+ body:not([data-screen=setup]):not([data-screen=work]) #nav button{min-height:44px}
+}
+#app .g915-work .g915-float,#app .g915-preview .g915-preview-footer{background:linear-gradient(155deg,#ffffff1b,transparent 48%),var(--g92-glass);border-color:var(--g92-glass-edge);box-shadow:0 10px 27px #0004,inset 0 1px 0 #ffffff35,inset 0 -1px 0 #ffffff09}
+#app .g915-work .g915-float .g915-main{background:linear-gradient(145deg,#ffb37c,var(--g92-accent) 70%);box-shadow:inset 0 1px 0 #ffffff65,0 3px 12px #ff873622}
+#app .g915-work .g915-float .g915-side{background:linear-gradient(145deg,#ffffff0e,transparent),var(--g92-raised)}
+.gx-dialog{border-color:var(--g92-glass-edge);box-shadow:0 -16px 48px #0004,inset 0 1px 0 #ffffff18}
+.gx-toast{background:linear-gradient(145deg,#ffffff0e,transparent),var(--g92-glass)}
+[data-appearance=light] #app .g915-work .g915-float,[data-appearance=light] #app .g915-preview .g915-preview-footer{box-shadow:0 8px 26px #18213326,inset 0 1px 0 #fff}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#nav,#app .g915-work .g915-float,#app .g915-preview .g915-preview-footer,.gx-toast{background:var(--g92-surface)}}
+/* Workout: phase color and hierarchy, all controls remain available. */
+#app .g915-work .g92-phase-label{display:flex;align-items:center;gap:8px;min-width:0;padding:9px 11px;border:1px solid var(--g92-border);border-radius:var(--g92-r-sm);background:var(--g92-raised);font-size:12px;color:var(--g92-accent-text)}
+#app .g915-work .g92-phase-label>span{width:7px;height:7px;flex:0 0 7px;background:currentColor;border-radius:50%}
+#app .g915-work .g92-phase-label>b{flex:1;min-width:0}
+#app .g915-work .g92-phase-label>small{font-size:10px;color:var(--g92-muted);text-align:right}
+#app .g915-work[data-g92-phase=rest] .g92-phase-label,#app .g915-work[data-g92-phase=choice] .g92-phase-label{color:var(--g92-green)}
+#app .g915-work[data-g92-phase=paused] .g92-phase-label{color:var(--g92-muted)}
+#app .g915-work .gt91-effort{border-color:color-mix(in srgb,var(--g92-accent) 28%,var(--g92-border))}
+#app .g915-work .gt91-rest{background:linear-gradient(150deg,color-mix(in srgb,var(--g92-green) 7%,var(--g92-surface)),var(--g92-surface) 75%);color:var(--ink)}
+#app .g915-work .g92-current-exercise .g915-row h2{line-height:1.2}
+#app .g915-work .g92-current-exercise .g915-dots{gap:6px}
+#app .g915-work .g92-next-exercise{display:flex;align-items:center;gap:10px;min-width:0;text-align:left;background:var(--g92-raised);border:1px solid var(--g92-border);border-radius:var(--g92-r-md);padding:10px}
+#app .g915-work .g92-next-exercise>div{flex:1;min-width:0}
+#app .g915-work .g92-next-exercise b,#app .g915-work .g92-next-exercise small{display:block}
+#app .g915-work .g92-next-exercise .g915-thumb{width:48px;height:48px}
+#app .g915-work .g92-records{gap:8px}
+#app .g915-work .g92-records .g915-record{padding:9px;margin:4px 0}
+#app .g915-work .g92-records select{min-height:44px;border-radius:var(--g92-r-sm);margin:0}
+#app .g915-work .g92-coach{border-left:3px solid #b49aff}
+#app .g915-work .g915-quick-actions button{min-height:var(--g92-touch)}
+.g915-dialog .g915-opt-group h3{letter-spacing:.08em}
+.g915-dialog .g915-option{gap:8px;line-height:1.3}
+#app .flow-v3 .focus-summary{box-shadow:inset 0 1px 0 #ffffff12}
+#app .flow-v3 .focus-summary>strong{font-size:clamp(34px,10vw,48px)}
+/* Library compact image cards. Images stay uncropped; keep 44px favorite/action targets. */
+body[data-screen=library] #app .g92-library .el3-grid .el3-media{aspect-ratio:5/4;max-height:190px}
+body[data-screen=library] #app .g92-library .el3-body{padding:10px;gap:5px}
+body[data-screen=library] #app .g92-library .el3-heart{width:44px;height:44px;min-height:44px;box-shadow:0 2px 6px #0002}
+body[data-screen=library] #app .g92-library .el3-heart svg{width:19px;height:19px}
+body[data-screen=library] #app .g92-library .el3-add{color:var(--g92-accent-text);border-color:color-mix(in srgb,var(--g92-accent) 35%,transparent);background:color-mix(in srgb,var(--g92-accent) 10%,var(--g92-surface))}
+#app .g92-library .el41-active button{background:color-mix(in srgb,var(--g92-accent) 9%,var(--g92-surface));color:var(--g92-accent-text)}
+#app .g92-library .el41-views button{border-radius:var(--g92-r-sm)}
+body[data-screen=sportDetail] #app .gtsp-title{line-height:1.2;overflow-wrap:anywhere}
+body[data-screen=sportDetail] #app .gtsp-sub button{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+body[data-screen=sportDetail] #app .gtsp-footer button{min-height:48px;border-radius:var(--g92-r-md)}
+/* Progression: graph selection and records use real values, no visual interpolation. */
+#app .g92-progress .gu-session-graph{gap:5px;padding:8px 2px;scrollbar-width:thin}
+#app .g92-progress .gu-session-graph button{border-radius:var(--g92-r-sm);min-width:44px}
+#app .g92-progress .gu-session-graph i{border-radius:7px 7px 3px 3px;background:color-mix(in srgb,var(--g92-accent) 55%,var(--g92-surface))}
+#app .g92-progress .gu-session-graph button[aria-pressed=true]{background:color-mix(in srgb,var(--g92-accent) 9%,transparent)}
+#app .g92-progress .gu-session-graph button[aria-pressed=true] i{background:var(--g92-accent)}
+#app .g92-progress #guSessionPoint{min-width:0;overflow-wrap:anywhere;background:var(--g92-raised);border-radius:var(--g92-r-sm);padding:10px;font-size:12px;line-height:1.5}
+#app .g92-progress .record-row{padding-block:9px}
+#app .g92-progress .progress-kpi>b{font-variant-numeric:tabular-nums}
+#app .g92-progress .progress-graph svg{overflow:visible}
+#app .g92-progress .progress-graph circle[role=button]:focus-visible{outline:2px solid var(--g92-accent)}
+/* Nutrition: semantic macro colors, preserved water bottle and images. */
+#app .g92-nutrition .gn-macro .gn-between>span{display:inline-flex;align-items:center;gap:6px}
+#app .g92-nutrition .g92-macro-dot{display:inline-block;width:7px;height:7px;flex:0 0 7px;background:currentColor;border-radius:50%}
+#app .g92-nutrition .gn-macro .gn-bar{height:8px}
+#app .g92-nutrition .gn-waterbuttons button{min-height:44px}
+#app .g92-nutrition .gn-water h2{font-variant-numeric:tabular-nums}
+#app .g92-nutrition .gn100-foodtext>b{line-height:1.3}
+#app .g92-nutrition .gn100-food>.gn100-add{border-radius:var(--g92-r-sm)}
+#app .g92-nutrition .gn100-categories button.chosen{color:var(--g92-accent-text);background:color-mix(in srgb,var(--g92-accent) 12%,var(--g92-surface))}
+#app .g92-nutrition #hp3BottleFill{transition:y var(--g92-normal) ease,height var(--g92-normal) ease}
+[data-appearance=light] #app .g92-nutrition .gn-water b{color:#17659a!important}
+/* Profile identity and season badges without changing privacy or ranking. */
+#app .g92-profile .gp3-identity>.gp3-avatarwrap{border:2px solid color-mix(in srgb,var(--g92-accent) 55%,var(--g92-border));padding:3px;border-radius:50%}
+#app .g92-profile .gp3-showcase{border-color:color-mix(in srgb,var(--rank,var(--g92-accent)) 40%,var(--g92-border))}
+#app .g92-profile .season-badge{border:1px solid color-mix(in srgb,var(--rank,#e9b86b) 30%,var(--g92-border));border-radius:var(--g92-r-md);background:linear-gradient(145deg,color-mix(in srgb,var(--rank,#e9b86b) 8%,var(--g92-surface)),var(--g92-surface) 70%);padding:12px;min-width:0}
+#app .g92-profile .season-medal{color:var(--rank,#e9b86b)}
+#app .g92-profile .gp3-badges{gap:10px}
+#app .g92-profile .ph-section{margin-top:15px}
+#app .g92-profile .ph-row b{line-height:1.35}
+#app .g92-profile .gp3-show-head button{min-height:44px}
+@media(min-width:1024px) and (not (pointer:coarse)){
+ body.de-desktop #app .g92-library .el3-grid .el3-media{max-height:210px}
+ body.de-desktop #app .g92-progress #progressContent{column-gap:16px;row-gap:12px}
+ body.de-desktop #app .g92-progress .gu-session-graph{min-height:155px}
+ body.de-desktop #app .g92-profile .gp3-badges{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+ body.de-desktop #app .g92-nutrition .gn-watercard{min-width:0}
+ body.de-desktop #app .g92-library .g92-library-controls{align-items:center}
+}
+@media(max-width:350px){#app .g915-work .g92-phase-label{gap:5px;padding:8px}#app .g92-profile .season-badge{padding:9px}}
+/* Fluid Experience: suppress repeat entrance effects and honor reduced-motion/performance preferences. */
+#app .g92-progress :is(.progress-kpi,.progress-card,.gu-session-graph i){animation:none}
+#app .g915-work .g915-record{transition:border-color var(--g92-fast) ease}
+#app .g915-work .g915-float{transition:width .28s var(--g92-ease),padding .28s var(--g92-ease),border-radius .28s var(--g92-ease),grid-template-columns .28s var(--g92-ease),gap .28s var(--g92-ease)}
+[data-motion=off] #app :is(.g915-work,.g915-preview,.g92-library,.g92-progress,.g92-nutrition,.g92-profile) *,[data-motion=off] #app .g915-float,[data-motion=off] #nav,[data-motion=off] .gx-dialog{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){#app :is(.g915-work,.g915-preview,.g92-library,.g92-progress,.g92-nutrition,.g92-profile) *,#app .g915-float,#nav,.gx-dialog{animation:none!important;transition:none!important}}
