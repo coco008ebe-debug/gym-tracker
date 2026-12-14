@@ -46,3 +46,6 @@ body.ms-short-viewport[data-screen=work] #app .flow-v3.g915-work .focus-footer.g
 body.ms-keyboard[data-screen=work] #app .flow-v3.g915-work .focus-footer.g915-float{position:static;transform:none;width:100%;margin:0 auto}
 @media(max-height:500px){#app .g915-work .gt91-clock{width:min(100%,180px);min-width:0}#app .g915-work .work86-dial{width:min(100%,150px);min-width:0}}
 @media(max-width:350px){.g915-opt-title b{font-size:12px}.g915-opt-icon{width:25px;height:25px}.g915-dialog .g915-option{gap:5px;padding:5px}}
+
+/* 9.1.5.2 — direct workout navigation and removal */
+#app .g915-quick-actions{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.5fr);gap:7px;min-width:0}#app .g915-head .g915-quick-actions button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:44px;padding:5px 7px;font-size:12px;line-height:1.2;white-space:normal;margin:0}#app .g915-quick-actions svg{width:17px;height:17px;flex-shrink:0;color:#ff903e}#app .g915-quick-actions span{min-width:0;overflow-wrap:anywhere}.g915-dialog [data-remove]{width:100%;margin:5px 0!important}.g915-dialog [data-remove]:disabled{opacity:.45}
