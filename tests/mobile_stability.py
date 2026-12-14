@@ -305,6 +305,7 @@ with sync_playwright() as pw:
                     p.evaluate("g915.options()")
                     check("short grouped options",p.locator(".g915-opt-group").count()==3 and p.locator(".g915-compact-options .g915-option svg").count()>=12)
                     check("remove and home in options",p.locator("[data-opt=remove]").count()==1 and p.locator("[data-opt=home]").count()==1)
+                    check("abandon action in options and workout",p.locator("[data-opt=abandon]").count()==1 and p.locator(".g915-abandon-button").count()==1)
                     bounds(p,".g915-compact-options .g915-option")
                     click(p,'.g915-compact-options [data-close]')
                     p.evaluate("window.__g915Start=state.draft.focusStarted;window.scrollTo(0,180)")
