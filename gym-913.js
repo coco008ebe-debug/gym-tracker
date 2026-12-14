@@ -72,5 +72,5 @@ const ccCredit='<small>Illustrations : <a href="https://github.com/MarvinNazari/
 illustration=function(id){const poses=anatomy[id]?.poses;if(!Object.values(poses||{})[0]?.startsWith('cc0/')||gt92Model()==='female')return oldIllustration(id);return '<div class="anatomy"><div class="poses">'+Object.entries(poses).map(([k,p])=>'<figure><img loading="lazy" src="'+esc(gt92Image(p))+'" alt="'+(k==='start'?'Départ':'Fin')+'"><figcaption>'+(k==='start'?'Départ':'Fin')+'</figcaption></figure>').join('')+'</div>'+ccCredit+'</div>'};
 el3PoseView=function(e){let h=oldPoseView(e);if(Object.values(anatomy[e.id]?.poses||{})[0]?.startsWith('cc0/'))h=h.replace('<small><a href="https://repdb.co" target="_blank" rel="noopener">Exercise data by RepDB</a></small>',ccCredit);return h};
 window.gym913Ready={foods:foods.length,recipes:recipes.length,machines:added};
-if(['nutrition','library','workout'].includes(page))render();
+if(['nutrition','library','work','workout'].includes(page))render();
 })();
