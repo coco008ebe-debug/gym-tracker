@@ -723,3 +723,12 @@ body[data-screen=work] .g915-dialog.g915-drop-safe[open]{display:flex!important;
 .g915-drop-safe.g915-keyboard .g915-drop-footer [data-save]{grid-column:auto}
 .g915-drop-safe.g915-keyboard .g915-drop-footer [data-empty]{grid-column:1/-1;min-height:36px;grid-row:2}
 @media(max-height:440px){.g915-drop-safe .g915-drop-header>small{display:none}.g915-drop-safe .g915-drop-header h2{font-size:17px}}
+
+/* Keep validation feedback visible even when the drop editor scrolls. */
+.g915-drop-safe .g915-drop-footer .g915-error{grid-column:1/-1;margin:0;min-height:0;font-size:11px;line-height:1.25;color:var(--g92-danger,#ffaaa1)}
+.g915-drop-safe .g915-drop-footer .g915-error:empty{display:none}
+.g915-drop-safe.g915-keyboard .g915-drop-header>small,.g915-drop-safe.g915-keyboard .g915-drop-header>.g915-row{display:none}
+.g915-drop-safe.g915-keyboard .g915-drop-footer [data-empty]{grid-row:auto}
+.g915-drop-safe.g915-keyboard .g915-drop-footer button{min-height:40px}
+.g915-drop-safe.g915-keyboard .g915-drop-header h2{font-size:17px}
+.g915-drop-safe.g915-keyboard .g915-drop-scroll{scroll-padding-bottom:16px}
