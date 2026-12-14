@@ -289,3 +289,62 @@ body[data-screen=sportDetail] #app .gtsp-footer button{min-height:48px;border-ra
 #app .g915-work .g915-float{transition:width .28s var(--g92-ease),padding .28s var(--g92-ease),border-radius .28s var(--g92-ease),grid-template-columns .28s var(--g92-ease),gap .28s var(--g92-ease)}
 [data-motion=off] #app :is(.g915-work,.g915-preview,.g92-library,.g92-progress,.g92-nutrition,.g92-profile) *,[data-motion=off] #app .g915-float,[data-motion=off] #nav,[data-motion=off] .gx-dialog{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){#app :is(.g915-work,.g915-preview,.g92-library,.g92-progress,.g92-nutrition,.g92-profile) *,#app .g915-float,#nav,.gx-dialog{animation:none!important;transition:none!important}}
+
+/* Nutrition V6 scoped Liquid Glass — no frame or background around the energy ring. */
+#app .g92-nutrition .gn6-columns{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+#app .g92-nutrition .gn6-columns>div{min-width:0;display:grid;gap:12px;align-content:start}
+#app .g92-nutrition .gn6-energyblock{background:none!important;border:0!important;box-shadow:none!important;padding:4px 2px 6px}
+#app .g92-nutrition .gn6-energyblock .gn-energy{grid-template-columns:minmax(92px,132px) minmax(0,1fr);gap:14px;background:none!important;border:0!important;box-shadow:none!important;padding:0}
+#app .g92-nutrition .gn6-energyblock svg.gn-ring{width:100%;height:auto;max-width:132px;background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important;border-radius:50%;padding:0!important}
+#app .g92-nutrition .gn6-energyblock .gn-energy>div{display:grid;gap:4px;min-width:0}
+#app .g92-nutrition .gn6-accent{color:var(--g92-accent-text)}
+#app .g92-nutrition .gn6-macros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-top:10px;border-top:1px solid var(--g92-border)}
+#app .g92-nutrition .gn6-macros .gn-macro .gn-between{display:grid;gap:4px}
+#app .g92-nutrition .gn6-macros .gn-macro b{font-size:12px;white-space:normal;overflow-wrap:anywhere}
+#app .g92-nutrition .gn6-macros .gn-macro span{font-size:11px}
+#app .g92-nutrition .gn6-macros .gn-bar{height:5px}
+#app .g92-nutrition .gn6-meals{display:grid;gap:9px;min-width:0}
+#app .g92-nutrition .gn6-meal,#app .g92-nutrition .gn6-coach,#app .g92-nutrition .gn6-chart,#app .g92-nutrition .gn-watercard{background:linear-gradient(145deg,color-mix(in srgb,var(--g92-surface) 90%,white 10%),var(--g92-surface));border:1px solid var(--g92-border);border-radius:20px;box-shadow:inset 0 1px 0 #ffffff12}
+#app .g92-nutrition .gn6-meal{padding:10px;overflow:hidden}
+#app .g92-nutrition .gn6-mealhead{display:flex;gap:9px;align-items:center;text-align:left;width:100%;border:0;background:transparent;padding:3px;box-shadow:none;min-height:44px}
+#app .g92-nutrition .gn6-mealicon{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:11px;background:color-mix(in srgb,var(--g92-accent) 15%,transparent);font-size:18px}
+#app .g92-nutrition .gn6-mealname{display:grid;gap:3px;flex:1;min-width:0}
+#app .g92-nutrition .gn6-mealname b{font-size:13px}
+#app .g92-nutrition .gn6-mealhead>strong{font-size:14px;white-space:nowrap}
+#app .g92-nutrition .gn6-mealhead small{font-size:10px;color:var(--g92-muted);font-weight:400}
+#app .g92-nutrition .gn6-mealbody{padding-top:10px;display:grid;gap:8px;min-width:0}
+#app .g92-nutrition .gn6-foodgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#app .g92-nutrition .gn6-tile{min-width:0;position:relative;border:1px solid var(--g92-border);background:var(--g92-raised);border-radius:13px;overflow:hidden}
+#app .g92-nutrition .gn6-food{width:100%;display:grid;gap:4px;padding:5px 5px 8px;text-align:left;background:none;border:0;box-shadow:none;min-width:0}
+#app .g92-nutrition .gn6-food>.gn4-art{width:100%;height:auto;min-width:0;min-height:0;aspect-ratio:1/1;max-width:none;flex:none;border-radius:9px}
+#app .g92-nutrition .gn6-food b{font-size:11px;line-height:1.3;min-height:29px;overflow-wrap:anywhere}
+#app .g92-nutrition .gn6-food small{font-size:10px;color:var(--g92-muted);overflow-wrap:anywhere}
+#app .g92-nutrition .gn6-food strong{font-size:11px}
+#app .g92-nutrition .gn6-remove{position:absolute;right:4px;top:4px;width:32px;height:32px;min-height:32px;padding:0;border-radius:50%;background:#24252cdd;color:white;border:1px solid #ffffff40}
+#app .g92-nutrition .gn6-preview{display:flex;gap:5px;align-items:center;border:0;background:none;box-shadow:none;padding:7px 3px 1px;text-align:left;min-height:44px}
+#app .g92-nutrition .gn6-preview small{font-size:10px;color:var(--g92-muted);padding-left:4px}
+#app .g92-nutrition .gn6-addmeal{width:100%;min-height:44px;border:1px dashed color-mix(in srgb,var(--g92-accent) 45%,transparent);color:var(--g92-accent-text);background:transparent}
+#app .g92-nutrition .gn6-secondary{min-height:44px;background:transparent;border:0;color:var(--g92-muted);font-size:12px}
+#app .g92-nutrition .gn6-jug{height:116px!important;width:100%!important}
+#app .g92-nutrition .gn-water #hp3BottleFill{transition:y .35s ease,height .35s ease}
+#app .g92-nutrition .gn6-watercustom{margin-top:9px}
+#app .g92-nutrition .gn6-watercustom input{width:100%;min-width:0}
+#app .g92-nutrition .gn6-bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:12px 0}
+#app .g92-nutrition .gn6-bars button{display:grid;grid-template-rows:16px 98px 16px;justify-items:center;align-items:end;gap:4px;background:none;border:0;padding:0;box-shadow:none;min-width:0}
+#app .g92-nutrition .gn6-bars button>span{display:flex;width:62%;height:100%;align-items:flex-end;background:var(--g92-raised);border-radius:6px;overflow:hidden}
+#app .g92-nutrition .gn6-bars button i{display:block;width:100%;border-radius:6px;background:linear-gradient(0deg,#bb5c28,#ffad71);transition:height .25s ease}
+#app .g92-nutrition .gn6-bars.gn6-blue button i{background:linear-gradient(0deg,#317fae,#78c9f4)}
+#app .g92-nutrition .gn6-bars button small{font-size:9px;white-space:nowrap}
+#app .g92-nutrition .gn6-bars button.chosen{color:var(--g92-accent-text)}
+#app .g92-nutrition .gn6-bars button.chosen>span{outline:1px solid var(--g92-accent)}
+#app .g92-nutrition .gn6-chartfoot{border-top:1px solid var(--g92-border);padding-top:10px;margin-bottom:8px}
+#app .g92-nutrition .gn6-chartfoot>div{display:grid;gap:4px}
+#app .g92-nutrition .gn6-chartfoot>div:last-child{text-align:right}
+#app .g92-nutrition .gn6-dock{display:flex;gap:8px;position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:3;padding:8px;background:color-mix(in srgb,var(--g92-surface) 90%,transparent);backdrop-filter:blur(16px);border:1px solid var(--g92-border);border-radius:18px}
+#app .g92-nutrition .gn6-dock .primary{flex:1;min-height:44px}
+#app .g92-nutrition .gn6-grams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0}
+#app .g92-nutrition .gn6-grams button{font-size:11px;min-height:44px;padding:5px}
+#app .g92-nutrition .gn-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(min-width:900px){#app .g92-nutrition .gn6-columns{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}}
+@media(max-width:350px){#app .g92-nutrition .gn6-foodgrid{grid-template-columns:repeat(2,minmax(0,1fr))}#app .g92-nutrition .gn6-macros{gap:5px}#app .g92-nutrition .gn6-macros .gn-macro span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#app .g92-nutrition *{transition:none!important;animation:none!important}}
