@@ -509,3 +509,77 @@ html[data-g98=on] #app .g915-float :is(.g915-side,.g915-main){border-radius:17px
 @media(max-width:350px){.g98-macros{gap:4px}.g98-macros>div{padding:6px}.g98-macros small{font-size:10px}.g98-nutri-main{gap:8px}}
 @media(prefers-reduced-motion:no-preference){html[data-g98=on][data-motion=on] #app :is(.g98-segments,.g98-equips,.g98-modes) button{transition:background .18s ease,border-color .18s ease,transform .15s ease}html[data-g98=on][data-motion=on] #app :is(.g98-segments,.g98-equips,.g98-modes) button:active{transform:scale(.97)}}
 @media(prefers-reduced-motion:reduce){.g98-chart button i{transition:none!important}}[data-motion=off] .g98-chart button i{transition:none!important}
+
+
+/* 9.8.1 · Profile Studio V2 / Liquid Glass Max. Scoped to existing visual experience, never home/cloud. */
+html[data-g98=on] :is(#nav,.g97-back,.gn-header>button:first-child,.g915-float,.gx-toast,.gn6-dock,.g98-preview){background-image:linear-gradient(145deg,rgba(255,255,255,var(--g99-shine,.18)),transparent 45%,rgba(255,255,255,.025) 85%);-webkit-backdrop-filter:blur(var(--g98-blur,40px)) saturate(var(--g99-saturation,165%));backdrop-filter:blur(var(--g98-blur,40px)) saturate(var(--g99-saturation,165%));box-shadow:0 10px 28px #0003,inset 0 1px 0 #ffffff35,inset 0 -1px 0 #ffffff0f}
+html[data-g98=on] :is(#nav,.g97-back,.g915-float,.gx-toast,.gn6-dock){border-color:var(--g92-glass-edge)}
+html[data-g98=on][data-appearance=light] :is(#nav,.g97-back,.gn-header>button:first-child,.g915-float,.gx-toast,.gn6-dock,.g98-preview){box-shadow:0 10px 30px #28364f1a,inset 0 1px 0 #fff,inset 0 -1px 0 #ffffff75}
+#app :is(.g99-shell,.g99-profile){--g99-tile:color-mix(in srgb,var(--accent) 12%,var(--g92-raised));--g99-border:color-mix(in srgb,var(--ink) 13%,transparent);--g99-card:color-mix(in srgb,var(--panel) 94%,transparent);--g99-shadow:0 10px 28px #00000017;min-width:0;color:var(--ink)}
+[data-appearance=light] #app :is(.g99-shell,.g99-profile){--g99-card:color-mix(in srgb,#fff 88%,#e9edf4);--g99-border:#28344b17;--g99-shadow:0 10px 28px #2539570c;--g99-tile:#fff0e4}
+#app .g99-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;padding:8px 0 13px;grid-column:1/-1}
+#app .g99-heading h1{font-size:clamp(28px,6.8vw,36px);letter-spacing:-1.3px;line-height:1.15;margin:6px 0}
+#app .g99-heading p{margin:0;color:var(--muted);font-size:13px}
+#app .g99-label{font-size:10px;font-weight:750;letter-spacing:1px;color:var(--muted);white-space:nowrap;border:1px solid var(--g99-border);border-radius:999px;padding:6px 9px}
+#app .g99-tabs{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 15px}
+#app .g99-tabs button{display:flex;gap:10px;align-items:center;text-align:left;min-width:0;min-height:75px;border-radius:20px;padding:10px;background:linear-gradient(145deg,rgba(255,255,255,var(--g99-shine,.12)),transparent 60%),var(--g92-glass);border:1px solid var(--g99-border);box-shadow:var(--g99-shadow),inset 0 1px 0 #ffffff23;backdrop-filter:blur(var(--g98-blur,40px)) saturate(var(--g99-saturation,165%));-webkit-backdrop-filter:blur(var(--g98-blur,40px)) saturate(var(--g99-saturation,165%))}
+#app .g99-tabs button>span:last-child{min-width:0}
+#app .g99-tabs button b{display:block;font-size:14px;line-height:1.2}
+#app .g99-tabs button small{display:block;font-size:10px;line-height:1.35;margin-top:3px;overflow-wrap:anywhere}
+#app .g99-tabs button.chosen{border-color:color-mix(in srgb,var(--accent) 65%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 18%,var(--panel)),var(--panel));color:var(--g92-accent-text)}
+#app .g99-tile{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;background:var(--g99-tile);color:var(--g92-accent-text);border-radius:14px}
+#app .g99-tabs button.chosen .g99-tile{color:#1b1009;background:linear-gradient(145deg,#ffb475,#ff8736);box-shadow:0 4px 14px #ff873644}
+#app .g99-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+#app .g99-card{min-width:0;border:1px solid var(--g99-border);border-radius:23px;background:linear-gradient(145deg,rgba(255,255,255,var(--g99-shine,.12)),transparent 55%),var(--g99-card);box-shadow:var(--g99-shadow),inset 0 1px 0 #ffffff24;padding:16px;margin:0;overflow-wrap:anywhere}
+#app .g99-section-head{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+#app .g99-card h2{margin:0;font-size:19px;letter-spacing:-.4px}
+#app .g99-section-head small{display:block;margin-top:3px}
+#app .g99-section summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;min-height:50px}
+#app .g99-section summary::-webkit-details-marker{display:none}
+#app .g99-copy{flex:1;min-width:0;text-align:left}
+#app .g99-copy b{display:block;font-size:16px;line-height:1.25;color:var(--ink)}
+#app .g99-copy small{display:block;font-size:12px;margin-top:4px;line-height:1.4}
+#app .g99-chevron{display:grid;place-items:center;color:var(--muted);transition:transform .2s ease}
+#app .g99-section[open] .g99-chevron{transform:rotate(90deg)}
+#app .g99-details{display:grid;gap:12px;border-top:1px solid var(--g99-border);margin-top:14px;padding-top:13px;min-width:0}
+#app .g99-details :is(.panel,.settings-card){padding:12px;margin:0;background:color-mix(in srgb,var(--panel) 90%,var(--g92-raised));border:1px solid var(--g99-border);border-radius:17px;box-shadow:none}
+#app .g99-details .setting-row{gap:10px;padding:10px 0;min-height:48px}
+#app .g99-details .setting-row span{min-width:0;flex:1}
+#app .g99-details .setting-row small{display:block}
+#app .g99-details .setting-switch{flex:0 0 48px;width:48px}
+#app .g99-details .g98-display .g98-modes{grid-template-columns:repeat(auto-fit,minmax(72px,1fr))}
+#app .g99-details .g98-display .g98-modes button{min-height:80px;text-align:left}
+#app .g99-details .g98-preview{position:relative;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 12%,transparent),transparent),var(--g92-glass);min-height:105px}
+#app .g99-action{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--g99-border);border-radius:0;min-height:62px;padding:9px 0;box-shadow:none}
+#app .g99-action:last-child{border-bottom:0}
+#app .g99-action .g99-copy b{font-size:14px}
+#app .g99-account-state{display:flex;align-items:center;gap:7px;margin:8px 0}
+#app .g99-state-dot{height:8px;width:8px;border-radius:50%;background:var(--muted)}
+#app .g99-state-dot.online{background:var(--g92-green);box-shadow:0 0 9px var(--g92-green)}
+#app .g99-account p{font-size:13px;color:var(--muted);margin:7px 0}
+#app .g99-danger{border-color:color-mix(in srgb,var(--g92-danger) 35%,transparent)}
+#app .g99-danger h2,#app .g99-danger .danger-account{color:var(--g92-danger)}
+#app .g99-danger .danger-account{margin:12px 0 4px;min-height:46px;width:100%;background:color-mix(in srgb,var(--g92-danger) 8%,var(--panel));border:1px solid color-mix(in srgb,var(--g92-danger) 35%,transparent);border-radius:15px}
+#app .g99-personal-preview{display:flex;align-items:center;gap:14px;margin:0 0 12px;background:radial-gradient(ellipse at 95% 0%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 70%),var(--g99-card)}
+#app .g99-personal .personal-card{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:0;border:0;background:none;margin:0;box-shadow:none}
+#app .g99-personal .personal-field{display:grid;gap:6px;color:var(--muted);font-size:13px;font-weight:650;min-width:0}
+#app .g99-personal .personal-field :is(input,select){min-height:49px;min-width:0;width:100%;font-size:16px;border:1px solid var(--g99-border);border-radius:14px;background:var(--g92-raised);color:var(--ink);padding:11px 12px}
+#app .g99-save{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+#app .g99-save button.primary{margin:0;min-height:49px;border-radius:15px;background:linear-gradient(135deg,#ffb16b,#ff8736);color:#17100b}
+#app .g99-version{display:block;text-align:center;margin:15px 0;color:var(--muted)}
+#app .g99-profile .gp3-hero{padding:0 17px 17px;overflow:hidden;color:var(--ink);background:var(--g99-card);border-color:var(--g99-border)}
+#app .g99-profile .g99-cover{height:105px;position:relative;margin:0 -17px 12px;overflow:hidden;background:radial-gradient(ellipse at 87% 0%,#ff87366e,transparent 70%),repeating-linear-gradient(118deg,transparent 0 29px,#ffb67c12 30px 31px),linear-gradient(125deg,#22252d,#402a22)}
+#app .g99-cover>small{position:absolute;top:15px;left:19px;color:#ffb780;font-weight:800;letter-spacing:1.5px}
+#app .g99-cover>strong{position:absolute;right:17px;bottom:0;color:#ffffff17;font-size:55px;letter-spacing:-3px;font-style:italic;line-height:1}
+#app .g99-profile .gp3-hero .ph-identity{padding-block:3px 14px}
+#app .g99-profile .gp3-hero .ph-metrics{gap:7px;background:none;padding:0}
+#app .g99-profile .gp3-hero .ph-metrics>div{background:var(--g92-raised);border:1px solid var(--g99-border);border-radius:15px;padding:10px 5px}
+#app .g99-profile .ph-menu,#app .g99-profile .ph-league{border-radius:22px;border-color:var(--g99-border);background:var(--g99-card);box-shadow:var(--g99-shadow)}
+[data-appearance=light] #app .g99-profile .gp3-hero :is(.gp3-name,.ph-identity,.ph-metrics){color:var(--ink)}
+[data-appearance=light] #app .g99-tabs button:not(.chosen){color:var(--ink);background:linear-gradient(135deg,#ffffffbd,#ffffff32),var(--g92-glass)}
+[data-appearance=light] #app .g99-card{box-shadow:var(--g99-shadow),inset 0 1px 0 #fff}
+@media(min-width:700px){#app .g99-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}#app .g99-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#app .g99-save{flex-direction:row;align-items:center;justify-content:space-between}#app .g99-save .primary{width:auto;min-width:220px}#app .g99-personal .personal-card{grid-template-columns:repeat(2,minmax(0,1fr))}#app .g99-personal .personal-card .personal-field:last-child:nth-child(odd){grid-column:1/-1}}
+@media(min-width:1024px) and (not (pointer:coarse)){body.de-desktop #app .g99-shell{max-width:1120px;margin:auto}body.de-desktop #app .g99-tabs button{min-height:86px;padding:13px}body.de-desktop #app .g99-grid{gap:16px}body.de-desktop #app .g99-profile>.g99-heading,body.de-desktop #app .g99-profile>.g99-tabs{grid-column:1/-1}body.de-desktop #app .g99-profile .gp3-hero{padding:0 22px 22px}body.de-desktop #app .g99-profile .g99-cover{height:125px;margin:0 -22px 12px}}
+@media(max-width:500px){#app .g99-label{display:none}#app .g99-tabs button{min-height:69px;gap:8px;padding:8px}#app .g99-tabs .g99-tile{width:35px;height:35px;flex-basis:35px}#app .g99-card{padding:14px}#app .g99-heading h1{font-size:29px}}
+@media(prefers-reduced-motion:no-preference){html[data-motion=on] #app :is(.g99-tabs button,.g99-action){transition:background .2s ease,border-color .2s ease,transform .15s ease}html[data-motion=on] #app :is(.g99-tabs button,.g99-action):active{transform:scale(.98)}}
+@media(prefers-reduced-motion:reduce){#app .g99-chevron{transition:none!important}}[data-motion=off] #app .g99-chevron{transition:none!important}
