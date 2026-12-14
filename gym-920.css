@@ -583,3 +583,16 @@ html[data-g98=on][data-appearance=light] :is(#nav,.g97-back,.gn-header>button:fi
 @media(max-width:500px){#app .g99-label{display:none}#app .g99-tabs button{min-height:69px;gap:8px;padding:8px}#app .g99-tabs .g99-tile{width:35px;height:35px;flex-basis:35px}#app .g99-card{padding:14px}#app .g99-heading h1{font-size:29px}}
 @media(prefers-reduced-motion:no-preference){html[data-motion=on] #app :is(.g99-tabs button,.g99-action){transition:background .2s ease,border-color .2s ease,transform .15s ease}html[data-motion=on] #app :is(.g99-tabs button,.g99-action):active{transform:scale(.98)}}
 @media(prefers-reduced-motion:reduce){#app .g99-chevron{transition:none!important}}[data-motion=off] #app .g99-chevron{transition:none!important}
+
+/* Profile Studio — distinguish section headings from editable content. */
+#app .g99-shell .g99-grid > .g99-card > .g99-section-head {
+  padding-bottom: 12px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid var(--g99-border);
+}
+#app .g99-personal .g99-grid > .g99-card > .g99-section-head {
+  align-items: center;
+}
+[data-appearance=light] #app .g99-shell .g99-grid > .g99-card > .g99-section-head {
+  border-bottom-color: #28344b24;
+}
