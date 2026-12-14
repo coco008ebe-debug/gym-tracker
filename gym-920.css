@@ -1,0 +1,179 @@
+/* Gym Tracker 9.2.0 — Ultimate Design Experience
+   Presentation only. Existing storage, cloud, timers, exercise assets and event handlers are retained.
+   Keep the home dashboard layout unchanged; shared navigation and dialogs get the new visual language. */
+:root{
+ --g92-r-sm:12px;--g92-r-md:17px;--g92-r-lg:23px;--g92-r-pill:999px;
+ --g92-gap:12px;--g92-border:color-mix(in srgb,var(--ink,#f5f5f7) 12%,transparent);
+ --g92-surface:var(--panel,#1b1d22);--g92-raised:color-mix(in srgb,var(--panel,#1b1d22) 92%,var(--ink,#f5f5f7) 8%);
+ --g92-glass:color-mix(in srgb,var(--panel,#1b1d22) 89%,transparent);
+ --g92-muted:var(--muted,#a9abb3);--g92-accent:var(--accent,#ff8736);
+ --g92-accent-text:#ff9a54;--g92-green:#71d6a5;--g92-danger:#f18888;
+ --g92-shadow:0 10px 28px #00000024;--g92-ease:cubic-bezier(.2,.8,.2,1);
+}
+[data-appearance=light]{--g92-accent-text:#a84b0b;--g92-green:#176b49;--g92-danger:#ac273d;--g92-shadow:0 8px 26px #18213312}
+#app :is(.g915-work,.g915-preview,.g92-library,.g92-progress,.g92-nutrition,.g92-profile){min-width:0;max-width:100%;font-variant-numeric:tabular-nums}
+#app :is(.g915-work,.g915-preview,.g92-library,.g92-progress,.g92-nutrition,.g92-profile) :is(button,input,select){min-width:0;max-width:100%;box-sizing:border-box}
+#app :is(.g915-work,.g915-preview,.g92-library,.g92-progress,.g92-nutrition,.g92-profile) :is(h1,h2,h3,b,small){overflow-wrap:anywhere}
+#app :is(.g915-work,.g915-preview,.g92-library,.g92-progress,.g92-nutrition,.g92-profile) button:focus-visible,#nav button:focus-visible,.gx-dialog button:focus-visible{outline:2px solid var(--g92-accent);outline-offset:2px}
+#app :is(.g92-progress,.g92-nutrition,.g92-profile) h1{letter-spacing:-.7px;line-height:1.18}
+#app :is(.g92-progress,.g92-nutrition,.g92-profile) h2{letter-spacing:-.35px;line-height:1.3}
+#app :is(.g915-work,.g915-preview,.g92-library,.g92-progress,.g92-nutrition,.g92-profile) :is(.panel,.gn-card,.el3-card,.gtsp-card,.ph-hero,.ph-menu,.ph-league){border:1px solid var(--g92-border);border-radius:var(--g92-r-lg);box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 4%,transparent) inset;min-width:0}
+#app :is(.g915-work,.g915-preview,.g92-library,.g92-progress,.g92-nutrition,.g92-profile) button:not(.primary):not(.el3-name):not(.el3-picture):not(.ph-avatar):not(.gp3-avedit){transition:background .18s var(--g92-ease),border-color .18s var(--g92-ease),color .18s var(--g92-ease)}
+/* Liquid Glass V2 — shared navigation, sheets and notifications */
+@media(max-width:1023px),(pointer:coarse){
+ body:not([data-screen=setup]):not([data-screen=work]) #nav{border-radius:24px;background:var(--g92-glass);border:1px solid var(--g92-border);box-shadow:var(--g92-shadow),inset 0 1px 0 #ffffff12;-webkit-backdrop-filter:blur(20px) saturate(135%);backdrop-filter:blur(20px) saturate(135%);gap:3px}
+ #nav button.active,[data-appearance=light] #nav button.active{border-radius:19px;background:color-mix(in srgb,var(--g92-accent) 15%,transparent);color:var(--g92-accent-text)}
+ #nav button.active::before{height:3px;width:20px;top:3px}
+}
+body:not([data-screen=home]):not([data-screen=profileBackup]) #app>.gym-unified{border-bottom-color:var(--g92-border)}
+.gx-dialog{border-color:var(--g92-border);background:var(--g92-surface);color:var(--ink);border-radius:24px 24px 0 0;box-shadow:0 -16px 55px #0004}
+.gx-dialog::backdrop{background:#0007;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.gx-dialog .gx-handle{background:var(--g92-muted);opacity:.55;width:34px;height:4px;border-radius:999px}
+.gx-dialog .ms-dialog-actions{gap:9px}
+.gx-dialog .ms-dialog-actions>button{min-height:44px;border-radius:var(--g92-r-md);white-space:normal;overflow-wrap:anywhere}
+.gx-dialog .gx-confirm{background:var(--g92-accent);color:#17110c}
+.gx-dialog .gx-danger{background:#a82c43;color:white;border:1px solid #d65368}
+.gx-toast{border-radius:var(--g92-r-md);background:var(--g92-glass);border-color:var(--g92-border);box-shadow:var(--g92-shadow);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+@media(min-width:1024px) and (not (pointer:coarse)){.gx-dialog{border-radius:var(--g92-r-lg)}}
+/* Workout visual finish — no clock geometry or timer logic changes. */
+#app .g915-work{gap:10px;text-align:left}
+#app .g915-work .g915-head{gap:8px;padding:8px 0 10px;border-bottom:1px solid var(--g92-border)}
+#app .g915-work .g915-head .g915-grow b{font-size:clamp(13px,3.8vw,17px)}
+#app .g915-work .g915-head #sessionClock{color:var(--g92-accent-text);font-variant-numeric:tabular-nums}
+#app .g915-work .g915-panel{padding:14px;gap:12px;margin:0;text-align:left}
+#app .g915-work .g915-panel h2{font-size:clamp(18px,5.3vw,24px);letter-spacing:-.4px}
+#app .g915-work .g915-panel h3{font-size:16px;letter-spacing:-.2px}
+#app .g915-work .g915-center{text-align:center}
+#app .g915-work .g915-thumb{border:1px solid var(--g92-border);border-radius:var(--g92-r-md)}
+#app .g915-work .g915-dots button{border-radius:var(--g92-r-sm);min-height:44px}
+#app .g915-work .g915-dots .done{background:color-mix(in srgb,var(--g92-green) 18%,var(--g92-surface));color:var(--g92-green)}
+#app .g915-work .g915-dots .current{color:#17110c;background:var(--g92-accent)}
+#app .g915-work .g915-field{background:var(--g92-raised);border:1px solid var(--g92-border);border-radius:var(--g92-r-md)}
+#app .g915-work .g915-field input{font-variant-numeric:tabular-nums}
+#app .g915-work .g915-record{background:var(--g92-raised);border:1px solid var(--g92-border);border-radius:var(--g92-r-sm)}
+#app .g915-work .g915-session-item{padding:8px 0;border-bottom:1px solid var(--g92-border)}
+#app .g915-work .g915-session-item:last-of-type{border-bottom:0}
+#app .g915-work .g915-quick-actions button{border-radius:var(--g92-r-sm);background:var(--g92-raised);border-color:var(--g92-border)}
+#app .g915-work .g915-float,#app .g915-preview .g915-preview-footer{background:var(--g92-glass);border:1px solid var(--g92-border);box-shadow:var(--g92-shadow),inset 0 1px 0 #ffffff18;-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%)}
+#app .g915-work .g915-float .g915-side{color:var(--ink);background:var(--g92-raised);border-color:var(--g92-border)}
+#app .g915-work .g915-float .g915-main{color:#17110c;background:var(--g92-accent);border-color:transparent}
+#app .g915-work .g915-float .g915-main:disabled{opacity:.55}
+#app .g915-work .g915-choice{background:color-mix(in srgb,var(--g92-accent) 10%,var(--g92-surface));border-color:color-mix(in srgb,var(--g92-accent) 40%,transparent)}
+#app .g915-work .gt91-rest{border-color:color-mix(in srgb,var(--g92-green) 30%,var(--g92-border))}
+#app .g915-work .g915-abandon-button,.g915-dialog .g915-abandon-option{color:var(--g92-danger)}
+.g915-dialog .g915-opt-group{gap:8px}
+.g915-dialog .g915-opt-grid{gap:7px}
+.g915-dialog .g915-option{border-radius:var(--g92-r-sm);min-height:48px}
+.g915-dialog .g915-opt-icon{background:color-mix(in srgb,var(--g92-accent) 14%,transparent);color:var(--g92-accent-text)}
+#app .g915-preview .g915-preview-summary{border-color:color-mix(in srgb,var(--g92-accent) 28%,var(--g92-border));background:linear-gradient(140deg,color-mix(in srgb,var(--g92-accent) 7%,var(--g92-surface)),var(--g92-surface) 70%)}
+#app .g915-preview .g915-preview-meta span{border:1px solid var(--g92-border);border-radius:var(--g92-r-pill)}
+#app .g915-preview .focus-plan{gap:9px}
+#app .flow-v3:not(.g915-work):not(.g915-preview) .focus-footer{border-color:var(--g92-border);background:var(--g92-glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+/* Exercise Library V5 — no changes to catalogue, image resolution or filters. */
+#app .g92-library{--sp-card:var(--g92-surface);--sp-line:var(--g92-border);--sp-soft:var(--g92-raised);--sp-muted:var(--g92-muted);--sp-text:var(--ink)}
+#app .g92-library .g92-library-controls{display:grid;gap:10px;border:1px solid var(--g92-border);background:var(--g92-surface);padding:12px;border-radius:var(--g92-r-lg);margin:14px 0}
+#app .g92-library .el3-search label{background:var(--g92-raised);border-radius:var(--g92-r-sm);border-color:var(--g92-border)}
+#app .g92-library .el41-actions,#app .g92-library .el41-chips,#app .g92-library .el41-active{margin:0}
+#app .g92-library .el41-actions button{flex:1;min-width:0;border-radius:var(--g92-r-sm)}
+#app .g92-library .el41-chips button,#app .g92-library .el41-active button{min-height:36px;border-radius:var(--g92-r-pill)}
+#app .g92-library .el41-resulthead{margin:18px 0 10px}
+#app .g92-library .el41-views{background:var(--g92-raised);border-radius:var(--g92-r-md)}
+body[data-screen=library] #app .g92-library .el3-card{border-radius:var(--g92-r-md);border-color:var(--g92-border)}
+body[data-screen=library] #app .g92-library .el3-grid .el3-media{padding:7px;background:#eef0f3}
+body[data-screen=library] #app .g92-library .el3-body{gap:7px;padding:11px}
+body[data-screen=library] #app .g92-library .el3-muscles{font-size:10px;line-height:1.25;color:var(--g92-accent-text);font-weight:750}
+body[data-screen=library] #app .g92-library .el3-body .el3-name{font-size:14px;line-height:1.3}
+body[data-screen=library] #app .g92-library .g92-equipment{font-size:11px;color:var(--g92-muted)}
+body[data-screen=library] #app .g92-library .el3-actions button{border-radius:var(--g92-r-sm)}
+#app .g92-library .el3-heart{border-radius:14px}
+#app .g92-library .el3-heart.chosen{color:#ff994e}
+#app .g92-library .gtsp-wide{border-radius:var(--g92-r-md);min-height:46px}
+body[data-screen=sportDetail] #app .el3-detail-media{border-radius:var(--g92-r-lg)}
+body[data-screen=sportDetail] #app .el3-poses{gap:7px}
+body[data-screen=sportDetail] #app .el3-poses button{border-radius:var(--g92-r-sm)}
+/* Progression Visual — all values and SVG charts keep their original data. */
+#app .g92-progress .progress-kpis{gap:10px}
+#app .g92-progress .progress-kpi{padding:13px;border-radius:var(--g92-r-md);background:var(--g92-surface)}
+#app .g92-progress .g92-kpi-label{display:flex;align-items:center;gap:7px;min-width:0;font-size:11px;line-height:1.3}
+#app .g92-progress .g92-kpi-icon{display:grid;place-items:center;flex:0 0 29px;width:29px;height:29px;border-radius:10px;background:color-mix(in srgb,var(--g92-accent) 12%,transparent);color:var(--g92-accent-text)}
+#app .g92-progress .g92-kpi-icon svg{width:17px;height:17px}
+#app .g92-progress .progress-kpi>b{display:block;font-variant-numeric:tabular-nums;letter-spacing:-.7px;font-size:clamp(20px,5.9vw,29px);line-height:1.2}
+#app .g92-progress .progress-segments{background:var(--g92-raised);border:1px solid var(--g92-border);border-radius:var(--g92-r-md)}
+#app .g92-progress .progress-segments button.chosen{background:var(--g92-surface);color:var(--g92-accent-text);box-shadow:0 1px 3px #0002}
+#app .g92-progress .progress-card{padding:15px}
+#app .g92-progress .progress-graph{padding:8px 0;margin:12px 0;min-width:0}
+#app .g92-progress .graph-point,#app .g92-progress .calendar-info{border-radius:var(--g92-r-sm)}
+#app .g92-progress .progress-rewards{border-radius:var(--g92-r-lg)}
+body[data-screen=stats] #app .gph-primary button,body[data-screen=stats] #app .gph-secondary button{border-radius:var(--g92-r-md)}
+/* Nutrition Visual — calories, macros, hydration and portions unchanged. */
+#app .g92-nutrition{--gn-card:var(--g92-surface);--gn-soft:var(--g92-raised);--gn-line:var(--g92-border);--gn-text:var(--ink);--gn-muted:var(--g92-muted);gap:12px}
+#app .g92-nutrition .gn-header{gap:8px}
+#app .g92-nutrition .gn-tabs{grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:5px;background:var(--g92-raised);border-radius:var(--g92-r-md);padding:5px}
+#app .g92-nutrition .gn-tabs button{border:1px solid transparent;border-radius:var(--g92-r-sm);min-height:48px;padding:6px 2px}
+#app .g92-nutrition .gn-tabs button.chosen{background:var(--g92-surface);color:var(--g92-accent-text);border-color:var(--g92-border)}
+#app .g92-nutrition .gn-calendar{border-radius:var(--g92-r-lg);border-color:var(--g92-border)}
+#app .g92-nutrition .gn-days button.chosen{background:color-mix(in srgb,var(--g92-accent) 13%,var(--g92-surface));border-color:var(--g92-accent);color:var(--g92-accent-text)}
+#app .g92-nutrition .gn-hero{background:linear-gradient(145deg,color-mix(in srgb,var(--g92-accent) 8%,var(--g92-surface)),var(--g92-surface) 75%);color:var(--ink);border-color:color-mix(in srgb,var(--g92-accent) 25%,var(--g92-border))}
+#app .g92-nutrition .gn-macro{padding:7px 0;margin:3px 0}
+#app .g92-nutrition .gn-bar{border-radius:999px;overflow:hidden}
+#app .g92-nutrition .gn-watercard{background:linear-gradient(135deg,color-mix(in srgb,#69b8ff 9%,var(--g92-surface)),var(--g92-surface) 70%);border-color:color-mix(in srgb,#69b8ff 25%,var(--g92-border))}
+#app .g92-nutrition .gn-waterbuttons button{border-radius:var(--g92-r-sm)}
+#app .g92-nutrition .gn100-food{border-radius:var(--g92-r-md);border-color:var(--g92-border);background:var(--g92-surface)}
+#app .g92-nutrition .gn100-info>.gn4-art{border-radius:var(--g92-r-sm)}
+#app .g92-nutrition .gn100-add{border-radius:var(--g92-r-sm)}
+#app .g92-nutrition .gn100-filters{background:var(--g92-surface);border:1px solid var(--g92-border);padding:10px;border-radius:var(--g92-r-md)}
+#app .g92-nutrition .gn4-meals{gap:5px}
+#app .g92-nutrition .gn4-meals button{min-height:44px;border-radius:var(--g92-r-sm)}
+#app .g92-nutrition .gn4-entry{border-bottom:1px solid var(--g92-border)}
+#app .g92-nutrition .gn4-entry:last-of-type{border-bottom:0}
+[data-appearance=light] #app .g92-nutrition .gn-macro span{filter:brightness(.65)}
+/* Profile Experience — preserve the avatar, rank data, showcase and account actions. */
+#app .g92-profile .gp3-hero{padding:18px;border-color:color-mix(in srgb,var(--g92-accent) 22%,var(--g92-border));background:radial-gradient(ellipse at 92% 0%,color-mix(in srgb,var(--g92-accent) 16%,transparent),transparent 65%),var(--g92-surface);color:var(--ink)}
+#app .g92-profile .gp3-hero:before{display:none}
+#app .g92-profile .gp3-hero .ph-tag{color:var(--g92-accent-text);letter-spacing:.11em}
+#app .g92-profile .gp3-name h1{font-size:clamp(21px,5.8vw,30px)}
+#app .g92-profile .ph-pills span{border-radius:var(--g92-r-pill);border-color:var(--g92-border)}
+#app .g92-profile .ph-metrics{gap:6px;border:0;padding:0}
+#app .g92-profile .ph-metrics>div{border:1px solid var(--g92-border);border-radius:var(--g92-r-sm);background:var(--g92-raised);padding:9px 3px}
+#app .g92-profile .ph-metrics>div:last-child{border:1px solid var(--g92-border)}
+#app .g92-profile .ph-metrics small{color:var(--g92-muted)}
+#app .g92-profile .gp3-actions button{border-radius:var(--g92-r-md)}
+#app .g92-profile .gp3-tabs{gap:4px;padding:4px;border:1px solid var(--g92-border);background:var(--g92-raised);border-radius:var(--g92-r-md)}
+#app .g92-profile .gp3-tabs button{border:0;border-radius:var(--g92-r-sm);padding:8px 3px;min-height:44px}
+#app .g92-profile .gp3-tabs button.chosen{background:var(--g92-surface);color:var(--g92-accent-text)}
+#app .g92-profile .gp3-league{border-radius:var(--g92-r-lg)}
+#app .g92-profile .ph-row{gap:10px}
+#app .g92-profile .ph-row .ph-icon{border-radius:var(--g92-r-sm)}
+#app .g92-profile .gp3-showcase{border-radius:var(--g92-r-lg)}
+#app .g92-profile .ph-section{letter-spacing:.08em}
+body[data-screen=avatar] #app .av2-fold{border-radius:var(--g92-r-md)}
+/* Desktop Experience V2 — preserve validated sidebar identity and compact breadcrumb geometry. */
+@media(min-width:1024px) and (not (pointer:coarse)){
+ body.de-desktop[data-screen]:not([data-screen=home]):not([data-screen=work]):not([data-screen=setup]) #app{padding-inline:clamp(22px,2.4vw,36px)}
+ body.de-desktop #deSidebar{background:linear-gradient(180deg,var(--g92-raised),var(--g92-surface) 35%);border-right-color:var(--g92-border)}
+ body.de-desktop #nav button{border-radius:var(--g92-r-sm)}
+ body.de-desktop #nav button.active{background:color-mix(in srgb,var(--g92-accent) 13%,transparent);color:var(--g92-accent-text)}
+ body.de-desktop #app>.gym-unified .de-crumb>b{letter-spacing:-.4px}
+ body.de-desktop #app>.gym-unified>button:not(.gym-avatar){border-radius:var(--g92-r-sm);background:var(--g92-raised);border-color:var(--g92-border)}
+ body[data-screen=library] #app .g92-library .el3-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
+ #app .g92-library .g92-library-controls{padding:16px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+ #app .g92-library .g92-library-controls>:not(.el3-search):not(.el41-actions){grid-column:1/-1}
+ #app .g92-progress #progressContent>.progress-kpis{gap:14px}
+ #app .g92-nutrition:has(>.gn-hero):has(>.gn-watercard){display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start;gap:14px}
+ #app .g92-nutrition:has(>.gn-hero):has(>.gn-watercard)>*{grid-column:1/-1;min-width:0}
+ #app .g92-nutrition:has(>.gn-hero):has(>.gn-watercard)>.gn-hero{grid-column:1;grid-row:auto/span 2}
+ #app .g92-nutrition:has(>.gn-hero):has(>.gn-watercard)>.gn-watercard,#app .g92-nutrition:has(>.gn-hero):has(>.gn-watercard)>.gn-watercard+.gn-card{grid-column:2}
+ #app .g92-profile .gp3-hero{padding:23px}
+ #app .g92-profile .ph-metrics{max-width:620px}
+ #app .g915-work .g915-panel{padding:18px}
+}
+@media(max-width:350px){
+ #app .g915-work .g915-panel{padding:11px}
+ #app .g92-library .g92-library-controls{padding:9px}
+ #app .g92-progress .progress-kpi{padding:10px}
+ #app .g92-progress .g92-kpi-label{gap:5px}
+ #app .g92-nutrition .gn-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app .g92-profile .gp3-hero{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){#app :is(.g915-work,.g915-preview,.g92-library,.g92-progress,.g92-nutrition,.g92-profile) button,#nav button,.gx-dialog,.gx-toast{animation:none!important;transition:none!important}}
+[data-motion=off] #app :is(.g915-work,.g915-preview,.g92-library,.g92-progress,.g92-nutrition,.g92-profile) button{transition:none!important}
