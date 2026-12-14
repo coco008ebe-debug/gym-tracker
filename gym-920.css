@@ -685,3 +685,8 @@ html[data-g98=on][data-appearance=light] :is(#nav,.g97-back,.gn-header>button:fi
 @media(min-width:1024px) and (not (pointer:coarse)){body.de-desktop #app .g915-work.g99w-focus{display:grid;grid-template-columns:1fr;max-width:560px;padding-bottom:90px}body.de-desktop #app .g99w-focus>*{grid-column:1/-1}body.de-desktop #app .g99w-focus .g99w-clock{grid-template-columns:160px 1fr}body.de-desktop #app .g99w-focus .g99w-dial{max-width:160px}}
 @media(max-height:700px){#app .g915-work.g99w-focus{gap:6px}#app .g99w-focus .g99w-clock{grid-template-columns:116px minmax(0,1fr);padding:8px}#app .g99w-focus .g99w-dial{max-width:116px}#app .g99w-focus .g99w-picture .g915-thumb{height:61px;width:78px}#app .g99w-focus .g915-panel{padding:8px}}
 @media(max-width:350px){#app .g99w-focus .g99w-step button{width:30px;flex-basis:30px}#app .g99w-focus .g99w-clock{grid-template-columns:116px minmax(0,1fr)}#app .g99w-focus .g99w-dial{max-width:116px}#app .g99w-focus .g99w-picture .g915-thumb{width:78px}}
+
+/* Paired source illustrations and uninterrupted timer display. */
+#app .g99w-focus .g99w-picture .g99w-posepair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#eff0f2;width:104px;height:76px;padding:2px}
+#app .g99w-focus .g99w-posepair .g915-image-frame{min-width:0;border-radius:8px}
+@media(max-height:700px){#app .g99w-focus .g99w-picture .g99w-posepair{width:88px;height:61px}}
