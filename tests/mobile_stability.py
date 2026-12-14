@@ -75,6 +75,21 @@ with sync_playwright() as pw:
             p.locator('html[data-gym-ready="true"]').wait_for(state="attached")
             check("9.1.4 modules loaded",p.evaluate("!!window.gym913Ready && !!window.gym914Ready && !!window.gym915Ready"))
             p.wait_for_timeout(120)
+            def design920():
+                prior=p.evaluate("JSON.stringify(state)")
+                check("design system CSS loaded",p.evaluate("""()=>getComputedStyle(document.documentElement).getPropertyValue('--g92-r-lg').trim()==='23px'"""))
+                for screen, selector in [('library','.g92-library'),('nutrition','.g92-nutrition'),('profile','.g92-profile')]:
+                    p.evaluate("(s)=>go(s)",screen)
+                    check("design module "+screen,p.locator(selector).count()==1)
+                    bounds(p,selector+" button")
+                    check("design module fits "+screen,p.locator(selector).evaluate("e=>e.getBoundingClientRect().right<=innerWidth+1"))
+                p.evaluate("go('library')")
+                check("library controls grouped",p.locator(".g92-library-controls #gtspSearch").count()==1 and p.locator(".g92-library-controls #el41Filter").count()==1)
+                check("library card image retained",p.locator(".el3-card .el3-media img").count()>0)
+                p.evaluate("go('home')")
+                check("home dashboard retained",p.locator(".hp3").count()==1)
+                check("visual navigation does not change workout, program or history",p.evaluate("""raw=>{let old=JSON.parse(raw);return JSON.stringify([old.program,old.history,old.draft,old.food])===JSON.stringify([state.program,state.history,state.draft,state.food])}""",prior))
+            run_case(p,label+"/design-9.2.0",design920)
             def navigation():
                 for screen in ["home","program","stats","profile","settings","updates","missions","coach","body","nutrition","library","messages"]:
                     p.evaluate("(screen)=>go(screen)",screen)
