@@ -73,7 +73,7 @@ with sync_playwright() as pw:
             p.goto(url,wait_until="domcontentloaded")
             p.locator("#nav button").first.wait_for()
             p.locator('html[data-gym-ready="true"]').wait_for(state="attached")
-            check("9.1.4 modules loaded",p.evaluate("!!window.gym913Ready && !!window.gym914Ready"))
+            check("9.1.4 modules loaded",p.evaluate("!!window.gym913Ready && !!window.gym914Ready && !!window.gym915Ready"))
             p.wait_for_timeout(120)
             def navigation():
                 for screen in ["home","program","stats","profile","settings","updates","missions","coach","body","nutrition","library","messages"]:
@@ -257,7 +257,7 @@ with sync_playwright() as pw:
                 prior_end=p.evaluate("end")
                 try:
                     p.evaluate("""()=>{state.draft={date:date(),day:0,name:'Séance 9.1.4',ex:[{...library.find(e=>e.id==='smith'),s:3},{...library.find(e=>e.id==='lib-belt-squat'),s:2}],sets:{'0-0':{done:true,kg:'42.5',reps:'10'},'1-0':{kg:'20',reps:'9'}},started:Date.now()-60000,focusStarted:Date.now()-60000,flowPreview:false,flowLast:'0-0',restOverride:{0:45},focusNotes:{1:'note'}};end=0;go('work')}""")
-                    bounds(p,".gw914-grid button")
+                    bounds(p,".g915-float button")
                     p.evaluate("window.__gw914Clock=document.getElementById('sessionClock');window.__gw914Start=state.draft.focusStarted;focusPrevious()")
                     check("correction dialog",p.locator(".gw914-dialog[open]").count()==1)
                     check("Smart Series prototype",p.locator(".gw914-smart-series[open] .gw914-smart-head h2").inner_text()=="Modifier la série 1")

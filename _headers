@@ -12,3 +12,8 @@
   Cache-Control: no-cache, must-revalidate
 /gym-913-data.js
   Cache-Control: no-cache, must-revalidate
+
+/gym-915.js
+  Cache-Control: no-cache, must-revalidate
+/gym-915.css
+  Cache-Control: no-cache, must-revalidate
