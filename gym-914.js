@@ -76,8 +76,24 @@ function correct(k,kg,reps){
  note('Série corrigée','Chronomètre et autres séries inchangés.');return true;
 }
 function edit(k){
- const d=state.draft,z=d&&workoutSlots(d).find(x=>x.k===k),v=d?.sets[k];if(!z||!v?.done)return;const e=d.ex[z.i],weighted=exerciseWeighted(e);
- openDialog('Corriger une série','<h3>'+esc(e.n)+' · Série '+(z.j+1)+'</h3>'+(weighted?'<label>Charge (kg)<input id="correctionKg" type="number" inputmode="decimal" min="0" max="10000" step="any" value="'+esc(v.kg??0)+'"></label>':'')+'<label>'+(exerciseTimed(e)?'Durée (s)':'Répétitions')+'<input id="correctionReps" type="number" inputmode="'+(exerciseTimed(e)?'numeric':'decimal')+'" min="1" step="'+(exerciseTimed(e)?'1':'any')+'" value="'+esc(v.reps)+'"></label><button class="primary" data-save>Enregistrer la correction</button><button data-cancel>Annuler</button><small>Les autres séries et le chronomètre restent inchangés.</small>',(dlg,close)=>{dlg.querySelector('[data-cancel]').onclick=close;dlg.querySelector('[data-save]').onclick=()=>{if(state.draft!==d)return close();const kg=weighted?dlg.querySelector('#correctionKg').value:'0',reps=dlg.querySelector('#correctionReps').value;if(kg!==''&&reps!==''&&correct(k,Number(kg),Number(reps)))close()}});
+ const d=state.draft,z=d&&workoutSlots(d).find(x=>x.k===k),v=d?.sets[k];if(!z||!v?.done)return;
+ const e=d.ex[z.i],weighted=exerciseWeighted(e),timed=exerciseTimed(e);
+ const fmt=n=>Number.isFinite(n)?Number(n.toFixed(3)).toLocaleString('fr-FR',{maximumFractionDigits:3}):'—';
+ const parse=s=>{let t=String(s).trim().replace(',','.');return /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(t)?Number(t):NaN};
+ const original=(weighted?fmt(Number(v.kg))+' kg × ':'')+fmt(Number(v.reps))+(timed?' s':' reps');
+ const card=(id,title,unit,value,step,mode)=>'<div class="gw914-smart-card"><label for="'+id+'">'+title+'</label><input id="'+id+'" type="text" inputmode="'+mode+'" autocomplete="off" spellcheck="false" aria-label="'+title+'" value="'+esc(String(value??'').replace('.',','))+'"><small>'+unit+'</small><div class="gw914-smart-step"><button type="button" data-field="'+id+'" data-delta="'+(-step)+'" aria-label="Diminuer '+title+'">− '+fmt(step)+'</button><button type="button" data-field="'+id+'" data-delta="'+step+'" aria-label="Augmenter '+title+'">+ '+fmt(step)+'</button></div></div>';
+ const body='<div class="gw914-smart-head"><div><small>GYM SMART SERIES</small><h2>Modifier la série '+(z.j+1)+'</h2><p>'+esc(e.n)+'</p></div><div class="gw914-smart-thumb">'+gt81Thumb(e)+'</div></div><div class="gw914-smart-record"><span>Performance enregistrée</span><strong>'+esc(original)+'</strong></div><div class="gw914-smart-fields '+(!weighted?'gw914-smart-single':'')+'">'+(weighted?card('correctionKg','Charge utilisée','kg',v.kg??0,.5,'decimal'):'')+card('correctionReps',timed?'Durée tenue':'Répétitions',timed?'s':'reps',v.reps,1,timed?'numeric':'decimal')+'</div><div class="gw914-smart-volume"><span>'+(timed?'Durée de la série':weighted?'Volume de la série':'Répétitions de la série')+'</span><strong id="gw914SmartVolume" aria-live="polite">—</strong></div><p id="gw914SmartError" role="status" class="gw914-smart-error"></p><button type="button" class="primary gw914-smart-save" data-save>Enregistrer les modifications</button><button type="button" class="gw914-smart-cancel" data-cancel>Annuler les modifications</button><p class="gw914-smart-foot">Ta séance reste intacte.</p>';
+ openDialog('Modifier la série '+(z.j+1),body,(dlg,close)=>{
+  dlg.classList.add('gw914-smart-series');
+  const kg=weighted?dlg.querySelector('#correctionKg'):null,reps=dlg.querySelector('#correctionReps'),saveBtn=dlg.querySelector('[data-save]'),vol=dlg.querySelector('#gw914SmartVolume'),error=dlg.querySelector('#gw914SmartError');
+  const values=()=>({kg:kg?parse(kg.value):0,reps:parse(reps.value)});
+  const refresh=()=>{const x=values(),ok=validReps(e,x.reps)&&Number.isFinite(x.kg)&&x.kg>=0&&x.kg<=10000&&!v.dropSets?.some(y=>Number(y.kg)>=x.kg);saveBtn.disabled=!ok;error.textContent=ok?'':v.dropSets?.some(y=>Number(y.kg)>=x.kg)?'La charge doit dépasser celle de la série dégressive.':'Vérifie les valeurs saisies.';const n=timed||!weighted?x.reps:x.kg*x.reps;vol.textContent=ok?fmt(n)+(timed?' s':weighted?' kg':' reps'):'—';return ok};
+  for(const field of [kg,reps].filter(Boolean))field.addEventListener('input',refresh);
+  for(const b of dlg.querySelectorAll('[data-delta]'))b.onclick=()=>{const field=dlg.querySelector('#'+b.dataset.field),isKg=field===kg,delta=Number(b.dataset.delta),raw=parse(field.value),min=isKg?0:1,max=isKg?10000:timed?3600:500;const n=Math.min(max,Math.max(min,(Number.isFinite(raw)?raw:min)+delta));field.value=String(Number(n.toFixed(3))).replace('.',',');refresh()};
+  dlg.querySelector('[data-cancel]').onclick=close;
+  saveBtn.onclick=()=>{if(state.draft!==d||d.sets[k]!==v)return close();if(!refresh())return;const x=values();if(correct(k,x.kg,x.reps))close();else error.textContent='Enregistrement impossible. Les valeurs précédentes sont conservées.'};
+  refresh();
+ });
 }
 editWorkoutSet=edit;
 focusSeries=function(i,j){edit(i+'-'+j)};
