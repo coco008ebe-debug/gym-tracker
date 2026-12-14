@@ -177,3 +177,19 @@ body[data-screen=avatar] #app .av2-fold{border-radius:var(--g92-r-md)}
 }
 @media(prefers-reduced-motion:reduce){#app :is(.g915-work,.g915-preview,.g92-library,.g92-progress,.g92-nutrition,.g92-profile) button,#nav button,.gx-dialog,.gx-toast{animation:none!important;transition:none!important}}
 [data-motion=off] #app :is(.g915-work,.g915-preview,.g92-library,.g92-progress,.g92-nutrition,.g92-profile) button{transition:none!important}
+
+/* Summary and detailed progression, using the existing recording controls. */
+#app .flow-v3 .focus-summary{border-radius:var(--g92-r-lg);border-color:color-mix(in srgb,var(--g92-green) 28%,var(--g92-border));background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--g92-green) 16%,var(--g92-surface)),var(--g92-surface) 75%);color:var(--ink)}
+#app .flow-v3 .focus-summary>span,#app .flow-v3 .focus-summary>strong{color:var(--g92-green);font-variant-numeric:tabular-nums}
+#app .flow-v3 .focus-summary h1{line-height:1.2}
+#app .flow-v3 .focus-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#app .flow-v3 .focus-metrics .panel{border-radius:var(--g92-r-md);min-width:0;margin:0;padding:13px}
+#app .flow-v3 .focus-metrics b{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#app .g92-progress .gu-card{border-radius:var(--g92-r-lg)}
+#app .g92-progress .gu-links button{border-radius:var(--g92-r-sm)}
+#app .g92-progress :is(.progress-bar,.gu-bar){border-radius:999px;overflow:hidden}
+#app .g92-progress :is(.progress-bar,.gu-bar)>i{border-radius:999px}
+#app .g92-progress .weight87-grid>div{border-radius:var(--g92-r-sm)}
+#app .g92-progress .record-row{gap:8px;min-width:0}
+#app .g92-progress .record-row>*{min-width:0;overflow-wrap:anywhere}
+#app .g92-progress .gu-session-graph button:focus-visible{outline-offset:-2px}
