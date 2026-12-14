@@ -49,3 +49,6 @@ body.ms-keyboard[data-screen=work] #app .flow-v3.g915-work .focus-footer.g915-fl
 
 /* 9.1.5.2 — direct workout navigation and removal */
 #app .g915-quick-actions{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.5fr);gap:7px;min-width:0}#app .g915-head .g915-quick-actions button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:44px;padding:5px 7px;font-size:12px;line-height:1.2;white-space:normal;margin:0}#app .g915-quick-actions svg{width:17px;height:17px;flex-shrink:0;color:#ff903e}#app .g915-quick-actions span{min-width:0;overflow-wrap:anywhere}.g915-dialog [data-remove]{width:100%;margin:5px 0!important}.g915-dialog [data-remove]:disabled{opacity:.45}
+
+/* 9.1.5.3 — destructive action separated from saving */
+.g915-dialog .g915-abandon-option,#app .g915-work .g915-abandon-button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;width:100%;margin:4px 0 0;padding:9px 12px;border:1px solid #e2586866;border-radius:12px;background:#d83d5112;color:var(--danger,#ed6373);font-size:13px;font-weight:650;white-space:normal}.g915-dialog .g915-abandon-option{justify-content:flex-start}.g915-dialog .g915-abandon-option .g915-opt-icon{background:#d83d511b}.g915-dialog .g915-abandon-option svg,#app .g915-work .g915-abandon-button svg{width:18px;height:18px;color:inherit;flex-shrink:0}
