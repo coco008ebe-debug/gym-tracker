@@ -1,0 +1,19 @@
+/* Candidate nutrition and recipe filters; responsive, no global theme replacement. */
+#app .gn-shell .gn-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+#app .gn-shell .gn-tabs button{min-width:0;white-space:normal;overflow-wrap:anywhere;padding-inline:4px}
+#app .gn6-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+#app .gn6-filters button,#app .gn6-favline button{min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+#app .gn6-favline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}
+#app .gn6-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+#app .gn6-recipe{display:grid;gap:9px;min-width:0;overflow:hidden}
+#app .gn6-heroimg{width:100%;aspect-ratio:16/9;object-fit:contain;background:var(--panel,#1c1e22);border-radius:12px}
+#app .gn6-heroimg[hidden],#app .gn4-art img[hidden]{display:none}
+#app .gn6-credit{display:block;font-size:.73rem;line-height:1.45;overflow-wrap:anywhere}
+#app .gn6-credit a{text-decoration:underline}
+#app .gn6-recipe-detail li{margin:8px 0;line-height:1.45}
+#app .gn4-art img{object-fit:contain}
+#app .gn4-art img[src*="food-icons"]{background:#e8e4da;padding:5px}
+#app .gn4-art small{font-size:.6rem;overflow-wrap:anywhere}
+#app .gn6-recipe .gn-between h3{min-width:0;overflow-wrap:anywhere}
+@media(min-width:700px){#app .gn6-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#app .gn6-filters{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:370px){#app .gn-shell .gn-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
