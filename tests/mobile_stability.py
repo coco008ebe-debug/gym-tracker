@@ -260,7 +260,7 @@ with sync_playwright() as pw:
                     bounds(p,".gw914-grid button")
                     p.evaluate("window.__gw914Clock=document.getElementById('sessionClock');window.__gw914Start=state.draft.focusStarted;focusPrevious()")
                     check("correction dialog",p.locator(".gw914-dialog[open]").count()==1)
-                    check("Smart Series prototype",p.locator(".gw914-smart-series[open] h2").inner_text()=="Modifier la série 1")
+                    check("Smart Series prototype",p.locator(".gw914-smart-series[open] .gw914-smart-head h2").inner_text()=="Modifier la série 1")
                     bounds(p,".gw914-smart-step button")
                     p.evaluate("window.__smartDialog=document.querySelector('.gw914-smart-series');window.__smartKg=document.getElementById('correctionKg');window.__smartRect=JSON.stringify(window.__smartDialog.getBoundingClientRect().toJSON())")
                     click(p,'[data-field="correctionKg"][data-delta="0.5"]')
