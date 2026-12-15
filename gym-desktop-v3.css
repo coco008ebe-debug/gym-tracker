@@ -159,3 +159,13 @@ html body.d3-desktop #app .g92-progress #progressContent{grid-template-columns:m
 html body.d3-desktop #app .g99-settings .g99-card[open]>.g99-details{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){.d3-coach-body{animation:none!important}}
+
+@media(min-width:1024px) and (hover:hover) and (pointer:fine){
+html[data-g98=on] body.d3-desktop[data-screen=library] #app .g92-library-controls .g98-equips{display:grid;grid-template-columns:minmax(0,1fr);justify-items:stretch;align-items:stretch;gap:6px;min-width:0;width:100%;max-width:100%;padding:0;margin:0;overflow:visible}
+html[data-g98=on] body.d3-desktop[data-screen=library] #app .g92-library-controls .g98-equips button{width:100%;max-width:100%;min-width:0;height:auto;min-height:38px;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box;margin:0;padding:7px 8px}
+html body.d3-desktop[data-screen=coach] #app .c2-shell .c3-control-note{grid-column:1/-1}
+html body.d3-desktop[data-screen=coach] #app .c2-shell .c3-check{background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 10%,var(--panel)),var(--panel) 70%);border-color:var(--d3-border)}
+html body.d3-desktop[data-screen=coach] #app .c2-shell .c3-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+html body.d3-desktop[data-screen=coach] #app .c2-shell .c3-performance select{max-width:100%;min-width:0;width:100%}
+html body.d3-desktop[data-screen=coach] #app .c2-shell .coach-card{margin-top:12px}
+}
