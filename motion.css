@@ -530,3 +530,5 @@ html[data-appearance] #v8UpdateOverlay.motion-release .motion-release-card .rele
 #app .motion-priority-grid button span{overflow-wrap:anywhere}
 #app .motion-priority-preview{display:grid;gap:8px}
 #app .motion-priority-preview h2,#app .motion-priority-preview p{margin:0}
+
+#app .motion-priority-plan>div{display:grid;grid-template-columns:65px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px}#app .motion-priority-plan>div:last-child{border-bottom:0}#app .motion-priority-plan b{overflow-wrap:anywhere}#app .motion-priority-coverage{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}#app .motion-priority-coverage small{padding:4px 8px;border-radius:20px;background:var(--surface);color:var(--ink)}#app .motion-priority-coverage .motion-coverage-ok{background:var(--motion-soft);color:var(--gym-accent-text)}
