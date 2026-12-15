@@ -605,3 +605,38 @@ html[data-motion=on] body:not([data-screen=home]) #app>.gym-unified .motion-capt
 @media(max-width:350px){#app .m101-program-card .gt81-row{flex-wrap:wrap}#app .g915-head .g915-row:first-child .g915-outline{font-size:10px;padding-inline:5px}}
 @media(prefers-reduced-motion:reduce){body:not([data-screen=home]) #app>.gym-unified .motion-caption{transition:none!important}}
 @media(prefers-reduced-transparency:reduce){html[data-m101-scrolled=yes][data-appearance] body:not(.d3-desktop):not([data-screen=home]) #nav:not([hidden]){background:var(--panel)!important}}
+
+/* MOTION 10.2 — UI scope excludes the home screen. */
+body:not([data-screen=home]) #app :is(.m102-machine,.m102-technique,.m102-recap,.m102-avatar-controls,.m102-trophy,.m102-compare,.m102-search-section){min-width:0;display:grid;gap:10px;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);overflow-wrap:anywhere}
+body:not([data-screen=home]) #app :is(.m102-machine,.m102-technique,.m102-recap,.m102-avatar-controls,.m102-trophy,.m102-compare,.m102-search-section) :is(h2,h3,p){margin:0;line-height:1.35}
+body:not([data-screen=home]) #app :is(.m102-machine,.m102-technique,.m102-recap,.m102-avatar-controls,.m102-trophy,.m102-compare,.m102-search-section) small,.m102-rest-hint small{color:var(--muted);line-height:1.35}
+.m102-tech-grid,.m102-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.m102-tech-grid>div,.m102-metrics>div,.m102-rest-hint{min-width:0;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;display:grid;gap:5px;color:var(--ink);overflow-wrap:anywhere}
+.m102-metrics b{font-size:clamp(16px,4vw,25px);font-variant-numeric:tabular-nums;color:var(--gym-accent-text)}
+.m102-line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.m102-chips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0}
+.m102-chips button,.m102-secondary,.m102-rest-hint button{min-height:44px;padding:8px 13px;border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--ink);font-weight:650;white-space:normal}
+.m102-chips button.chosen{background:var(--motion-soft);color:var(--gym-accent-text);border-color:var(--gym-accent-solid)}
+.m102-trophy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.m102-trophy-grid>article{display:grid;align-content:start;gap:7px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;min-width:0}
+.m102-trophy-grid progress{width:100%;accent-color:var(--gym-accent-solid)}
+.m102-medal{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--motion-soft);color:var(--gym-accent-text)}
+.m102-compare button{display:flex;align-items:center;gap:8px;min-width:0;min-height:48px;text-align:left;padding:8px}
+.m102-compare button>span:not(.avatar-circle){flex:1;min-width:0;overflow-wrap:anywhere}
+.m102-search-section>button{width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.m102-search-section h2{font-size:18px}
+.m101-dialog textarea{box-sizing:border-box;width:100%;min-width:0;font:inherit;font-size:16px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px;resize:vertical}
+.m102-machine-inline{color:var(--gym-accent-text);overflow-wrap:anywhere}
+body:not([data-screen=home]) #app .progress-segments{flex-wrap:wrap}
+body:not([data-screen=home]) #app .progress-segments>button{min-width:0;white-space:normal}
+@media(max-width:1023px),(pointer:coarse),(hover:none){
+html[data-appearance] body:not(.d3-desktop):not([data-screen=home]):not([data-screen=work]):not([data-screen=setup]) #nav:not([hidden]){background:linear-gradient(160deg,color-mix(in srgb,var(--panel) 90%,transparent),color-mix(in srgb,var(--panel) 70%,var(--gym-accent-solid) 7%,transparent))!important;box-shadow:0 6px 22px #0002,inset 0 1px 1px #fff5;backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%)}
+html[data-m101-scrolled=yes][data-appearance] body:not(.d3-desktop):not([data-screen=home]):not([data-screen=work]):not([data-screen=setup]) #nav:not([hidden]){background:color-mix(in srgb,var(--panel) 88%,var(--gym-accent-solid) 7%,transparent)!important}
+}
+html[data-motion=on] body:not([data-screen=home]) #app :is(.m102-chips button,.m102-secondary,.m102-compare button,.m102-trophy button){transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+html[data-motion=on] body:not([data-screen=home]) :is(.m101-dialog[open],#motionSetupDialog>section){animation:m102-soft-in .2s ease-out}
+@keyframes m102-soft-in{from{opacity:.94}to{opacity:1}}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine){body.d3-desktop:not([data-screen=home]) #app :is(.m102-trophy-grid,.m102-tech-grid){grid-template-columns:repeat(3,minmax(0,1fr))}body.d3-desktop:not([data-screen=home]) #app .m102-search-section{padding:18px}body.d3-desktop:not([data-screen=home]) #app .m102-avatar-controls{max-width:760px}}
+@media(max-width:350px){.m102-trophy-grid{grid-template-columns:1fr}.m102-tech-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){body:not([data-screen=home]) #app :is(.m102-chips button,.m102-secondary,.m102-compare button,.m102-trophy button){transition:none!important}body:not([data-screen=home]) :is(.m101-dialog[open],#motionSetupDialog>section){animation:none!important}}
+@media(prefers-reduced-transparency:reduce){html[data-appearance] body:not(.d3-desktop):not([data-screen=home]) #nav:not([hidden]){background:var(--panel)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
