@@ -440,3 +440,8 @@ html[data-appearance] #app .gc-shell .gc-rank-row.gc-orange-card{background:var(
 #motionStatusArea{display:none;pointer-events:none}
 @media(display-mode:standalone){#motionStatusArea{display:block;position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:12000;background:var(--motion-status-bg,var(--bg));pointer-events:none}}
 #gymLaunch{background:radial-gradient(ellipse at 50% 48%,#792e50 0%,#641b3a 52%,var(--motion-status-bg,var(--bg)) 100%)}
+
+/* MOTION 10.0.6.2 — fluid navigation. No geometry changes during page entrances. */
+html[data-motion=on] body:not(.d3-desktop) #nav button.active{transition:background-color .24s cubic-bezier(.22,.61,.36,1),color .24s cubic-bezier(.22,.61,.36,1)}
+html[data-motion=on] #app :is(.gt91-daycard,.gt91-effort,.gt91-coach){animation:none!important}
+@media(prefers-reduced-motion:reduce){html #nav button.active{transition:none!important}}
