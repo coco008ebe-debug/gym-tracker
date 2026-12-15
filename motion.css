@@ -498,3 +498,35 @@ html[data-appearance] #app .motion-setup .gt81-week span.chosen{background:var(-
 #app .motion-setup .gt81-choice-text{min-width:0;overflow-wrap:anywhere}
 #app .motion-setup :is(.gt81-logo,.gt81-hero-mark):after{display:none}
 @media(min-width:700px){#app:has(.motion-setup){max-width:600px}#app .motion-setup .gt81-scroll{padding-inline:24px}}
+
+/* MOTION 10.0.8 — first paint, safe area and muscle priorities */
+html[data-motion-boot=pending] :is(#app,#nav,body>header,#v8UpdateOverlay,.d3-sidebar){visibility:hidden!important}
+html[data-motion-standalone=on] #motionStatusArea{background:var(--motion-status-bg,var(--bg));z-index:90}
+html[data-motion-standalone=on] body:has(#v8UpdateOverlay) #motionStatusArea{background:var(--motion-status-bg,var(--bg))}
+html[data-appearance] #v8UpdateOverlay.motion-release .motion-release-card{background:var(--panel);color:var(--ink);border-color:var(--line)}
+html[data-appearance] #v8UpdateOverlay.motion-release .motion-release-card :is(h1,h2){color:var(--ink)}
+html[data-appearance] #v8UpdateOverlay.motion-release .motion-release-card :is(p,li){color:var(--muted)}
+html[data-appearance] #v8UpdateOverlay.motion-release .motion-release-card .release-btn{background:var(--gym-accent-solid);color:var(--gym-accent-ink);outline:0}
+#v8UpdateOverlay .motion-release-mini{display:grid;place-items:center;width:56px;height:56px;background:#641B3A;color:#fff;border-radius:16px}
+#v8UpdateOverlay .motion-release-mini svg{width:37px;height:37px}
+#motionSetupDialog{position:fixed;inset:0;z-index:11500;display:grid;place-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) 18px calc(16px + env(safe-area-inset-bottom,0px));background:#0005;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#motionSetupDialog>section{width:min(100%,400px);box-sizing:border-box;display:grid;gap:12px;padding:20px;border-radius:24px;border:1px solid var(--line);background:var(--panel);color:var(--ink);box-shadow:0 16px 48px #0003}
+#motionSetupDialog h2,#motionSetupDialog p{margin:0;line-height:1.4;overflow-wrap:anywhere}
+#motionSetupDialog h2{font-size:23px;letter-spacing:-.7px}
+#motionSetupDialog p,#motionSetupDialog small{color:var(--muted)}
+#motionSetupDialog small{font-size:11px;letter-spacing:1px;font-weight:700}
+.motion-setup-dialog-icon{display:grid;place-items:center;background:var(--motion-soft);color:var(--gym-accent-text);width:46px;height:46px;border-radius:14px}
+.motion-setup-dialog-actions{display:flex;gap:8px;flex-wrap:wrap}
+.motion-setup-dialog-actions button{flex:1;min-height:44px;border-radius:22px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.motion-setup-dialog-actions button.primary{background:var(--gym-accent-solid);color:var(--gym-accent-ink);border-color:transparent}
+#app .motion-priority-card{display:grid;gap:12px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+#app .motion-priority-visual .motion-map{border:0;background:transparent;padding:0;box-shadow:none}
+#app .motion-priority-visual svg.motion-anatomy{max-height:180px;width:auto;max-width:100%}
+#app .motion-priority-count{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+#app .motion-priority-count button{font-size:12px;min-height:38px;padding:6px 10px}
+#app .motion-priority-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#app .motion-setup .motion-priority-grid button{display:flex;justify-content:space-between;align-items:center;gap:5px;text-align:left;min-width:0;min-height:44px;padding:9px;font-size:12px;background:var(--surface);color:var(--ink);border-color:var(--line)}
+#app .motion-setup .motion-priority-grid button.chosen{background:var(--motion-soft);color:var(--gym-accent-text);border-color:var(--gym-accent-solid)}
+#app .motion-priority-grid button span{overflow-wrap:anywhere}
+#app .motion-priority-preview{display:grid;gap:8px}
+#app .motion-priority-preview h2,#app .motion-priority-preview p{margin:0}
