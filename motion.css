@@ -310,3 +310,81 @@ html,body{overscroll-behavior-y:none}
 #app .gt91-daycard>.motion-plan-anatomy{width:100%;max-width:100%;min-width:0}
 #app .motion-plan-anatomy .motion-map svg{height:auto;max-height:116px}
 #app .gt91-daycard .motion-plan-anatomy .motion-map svg{max-height:62px}
+
+/* MOTION 10.0.5 — unified theme, readable controls and session history. */
+html[data-appearance]{--motion-glass:color-mix(in srgb,var(--panel) 76%,transparent);--motion-glassline:color-mix(in srgb,var(--gym-accent-solid) 25%,var(--line));--motion-nav-tint:color-mix(in srgb,var(--gym-accent-solid) 20%,var(--panel))}
+html[data-appearance] body,html[data-appearance] body>header,html[data-appearance] #app>.gym-unified{background-color:var(--bg);color:var(--ink)}
+html[data-appearance] #app .g915-work .motion-chrono.running:not(.motion-phase-rest){background:var(--motion-chrono-bg,var(--gym-accent-solid))!important;color:#fff!important}
+html[data-appearance] #app .g915-work .motion-chrono.running:not(.motion-phase-rest) :is(#sessionClock,.motion-phase-info,.motion-phase-info small,.motion-clock-kicker,#motionSessionTime){color:#fff!important;fill:currentColor}
+html[data-appearance] #app .g915-work .motion-chrono.motion-phase-rest #sessionClock{color:inherit!important}
+html[data-appearance] #app .g915-work .g915-float{grid-template-columns:minmax(62px,auto) minmax(0,1fr) minmax(58px,auto);gap:5px}
+html[data-appearance] #app .g915-work .g915-float .g915-side{min-width:0;width:100%;max-width:100%;padding:5px 3px!important;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;overflow:hidden}
+html[data-appearance] #app .g915-work .g915-float .g915-side span{font-size:clamp(9px,2.4vw,11px);line-height:1.15;white-space:normal;overflow-wrap:anywhere;max-width:100%;text-align:center}
+html[data-appearance] #app .g915-work .g915-float .g915-side svg{flex-shrink:0;max-width:22px}
+html[data-appearance] #app .g915-work .g915-float .g915-main{min-width:0;padding-inline:5px}
+#app .motion-plan-studio{padding:0;overflow:hidden;border-radius:20px}
+#app .motion-plan-studio .motion-plan-tools{padding:0;gap:0;display:block}
+#app .motion-plan-studio .motion-plan-tools summary{display:grid;grid-template-columns:44px minmax(0,1fr) 22px;gap:10px;align-items:center;padding:15px;list-style:none}
+#app .motion-plan-studio summary::-webkit-details-marker{display:none}
+#app .motion-plan-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;color:var(--gym-accent-text);background:var(--motion-soft)}
+#app .motion-plan-heading,#app .motion-shared-link>span:nth-child(2){display:grid;gap:4px;min-width:0;text-align:left}
+#app .motion-plan-heading b,#app .motion-shared-link b{font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+#app .motion-plan-heading small,#app .motion-shared-link small{font-size:12px;color:var(--muted)}
+#app .motion-plan-workflow{display:grid;gap:14px;padding:0 15px 15px}
+#app .motion-plan-studio .motion-plan-tools:not([open]) .motion-plan-workflow{display:none}
+#app .motion-plan-workflow .motion-plan-route{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);align-items:center;gap:8px}
+#app .motion-plan-workflow .motion-plan-route label{display:grid;gap:6px;min-width:0;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+#app .motion-plan-workflow .motion-plan-route select{min-width:0;width:100%;padding:7px 4px;font-size:13px;border-radius:8px}
+#app .motion-plan-workflow .motion-plan-route label small{white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+#app .motion-plan-workflow .motion-plan-arrow{display:grid;place-items:center;padding:0;color:var(--gym-accent-text)}
+#app .motion-plan-studio .motion-plan-actions button{display:grid;justify-items:start;gap:4px;text-align:left;padding:12px;border-radius:14px;background:var(--surface);color:var(--ink);border:1px solid var(--line);min-height:84px}
+#app .motion-plan-studio .motion-plan-actions button svg{color:var(--gym-accent-text)}
+#app .motion-plan-studio .motion-plan-actions button small{font-size:11px;color:var(--muted);white-space:normal;line-height:1.25}
+#app .motion-plan-hour{border-top:1px solid var(--line);padding-top:10px}
+#app .motion-plan-hour label{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,140px);align-items:center}
+html[data-appearance] #app button.motion-shared-link{display:grid;grid-template-columns:44px minmax(0,1fr) 22px;gap:10px;align-items:center;width:100%;padding:15px;background:var(--motion-soft);color:var(--ink);border:1px solid var(--gym-accent-text);border-radius:18px;text-align:left;cursor:pointer}
+#app button.motion-shared-link>svg{color:var(--gym-accent-text)}
+html[data-appearance] #app .g92-library .el3-search{width:100%;min-width:0;max-width:100%;display:flex;align-items:center}
+html[data-appearance] #app .g92-library .el3-search label{display:flex;align-items:center;gap:10px;box-sizing:border-box;min-width:0;width:100%;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+html[data-appearance] #app .g92-library .el3-search label svg{flex:0 0 20px;width:20px;color:var(--muted)}
+html[data-appearance] #app .g92-library .el3-search input{flex:1;min-width:0;max-width:100%;width:100%;padding:12px 0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0;font-size:16px;line-height:1.25}
+html[data-appearance] #app .g92-library .el3-search label:focus-within{border-color:var(--gym-accent-text)}
+#app .motion-calendar-card{display:flex!important;flex-direction:column;gap:10px;min-width:0;height:auto!important;max-height:none!important;overflow:visible}
+#app .motion-calendar-card .calendar-head{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:6px}
+#app .motion-calendar-card .calendar-head b{text-align:center;white-space:normal;overflow-wrap:anywhere}
+#app .motion-calendar-card .progress-calendar{display:grid;position:static!important;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:auto;gap:4px;height:auto!important;max-height:none!important;overflow:visible;min-width:0}
+#app .motion-calendar-card .progress-calendar button{position:relative;min-width:0;width:100%;height:auto;min-height:32px;aspect-ratio:1.15;padding:2px;box-sizing:border-box}
+#app .motion-calendar-card :is(.g97-cal-toggle,.calendar-info){position:static!important;inset:auto!important;transform:none!important;display:block;flex:none;width:100%;height:auto!important;min-height:36px;margin:0!important;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box;line-height:1.4;padding:9px}
+#app .motion-calendar-card .calendar-info{background:var(--surface);color:var(--ink);border-radius:10px}
+#app .motion-history{display:grid;gap:12px;min-width:0}
+#app .motion-history-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#app .motion-history-overview .panel{display:grid;gap:6px;padding:10px;min-width:0}
+#app .motion-history-overview b{font-size:clamp(15px,4.7vw,23px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#app .motion-history-filter{display:grid;gap:10px}
+#app .motion-history-filter label{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 10px}
+#app .motion-history-filter label svg{flex-shrink:0;color:var(--muted)}
+#app .motion-history-filter input{background:transparent!important;border:0!important;box-shadow:none!important;margin:0;width:100%;min-height:44px;font-size:16px}
+#app .motion-history-periods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#app .motion-history-periods button{min-width:0;min-height:40px;padding:6px;white-space:normal}
+#app .motion-history-periods button.chosen{background:var(--motion-soft);color:var(--gym-accent-text);border-color:var(--gym-accent-text)}
+#app .motion-history-month{font-size:17px;text-transform:capitalize;margin:16px 0 8px}
+#app .motion-history-card{margin:8px 0;padding:12px;border-radius:16px;min-width:0}
+#app .motion-history-card summary{display:grid;grid-template-columns:44px minmax(0,1fr) 18px;gap:10px;align-items:center;list-style:none;cursor:pointer}
+#app .motion-history-card summary::-webkit-details-marker{display:none}
+#app .motion-history-date{display:grid;gap:3px;text-align:center;padding:8px 4px;background:var(--motion-soft);color:var(--gym-accent-text);border-radius:10px}
+#app .motion-history-date b{font-size:22px;line-height:1}
+#app .motion-history-copy{display:grid;gap:4px;min-width:0}
+#app .motion-history-copy :is(b,small){overflow-wrap:anywhere;white-space:normal;line-height:1.35}
+#app .motion-history-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+#app .motion-history-metrics>span{display:grid;gap:4px;background:var(--surface);border-radius:12px;padding:10px}
+#app .motion-history-ex{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+#app .motion-history-ex>div:last-child{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+#app .motion-history-more{width:100%;min-height:44px}
+html[data-appearance] #app .hp3 #hp3Session{border-radius:20px!important}
+html[data-appearance] #app .gc-shell .gc-metal,html[data-appearance] #app :is(.rank-hero,.gc-podium,.gc-rank-row,.league-row){background:var(--panel)!important;color:var(--ink);border-color:var(--line)!important}
+html[data-appearance] #app .gc-shell .gc-metal :is(h1,b,small),html[data-appearance] #app .gc-shell .gc-podium-person :is(b,small),html[data-appearance] #app .gc-shell .gc-rank-row :is(b,small){color:var(--ink)}
+html[data-appearance] #app .gc-shell .gc-podium-person{background:transparent!important;color:var(--ink)}
+html[data-appearance] #app .gc-shell .gc-podium-column{background:color-mix(in srgb,var(--metal) 22%,var(--panel));color:var(--ink);border-color:var(--metal)}
+html[data-appearance] #app .gc-shell .gc-rank-row.gc-orange-card{background:var(--motion-soft)!important;border-color:var(--gym-accent-text)!important}
+@media(max-width:1023px),(pointer:coarse),(hover:none){html[data-appearance] body:not(.d3-desktop):not([data-screen=setup]):not([data-screen=work]) #nav:not([hidden]){background:color-mix(in srgb,var(--gym-accent-solid) 9%,var(--motion-glass))!important;border-color:var(--motion-glassline)!important;backdrop-filter:blur(var(--g98-blur,24px)) saturate(var(--g99-saturation,165%));-webkit-backdrop-filter:blur(var(--g98-blur,24px)) saturate(var(--g99-saturation,165%))}html[data-appearance] body:not(.d3-desktop) #nav button.active{background:var(--motion-nav-tint)!important;color:var(--gym-accent-text)!important;border-color:transparent!important}html[data-appearance] body:not(.d3-desktop) #nav button.active svg{color:var(--gym-accent-text)!important;stroke:currentColor}html[data-appearance] body:not(.d3-desktop) #nav.glass-touch button.active{background:var(--motion-nav-tint)!important}}
+@media(prefers-reduced-transparency:reduce){html[data-appearance] body:not(.d3-desktop) #nav:not([hidden]){background:var(--panel)!important}}
