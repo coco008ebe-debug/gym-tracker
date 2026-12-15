@@ -431,3 +431,12 @@ html[data-appearance] #app .gc-shell .gc-rank-row.gc-orange-card{background:var(
 @media(min-width:1024px) and (hover:hover) and (pointer:fine){body.d3-desktop .d3-sidebar{gap:10px;border-right-color:var(--line)}body.d3-desktop .d3-navbtn.active{border-radius:12px;background:var(--motion-soft)}body.d3-desktop #motionHistoryResults{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}body.d3-desktop #motionHistoryResults>.motion-history-month,body.d3-desktop #motionHistoryResults>.motion-history-more{grid-column:1/-1}body.d3-desktop #motionHistoryResults>.motion-history-card{margin:0}body.d3-desktop #app .motion-analysis{padding:20px}}
 @media(prefers-reduced-motion:reduce){#nav button,#app .motion-workout-next,#app #motionSessionHand{transition:none!important;animation:none!important}}
 @media(prefers-reduced-transparency:reduce){html[data-appearance] #nav:not([hidden]),#app .g915-work .g915-float{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--panel)!important}}
+
+/* MOTION 10.0.6.1 — identity and iOS status area */
+:root[data-g98-palette=oled][data-appearance=dark]:root{--bg:#000000;--panel:#171417;--surface:#242025}
+:root[data-g98-palette=graphite][data-appearance=dark]:root{--bg:#242025;--panel:#302a30;--surface:#393039}
+#app>.gym-unified .motion-brandmark,.d3-sidebar .motion-brandmark{background:#641B3A!important;color:#FAF9F7!important;border-color:transparent!important}
+.motion-brandmark svg{display:block;width:72%;height:72%;max-width:30px;max-height:30px}
+#motionStatusArea{display:none;pointer-events:none}
+@media(display-mode:standalone){#motionStatusArea{display:block;position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:12000;background:var(--motion-status-bg,var(--bg));pointer-events:none}}
+#gymLaunch{background:radial-gradient(ellipse at 50% 48%,#792e50 0%,#641b3a 52%,var(--motion-status-bg,var(--bg)) 100%)}
