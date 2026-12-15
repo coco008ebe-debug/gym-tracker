@@ -640,3 +640,15 @@ html[data-motion=on] body:not([data-screen=home]) :is(.m101-dialog[open],#motion
 @media(max-width:350px){.m102-trophy-grid{grid-template-columns:1fr}.m102-tech-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){body:not([data-screen=home]) #app :is(.m102-chips button,.m102-secondary,.m102-compare button,.m102-trophy button){transition:none!important}body:not([data-screen=home]) :is(.m101-dialog[open],#motionSetupDialog>section){animation:none!important}}
 @media(prefers-reduced-transparency:reduce){html[data-appearance] body:not(.d3-desktop):not([data-screen=home]) #nav:not([hidden]){background:var(--panel)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+
+/* MOTION Precision — conversation alignment and animated hydration */
+#app .gc-chat .chat-stream{display:flex;flex-direction:column;gap:12px;min-width:0}
+#app .gc-chat .chat-bubble{width:fit-content;max-width:min(84%,38rem);min-width:0;overflow-wrap:anywhere;border-radius:17px;padding:10px 13px}
+#app .gc-chat .chat-bubble.out{align-self:flex-end;margin-left:auto;margin-right:0;border-bottom-right-radius:4px}
+#app .gc-chat .chat-bubble.in{align-self:flex-start;margin-right:auto;margin-left:0;border-bottom-left-radius:4px}
+#app .gc-chat .chat-bubble small{display:block;opacity:.85}
+#app .gc-chat .chat-bubble.out>small::before{content:'Vous · '}
+#app .gc-chat .chat-bubble.in>small::before{content:'Ami · '}
+#app .gc-chat .chat-attachment{max-width:100%;overflow-wrap:anywhere}
+#app .gn-water #hp3BottleFill{transition:y .65s ease,height .65s ease}
+@media(prefers-reduced-motion:reduce){#app .gn-water #hp3BottleFill{transition:none}}
