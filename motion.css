@@ -694,3 +694,43 @@ html.m104-committing #app,html.m104-committing #app *,html.m104-committing #nav 
 
 /* MOTION 11 assistant */
 #app .m11-tools{padding:14px;border:1px solid var(--line);border-radius:18px;margin-block:10px;background:var(--panel)}#app .m11-tools>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#app .m11-tools button{min-height:44px;text-align:left;white-space:normal;overflow-wrap:anywhere;border-radius:12px;background:var(--surface);color:var(--ink)}#m11Body button{margin:4px 0;min-height:44px}#m11Body p{overflow-wrap:anywhere}#m11Body select{max-width:100%}
+
+/* Mobile navigation reserves space for the five-tab bar and iOS safe area. */
+#app .m11-tools>summary{cursor:pointer;min-height:44px;align-content:center;font-weight:750;color:var(--ink)}
+#app .m11-tools:not([open]){padding-block:0}
+#app .m11-tools[open]>summary{margin-bottom:8px}
+#app .m11-tools button{padding-inline:10px}
+#app .fr-hero>.fr-start{width:100%;min-height:44px;margin:6px 0 12px}
+.hp3-preview-list{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px}
+.hp3-preview-list li{display:flex;align-items:center;gap:10px;overflow-wrap:anywhere}
+.hp3-preview-list .hp3-thumb{width:52px;height:52px;flex:0 0 52px}
+.hp3-preview-list small{display:block}
+
+@media(max-width:1023px),(pointer:coarse),(hover:none){
+  html[data-appearance]:has(body:not(.d3-desktop):not([data-screen=setup]):not([data-screen=work]):not(.ms-keyboard)){
+    --motion-nav-clearance:calc(max(10px,env(safe-area-inset-bottom,0px)) + max(54px,var(--ms-nav-height,54px)) + 12px);
+    scroll-padding-block:calc(env(safe-area-inset-top,0px) + 72px) var(--motion-nav-clearance);
+  }
+  html[data-appearance] body:not(.d3-desktop):not([data-screen=setup]):not([data-screen=work]):not(.ms-keyboard) #app{
+    padding-bottom:calc(var(--motion-nav-clearance) + 16px + var(--ms-timer-height,0px));
+  }
+  body[data-screen]:not(.d3-desktop):not([data-screen=setup]):not([data-screen=work]):not(.ms-keyboard)::after{
+    content:"";
+    position:fixed;
+    inset:auto 0 0;
+    height:var(--motion-nav-clearance);
+    z-index:9;
+    pointer-events:none;
+    background:linear-gradient(to bottom,transparent,var(--bg) 12px);
+  }
+  html[data-appearance] body[data-screen=sportDetail]:not(.d3-desktop) #app .g97-back{
+    position:static;
+    inset:auto;
+    width:48px;
+    min-width:48px;
+    height:44px;
+    min-height:44px;
+    box-shadow:none;
+  }
+  body[data-screen=nutrition]:not(.d3-desktop) #app>.gph-secondary{display:none}
+}
