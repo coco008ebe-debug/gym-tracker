@@ -175,6 +175,8 @@ try:
             if discover.is_visible():
                 discover.click()
             q.get_by_role("button",name="Accéder à l’application").click()
+            q.locator("#motion-release-video").wait_for(state="visible")
+            q.get_by_role("button",name="Continuer vers l’application").click()
             q.locator("#v8UpdateOverlay").wait_for(state="hidden",timeout=20000)
         q.locator("#cloudCompareOpen").click()
         q.locator("#cloudConfirmChoice").wait_for()
