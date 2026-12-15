@@ -687,3 +687,7 @@ html[data-motion=on] body:not([data-screen=home]) :is(.m101-dialog[open],#motion
 html[data-appearance] body:not(.d3-desktop) #nav.m104-sliding button{position:relative;z-index:1;background:transparent!important;box-shadow:none!important;border-color:transparent!important;transition:none!important}
 #nav.m104-sliding::before{opacity:0!important}
 @media(prefers-reduced-motion:reduce){.m104-page,#nav .m104-nav-pill{transition:none!important}}
+
+/* MOTION 10.4.1 — keep the release handoff free of secondary motion. */
+.m104-page{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+html.m104-committing #app,html.m104-committing #app *,html.m104-committing #nav button{animation:none!important;transition:none!important}
