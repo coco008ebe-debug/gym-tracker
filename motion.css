@@ -557,3 +557,51 @@ html[data-appearance] #v8UpdateOverlay.motion-release .motion-release-card .rele
 #v8UpdateOverlay.motion-release .motion-release-card :is(.motion-film-direct,.motion-film-skip){min-height:44px;background:var(--surface);color:var(--gym-accent-text);border:1px solid var(--line);border-radius:22px;padding:8px 14px;font-weight:700;cursor:pointer}
 #v8UpdateOverlay.motion-release .motion-release-card .motion-film-direct{width:100%;margin-top:8px}
 #v8UpdateOverlay.motion-release .motion-release-card .motion-film-toolbar{background:var(--panel)}
+
+/* MOTION 10.1 — Next Experience: accueil explicitement exclu */
+@media(max-width:1023px),(pointer:coarse),(hover:none){
+html[data-m101-scrolled=yes][data-appearance] body:not(.d3-desktop):not([data-screen=home]):not([data-screen=work]):not([data-screen=setup]) #nav:not([hidden]){background:color-mix(in srgb,var(--gym-accent-solid) 8%,var(--panel) 86%)!important;box-shadow:0 6px 20px #0002,inset 0 1px 1px #fff3}
+html[data-m101-dense=yes] body:not(.d3-desktop):not([data-screen=home]):not([data-screen=work]):not([data-screen=setup]) #app>.gym-unified .motion-caption{opacity:0}
+html[data-m101-dense=yes] body:not(.d3-desktop):not([data-screen=home]):not([data-screen=work]):not([data-screen=setup]) #app>.gym-unified .gym-brandname{font-size:18px}
+html[data-m101-dense=yes] body:not(.d3-desktop):not([data-screen=home]):not([data-screen=work]):not([data-screen=setup]) #app>.gym-unified{padding-bottom:4px!important;box-shadow:0 2px 10px #0001}
+}
+html[data-motion=on] body:not([data-screen=home]) #app>.gym-unified .motion-caption{transition:opacity .2s ease}
+#app :is(.m101-recovery,.m101-food,.m101-nutrition-coach,.m101-athlete){display:grid;gap:10px;min-width:0}
+#app .m101-recovery-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border-radius:10px;background:var(--surface);font-size:13px}
+#app .m101-recovery-row span{color:var(--muted);text-align:right}
+#app .m101-weight-hint{display:grid;gap:6px;padding:10px;margin:6px 0;border-radius:12px;background:var(--motion-soft);color:var(--ink);font-size:12px;line-height:1.45}
+#app .m101-weight-hint b{color:var(--gym-accent-text)}
+#app .m101-focus .g92-current-exercise{padding:9px}
+#app .m101-focus .g915-panel{gap:7px}
+#app .m101-focus .motion-dial{max-height:210px}
+#app .m101-focus .g99w-dots button{min-height:42px}
+#app .g915-head .g915-row:first-child{gap:5px}
+#app .g915-head .g915-row:first-child .g915-outline{width:auto;min-width:40px;padding-inline:8px;font-size:12px}
+#app .m101-drag-handle{touch-action:none;cursor:grab;min-width:30px;width:30px;min-height:44px;padding:4px;color:var(--gym-accent-text);flex-shrink:0}
+#app .m101-program-card .gt81-row{min-width:0;gap:6px}
+#app .m101-program-card .gt81-row>div{min-width:0;overflow-wrap:anywhere}
+#app .m101-dragging{opacity:.6}
+#app .m101-drop-target{outline:2px solid var(--gym-accent-solid);outline-offset:-2px}
+#app .m101-food-favs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#app .m101-food-favs button{display:grid;justify-items:center;gap:5px;min-width:0;padding:9px;text-align:center;white-space:normal;overflow-wrap:anywhere}
+#app .m101-nutrition-coach button,.m101-dialog #m101MealChoices button{display:flex;align-items:center;gap:8px;min-width:0;text-align:left}
+#app .m101-nutrition-coach button span,.m101-dialog #m101MealChoices button span{flex:1;min-width:0;overflow-wrap:anywhere}
+#app .m101-nutrition-coach button small{display:block;color:var(--muted)}
+.m101-dialog{box-sizing:border-box;width:min(94vw,520px);max-width:94vw;max-height:85dvh;overflow:auto;background:var(--panel);color:var(--ink);padding:16px;border:1px solid var(--line);border-radius:20px}
+.m101-dialog::backdrop{background:#0005}
+.m101-dialog :is(h2,label){margin:8px 0}
+.m101-dialog label{display:grid;gap:5px;min-width:0}
+.m101-dialog :is(input:not([type=checkbox]),select){box-sizing:border-box;min-height:42px;width:100%;min-width:0;font-size:16px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px}
+.m101-dialog #m101MealChoices{display:grid;gap:4px;margin:8px 0;max-height:210px;overflow:auto}
+.m101-dialog #m101MealChoices button{min-height:44px;width:100%;padding:5px 8px}
+.m101-dialog #m101MealItems>div{display:grid;grid-template-columns:40px minmax(0,1fr) 38px;align-items:center;gap:8px;border-top:1px solid var(--line);padding:5px 0}
+.m101-dialog #m101MealTotals{padding:12px;background:var(--motion-soft);border-radius:12px;margin:10px 0;line-height:1.4;font-weight:650}
+.m101-dialog>button{width:100%;min-height:44px;margin-top:8px}
+.m101-athlete-preview{background:#171417;color:white;padding:18px;border-radius:18px;display:grid;justify-items:center;gap:10px}
+.m101-athlete-preview h2,.m101-athlete-preview b,.m101-athlete-preview small{color:white;overflow-wrap:anywhere}
+.m101-athlete-preview>div{display:flex;justify-content:space-between;gap:8px;width:100%;color:#e8dce2}
+.m101-athlete-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 0}
+.m101-athlete-options label{display:flex;align-items:center;gap:6px}
+@media(max-width:350px){#app .m101-program-card .gt81-row{flex-wrap:wrap}#app .g915-head .g915-row:first-child .g915-outline{font-size:10px;padding-inline:5px}}
+@media(prefers-reduced-motion:reduce){body:not([data-screen=home]) #app>.gym-unified .motion-caption{transition:none!important}}
+@media(prefers-reduced-transparency:reduce){html[data-m101-scrolled=yes][data-appearance] body:not(.d3-desktop):not([data-screen=home]) #nav:not([hidden]){background:var(--panel)!important}}
