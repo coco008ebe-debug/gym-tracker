@@ -167,3 +167,34 @@ html[data-appearance] #app>.gym-unified button:not(.gym-avatar):not(.gym-bell){c
 #v8UpdateOverlay.motion-release .v8-sheet.motion-release-card .motion-release-hero{flex:0 0 auto;min-height:0;padding:20px 12px}
 #v8UpdateOverlay.motion-release .v8-sheet.motion-release-card .motion-video-box{width:100%;height:auto;aspect-ratio:4/5;max-height:52vh;max-height:52dvh;margin:0 auto}
 @media(max-height:500px){#v8UpdateOverlay.motion-release .v8-sheet.motion-release-card .motion-video-box{max-height:42dvh}}
+
+
+/* MOTION 165 — anatomical feedback and two-tone chronograph. */
+#app .g915-work .motion-chrono.running{background:var(--gym-accent-solid);color:var(--gym-accent-ink);border-color:transparent}
+#app .g915-work .motion-chrono.paused,#app .g915-work .motion-chrono.finished{background:#FAF9F7;color:#641B3A;border:1px solid #DCD6D5}
+#app .g915-work .motion-chrono.paused .motion-clock-kicker,#app .g915-work .motion-chrono.finished .motion-clock-kicker{color:#756970}
+#app .g915-work .motion-chrono.paused .motion-clock-actions button,#app .g915-work .motion-chrono.finished .motion-clock-actions button{background:#FAF9F7;color:#641B3A;border:1px solid #DCD6D5}
+#app .g915-work .motion-chrono.paused #motionSessionHand,#app .g915-work .motion-chrono.finished #motionSessionHand{transition:none!important}
+.motion-map{--motion-body:#e6dedb;--motion-muscle:#b8a6ab;--motion-outline:#806f76;--motion-fibre:#81717a}
+.motion-map .motion-zone[data-map]>path{pointer-events:visiblePainted;cursor:pointer}
+.motion-map .motion-zone[data-map]{pointer-events:visiblePainted;cursor:pointer}
+.motion-map .motion-zone .motion-fibres,.motion-map .motion-zone .motion-fibres *{pointer-events:none}
+.motion-map .motion-zone.chosen{fill:var(--motion-active);stroke:var(--motion-active-stroke);stroke-width:1.9}
+.motion-map .motion-zone.chosen .motion-fibres{stroke:#faf9f7;opacity:.65}
+.motion-map .motion-zone[data-map]:focus-visible{stroke:var(--gym-accent-text);stroke-width:2.5;outline:none}
+@media(hover:hover){.motion-map .motion-zone[data-map]:hover:not(.chosen){fill:var(--motion-soft);stroke:var(--gym-accent-text);stroke-width:1.8}}
+.motion-mapfold .motion-figures figure{max-width:230px}
+.motion-mapfold .motion-anatomy{max-height:300px;width:100%;margin-inline:auto}
+.motion-mapfold .motion-map[data-view=both] .motion-anatomy{max-height:280px}
+.motion-mapfold .motion-map{margin:8px 0}
+.motion-map-live{min-width:0;margin:8px 0 0}
+.motion-map-feedback{display:grid;gap:8px;padding:12px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;min-width:0}
+.motion-map-feedback>small{color:var(--muted);font-size:12px;line-height:1.4}
+.motion-map-feedback strong{font-size:13px;color:var(--gym-accent-text)}
+.motion-map-names{display:flex;flex-wrap:wrap;gap:5px}
+.motion-muscle-name{display:inline-flex;align-items:center;background:var(--motion-soft);color:var(--gym-accent-text);border-radius:20px;padding:6px 10px;font-weight:750;font-size:13px}
+.motion-map-exercises{display:grid;gap:3px}
+#app .motion-map-feedback .motion-map-exercise,.motion-map-feedback .motion-map-exercise{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:8px;width:100%;min-width:0;background:var(--surface);color:var(--ink);border:0;border-radius:8px;padding:8px 10px;min-height:44px;font-size:12px;white-space:normal;overflow-wrap:anywhere}
+#app .motion-map-feedback .motion-map-results{background:var(--gym-accent-solid);color:var(--gym-accent-ink);border:0;border-radius:22px;min-height:44px;font-size:12px;white-space:normal}
+#app .el41-resulthead{scroll-margin-top:85px}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine){#app .motion-mapfold .motion-map{max-width:680px;margin-inline:auto}#app .motion-mapfold .motion-map-live{max-width:680px;margin-inline:auto}#app .motion-mapfold .motion-anatomy{max-height:330px}}
