@@ -1,5 +1,5 @@
-const CACHE='gym-v161-motion-film',IMAGE_CACHE=CACHE+'-images',MAX_IMAGES=96;
-const CORE=['./','./index.html','./style.css?v=153','./app.js?v=161','./gym-913-data.js?v=153','./gym-913.js?v=153','./gym-913.css?v=153','./gym-914.js?v=153','./gym-914.css?v=153','./gym-915.js?v=160','./gym-915.css?v=153','./gym-920.css?v=154','./gym-desktop-v3.css?v=157','./gym-desktop-v3.js?v=160','./motion.css?v=160','./boot.js?v=161','./manifest.webmanifest','./manifest.webmanifest?v=153','./gym-icon.svg','./gym-icon-180.png','./gym-icon-192.png','./gym-icon-512.png','./images/nutrition/foods.svg','./motion-film-v10.mp4'];
+const CACHE='gym-v162-motion-product',IMAGE_CACHE=CACHE+'-images',MAX_IMAGES=96;
+const CORE=['./','./index.html','./style.css?v=153','./app.js?v=162','./gym-913-data.js?v=153','./gym-913.js?v=153','./gym-913.css?v=153','./gym-914.js?v=153','./gym-914.css?v=153','./gym-915.js?v=160','./gym-915.css?v=153','./gym-920.css?v=154','./gym-desktop-v3.css?v=157','./gym-desktop-v3.js?v=160','./motion.css?v=162','./boot.js?v=162','./manifest.webmanifest','./manifest.webmanifest?v=153','./gym-icon.svg','./gym-icon-180.png','./gym-icon-192.png','./gym-icon-512.png','./images/nutrition/foods.svg'];
 const coreURLs=new Set(CORE.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(async c=>{await c.addAll(CORE.map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'})));await self.skipWaiting()})));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('gym-')&&x!==CACHE&&x!==IMAGE_CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
@@ -9,6 +9,7 @@ self.addEventListener('fetch',e=>{
  const req=e.request,u=new URL(req.url),image=u.hostname==='exercise-dataset.com'&&u.pathname.startsWith('/images/'),local=u.origin===location.origin&&u.href.startsWith(self.registration.scope);
  if(req.method!=='GET'||(!image&&!local))return;
  if(image){e.respondWith((async()=>{try{let c=await caches.open(IMAGE_CACHE),old=await c.match(req);if(old)return old}catch{}let r=await fetch(req);if(r.ok||r.type==='opaque')await storeImage(req,r);return r})());return}
+ if(local&&/\/motion-film-v5\/part-\d{2}\.bin$/.test(u.pathname)){e.respondWith((async()=>{let c=await caches.open(CACHE),old=await c.match(req);if(old)return old;let r=await fetch(req);if(r.ok)try{await c.put(req,r.clone())}catch{}return r})());return}
  if(req.mode==='navigate'){e.respondWith((async()=>{try{let r=await fetch(req,{cache:'no-store'});if(r.ok)return r;return (await caches.match(new URL('./index.html',self.registration.scope).href,{cacheName:CACHE}))||r}catch{return (await caches.match(new URL('./index.html',self.registration.scope).href,{cacheName:CACHE}))||Response.error()}})());return}
  if(coreURLs.has(u.href)){e.respondWith((async()=>{try{let c=await caches.open(CACHE),old=await c.match(req);if(old)return old}catch{}return fetch(req)})())}
 });
