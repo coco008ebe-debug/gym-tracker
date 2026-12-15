@@ -532,3 +532,28 @@ html[data-appearance] #v8UpdateOverlay.motion-release .motion-release-card .rele
 #app .motion-priority-preview h2,#app .motion-priority-preview p{margin:0}
 
 #app .motion-priority-plan>div{display:grid;grid-template-columns:65px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px}#app .motion-priority-plan>div:last-child{border-bottom:0}#app .motion-priority-plan b{overflow-wrap:anywhere}#app .motion-priority-coverage{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}#app .motion-priority-coverage small{padding:4px 8px;border-radius:20px;background:var(--surface);color:var(--ink)}#app .motion-priority-coverage .motion-coverage-ok{background:var(--motion-soft);color:var(--gym-accent-text)}
+
+/* MOTION 10.0.8.1 — compact week, local editing and first film */
+#app .motion-week-compact{display:grid;gap:8px;padding:12px;border-radius:18px;min-width:0}
+#app .motion-week-compact .fr-week-heading{margin:0;gap:6px;flex-wrap:wrap}
+#app .motion-week-compact .fr-week-heading h2{font-size:18px}
+#app .motion-week-compact .fr-today{min-height:36px;padding:6px 9px}
+#app .motion-week-compact .fr-week-navigation{width:100%;margin:0;padding:0;border:0;background:transparent;grid-template-columns:38px minmax(0,1fr) 38px;gap:5px}
+#app .motion-week-compact .fr-week-navigation>button{width:38px;min-width:38px;height:38px;min-height:38px}
+#app .motion-week-compact .fr-week-navigation small{margin:0;font-size:10px}
+#app .motion-week-compact .fr-week-navigation b{font-size:13px}
+#app .motion-week-compact .gtsp-days>button{min-height:57px;gap:2px;padding:5px 0}
+#app .motion-week-compact .gtsp-days>button small{font-size:10px}
+#app .motion-week-footer{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;font-size:11px;flex-wrap:wrap}
+#app .motion-week-legend{min-width:0;max-width:100%;text-align:right}
+#app .motion-week-legend summary{cursor:pointer;color:var(--gym-accent-text);font-size:11px}
+#app .motion-week-legend>div{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;margin-top:5px;color:var(--gym-accent-text)}
+#app .motion-week-rest{color:var(--muted)}#app .motion-week-done{color:var(--motion-ok)}
+#app .motion-plan-title{gap:7px;align-items:center;flex-wrap:wrap}
+#app .motion-edit-day,#app .motion-week-edit button{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;max-width:100%;min-height:40px;padding:7px 10px;border:1px solid var(--gym-accent-text);border-radius:20px;background:var(--motion-soft);color:var(--gym-accent-text);font-size:12px;font-weight:700;line-height:1.2;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+#app .motion-edit-day svg,#app .motion-week-edit svg{width:15px;height:15px;flex-shrink:0}
+#app .motion-week-edit,#app .motion-recorded-edit{display:flex;justify-content:flex-end;margin:6px 0 0}
+#app .motion-week-edit button:disabled{opacity:.5;cursor:default}
+#v8UpdateOverlay.motion-release .motion-release-card :is(.motion-film-direct,.motion-film-skip){min-height:44px;background:var(--surface);color:var(--gym-accent-text);border:1px solid var(--line);border-radius:22px;padding:8px 14px;font-weight:700;cursor:pointer}
+#v8UpdateOverlay.motion-release .motion-release-card .motion-film-direct{width:100%;margin-top:8px}
+#v8UpdateOverlay.motion-release .motion-release-card .motion-film-toolbar{background:var(--panel)}
