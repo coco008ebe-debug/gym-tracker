@@ -691,3 +691,6 @@ html[data-appearance] body:not(.d3-desktop) #nav.m104-sliding button{position:re
 /* MOTION 10.4.1 — keep the release handoff free of secondary motion. */
 .m104-page{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 html.m104-committing #app,html.m104-committing #app *,html.m104-committing #nav button{animation:none!important;transition:none!important}
+
+/* MOTION 11 assistant */
+#app .m11-tools{padding:14px;border:1px solid var(--line);border-radius:18px;margin-block:10px;background:var(--panel)}#app .m11-tools>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#app .m11-tools button{min-height:44px;text-align:left;white-space:normal;overflow-wrap:anywhere;border-radius:12px;background:var(--surface);color:var(--ink)}#m11Body button{margin:4px 0;min-height:44px}#m11Body p{overflow-wrap:anywhere}#m11Body select{max-width:100%}
