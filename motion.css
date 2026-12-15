@@ -445,3 +445,56 @@ html[data-appearance] #app .gc-shell .gc-rank-row.gc-orange-card{background:var(
 html[data-motion=on] body:not(.d3-desktop) #nav button.active{transition:background-color .24s cubic-bezier(.22,.61,.36,1),color .24s cubic-bezier(.22,.61,.36,1)}
 html[data-motion=on] #app :is(.gt91-daycard,.gt91-effort,.gt91-coach){animation:none!important}
 @media(prefers-reduced-motion:reduce){html #nav button.active{transition:none!important}}
+
+/* MOTION 10.0.7 — First Experience, installed iOS safe area and readable initials. */
+html[data-motion-standalone=on] #motionStatusArea{display:block;position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:12000;background:var(--motion-status-bg,var(--bg));pointer-events:none}
+html[data-motion-standalone=on] body:not(.d3-desktop):not([data-screen=setup]):not([data-screen=work]) #app>.gym-unified{padding-top:calc(10px + env(safe-area-inset-top,0px))!important;height:auto!important;min-height:calc(54px + env(safe-area-inset-top,0px))!important}
+html[data-motion-standalone=on] body[data-screen=work] #app{padding-top:calc(12px + env(safe-area-inset-top,0px))!important}
+html[data-motion-standalone=on] body[data-screen=messages]:has(.gc-chat-mode) #app{padding-top:env(safe-area-inset-top,0px)!important}
+html[data-motion-standalone=on] body[data-screen=setup] #app .motion-setup .gt81-head{padding-top:calc(10px + env(safe-area-inset-top,0px))!important}
+html[data-appearance] .avatar-initial{color:var(--motion-initial-ink,#fff)!important}
+html[data-appearance] #app .motion-setup{--bg:var(--motion-bg);--panel:var(--motion-panel);--surface:var(--motion-surface);--ink:var(--motion-ink);--muted:var(--motion-muted);--line:var(--motion-line);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+html[data-appearance] #app .motion-setup :is(.gt81-head,.gt81-footer){background:var(--bg);color:var(--ink);border-color:var(--line);box-shadow:none;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+html[data-appearance] #app .motion-setup .gt81-head{gap:8px;padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:10px}
+html[data-appearance] #app .motion-setup .gt81-scroll{gap:12px;padding:18px max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px))}
+#app .motion-setup .gt81-top{gap:8px}
+#app .motion-setup-brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+#app .motion-setup-brand b{display:grid;font-size:19px;line-height:1.1;letter-spacing:-.7px;color:var(--ink)}
+#app .motion-setup-brand b small{font-size:8px;letter-spacing:1px;color:var(--gym-accent-text)}
+#app .motion-setup-mini{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:#641B3A;color:#FAF9F7}
+#app .motion-setup-mini svg{width:24px;height:24px}
+#app .motion-setup-step{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--ink);font-size:12px}
+#app .motion-setup-progress{height:5px;border-radius:8px;overflow:hidden;background:var(--line)}
+#app .motion-setup-progress i{height:100%;display:block;background:var(--gym-accent-solid);border-radius:8px}
+#app .motion-setup .gt81-logo.motion-setup-mark{width:100px;height:100px;background:#641B3A;color:#FAF9F7;border-radius:24px;box-shadow:none}
+#app .motion-setup .motion-setup-mark svg{width:72px;height:72px}
+#app .motion-setup .gt81-word{text-align:center;font-size:34px;line-height:1.05;color:var(--ink)}
+#app .motion-setup .gt81-word span{display:block;font-size:10px;letter-spacing:1.5px;margin-top:8px;color:var(--gym-accent-text)}
+html[data-appearance] #app .motion-setup :is(h1,h2,.gt81-choice-text b,.gt81-row b,.gt81-stats b){color:var(--ink);overflow-wrap:anywhere}
+#app .motion-setup h1{font-size:clamp(25px,6.5vw,36px);line-height:1.13;letter-spacing:-.035em;margin:0}
+#app .motion-setup h2{font-size:19px;line-height:1.25;margin:0}
+html[data-appearance] #app .motion-setup :is(.gt81-lead,.gt81-muted,.gt81-private,small,.gt81-choice-text small,.gt81-row small,.exercise-instructions ol){color:var(--muted)}
+html[data-appearance] #app .motion-setup :is(.gt81-card,.gt81-choices button,.gt81-switch button,.gt81-summary-ex,.gt81-params span){background:var(--panel);color:var(--ink);border-color:var(--line);border-radius:16px;min-width:0}
+html[data-appearance] #app .motion-setup :is(.gt81-choices button.chosen,.gt81-switch button.chosen,.gt81-selected){background:var(--motion-soft);border-color:var(--gym-accent-solid)}
+html[data-appearance] #app .motion-setup :is(.gt81-choices button,.gt81-switch button){min-height:62px;padding:10px}
+html[data-appearance] #app .motion-setup .chosen .gt81-choice-mark{background:var(--gym-accent-solid);border-color:var(--gym-accent-solid);color:var(--gym-accent-ink)}
+html[data-appearance] #app .motion-setup :is(.gt81-icon-tile,.gt81-hero-mark:not(.gt81-green)){background:var(--motion-soft);border-color:var(--line);color:var(--gym-accent-text);box-shadow:none}
+html[data-appearance] #app .motion-setup .gt81-field input,html[data-appearance] #app .motion-setup .gt81-search{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px}
+html[data-appearance] #app .motion-setup .gt81-search input{border:0;background:transparent;min-width:0}
+html[data-appearance] #app .motion-setup button:not(.gt81-primary):not(.gt81-danger-btn){color:var(--ink);border-color:var(--line)}
+html[data-appearance] #app .motion-setup .gt81-footer{gap:6px;padding-top:9px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+html[data-appearance] #app .motion-setup .gt81-footer .gt81-primary{min-height:48px;background:var(--gym-accent-solid);color:var(--gym-accent-ink);border-color:var(--gym-accent-solid);border-radius:24px}
+html[data-appearance] #app .motion-setup .gt81-footer .gt81-ghost{background:transparent;border-color:transparent;min-height:36px;color:var(--muted)}
+html[data-appearance] #app .motion-setup .gt81-week span{background:var(--surface);color:var(--muted)}
+html[data-appearance] #app .motion-setup .gt81-week span.chosen{background:var(--motion-soft);color:var(--gym-accent-text)}
+#app .motion-setup-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#app .motion-setup-week>div{display:grid;justify-items:center;gap:4px;padding:5px 2px;background:var(--surface);border:1px solid var(--line);border-radius:9px;color:var(--muted)}
+#app .motion-setup-week>div.training{color:var(--gym-accent-text)}
+#app .motion-setup-week>div.current{border-color:var(--gym-accent-solid);background:var(--motion-soft)}
+#app .motion-setup-week small{font-size:10px}
+#app .motion-setup .motion-setup-anatomy{width:82px;flex:0 0 82px;max-width:28%}
+#app .motion-setup .motion-setup-anatomy svg{max-height:68px}
+#app .motion-setup .gt81-summary-ex{margin-top:5px;padding:8px;background:var(--surface)}
+#app .motion-setup .gt81-choice-text{min-width:0;overflow-wrap:anywhere}
+#app .motion-setup :is(.gt81-logo,.gt81-hero-mark):after{display:none}
+@media(min-width:700px){#app:has(.motion-setup){max-width:600px}#app .motion-setup .gt81-scroll{padding-inline:24px}}
