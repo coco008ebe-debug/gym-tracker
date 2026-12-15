@@ -248,3 +248,59 @@ html[data-appearance] #app .gym-unified{padding-left:max(20px,calc(env(safe-area
 html[data-appearance] #app .gym-nav-return.g97-back{position:static!important;inset:auto!important;margin:8px 0 10px 6px!important;display:inline-grid!important;place-items:center;vertical-align:middle;min-width:48px;width:48px;min-height:40px;height:40px;z-index:auto;box-shadow:none}
 html[data-appearance] #app .gn-header>button:first-child{position:static!important;inset:auto!important;margin:0!important;width:44px;min-width:44px;height:40px;min-height:40px;z-index:auto;box-shadow:none}
 @media(max-width:350px){#app .motion-plan-actions,#app .motion-showcase-actions{grid-template-columns:1fr}#app .motion-day-anatomy .motion-anatomy{max-height:185px}}
+
+/* MOTION 10.0.4 — compact schedule, single dial and mobile polish. */
+#app .gt91-planhero{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+#app .gt91-planhero .motion-plan-copy{flex:1;min-width:0}
+#app .motion-plan-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+#app .motion-plan-title h2{margin:0;min-width:0;overflow-wrap:anywhere}
+#app .motion-plan-title>small{color:inherit;white-space:nowrap}
+#app .motion-plan-exercises{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+#app .motion-plan-exercises span{font-size:11px;line-height:1.3;padding:3px 7px;border-radius:10px;background:var(--surface);color:var(--ink);max-width:100%;overflow-wrap:anywhere}
+#app .gt91-planhero .motion-map-static{flex:0 0 clamp(80px,26%,132px);width:clamp(80px,26%,132px);height:auto;padding:5px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+#app .motion-plan-anatomy{min-width:0;width:100%;pointer-events:none}
+#app .motion-plan-anatomy .motion-map{padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#app .motion-plan-anatomy .motion-figures{gap:2px;align-items:center}
+#app .motion-plan-anatomy .motion-figures figure{width:100%;max-width:none;margin:0}
+#app .motion-plan-anatomy .motion-anatomy{display:block;width:100%;height:auto;max-height:116px;margin:0}
+#app .gt91-daycard>.motion-plan-anatomy{flex:0 0 62px;width:62px;max-width:62px}
+#app .gt91-daycard .motion-anatomy{max-height:64px}
+#app .progress-record.motion-record{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:10px;min-width:0}
+#app .motion-record-image{display:grid;place-items:center;width:48px;height:48px;border-radius:10px;overflow:hidden;background:var(--surface);flex-shrink:0}
+#app .motion-record-image .hp3-thumb{width:48px;height:48px;display:grid;place-items:center}
+#app .motion-record-image img{width:100%;height:100%;object-fit:contain}
+#app .motion-record-copy{display:grid;gap:4px;min-width:0;text-align:left}
+#app .motion-record-copy b{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+#app .motion-record strong{white-space:nowrap;font-size:clamp(14px,4vw,18px)}
+#app .motion-record-advice .motion-advice-row{margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+#app .motion-advice-row summary{display:grid;grid-template-columns:48px minmax(0,1fr) 18px;gap:10px;align-items:center;cursor:pointer;list-style:none}
+#app .motion-advice-row summary::-webkit-details-marker{display:none}
+#app .motion-advice-row p{margin:10px 0 2px;white-space:normal;overflow-wrap:anywhere;line-height:1.6;color:var(--ink);font-size:14px}
+#app .motion-rm{display:grid;gap:12px;min-width:0}
+#app .motion-rm :is(h2,h3,p){margin:0}
+#app .motion-rm-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#app .motion-rm label{display:grid;gap:6px;min-width:0;color:var(--muted);font-size:13px}
+#app .motion-rm :is(input,select){min-width:0;width:100%;min-height:44px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
+#app .motion-rm-value{display:grid;gap:5px;padding:18px;border-radius:16px;background:var(--motion-soft);color:var(--gym-accent-text)}
+#app .motion-rm-value b{font-size:clamp(30px,8vw,48px);font-variant-numeric:tabular-nums}
+#app .motion-rm-levels{display:grid;gap:7px}
+#app .motion-rm-levels>div{display:grid;grid-template-columns:42px minmax(0,1fr) 82px;align-items:center;gap:8px;font-size:12px}
+#app .motion-rm-levels i{height:6px;background:var(--surface);border-radius:6px;overflow:hidden}
+#app .motion-rm-levels em{display:block;height:100%;background:var(--gym-accent-solid);border-radius:6px}
+#app .motion-rm-levels b{text-align:right;font-variant-numeric:tabular-nums}
+html[data-appearance=light] #app button.g915-preview-start{background:#fff!important;color:#641b3a!important;border:1px solid #dcd6d5!important}
+html[data-appearance=light] #app button.g915-preview-start svg{color:#641b3a;stroke:currentColor}
+html[data-appearance=light] #app .g915-work .motion-chrono.motion-phase-rest{background:#e8f2ff!important;color:#205fae!important;border:1px solid #bad4f4!important}
+html[data-appearance=light] #app .g915-work .motion-chrono.motion-phase-rest #motionSessionHand{color:#205fae}
+html[data-appearance=light] #app .g915-work .motion-chrono.motion-phase-rest :is(.motion-clock-kicker,.motion-clock-time,.motion-clock-nums,.motion-phase-info){color:#205fae;fill:currentColor}
+html[data-appearance=light] #app .g915-work .motion-chrono.motion-phase-rest button{background:#fff;color:#205fae;border:1px solid #bad4f4}
+#app .motion-phase-info{display:grid;gap:4px;margin:4px auto 10px;color:inherit}
+#app .motion-phase-info small{color:inherit}
+#app .motion-phase-tools{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+#app .motion-phase-tools button{min-height:40px;padding:8px 12px;border-radius:16px}
+.g915-compact-options .g915-opt-header h2{outline:none!important;border:0!important;box-shadow:none!important;background:transparent!important}
+.g915-compact-options .g915-opt-header h2:focus{outline:none!important;box-shadow:none!important}
+html[data-appearance] body:not([data-screen=setup]) #app>.gym-unified{padding-left:max(24px,calc(env(safe-area-inset-left,0px) + 14px))!important;padding-right:max(24px,calc(env(safe-area-inset-right,0px) + 14px))!important}
+html[data-appearance] body[data-screen=nutrition] #app .gn-header{padding-inline:8px!important}
+html,body{overscroll-behavior-y:none}
+@media(max-width:350px){#app .gt91-planhero{gap:6px}#app .motion-plan-title h2{font-size:18px}#app .motion-plan-exercises span{font-size:10px}}
