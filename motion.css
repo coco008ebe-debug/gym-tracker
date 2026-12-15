@@ -54,3 +54,44 @@ html body,html body.d3-desktop{background:var(--bg);color:var(--ink);font-family
 /* MOTION V5 — logo of the approved film and persistent video frame. */
 #gymLaunch{background:radial-gradient(ellipse at 50% 48%,#792e50 0%,#641b3a 52%,#3d1328 100%);color:#faf9f7}#gymLaunch .gym-launch-mark{background:transparent!important;box-shadow:none!important;border:0!important;width:clamp(92px,27vw,140px);height:clamp(92px,27vw,140px);overflow:visible}#gymLaunch .gym-launch-mark svg{width:100%;height:100%;filter:none!important;animation:motionV5Logo .95s cubic-bezier(.2,.8,.2,1) both}#gymLaunch .gym-launch-sweep,#gymLaunch .gym-launch-grid{display:none}#gymLaunch .gym-launch-word{font-size:clamp(38px,10vw,64px);font-weight:900;letter-spacing:-.06em}#gymLaunch .gym-launch-word span{font-size:10px;letter-spacing:.23em}#gymLaunch .gym-launch-tag{color:#faf9f7;letter-spacing:.08em}@keyframes motionV5Logo{from{transform:translateY(8px) scale(.96);opacity:0}to{transform:none;opacity:1}}
 .motion-video-box{position:relative;margin:14px auto;background:#171417;border-radius:12px;overflow:hidden;width:100%;height:clamp(160px,54vh,420px);height:clamp(160px,54dvh,420px)}.motion-video-box video{display:block!important;visibility:visible!important;width:100%;height:100%;object-fit:contain;background:#171417}.motion-film-cover{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:4px;text-align:center;background:radial-gradient(ellipse,#792e50,#641b3a);color:#faf9f7;pointer-events:none}.motion-film-cover[hidden]{display:none!important}.motion-film-cover svg{width:70px;height:70px;color:#d8bac8}.motion-film-cover strong{font-size:clamp(24px,8vw,48px);font-weight:900;line-height:1}.motion-film-cover small{letter-spacing:2px;color:#d8bac8}.motion-film-cover p{color:#d8bac8}.motion-release-card #motion-film-download{width:100%;margin-top:8px} @media(prefers-reduced-motion:reduce){#gymLaunch .gym-launch-mark svg{animation:none}}
+
+/* MOTION 10.0.1 — Visual Stability */
+:root[data-appearance=light]:root{--bg:#FAF9F7;--panel:#FFFFFF;--surface:#F1EEEC;--ink:#201C20;--muted:#6D6068;--line:#DED7D9;--motion-soft:#EEE0E6;--motion-glass:rgba(255,255,255,.88)}
+:root[data-appearance=dark]:root{--bg:#171417;--panel:#242025;--surface:#302A31;--ink:#F7F0F3;--muted:#C3B4BE;--line:#493D48;--motion-soft:#3E2936;--motion-glass:rgba(39,31,39,.88)}
+html,body{max-width:100%;overscroll-behavior-x:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}#app,main,#nav,button,a,select,input,textarea{touch-action:manipulation}#app{min-width:0;box-sizing:border-box}#app :is(img,svg,video){max-width:100%}
+@media(pointer:coarse){#app :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea),dialog :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea){font-size:16px!important}}
+#v8UpdateOverlay.motion-release{box-sizing:border-box;width:100%;height:100%;height:100dvh;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;overflow:hidden}
+#v8UpdateOverlay .motion-release-card{box-sizing:border-box;width:min(100%,760px);max-width:760px;max-height:100%;min-height:min(640px,85dvh);display:flex;flex-direction:column;justify-content:center;gap:12px;padding:clamp(20px,4vw,36px);overflow:auto;overscroll-behavior:contain}
+#v8UpdateOverlay .motion-release-card h1{font-size:clamp(44px,12vw,76px);margin:0;line-height:1.04}
+#v8UpdateOverlay .motion-release-hero{flex:1 0 auto;min-height:180px;display:grid;align-content:center;justify-items:center;gap:8px;padding:26px 12px;border-radius:16px}
+#v8UpdateOverlay .motion-release-hero .film-mark{width:90px;height:90px}
+#v8UpdateOverlay .motion-release-card .release-btn{flex-shrink:0;margin-top:8px;min-height:50px}
+#v8UpdateOverlay .motion-release-card [hidden]{display:none!important}
+#v8UpdateOverlay[data-step=details] .motion-release-card{justify-content:flex-start}
+#v8UpdateOverlay[data-step=film] .motion-release-card{justify-content:center;min-height:0;padding:16px}
+#v8UpdateOverlay .motion-video-box{height:clamp(180px,68vh,660px);height:clamp(180px,68dvh,660px);flex-shrink:0;margin:0 auto}
+#v8UpdateOverlay .motion-release-card #motion-film-status:empty{display:none}
+#motion-release-video{pointer-events:none}
+@media(max-height:500px){#v8UpdateOverlay .motion-release-card{min-height:0;justify-content:flex-start;gap:6px;padding:14px}#v8UpdateOverlay .motion-release-hero{min-height:100px;padding:10px}#v8UpdateOverlay .motion-release-hero .film-mark{width:45px;height:45px}#v8UpdateOverlay .motion-video-box{height:54dvh}}
+html[data-appearance] #app :is(.gc-primary,.g915-preview-start,.gp3-avedit,.gu-orb-plus),html[data-appearance] #app #el41Filter b,html[data-appearance] #app .gc-chat .chat-bubble.out{background:var(--gym-accent-solid);color:var(--gym-accent-ink);border-color:var(--gym-accent-solid)}
+html[data-appearance] #app .g915-work .g915-float button:not(.g915-main){background:var(--surface);color:var(--ink);border-color:var(--line)}
+html[data-appearance] #app .gc-chat .chat-bubble.in,html[data-appearance] #app .gc-chat .chat-attachment,html[data-appearance] #app .gc-shell :is(input,textarea){background:var(--surface);color:var(--ink);border-color:var(--line)}
+html[data-appearance] :is(.gx-dialog,.g915-dialog,.ud-sheet,.gx-toast){background:var(--panel);color:var(--ink);border-color:var(--line)}
+html[data-appearance] #app :is(.el3-hero,.ph-hero,.c2-hero,.av2-studio,.focus-summary,.fr-hero,.flow-v3 .flow-rest){background:var(--panel);color:var(--ink);border-color:var(--line)}
+html[data-appearance] #app :is(.el3-hero,.ph-hero,.c2-hero,.av2-studio,.focus-summary,.fr-hero,.flow-v3 .flow-rest) :is(h1,h2,h3,b,strong){color:var(--ink)}
+html[data-appearance] #app :is(.el3-hero,.ph-hero,.c2-hero,.av2-studio,.focus-summary,.fr-hero,.flow-v3 .flow-rest) :is(p,small,.muted){color:var(--muted)}
+html[data-appearance] #app>.gym-unified{background:var(--bg);color:var(--ink);border-color:var(--line)}
+html[data-appearance] #app>.gym-unified .gym-brandmark{background:var(--motion-soft);color:var(--gym-accent-text)}
+html[data-appearance] #app>.gym-unified button.gym-avatar{background:var(--surface);color:var(--ink)}
+html[data-appearance] #app .gn-v8 .nv8-mealhead,html[data-appearance] #app .gn-v8 .nv8-mealhead small{color:var(--ink)}
+html[data-appearance] #app .g99-heading{min-width:0;flex-wrap:wrap;align-items:center}
+html[data-appearance] #app .g99-heading .motion-settings{margin-inline-start:auto}
+html[data-appearance] #app .g92-library .el3-media{display:grid;place-items:center}
+html[data-appearance] #app .g92-library .el3-media img{object-fit:contain;object-position:center}
+html[data-appearance] #app .gn-v8 .nv8-foodmedia{display:grid;place-items:center;overflow:hidden}
+html[data-appearance] #app .gn-v8 .nv8-foodmedia img{object-position:center;max-width:100%}
+html[data-appearance] #app .g915-work .motion-chrono .motion-dial{margin-inline:auto}
+html[data-appearance] #app .g915-work .motion-chrono.running{color:var(--gym-accent-ink)}
+html[data-appearance] #app .hp3 #hp3Session{color:var(--gym-accent-ink)}
+html[data-appearance] #app #hp3Session :is(h2,small,.hp3-tag,.hp3-session-meta){color:inherit}
+html[data-appearance] #app #hp3Session button{background:var(--panel);color:var(--ink)}
