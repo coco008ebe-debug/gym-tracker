@@ -1,0 +1,59 @@
+/* Gym Tracker — Desktop Experience V3. Scoped to mouse/keyboard devices. */
+@media(min-width:1024px) and (hover:hover) and (pointer:fine){
+body.d3-desktop{--d3-side:246px;--d3-border:color-mix(in srgb,var(--accent) 18%,var(--line,#343a46));--d3-panel:color-mix(in srgb,var(--panel) 95%,var(--accent) 5%);--d3-glow:color-mix(in srgb,var(--accent) 13%,transparent);background:radial-gradient(ellipse at 85% 0%,var(--d3-glow),transparent 42%),var(--bg);min-height:100dvh}
+body.d3-desktop.d3-collapsed{--d3-side:78px}
+body.d3-desktop:not([data-screen=work]){padding-left:var(--d3-side)!important}
+body.d3-desktop #deSidebar,body.d3-desktop #nav{display:none!important}
+body.d3-desktop:not([data-screen=work]) #app{max-width:none!important;width:100%;margin:0;padding:0 clamp(16px,2.4vw,36px) 90px!important;min-width:0}
+.d3-sidebar{position:fixed;inset:0 auto 0 0;width:var(--d3-side);display:flex;flex-direction:column;gap:12px;padding:20px 12px 12px;overflow:auto;background:var(--panel);border-right:1px solid var(--d3-border);box-shadow:8px 0 40px #0001;z-index:11;box-sizing:border-box}
+.d3-brand{display:flex;align-items:center;gap:8px;min-width:0;margin:0 0 10px}.d3-brand b{font-size:15px;letter-spacing:-.7px;white-space:nowrap}.d3-brand b span,.d3-logo{color:var(--gym-accent-text)}.d3-brand small{display:block;font-size:9px;letter-spacing:1.2px;margin-top:3px}.d3-logo,.d3-icon{display:grid;place-items:center;flex:none;width:30px;height:30px}.d3-logo{background:var(--d3-glow);border:1px solid var(--d3-border);border-radius:11px;width:36px;height:36px}.d3-brand>button{margin-left:auto;min-width:27px;width:27px;min-height:32px;padding:3px;font-size:20px;line-height:1;background:transparent;border:1px solid var(--d3-border);border-radius:8px;color:var(--ink)}.d3-kicker{display:block;font-size:10px;font-weight:750;letter-spacing:1.5px;color:var(--muted);line-height:1.5}.d3-sidebar>.d3-kicker{padding:0 10px}.d3-nav{display:grid;gap:4px}.d3-navbtn{display:flex;align-items:center;gap:8px;text-align:left;width:100%;min-width:0;min-height:42px;padding:7px 8px;margin:0;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--muted);box-shadow:none;font-size:13px}.d3-navbtn .d3-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.d3-navbtn.active,.d3-navbtn:hover,.d3-workside button.active,.d3-musclebuttons button.active{background:var(--d3-glow);border-color:var(--d3-border);color:var(--gym-accent-text)}.d3-sidefoot{margin-top:auto;border-top:1px solid var(--d3-border);padding-top:12px}.d3-collapsed .d3-sidebar .d3-label,.d3-collapsed .d3-logo{display:none}.d3-collapsed .d3-brand{justify-content:center}.d3-collapsed .d3-brand>button{margin:0}.d3-collapsed .d3-navbtn{justify-content:center;padding:6px}.d3-collapsed .d3-icon{width:26px}
+body.d3-desktop #app>.gym-unified{position:sticky;top:0;min-height:64px;margin:0 0 22px;z-index:6;border-bottom:1px solid var(--d3-border);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(16px)}
+body.d3-desktop #app :is(.hp3-card,.gtsp-card,.progress-card,.nv8-card,.gn-card,.gc-card,.ie-setting-group,.ph-menu,.d3-workside,.d3-feed){border:1px solid var(--d3-border);border-radius:16px;background-color:var(--d3-panel);box-shadow:0 8px 26px #0001;min-width:0}
+body.d3-desktop #app .hp3{grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start}
+body.d3-desktop #app .hp3>*{grid-column:span 6;min-width:0;position:relative}
+body.d3-desktop #app .hp3>.hp3-greeting{grid-column:1/-1;order:0}
+body.d3-desktop #app .hp3>.hp3-metric-block,body.d3-desktop #app .hp3>.hp3-shortcuts,body.d3-desktop #app .hp3>.hp3-week,body.d3-desktop #app .hp3>.hp3-league-section{grid-column:1/-1}
+body.d3-desktop #app .hp3>[data-d3-widget]{order:var(--d3-order,20);padding-top:26px}
+body.d3-desktop #app .hp3>.hp3-custom{grid-column:1/-1;order:99}
+.d3-grip{position:absolute;top:3px;right:5px;width:28px;min-width:28px;height:25px;min-height:25px;padding:0;margin:0;border:0;background:transparent;color:var(--muted);font-size:20px;line-height:1;cursor:grab;z-index:1}.d3-grip:active{cursor:grabbing}.d3-context{position:fixed;z-index:1000;min-width:220px;padding:6px;display:grid;gap:2px;background:var(--panel);border:1px solid var(--d3-border);border-radius:12px;box-shadow:0 12px 36px #0005}.d3-context button{margin:0;width:100%;text-align:left;border:0;background:transparent;padding:10px;font-size:13px;color:var(--ink)}
+body.d3-desktop #app .gtsp-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;overflow:visible}
+body.d3-desktop #app .gtsp-days>button{min-width:0;min-height:105px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px;gap:4px;white-space:normal}
+.d3-dayname{font-size:10px;line-height:1.3;max-width:100%;overflow-wrap:anywhere;white-space:normal;text-align:center}
+body.d3-desktop #app .g92-library{display:grid;grid-template-columns:minmax(210px,250px) minmax(0,1fr);gap:15px;align-items:start;max-width:none}
+body.d3-desktop #app .g92-library>.el41-heading,body.d3-desktop #app .g92-library>.el41-subtitle{grid-column:1/-1;margin:0}
+body.d3-desktop #app .g92-library>.g92-library-controls{grid-column:1;grid-row:3/span 4;display:flex;flex-direction:column;min-width:0;background:var(--d3-panel);border:1px solid var(--d3-border);border-radius:14px;padding:12px;gap:10px}
+body.d3-desktop #app .g92-library>:not(.g92-library-controls):not(.el41-heading):not(.el41-subtitle){grid-column:2;min-width:0;margin:0}
+body.d3-desktop #app .g92-library .el3-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+body.d3-desktop #app .g92-library .el41-actions{display:grid;grid-template-columns:1fr;gap:6px}
+.d3-muscles{display:grid;gap:9px;padding-top:10px;border-top:1px solid var(--d3-border)}.d3-muscles .g97-bodymap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.d3-muscles .g97-bodymap figure{margin:0;min-width:0;text-align:center}.d3-muscles .g97-bodymap svg{width:100%;max-height:180px}.d3-muscles [data-map]{cursor:pointer}.d3-muscles [data-map].chosen{fill:var(--accent)!important}.d3-musclebuttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.d3-musclebuttons button{padding:7px 4px;min-height:34px;font-size:11px;white-space:normal;overflow-wrap:anywhere;margin:0}
+body.d3-desktop #app .gn-shell{max-width:none;width:100%;min-width:0}
+body.d3-desktop #app .nv8-mealgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body.d3-desktop #app .nv8-foodgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+body.d3-desktop #app .nv8-card:has(.nv8-energy){padding:20px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+body.d3-desktop #app .nv8-energy{max-width:100%;justify-content:center;gap:32px}
+body.d3-desktop #app .nv8-filters{overflow-x:auto;flex-wrap:nowrap}
+body.d3-desktop #app #progressContent{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+body.d3-desktop #app #progressContent>.progress-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+body.d3-desktop #app .ie-settings{max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+body.d3-desktop #app .de-settings-group,body.d3-desktop #app .de-profile-group{min-width:0}
+body.d3-desktop #app .ie-setting-group{overflow:hidden}
+body.d3-desktop #app .d3-feed{grid-column:1/-1;padding:20px}.d3-feedgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.d3-feedrow{display:grid;width:100%;gap:5px;padding:12px;border:1px solid var(--d3-border);border-radius:10px;margin:5px 0;background:transparent;text-align:left;color:var(--ink)}.d3-feedrow b{overflow-wrap:anywhere}
+body.d3-desktop[data-screen=work]{padding-left:0!important}
+body.d3-desktop[data-screen=work] #app.d3-work{display:grid;grid-template-columns:minmax(165px,1fr) minmax(330px,2.3fr) minmax(150px,.9fr);max-width:1600px!important;width:100%;gap:16px;align-items:start;margin:auto;padding:16px clamp(12px,2vw,28px) 100px!important}
+body.d3-desktop #app.d3-work>:not(.d3-workside):not(.g99w-focus){grid-column:1/-1}
+body.d3-desktop #app.d3-work>.g99w-focus{grid-column:2;width:100%;max-width:720px;min-width:0;margin:0 auto}
+body.d3-desktop #app.d3-work>.d3-workside{min-width:0;position:sticky;top:16px;padding:15px;display:grid;gap:10px;max-height:calc(100dvh - 45px);overflow:auto;align-self:start}
+#d3Exercises{grid-column:1;grid-row:1}#d3Live{grid-column:3;grid-row:1}
+body.d3-desktop #app.d3-work>.g99w-focus{grid-row:1}
+.d3-workside h2{margin:0;font-size:17px}.d3-workside p{margin:0;font-size:12px;color:var(--muted)}.d3-list{display:grid;gap:6px}.d3-list>button{display:flex;align-items:center;gap:8px;text-align:left;margin:0;min-width:0;width:100%;padding:8px;font-size:12px;white-space:normal;overflow-wrap:anywhere}.d3-list>button span:last-child{min-width:0;display:grid;gap:3px}.d3-list>button.active{opacity:1}.d3-index{color:var(--gym-accent-text);font-size:11px}.d3-stat{padding:12px;background:var(--bg);border:1px solid var(--d3-border);border-radius:10px;display:grid;gap:6px}.d3-stat>b{font-size:clamp(18px,2vw,28px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.d3-meter{height:5px;background:var(--line);border-radius:10px;overflow:hidden}.d3-meter i{display:block;height:100%;background:var(--accent)}
+.d3-coach{position:fixed;right:20px;bottom:18px;z-index:8;width:min(330px,calc(100vw - 40px));display:grid;justify-items:end;gap:0;pointer-events:none}.d3-coach>*{pointer-events:auto}.d3-coach-toggle{min-width:130px;border-radius:14px;background:var(--d3-panel);border:1px solid var(--d3-border);color:var(--gym-accent-text);box-shadow:0 10px 28px #0003;padding:10px 16px}.d3-coach-body{width:100%;padding:18px;margin-top:6px;border-radius:16px;background:var(--panel);border:1px solid var(--d3-border);box-shadow:0 15px 40px #0004;max-height:65vh;overflow:auto}.d3-coach-body h3{margin:10px 0}.d3-coach-body p{font-size:13px}.d3-coach-body button{width:100%}
+body.d3-desktop :is(button,input,select):focus-visible{outline:2px solid var(--gym-accent-text);outline-offset:3px}
+}
+@media(min-width:1024px) and (max-width:1279px) and (hover:hover) and (pointer:fine){
+body.d3-desktop{--d3-side:208px}body.d3-desktop.d3-collapsed{--d3-side:78px}
+body.d3-desktop #app .g92-library{grid-template-columns:minmax(185px,205px) minmax(0,1fr)}
+body.d3-desktop #app .hp3>.hp3-metric-block .hp3-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.d3-desktop #app .gtsp-days>button{min-height:90px}
+body.d3-desktop #app.d3-work>.d3-workside{padding:10px}
+}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){body.d3-desktop :is(.d3-sidebar,.d3-coach,.d3-grip){animation:none;transition:none}}
