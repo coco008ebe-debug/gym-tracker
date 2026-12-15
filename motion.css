@@ -304,3 +304,9 @@ html[data-appearance] body:not([data-screen=setup]) #app>.gym-unified{padding-le
 html[data-appearance] body[data-screen=nutrition] #app .gn-header{padding-inline:8px!important}
 html,body{overscroll-behavior-y:none}
 @media(max-width:350px){#app .gt91-planhero{gap:6px}#app .motion-plan-title h2{font-size:18px}#app .motion-plan-exercises span{font-size:10px}}
+
+#app .motion-phase-info[hidden],#app .motion-phase-tools-host:empty{display:none!important}
+#app .fr-hero .gt91-planhero>.motion-map-static{width:100%;max-width:100%;min-width:0;justify-self:stretch}
+#app .gt91-daycard>.motion-plan-anatomy{width:100%;max-width:100%;min-width:0}
+#app .motion-plan-anatomy .motion-map svg{height:auto;max-height:116px}
+#app .gt91-daycard .motion-plan-anatomy .motion-map svg{max-height:62px}
