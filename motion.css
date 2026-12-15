@@ -198,3 +198,10 @@ html[data-appearance] #app>.gym-unified button:not(.gym-avatar):not(.gym-bell){c
 #app .motion-map-feedback .motion-map-results{background:var(--gym-accent-solid);color:var(--gym-accent-ink);border:0;border-radius:22px;min-height:44px;font-size:12px;white-space:normal}
 #app .el41-resulthead{scroll-margin-top:85px}
 @media(min-width:1024px) and (hover:hover) and (pointer:fine){#app .motion-mapfold .motion-map{max-width:680px;margin-inline:auto}#app .motion-mapfold .motion-map-live{max-width:680px;margin-inline:auto}#app .motion-mapfold .motion-anatomy{max-height:330px}}
+
+/* MOTION 10.0.2 — sortie du film toujours accessible. */
+#v8UpdateOverlay.motion-release .motion-release-card .motion-film-toolbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#faf9f7;padding:2px 0 6px}
+#v8UpdateOverlay.motion-release .motion-release-card .motion-film-toolbar h2{flex:1;min-width:100px;margin:0;font-size:12px;line-height:1.35}
+#v8UpdateOverlay.motion-release .motion-release-card .motion-film-skip{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex-shrink:0;min-height:44px;padding:8px 12px;border:1px solid #dcd6d5;border-radius:22px;background:#fff;color:#641b3a;font-size:12px;font-weight:700;line-height:1.2;white-space:nowrap;touch-action:manipulation;cursor:pointer}
+#v8UpdateOverlay.motion-release .motion-release-card .motion-film-skip span{font-size:20px;line-height:1}
+#v8UpdateOverlay.motion-release .motion-release-card .motion-film-skip:focus-visible{outline:2px solid #641b3a;outline-offset:2px}
