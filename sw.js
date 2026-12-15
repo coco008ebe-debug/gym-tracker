@@ -8,6 +8,7 @@ function storeImage(req,res){const copy=res.clone();imageWrite=imageWrite.catch(
 self.addEventListener('fetch',e=>{
  const req=e.request,u=new URL(req.url),image=u.hostname==='exercise-dataset.com'&&u.pathname.startsWith('/images/'),local=u.origin===location.origin&&u.href.startsWith(self.registration.scope);
  if(req.method!=='GET'||(!image&&!local))return;
+ if(local&&(/\/auth\.html$|\/auth-return\.js$/.test(u.pathname)))return;
  if(image){e.respondWith((async()=>{try{let c=await caches.open(IMAGE_CACHE),old=await c.match(req);if(old)return old}catch{}let r=await fetch(req);if(r.ok||r.type==='opaque')await storeImage(req,r);return r})());return}
  if(local&&/\/motion-film-v5\/part-\d{2}\.bin$/.test(u.pathname)){e.respondWith((async()=>{let c=await caches.open(CACHE),old=await c.match(req);if(old)return old;let r=await fetch(req);if(r.ok)try{await c.put(req,r.clone())}catch{}return r})());return}
  if(req.mode==='navigate'){e.respondWith((async()=>{try{let r=await fetch(req,{cache:'no-store'});if(r.ok)return r;return (await caches.match(new URL('./index.html',self.registration.scope).href,{cacheName:CACHE}))||r}catch{return (await caches.match(new URL('./index.html',self.registration.scope).href,{cacheName:CACHE}))||Response.error()}})());return}
