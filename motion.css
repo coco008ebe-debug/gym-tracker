@@ -652,3 +652,28 @@ html[data-motion=on] body:not([data-screen=home]) :is(.m101-dialog[open],#motion
 #app .gc-chat .chat-attachment{max-width:100%;overflow-wrap:anywhere}
 #app .gn-water #hp3BottleFill{transition:y .65s ease,height .65s ease}
 @media(prefers-reduced-motion:reduce){#app .gn-water #hp3BottleFill{transition:none}}
+
+/* MOTION 10.3 visual identity — existing content and actions */
+#app .motion-vitrine-cover{position:relative;isolation:isolate;overflow:hidden;min-height:132px;background:linear-gradient(125deg,var(--gym-accent-solid),#24151f);color:#fff}
+#app .motion-vitrine-cover>small,#app .motion-vitrine-cover>svg{position:relative;z-index:1;color:#fff}
+#app .m103-cover-word{position:absolute;right:10px;bottom:-45px;font-size:180px;font-weight:900;letter-spacing:-.12em;line-height:1;color:#fff;opacity:.13;pointer-events:none}
+#app .motion-vitrine-identity{position:relative;margin-top:-44px;z-index:1}
+#app .motion-vitrine-identity .avatar-circle{box-shadow:0 6px 18px #24111d25,0 0 0 4px var(--panel)}
+#app .motion-vitrine-hero .motion-studio-metrics>div{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface)}
+#app .m102-trophy-grid>article{position:relative;overflow:hidden;padding:15px;gap:8px;align-content:start}
+#app .m103-medal{width:64px;height:64px;border-radius:20px;margin:2px auto 8px;box-shadow:inset 0 2px 3px #fff9,inset 0 -3px 4px #0003,0 7px 12px #0002;color:#583b24;background:linear-gradient(145deg,#fff1d2,#c89253 60%,#8d562d)}
+#app .m103-medal svg{width:32px;height:32px;filter:drop-shadow(0 1px 1px #fff8)}
+#app .m103-or{background:linear-gradient(145deg,#fff8c9,#d4ad46 55%,#97651c);color:#503410}
+#app .m103-argent{background:linear-gradient(145deg,#fff,#bec8d2 55%,#7c8998);color:#303c4b}
+#app .m103-locked{filter:grayscale(1);opacity:.62}
+#app .gn-water>svg{width:88px;max-width:100%;height:auto;filter:drop-shadow(0 6px 9px #327eaa20)}
+#app .gn4-art{overflow:hidden;background:var(--surface);border-radius:12px}
+#app .gn4-art img{object-fit:cover}
+#app .motion-coach-priority{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--panel),var(--motion-soft));border:1px solid var(--line)}
+#app .motion-coach-metrics>span{border-radius:12px;background:var(--panel);padding:10px;min-width:0}
+#app .m102-tech-grid>div{border-left:3px solid var(--gym-accent-solid)}
+#app .m102-machine{background:linear-gradient(145deg,var(--panel),var(--motion-soft))}
+#app .m101-athlete-preview{background:linear-gradient(150deg,#641b3a,#24151f);box-shadow:inset 0 0 0 1px #ffffff20}
+#app .season-badge .season-medal{filter:drop-shadow(0 3px 3px #0003)}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine){body.d3-desktop #app .motion-vitrine-hero{max-width:760px;margin-inline:auto}body.d3-desktop #app .m102-trophy-grid>article{padding:20px}}
+@media(prefers-reduced-motion:reduce){#app .gn-water #hp3BottleFill{transition:none!important}}
