@@ -170,7 +170,12 @@ try:
         q.evaluate("go('profileBackup')")
         q.wait_for_timeout(500)
         if q.locator("#v8UpdateOverlay").is_visible():
+            # V10 first presents a timed discovery step, then the release film.
+            discover=q.get_by_role("button",name="Découvrir la mise à jour")
+            if discover.is_visible():
+                discover.click()
             q.get_by_role("button",name="Accéder à l’application").click()
+            q.locator("#v8UpdateOverlay").wait_for(state="hidden",timeout=20000)
         q.locator("#cloudCompareOpen").click()
         q.locator("#cloudConfirmChoice").wait_for()
         expect(q.locator("#cloudConfirmButton").is_disabled(),"comparison requires explicit selection and confirmation")
