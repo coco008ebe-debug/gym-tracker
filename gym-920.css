@@ -419,7 +419,7 @@ body[data-screen=sportDetail] #app .gtsp-footer button{min-height:48px;border-ra
 /* 9.7.0 Compact Premium — deliberately excludes home, workout and cloud */
 body:not([data-screen=home]):not([data-screen=work]):not([data-screen=setup]):not([data-screen=profileBackup]) #app>.gym-unified{min-height:60px;height:60px;padding:5px 0;margin-bottom:8px;gap:7px;box-shadow:none}
 body[data-screen=library] #app>.gym-unified .gym-brandname,body[data-screen=sportDetail] #app>.gym-unified .gym-brandname{font-size:clamp(12px,4vw,18px)}
-body:not([data-screen=home]):not([data-screen=work]):not([data-screen=setup]):not([data-screen=profileBackup]) #app>.gym-unified .gym-bell{display:none}
+
 body:not([data-screen=home]):not([data-screen=work]):not([data-screen=setup]):not([data-screen=profileBackup]) #app>.gym-unified>button{width:36px;height:36px;min-height:36px;padding:5px}
 #app .g97-back,#app .gn-header>button:first-child{position:fixed;left:14px;bottom:calc(79px + env(safe-area-inset-bottom,0px));z-index:25;display:grid;place-items:center;width:57px;min-width:57px;height:36px;min-height:36px;padding:0;margin:0;border-radius:20px;border:1px solid var(--g92-glass-edge);background:linear-gradient(145deg,#ffffff16,transparent),var(--g92-glass);color:var(--g92-accent-text);box-shadow:0 6px 18px #0003,inset 0 1px 0 #ffffff25;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
 body[data-screen=nutrition] #app .gn-header{grid-template-columns:1fr auto}

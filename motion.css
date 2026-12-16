@@ -1105,3 +1105,52 @@ dialog.m1083-glass .m1083-foot button{color:var(--muted);font-size:10px}
 @media(prefers-reduced-motion:no-preference){html[data-motion=on] dialog.gx-dialog.m101-dialog.m1083-glass[open]{animation:m1083FloatIn var(--m107-speed,.32s) cubic-bezier(.16,1,.3,1) both}html[data-motion=on] .m1083-seg i{transition:transform var(--m107-speed,.32s) cubic-bezier(.16,1,.3,1)}@keyframes m1083FloatIn{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}}
 @media(max-width:700px) and (prefers-reduced-motion:no-preference){html[data-motion=on] dialog.gx-dialog.m101-dialog.m1083-glass[open]{animation:m1083SheetIn var(--m107-speed,.32s) cubic-bezier(.16,1,.3,1) both}@keyframes m1083SheetIn{from{opacity:0;transform:translateY(30px) scale(.98)}to{opacity:1;transform:none}}}
 @media(prefers-reduced-motion:reduce){dialog.m1083-glass,.m1083-seg i{animation:none!important;transition:none!important}}
+
+/* 10.8.4 — universal actions and independent glass scroll. */
+html[data-appearance] body #app>.gym-unified{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:7px!important;height:auto!important;min-height:54px!important;padding-inline:max(10px,env(safe-area-inset-left,0px)) max(10px,env(safe-area-inset-right,0px))!important;box-sizing:border-box}
+html[data-appearance] body #app>.gym-unified .gym-brandname{flex:0 1 auto!important;min-width:0!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap!important}
+html[data-appearance] body #app>.gym-unified .gym-brandname .motion-caption{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-appearance] body #app>.gym-unified .gym-brandspace{display:block!important;flex:1 1 0!important;min-width:0!important}
+html[data-appearance] body #app>.gym-unified .de-crumb{min-width:0!important;overflow:hidden}
+#app :is(.gym-unified,.g915-head) .m1083-header-actions{display:grid!important;grid-template-columns:repeat(3,36px);gap:5px!important;align-items:center!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;margin:0 0 0 auto!important}
+html[data-appearance] body #app :is(.gym-unified,.g915-head) .m1083-header-actions>button{display:grid!important;place-items:center!important;box-sizing:border-box!important;flex:none!important;width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;min-height:36px!important;max-height:36px!important;margin:0!important;padding:0!important;position:relative!important;inset:auto!important;border-radius:50%!important;transform:none!important;align-self:center!important;justify-self:center!important;line-height:1!important;overflow:visible}
+html[data-appearance] body #app :is(.gym-unified,.g915-head) .m1083-header-actions>button.gym-avatar{overflow:hidden!important}
+#app .m1083-header-actions>button:not(.gym-avatar)>svg{width:20px!important;height:20px!important;display:block!important}
+#app .m1083-header-actions>button.gym-avatar>svg{width:100%!important;height:100%!important}
+#app .m1083-header-actions .m108-badge{position:absolute!important;top:-3px!important;right:-3px!important;left:auto!important;bottom:auto!important}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine){html[data-appearance] body #app>.gym-unified .m1083-header-actions{grid-template-columns:repeat(3,40px);gap:8px!important}html[data-appearance] body #app>.gym-unified .m1083-header-actions>button{width:40px!important;min-width:40px!important;max-width:40px!important;height:40px!important;min-height:40px!important;max-height:40px!important}}
+@media(max-width:350px){html[data-appearance] body #app>.gym-unified{gap:4px!important}#app :is(.gym-unified,.g915-head) .m1083-header-actions{grid-template-columns:repeat(3,32px);gap:4px!important}html[data-appearance] body #app :is(.gym-unified,.g915-head) .m1083-header-actions>button{width:32px!important;min-width:32px!important;max-width:32px!important;height:32px!important;min-height:32px!important;max-height:32px!important}}
+html.m1084-modal-open,html.m1084-modal-open body{overflow:hidden!important;overscroll-behavior:none!important}
+dialog.gx-dialog.m101-dialog.m1083-glass[open]{display:block!important;width:min(410px,calc(100vw - 24px))!important;height:min(570px,calc(100dvh - 90px - env(safe-area-inset-top,0px)))!important;max-height:none!important;overflow:hidden!important;overscroll-behavior:none!important}
+dialog.m1083-glass .m1083-float{display:grid!important;grid-template-rows:auto auto minmax(0,1fr) auto!important;height:100%!important;max-height:none!important;min-height:0!important;gap:0!important}
+dialog.m1083-glass .m1083-head{display:grid!important;grid-template-columns:minmax(0,1fr) 78px!important;gap:8px!important;align-items:center!important;padding:16px 14px 10px!important}
+dialog.m1083-glass .m1083-headtools{display:grid!important;grid-template-columns:36px 36px!important;gap:6px!important;width:78px!important;min-width:78px!important;max-width:78px!important}
+dialog.gx-dialog.m1083-glass .m1083-headtools button.m1083-round{width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;min-height:36px!important;max-height:36px!important;aspect-ratio:1!important;display:grid!important;place-items:center!important;box-sizing:border-box!important;line-height:1!important;border-radius:50%!important;padding:0!important;margin:0!important}
+dialog.m1083-glass .m1083-headtools svg{width:18px!important;height:18px!important;display:block!important}
+dialog.m1083-glass .m1083-head h2{font-size:clamp(20px,5vw,25px)!important;letter-spacing:-.7px!important;line-height:1.15!important;margin:0 0 4px!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;text-align:left!important}
+dialog.m1083-glass .m1083-headcopy p{font-size:11px!important;line-height:1.4!important;margin:0!important;text-align:left!important;color:var(--muted)!important}
+dialog.m1083-glass .m1083-filter{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important}
+dialog.m1083-glass .m1083-list{display:block!important;height:100%!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+dialog.m1083-glass button.m1083-note{display:grid!important;grid-template-columns:34px minmax(0,1fr) 12px!important;gap:8px!important;padding:10px 8px!important;align-items:center!important}
+dialog.m1083-glass .m1083-copy{min-width:0!important;gap:3px!important}
+dialog.m1083-glass .m1083-copy b{font-size:12px!important;line-height:1.35!important;overflow-wrap:break-word!important;word-break:normal!important}
+dialog.m1083-glass .m1083-copy>small{font-size:11px!important;line-height:1.4!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+dialog.m1083-glass .m1083-meta{font-size:10px!important;line-height:1.2!important}
+dialog.m1083-glass .m1083-foot{display:flex!important;flex-wrap:wrap!important;gap:6px!important;justify-content:space-between!important;padding:8px 12px!important}
+@media(max-width:700px),(pointer:coarse){dialog.gx-dialog.m101-dialog.m1083-glass[open]{width:auto!important;height:min(570px,calc(100dvh - 45px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))!important}}
+@media(max-height:400px){dialog.gx-dialog.m101-dialog.m1083-glass[open]{inset:8px 8px 8px auto!important;height:auto!important;max-height:calc(100dvh - 16px)!important}}
+/* Notification preferences: four short sub-pages instead of one large accordion. */
+#app .m1084-page{max-width:680px;margin:0 auto;min-width:0;display:grid;gap:14px}
+#app .m1084-back{width:max-content;max-width:100%;display:flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--gym-accent-text);padding:6px 0;margin:0;min-height:40px;font-size:13px;font-weight:650}
+.m1084-page-head{display:grid;gap:6px;min-width:0}.m1084-page-head h1{font-size:clamp(24px,5vw,34px);line-height:1.13;letter-spacing:-.8px;margin:0;color:var(--ink)}.m1084-page-head small{color:var(--muted);font-size:10px;letter-spacing:1px}.m1084-page-head p{margin:0;color:var(--muted);font-size:13px}
+#app .m1084-settings{display:grid;gap:12px;min-width:0}.m1084-setting-group,.m1084-menu{display:grid;gap:7px;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--panel);min-width:0}
+#app .m1084-setting-group h3{margin:0 0 4px;font-size:14px;color:var(--ink)}
+#app .m1084-menu>.g99-action{display:grid;grid-template-columns:36px minmax(0,1fr) 18px;align-items:center;text-align:left;gap:10px;padding:12px 8px;margin:0;min-width:0;width:100%;border:0;border-bottom:1px solid var(--line);background:transparent}
+#app .m1084-menu>.g99-action:last-child{border-bottom:0}
+#app .m1084-menu .g99-copy{min-width:0;display:grid;gap:4px;overflow-wrap:break-word}
+#app .m1084-help{font-size:12px;line-height:1.5;color:var(--muted);margin:0}
+#app .m1084-plain{min-height:42px;width:100%;white-space:normal;margin:0;font-size:12px}
+#app .m1084-field{display:grid;gap:5px;margin-top:8px;min-width:0;font-size:12px}
+#app .m1084-settings .m108-times{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#app .m1084-settings .m108-setting{padding:10px 0!important}
+#app .m1084-settings .m108-setting small{line-height:1.4}
