@@ -1394,3 +1394,38 @@ html[data-appearance] #app .motion-setup .m1091-levels button[aria-pressed="true
 @keyframes m1092Line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){#motion1092Welcome *,#motion109Tour.m1092-tour *{animation:none!important;transition:none!important}}
 html[data-motion=off] #motion1092Welcome *,html[data-motion=off] #motion109Tour.m1092-tour *{animation:none!important;transition:none!important}
+
+/* 10.9.3 — user-paced guide, isolated coach glass navigation */
+#motion109Tour.m1093-tour section{width:min(300px,calc(100vw - 24px))!important;padding:9px 11px!important;gap:5px!important;background:var(--panel)!important;color:var(--ink)!important;border:1px solid var(--motion-glassline);box-shadow:0 6px 24px #24111d26;transition:none}
+#motion109Tour.m1093-tour .m1093-tools{display:flex;align-items:center;gap:4px}
+#motion109Tour.m1093-tour .m1093-tools button[data-fold]{width:34px!important;min-width:34px!important;padding:0!important;display:grid;place-items:center}
+#motion109Tour.m1093-tour .m1093-tour-copy{display:grid;gap:4px;min-width:0}
+#motion109Tour.m1093-tour h2{font-size:15px!important;color:var(--ink)!important}
+#motion109Tour.m1093-tour p{font-size:12px!important;line-height:1.45!important;color:var(--ink)!important}
+#motion109Tour.m1093-tour .m1091-tour-actions{gap:7px}
+#motion109Tour.m1093-tour .m1091-tour-actions button{min-height:40px!important;font-size:12px!important;flex:1}
+#motion109Tour.m1093-tour .m1091-tour-actions button:disabled{opacity:.42}
+#motion109Tour.m1093-tour .m1091-tour-actions button[data-next]{background:var(--gym-accent-text,#641b3a)!important;color:var(--panel,#fff)!important}
+#motion109Tour.m1093-tour.m1093-folded p{display:none!important}
+#motion109Tour.m1093-tour.m1093-folded button[data-fold] svg{transform:rotate(180deg)}
+#motion109Tour.m1093-tour .m1091-spot{box-shadow:0 0 0 3px #ffffff90,0 0 0 200vmax #170c2009!important;transition:none}
+#motion109Tour.m1093-tour .m1091-pointer{width:32px;height:36px;transition:none}
+#motion109Tour.m1093-tour.m1092-finished section{text-align:center;padding:18px!important}
+#motion109Tour.m1093-tour.m1092-finished h2{font-size:24px!important}
+html[data-appearance] body:is([data-screen=sportCoach],[data-screen=coach]) #app .c2-tabs.m1093-coach-glass{box-sizing:border-box;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px!important;padding:5px!important;border-radius:22px!important;background:var(--motion-glass,var(--panel))!important;border:1px solid var(--motion-glassline,var(--line))!important;box-shadow:0 8px 26px #24111d1f,inset 0 1px 2px #ffffff35;backdrop-filter:blur(var(--m107-glass-blur,24px)) saturate(var(--m107-glass-sat,175%));-webkit-backdrop-filter:blur(var(--m107-glass-blur,24px)) saturate(var(--m107-glass-sat,175%));grid-column:1/-1;min-width:0;align-items:stretch}
+html[data-appearance] body:is([data-screen=sportCoach],[data-screen=coach]) #app .m1093-coach-glass>button{display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:4px!important;min-width:0!important;min-height:48px!important;height:auto!important;width:100%!important;padding:5px 2px!important;margin:0!important;box-sizing:border-box!important;border:1px solid transparent!important;border-radius:17px!important;color:var(--ink)!important;background:transparent!important;box-shadow:none!important;font-size:11px!important;font-weight:650;line-height:1.2!important;text-align:center;white-space:normal!important}
+html[data-appearance] body:is([data-screen=sportCoach],[data-screen=coach]) #app .m1093-coach-glass>button span{color:inherit!important;line-height:inherit;overflow-wrap:normal;word-break:normal}
+html[data-appearance] body:is([data-screen=sportCoach],[data-screen=coach]) #app .m1093-coach-glass>button svg{display:block;width:17px;height:17px;flex:none;color:inherit!important;stroke:currentColor}
+html[data-appearance] body:is([data-screen=sportCoach],[data-screen=coach]) #app .m1093-coach-glass>button[aria-current=page]{color:var(--gym-accent-text)!important;background:var(--motion-nav-tint,var(--motion-soft))!important;border-color:var(--motion-glassline,var(--line))!important}
+html[data-appearance] body:is([data-screen=sportCoach],[data-screen=coach]) #app .m1093-coach-glass>button:focus-visible{outline:2px solid var(--gym-accent-text);outline-offset:-2px}
+html[data-motion=on] #app .m1093-coach-glass>button{transition:background .22s ease,color .22s ease,border-color .22s ease}
+@media(max-width:1023px),(pointer:coarse),(hover:none){
+ html[data-appearance] body:not(.d3-desktop):is([data-screen=sportCoach],[data-screen=coach]) #app .c2-tabs.m1093-coach-glass{position:fixed!important;z-index:25;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(max(10px,env(safe-area-inset-bottom,0px)) + 62px);width:auto!important;max-width:none!important;margin:0!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px!important;border-radius:20px!important}
+ html[data-appearance] body:not(.d3-desktop):is([data-screen=sportCoach],[data-screen=coach]) #app .m1093-coach-glass>button{min-height:38px!important;flex-direction:row!important;gap:4px!important;font-size:10px!important;padding:5px 2px!important;border-radius:15px!important}
+ html[data-appearance] body:not(.d3-desktop):is([data-screen=sportCoach],[data-screen=coach]) #app .m1093-coach-glass>button svg{width:15px;height:15px}
+ html[data-appearance] body:not(.d3-desktop):is([data-screen=sportCoach],[data-screen=coach]) #app{padding-bottom:calc(177px + env(safe-area-inset-bottom,0px))!important}
+ html[data-appearance] body.ms-keyboard:is([data-screen=sportCoach],[data-screen=coach]) #app .c2-tabs.m1093-coach-glass{position:static!important}
+}
+@media(max-height:440px){html[data-appearance] body:not(.d3-desktop):is([data-screen=sportCoach],[data-screen=coach]) #app .c2-tabs.m1093-coach-glass{position:static!important}}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine){html[data-appearance] body:is([data-screen=sportCoach],[data-screen=coach]) #app .c2-tabs.m1093-coach-glass{position:sticky;top:76px;z-index:5;width:100%;margin:0}}
+@media(prefers-reduced-motion:reduce){#app .m1093-coach-glass>button{transition:none!important}}
