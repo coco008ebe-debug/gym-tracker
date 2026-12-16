@@ -1,5 +1,5 @@
-const CACHE='gym-v193-motion-smart-notifications',IMAGE_CACHE=CACHE+'-images',MAX_IMAGES=96;
-const CORE=['./','./index.html','./style.css?v=153','./app.js?v=193','./gym-913-data.js?v=153','./gym-913.js?v=153','./gym-913.css?v=153','./gym-914.js?v=153','./gym-914.css?v=153','./gym-915.js?v=193','./gym-915.css?v=153','./gym-920.css?v=154','./gym-desktop-v3.css?v=193','./gym-desktop-v3.js?v=193','./motion.css?v=193','./boot.js?v=193','./manifest.webmanifest','./manifest.webmanifest?v=187','./motion-icon.svg','./motion-icon-180.png','./motion-icon-192.png','./motion-icon-512.png','./images/nutrition/foods.svg'];
+const CACHE='gym-v194-motion-native-push',IMAGE_CACHE=CACHE+'-images',MAX_IMAGES=96;
+const CORE=['./','./index.html','./style.css?v=153','./app.js?v=194','./gym-913-data.js?v=153','./gym-913.js?v=153','./gym-913.css?v=153','./gym-914.js?v=153','./gym-914.css?v=153','./gym-915.js?v=194','./gym-915.css?v=153','./gym-920.css?v=154','./gym-desktop-v3.css?v=194','./gym-desktop-v3.js?v=194','./motion.css?v=194','./boot.js?v=194','./manifest.webmanifest','./manifest.webmanifest?v=187','./motion-icon.svg','./motion-icon-180.png','./motion-icon-192.png','./motion-icon-512.png','./images/nutrition/foods.svg'];
 const coreURLs=new Set(CORE.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(async c=>{await c.addAll(CORE.map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'})));await self.skipWaiting()})));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('gym-')&&x!==CACHE&&x!==IMAGE_CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
@@ -22,4 +22,12 @@ self.addEventListener('notificationclick',e=>{
  const page=allowed.includes(e.notification.data?.page)?e.notification.data.page:'home';
  const url=new URL('./',self.registration.scope);url.searchParams.set('notification',page);
  e.waitUntil((async()=>{const clients=await self.clients.matchAll({type:'window',includeUncontrolled:true});const client=clients.find(c=>c.url.startsWith(self.registration.scope)&&typeof c.focus==='function');if(client){await client.focus();client.postMessage({type:'gym-notification-open',page});return}await self.clients.openWindow(url.href)})());
+});
+
+/* Incoming encrypted Web Push. No arbitrary URLs or HTML from the payload. */
+self.addEventListener('push',e=>{
+ const types={test:['MOTION fonctionne.','Notification Web Push distante.','settings'],t0:['Ta séance t’attend.','Ton entraînement commence bientôt.','program'],t1:['Ton entraînement.','Consulte ton programme du jour.','program'],n0:['Petit-déjeuner','Consulte ton journal si tu le souhaites.','nutrition'],n1:['Déjeuner','Consulte ton journal si tu le souhaites.','nutrition'],n2:['Dîner','Consulte ton journal si tu le souhaites.','nutrition'],n3:['Hydratation','Pense à boire régulièrement selon tes besoins.','nutrition']};
+ let p={};try{p=e.data?.json()||{}}catch{}const type=Object.hasOwn(types,p.id)?p.id:'',entry=types[type]||['Gym Tracker','Ouvre Gym Tracker pour consulter les détails.','home'];const hide=p.privacy!==false&&type!=='test';
+ const u=new URL('./',self.registration.scope);u.searchParams.set('notification',entry[2]);
+ e.waitUntil(self.registration.showNotification(hide?'Gym Tracker':entry[0],{body:hide?'Ouvre Gym Tracker pour consulter les détails.':entry[1],icon:new URL('./motion-icon-192.png',self.registration.scope).href,tag:'gym-remote-'+String(p.job||type||Date.now()).slice(0,80),silent:p.sound===false,data:{page:entry[2],url:u.href}}));
 });

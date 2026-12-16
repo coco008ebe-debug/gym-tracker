@@ -1028,3 +1028,23 @@ html[data-motion=off] :is(#nav.m107-lens-ready,.m107-demo-nav)::before{transitio
 
 .m108-welcome{display:flex;align-items:center;gap:8px;min-width:0;margin:0 0 12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink)}.m108-welcome>span{display:grid;place-items:center;flex-shrink:0;width:38px;height:38px;border-radius:10px;background:var(--motion-soft);color:var(--gym-accent-text)}.m108-welcome>div{flex:1;min-width:0;display:grid;gap:4px}.m108-welcome small{color:var(--muted);font-size:10px}.m108-welcome button{min-width:0;padding:7px;min-height:44px;font-size:11px;white-space:normal}.m108-welcome button:last-child{font-size:19px;border:0;background:transparent;color:var(--muted);min-width:30px}
 @media(prefers-reduced-motion:no-preference){html[data-motion=on] .m108-welcome{animation:m1066Content .4s ease both}}
+
+/* Native notification center: browser top layer, independent from page layout. */
+dialog.m1081-overlay{position:fixed!important;inset:12px 12px auto auto!important;margin:0!important;width:min(440px,calc(100vw - 24px))!important;max-width:none!important;height:min(740px,calc(100dvh - 24px))!important;max-height:none!important;padding:0!important;border:1px solid var(--line)!important;border-radius:20px!important;background:var(--panel)!important;color:var(--ink)!important;box-shadow:0 24px 80px #170e1b45;overflow:hidden!important}
+dialog.m1081-overlay::backdrop{background:#1b11285c;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.m1081-center{height:100%;display:flex!important;flex-direction:column;gap:0!important;min-height:0;padding:0!important}
+.m1081-center-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:22px 18px 14px;background:var(--panel)}
+.m1081-center-head h2{margin:5px 0!important;font-size:30px;letter-spacing:-.05em;line-height:1.1;color:var(--ink)}
+.m1081-center-head small{color:var(--muted)}
+.m1081-close{width:42px;height:42px;min-width:42px;border-radius:50%!important;padding:0!important;margin:0!important;display:grid;place-items:center;background:var(--surface);color:var(--ink)}
+.m1081-center-nav{display:flex;gap:6px;padding:0 18px 12px;border-bottom:1px solid var(--line)}
+.m1081-center-nav button{flex:1;min-width:0;font-size:12px;min-height:40px;padding:5px!important;white-space:normal;margin:0!important;border-radius:24px}
+.m1081-center-nav [aria-pressed=true]{background:var(--gym-accent-solid)!important;color:#fff!important}
+.m1081-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 18px}
+.m1081-scroll .m108-buttons{margin-bottom:10px}.m1081-scroll .m108-inbox-row{margin:8px 0}
+.m1081-empty{display:grid;justify-items:center;gap:10px;text-align:center;padding:40px 10px;color:var(--muted)}.m1081-empty svg{color:var(--gym-accent-text)}
+.m1081-context{margin-top:14px}.m1081-context .hp3-notice-row{border:1px solid var(--line);border-radius:11px;padding:11px;margin:6px 0}
+.m1081-center-foot{border-top:1px solid var(--line);padding:10px 18px 14px;display:grid;gap:4px;text-align:center;background:var(--panel)}.m1081-center-foot small{color:var(--muted);font-size:9px;letter-spacing:1px}.m1081-center-foot button{margin:0!important;font-size:12px}
+.m1081-remote{display:grid;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--panel)}.m1081-remote-title{display:flex;align-items:center;gap:8px}.m1081-remote-title svg{color:var(--gym-accent-text)}.m1081-remote-title h3{margin:0!important}.m1081-remote-title small{color:var(--muted)}#m1081Diagnostic{display:grid;gap:4px;font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+@media(max-width:700px),(pointer:coarse){dialog.m1081-overlay{inset:0!important;width:100vw!important;height:100dvh!important;border-radius:0!important;border:0!important}.m1081-center-head{padding-top:calc(18px + env(safe-area-inset-top,0px))}.m1081-center-foot{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:no-preference){html[data-motion=on] dialog.m1081-overlay[open]{animation:m1081Open .32s cubic-bezier(.16,1,.3,1) both}@keyframes m1081Open{from{opacity:0;transform:translateY(-9px) scale(.98)}to{opacity:1;transform:none}}}

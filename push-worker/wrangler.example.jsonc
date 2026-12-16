@@ -1,0 +1,14 @@
+{
+ "name": "gym-tracker-native-push",
+ "main": "worker.mjs",
+ "compatibility_date": "2026-12-01",
+ "workers_dev": true,
+ "vars": {
+   "APP_ORIGIN": "https://gymtracker.pages.dev",
+   "AUTH_URL": "https://xnvzenrgbemvvoijpxzu.supabase.co",
+   "AUTH_PUBLIC_KEY": "sb_publishable_0OGfQ9sq-OdigMNnDbtQeQ_FWUbZ04z",
+   "VAPID_SUBJECT": "https://gymtracker.pages.dev"
+ },
+ "d1_databases": [{"binding":"DB","database_name":"gym-native-push","database_id":"REPLACE_WITH_D1_ID"}],
+ "triggers":{"crons":["* * * * *"]}
+}

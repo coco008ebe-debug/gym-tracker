@@ -1,0 +1,15 @@
+{
+  "name": "gym-tracker-native-push",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "check": "node --check worker.mjs"
+  },
+  "dependencies": {
+    "@block65/webcrypto-web-push": "1.0.2"
+  },
+  "devDependencies": {
+    "wrangler": "4.173.1"
+  }
+}
