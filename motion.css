@@ -1317,3 +1317,12 @@ html[data-appearance] #app .motion-setup[data-m109-stage="2"] .gt81-choices butt
 .m109-tour-progress{height:4px;border-radius:10px;overflow:hidden;background:var(--line)}.m109-tour-progress i{height:100%;display:block;background:var(--gym-accent-solid);transition:width .3s ease}
 @media(min-width:1024px) and (hover:hover){#motion109Tour{justify-content:flex-end;align-items:flex-end;padding:20px}}
 @media(prefers-reduced-motion:reduce){#app .motion-setup .m109-reorder .m101-program-card,.m109-tour-progress i{transition:none}}
+
+#app .motion-setup .m109-reorder .m101-program-card{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+#app .motion-setup .m109-summary-day summary:after{content:"";width:7px;height:7px;flex:none;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);margin:0 5px}
+#app .motion-setup .m109-summary-day[open] summary:after{transform:rotate(225deg)}
+@media(prefers-reduced-motion:no-preference){html[data-motion=on] #app .motion-setup .m109-sorting .m101-program-card:not(.m109-lift) .gt81-row{animation:m109Wiggle .33s ease-in-out infinite alternate}}
+@keyframes m109Wiggle{from{transform:rotate(-.45deg)}to{transform:rotate(.45deg)}}
+#motion109Tour .m109-tour-highlight{position:fixed;pointer-events:none;border:2px solid #fff9;border-radius:16px;box-shadow:0 0 0 2px var(--gym-accent-solid),0 0 28px #ffffff42;z-index:0}
+#motion109Tour .m109-tour-highlight[hidden]{display:none}
+#motion109Tour section{position:relative;z-index:1}
