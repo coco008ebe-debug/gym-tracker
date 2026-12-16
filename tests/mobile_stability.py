@@ -416,6 +416,20 @@ with sync_playwright() as pw:
                 check("toast pass-through",p.locator("#gxToast .gx-toast").evaluate("e=>getComputedStyle(e).pointerEvents")=="none")
                 p.evaluate("gxCloseToast()")
             run_case(p,label+"/overlays",overlays)
+            def release_history_regression():
+                p.evaluate("state.draft=null;go('updates');phUpdateSelect('history')")
+                cards = p.locator(".ud-history-card")
+                check("all release notes rendered", cards.count() == p.evaluate("releaseNotes().length"))
+                older = cards.filter(has_text="Version 10.9.4 ·")
+                check("version missing a category still rendered", older.count() == 1)
+                older.locator("summary").click()
+                check("older correction visible", older.get_by_text("Icônes de pause adaptées", exact=False).is_visible())
+                p.evaluate("phUpdateSelect('modules')")
+                check("module versions visible", p.locator(".ph-module").count() > 0)
+                p.evaluate("phUpdateSelect('history')")
+                check("history restored from modules", p.locator(".ud-history-card").count() == p.evaluate("releaseNotes().length"))
+            run_case(p,label+"/release-history",release_history_regression)
+
             def release_v2():
                 p.evaluate("state.draft=null;go('settings');discoverUpdate(releaseNotes()[0].v)")
                 check("same app visible and inert",p.evaluate("page==='settings'&&$('app').inert&&!!$('app').getClientRects().length"))
