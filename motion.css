@@ -971,3 +971,44 @@ html[data-appearance] #app .m1067-coach-hero :is(h1,p,small){color:#fff!importan
 #app .m1067-coach-grid :is(button,select){max-width:100%;min-width:0}
 @media(min-width:1024px) and (hover:hover) and (pointer:fine){html body.d3-desktop #app .c2-shell>.m1067-coach-grid{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;align-items:start;gap:14px}html body.d3-desktop #app .c2-shell>.m1067-coach-hero{width:100%;grid-column:1/-1}html body.d3-desktop #app .m1067-coach-card{padding:18px}html body.d3-desktop #app .m1067-coach-options{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:no-preference){html[data-motion=on] #app .m1067-coach-card{animation:m1066Content .3s ease both}}
+
+/* MOTION 10.7.0 — presentation-only design system */
+html[data-appearance]{--motion-glass:color-mix(in srgb,var(--panel) var(--m107-glass-alpha,76%),transparent);--motion-soft:color-mix(in srgb,var(--gym-accent-solid) 13%,var(--panel))}
+.m107-settings-index{display:grid;gap:12px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:0 0 12px;color:var(--ink)}
+.m107-settings-index h2{margin:4px 0;font-size:clamp(23px,4vw,32px);letter-spacing:-.04em}.m107-settings-index p{margin:0;color:var(--muted)}
+.m107-setting-links,.m107-speed-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0}
+.m107-setting-links button,.m107-speed-options button{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);margin:0;padding:9px 5px;min-width:0;min-height:44px;font-size:12px;white-space:normal;overflow-wrap:anywhere}
+.m107-setting-links svg{width:19px;height:19px;flex-shrink:0;color:var(--gym-accent-text)}
+.m107-speed-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+.m107-speed-options button.chosen{background:var(--motion-soft);border-color:var(--gym-accent-text);color:var(--gym-accent-text)}
+#app .g99-section{scroll-margin-top:85px}
+.m107-glass-preview{display:grid;gap:9px;margin-top:12px;border-radius:12px;padding:12px 8px;background:linear-gradient(125deg,var(--motion-soft),var(--surface));min-width:0}
+.m107-glass-preview>small{font-size:10px;font-weight:700;letter-spacing:1px;color:var(--muted)}
+.m107-demo-nav{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;height:54px;padding:3px;border-radius:30px;background:var(--motion-glass);border:1px solid var(--motion-glassline);box-shadow:0 9px 26px #24111d25,inset 0 1px 2px #ffffff50;backdrop-filter:blur(var(--m107-glass-blur,24px)) saturate(var(--m107-glass-sat,175%));-webkit-backdrop-filter:blur(var(--m107-glass-blur,24px)) saturate(var(--m107-glass-sat,175%))}
+.m107-demo-nav>button{display:grid;align-content:center;justify-items:center;gap:3px;min-height:0;min-width:0;border:0!important;border-radius:23px;background:transparent!important;box-shadow:none!important;padding:0;margin:0;font-size:9px;color:var(--muted);z-index:1}
+.m107-demo-nav>button[aria-pressed=true]{color:var(--gym-accent-text)}
+.m107-demo-nav::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 14px)/5);border-radius:24px;background:var(--motion-nav-tint);transform:translateX(calc(var(--m107-index,0) * (100% + 2px)));pointer-events:none;z-index:0;box-shadow:inset 0 1px 2px #ffffff55}
+@media(max-width:1023px),(pointer:coarse),(hover:none){
+html[data-appearance] body:not(.d3-desktop):not([data-screen=work]):not([data-screen=setup]) #nav.m107-lens-ready:not([hidden]){background:var(--motion-glass)!important;backdrop-filter:blur(var(--m107-glass-blur,24px)) saturate(var(--m107-glass-sat,175%))!important;-webkit-backdrop-filter:blur(var(--m107-glass-blur,24px)) saturate(var(--m107-glass-sat,175%))!important;isolation:isolate}
+html[data-appearance] body:not(.d3-desktop) #nav.m107-lens-ready:not(.glass-touch)::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 14px)/5);height:auto;opacity:1;border-radius:24px;background:var(--motion-nav-tint);transform:translateX(calc(var(--m107-index,0) * (100% + 2px)));pointer-events:none;z-index:0;box-shadow:inset 0 1px 2px #ffffff55}
+html[data-appearance] body:not(.d3-desktop) #nav.m107-lens-ready:not(.glass-touch) button.active{background:transparent!important;box-shadow:none!important}
+html[data-appearance] body:not(.d3-desktop) #nav.m107-lens-ready>button{position:relative;z-index:1}
+}
+html[data-appearance] #app :is(.gym-nav-return,.g915-float,.g915-preview-footer,.motion-pills){backdrop-filter:blur(var(--m107-glass-blur,24px)) saturate(var(--m107-glass-sat,175%));-webkit-backdrop-filter:blur(var(--m107-glass-blur,24px)) saturate(var(--m107-glass-sat,175%))}
+#app :is(.g99-card,.m1067-coach-card,.motion-history-card,.m107-settings-index){min-width:0;max-width:100%;box-sizing:border-box}
+#app :is(.g99-details,.m1067-coach-grid,.m107-setting-links)>*{min-width:0;max-width:100%}
+#app :is(.g99-card,.m1067-coach-card,.motion-history-card) :is(h2,h3,p,small){overflow-wrap:anywhere}
+#app :is(.m1067-coach-card,.motion-history-card,.g99-card) button:focus-visible,#nav button:focus-visible{outline:2px solid var(--gym-accent-text);outline-offset:2px}
+#motion107Intro{position:fixed;inset:0;z-index:20000;background:radial-gradient(ellipse at center,#7a3453,#401129);color:#f4e3eb;display:grid;place-items:center;text-align:center;overflow:hidden}
+#motion107Intro>div{display:grid;justify-items:center;gap:12px}#motion107Intro svg{width:95px;height:95px}#motion107Intro strong{font-size:46px;letter-spacing:-3px}#motion107Intro small{color:#f4e3eb;letter-spacing:2px}#motion107Intro.exit{animation:m107IntroOut .72s both}#motion107Intro.exit>div{animation:m107IntroZoom .72s cubic-bezier(.35,.03,.36,1) both}
+@keyframes m107IntroOut{to{opacity:0}}@keyframes m107IntroZoom{to{transform:scale(3.1);opacity:0}}
+.m107-signature-mark{color:#f2dce7;display:grid;place-items:center}.m107-signature-mark svg{width:46px;height:46px}
+@media(prefers-reduced-motion:no-preference){
+html[data-motion=on] :is(#nav.m107-lens-ready:not(.glass-touch),.m107-demo-nav)::before{transition:transform calc(var(--m107-speed,.32s)*1.3) cubic-bezier(.16,1,.3,1)}
+html[data-motion=on] #app :is(.hp3-card,.g99-card,.m1067-coach-card,.g99-action,.motion-history-card,button){transition-duration:var(--m107-speed,.32s)}
+html[data-motion=on] .m1067-credits .m107-signature-mark{animation:m1067Credit .65s ease both}
+html[data-motion=on] .m1067-credits>strong{animation-duration:calc(.9s * var(--m107-factor,1))}
+}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine){.m107-settings-index{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center}}
+@media(prefers-reduced-motion:reduce){#motion107Intro,#motion107Intro *,#nav.m107-lens-ready::before,.m107-demo-nav::before{animation:none!important;transition:none!important}}
+html[data-motion=off] :is(#nav.m107-lens-ready,.m107-demo-nav)::before{transition:none!important}

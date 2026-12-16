@@ -8,7 +8,7 @@ const get=k=>{try{return JSON.parse(localStorage.getItem('gym-desktop-v3-'+k)||'
 const put=(k,v)=>{try{localStorage.setItem('gym-desktop-v3-'+k,JSON.stringify(v))}catch{}};
 const el=(tag,id,cls)=>{let n=document.createElement(tag);if(id)n.id=id;if(cls)n.className=cls;return n};
 const nav=[['home','Accueil','home'],['program','Sport et planning','dumbbell'],['library','Bibliothèque','book'],['nutrition','Nutrition','utensils'],['stats','Progression','chart'],['messages','Gym Connect','message'],['profile','Profil','user'],['settings','Réglages','settings'],['sportCoach','Gym Coach','spark']];
-let previewOrder=null,pointerDrag=null,suppressClick=false;
+let previewOrder=null,pointerDrag=null,suppressClick=false,editingHost=null;
 let frame=0,drag='',dropTarget=null,layoutEditing=false,coachOpen=false,collapsed=get('collapsed')!==false,menu=null;
 function enabled(){return media.matches&&root.dataset.gymReady==='true'&&root.dataset.gym913Error!=='true'&&typeof state!=='undefined'&&state.profile.setupComplete&&document.body.dataset.screen!=='setup'}
 function markup(n,h){if(n._d3HTML!==h){n.innerHTML=h;n._d3HTML=h}}
@@ -22,7 +22,7 @@ function sidebar(){
  let s=document.getElementById('d3Sidebar');
  if(page==='work'){s?.remove();return}
  if(!s){s=el('aside','d3Sidebar','d3-sidebar');s.setAttribute('aria-label','Navigation ordinateur');document.body.append(s)}
- markup(s,'<div class="d3-brand"><span class="d3-logo motion-brandmark"><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 82L22 14H40L31 82H17L25 42L10 82ZM40 82L67 14H93L69 82Z"/></svg></span><div class="d3-label"><b>MOTION.</b><small>BY GYM TRACKER</small></div><button type="button" data-d3-collapse title="Réduire ou agrandir le menu" aria-label="Réduire ou agrandir le menu" aria-expanded="'+!collapsed+'">'+icon(collapsed?'right':'left')+'</button></div><small class="d3-label d3-kicker">ESPACE SPORTIF</small><div class="d3-nav">'+nav.map(([p,n,k])=>button(p,n,k,activePage(p))).join('')+'</div><small class="d3-label d3-kicker">OUTILS</small><div class="d3-nav">'+button('search','Recherche · Ctrl K','search',page==='search')+button('profileBackup','Gym Cloud','cloud',page==='profileBackup')+'<button type="button" class="d3-navbtn" data-d3-full title="Plein écran"><span class="d3-icon">'+icon('full')+'</span><span class="d3-label">Plein écran</span></button></div><div class="d3-sidefoot"><small class="d3-label d3-kicker">ESPACE PERSONNEL</small>'+sidebarProfile()+'</div>')
+ markup(s,'<div class="d3-brand"><span class="d3-logo motion-brandmark"><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 82L22 14H40L31 82H17L25 42L10 82ZM40 82L67 14H93L69 82Z"/></svg></span><div class="d3-label"><b>MOTION.</b><small>BY GYM TRACKER</small></div><button type="button" data-d3-collapse title="Réduire ou agrandir le menu" aria-label="Réduire ou agrandir le menu" aria-expanded="'+!collapsed+'">'+icon(collapsed?'right':'left')+'</button></div><small class="d3-label d3-kicker">ESPACE SPORTIF</small><div class="d3-nav">'+nav.map(([p,n,k])=>button(p,n,k,activePage(p))).join('')+'</div><small class="d3-label d3-kicker">OUTILS</small><div class="d3-nav">'+button('search','Recherche · Ctrl K','search',page==='search')+button('profileBackup','Gym Cloud','cloud',page==='profileBackup')+'<button type="button" class="d3-navbtn" data-d3-full title="Plein écran"><span class="d3-icon">'+icon('full')+'</span><span class="d3-label">Plein écran</span></button></div><div class="d3-sidefoot"><small class="d3-label d3-kicker">ESPACE PERSONNEL</small>'+sidebarProfile()+'<div class="d3-label m107-sidebar-signature"><small>GYM TRACKER · '+esc(releaseNotes()[0].v)+'</small><button type="button" onclick="motion1067Credits()">by TZAGG</button></div></div>')
 }
 const widgetClasses=['hp3-metric-block','hp3-week','home-activity','hp3-session','hp3-shortcuts','hp3-league-section','hp3-coach','hp3-volume','hp3-muscle-section','hp3-habits','hp3-last','hp3-rank','hp3-missions'];
 function widgetHost(){return page==='home'?app.querySelector('.hp3'):page==='program'?app.querySelector('.d3-plan-grid'):null}
@@ -48,12 +48,13 @@ function key(n){return n.dataset.d3Widget||widgetClasses.find(c=>n.classList.con
 function order(){let nodes=widgets(),keys=nodes.map(key),stored=get(orderKey());return [...new Set([...(Array.isArray(stored)?stored.filter(k=>keys.includes(k)):[]),...keys])]}
 function applyOrder(){
  const host=widgetHost(),nodes=widgets();
- if(!host){layoutEditing=false;return}
+ if(!host){layoutEditing=false;editingHost=null;return}
+ if(editingHost&&editingHost!==page){layoutEditing=false;previewOrder=null}editingHost=page;
  host.classList.toggle('d3-editing',layoutEditing);
  let toolbar=host.querySelector(':scope > .d3-layout-tools');
  if(!toolbar){toolbar=el('div',null,'d3-layout-tools');host.prepend(toolbar)}
  if(!toolbar.querySelector('button')){
-  toolbar.innerHTML='<button type="button" aria-pressed="false" data-d3-layout></button><span hidden>Maintiens une carte entière et déplace-la, ou utilise ↑ et ↓.</span>';
+  toolbar.innerHTML='<button type="button" aria-pressed="false" data-d3-layout></button><button type="button" data-d3-layout-reset hidden>Réinitialiser</button><span hidden>Maintiens une carte entière pour la déplacer. Utilise le bouton de largeur pour l’agrandir.</span>';
  }
  const toggle=toolbar.querySelector('button'),title=layoutEditing?'Terminer la réorganisation':'Réorganiser les cartes';
  if(toggle.dataset.label!==title){
@@ -61,7 +62,7 @@ function applyOrder(){
   toggle.innerHTML=icon(layoutEditing?'check':'grip')+' '+title;
   toggle.setAttribute('aria-pressed',String(layoutEditing));
  }
- toolbar.querySelector('span').hidden=!layoutEditing;
+ toolbar.querySelector('span').hidden=!layoutEditing;toolbar.querySelector('[data-d3-layout-reset]').hidden=!layoutEditing;
  const positions=previewOrder||order();
  for(let card of nodes){
   const id=key(card);
@@ -80,6 +81,8 @@ function applyOrder(){
    card.prepend(grip);
   }
   grip.hidden=!layoutEditing;
+  let resize=card.querySelector(':scope > .d3-resize');if(!resize){resize=el('button',null,'d3-resize');resize.type='button';resize.dataset.d3Resize=id;resize.setAttribute('aria-label','Modifier la largeur de la carte');resize.innerHTML=icon('full');card.prepend(resize)}resize.hidden=!layoutEditing;
+  const width=get(orderKey()+'-sizes')?.[id];if(['half','full'].includes(width)){card.dataset.d3Width=width;resize.title=width==='full'?'Réduire la largeur':'Agrandir la carte'}else{delete card.dataset.d3Width;resize.title='Modifier la largeur'}
  }
 }
 function updateOrder(next,preview=false){
@@ -89,7 +92,7 @@ function updateOrder(next,preview=false){
  if(!previous)return;
  for(const node of nodes){
   const from=previous.get(node),to=node.getBoundingClientRect(),x=from.left-to.left,y=from.top-to.top;
-  if(x||y)node.animate?.([{transform:'translate('+x+'px,'+y+'px)'},{transform:'translate(0,0)'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'});
+  if(x||y)node.animate?.([{transform:'translate('+x+'px,'+y+'px)'},{transform:'translate(0,0)'}],{duration:Math.round(260*motion107Speed()),easing:'cubic-bezier(.2,.8,.2,1)'});
  }
 }
 function move(a,b){
@@ -141,13 +144,13 @@ function coach(){
  if(coachOpen){let sick=sickRestDay(),m=coachModel(),c=sick?null:m.cards.find(x=>x.kind==='increase')||m.cards.find(x=>x.kind==='adjust')||m.cards[0],pct=Math.min(100,100*m.days/Math.max(1,m.goal)),pic=c&&Object.values(anatomy[c.e.id]?.poses||{})[0];content+='<div class="d3-coach-body"><div class="d3-coach-heading"><span class="d3-coach-mark">'+icon('spark')+'</span><div><small class="d3-kicker">TON ESPACE COACHING</small><h3>Mon coach</h3></div><button type="button" data-d3-coach aria-label="Fermer Gym Coach">'+icon('close')+'</button></div><div class="d3-coach-week"><small>Régularité cette semaine</small><b>'+m.days+' / '+m.goal+' jours actifs</b><div class="d3-meter"><i style="width:'+pct+'%"></i></div></div>'+(sick?'<article class="d3-coach-advice"><b>Repos aujourd’hui</b><p>'+sickRestAdvice()+'</p></article>':c?'<article class="d3-coach-advice"><small class="d3-kicker">CONSEIL PRIORITAIRE</small><div class="d3-coach-exercise">'+(pic?'<img loading="lazy" src="'+esc(gt92Image(pic))+'" alt="" onerror="this.hidden=true">':'')+'<div><b>'+esc(c.e.n)+'</b><small>'+esc(c.title||'Conseil personnalisé')+'</small></div></div><p>'+esc(c.detail)+'</p></article>':'<p>Enregistre une séance pour obtenir des recommandations adaptées.</p>')+'<button class="primary d3-coach-open" type="button" data-d3-advice>Tous mes conseils '+icon('right')+'</button></div>'}
  markup(n,content)
 }
-function clean(){cancelPointerDrag();app.querySelector('.d3-plan-grid')?.replaceWith(...Array.from(app.querySelectorAll('.d3-plan-widget')).flatMap(n=>[...n.children].filter(c=>!c.classList.contains('d3-grip'))));document.body.classList.remove('d3-desktop','d3-collapsed');app.classList.remove('d3-work');['d3Sidebar','d3Coach','d3Context'].forEach(id=>document.getElementById(id)?.remove());clearDrag();layoutEditing=false;app.querySelector('.hp3')?.classList.remove('d3-editing');app.querySelectorAll('.d3-workside,.d3-grip,.d3-layout-tools,.d3-muscles,.d3-dayname,.d3-feed').forEach(n=>n.remove());app.querySelectorAll('.d3-widget-shell').forEach(n=>n.replaceWith(...n.children));app.querySelectorAll('[data-d3-widget]').forEach(n=>{delete n.dataset.d3Widget;n.style.removeProperty('--d3-order')});menu=null}
+function clean(){cancelPointerDrag();app.querySelector('.d3-plan-grid')?.replaceWith(...Array.from(app.querySelectorAll('.d3-plan-widget')).flatMap(n=>[...n.children].filter(c=>!c.matches('.d3-grip,.d3-resize'))));document.body.classList.remove('d3-desktop','d3-collapsed');app.classList.remove('d3-work');['d3Sidebar','d3Coach','d3Context'].forEach(id=>document.getElementById(id)?.remove());clearDrag();layoutEditing=false;app.querySelector('.hp3')?.classList.remove('d3-editing');app.querySelectorAll(' .d3-workside,.d3-grip,.d3-resize,.d3-layout-tools,.d3-muscles,.d3-dayname,.d3-feed').forEach(n=>n.remove());app.querySelectorAll('.d3-widget-shell').forEach(n=>n.replaceWith(...n.children));app.querySelectorAll('[data-d3-widget]').forEach(n=>{delete n.dataset.d3Widget;delete n.dataset.d3Width;n.style.removeProperty('--d3-order')});menu=null}
 function refresh(){frame=0;if(!enabled()){if(document.body.classList.contains('d3-desktop'))clean();return}document.body.classList.add('d3-desktop');document.body.classList.toggle('d3-collapsed',collapsed);sidebar();planGrid();applyOrder();workout();libraryPanel();planning();social();coach()}
 function schedule(){if(!frame)frame=requestAnimationFrame(refresh)}
 function toggleFilter(field,i){let k=smartThemes()[i]?.[0];if(!k)return;let a=gtSport[field]||[];gtSport[field]=a.includes(k)?a.filter(x=>x!==k):[...a,k];gtSport.limit=30;render()}
 function full(){let p=document.fullscreenElement?document.exitFullscreen?.():root.requestFullscreen?.();p?.catch(()=>gxToast('info','Plein écran','Utilise F11 si le navigateur bloque cette commande.'))}
 function navigate(p){if(!nav.some(x=>x[0]===p)&&!['search','profileBackup','coach','customhome'].includes(p))return;if(page==='work')return;closeMenu();go(p);if(p==='search')requestAnimationFrame(()=>document.getElementById('v8Search')?.focus());if(p==='coach')coachOpen=false;schedule()}
-document.addEventListener('click',e=>{if(!enabled())return;let t=e.target.closest('button,[data-map]');if(menu&&!e.target.closest('#d3Context')&&!e.target.closest('.d3-grip'))closeMenu();if(!t)return;if(t.hasAttribute('data-d3-layout')){setLayoutEditing(!layoutEditing);return}if(t.hasAttribute('data-d3-advice')){c2Tab='recs';navigate('coach');return}if(t.closest('#d3Sidebar,#d3Coach,#d3Context,.d3-workside,.d3-muscles,.d3-grip')){
+document.addEventListener('click',e=>{if(!enabled())return;let t=e.target.closest('button,[data-map]');if(menu&&!e.target.closest('#d3Context')&&!e.target.closest('.d3-grip'))closeMenu();if(!t)return;if(t.hasAttribute('data-d3-layout')){setLayoutEditing(!layoutEditing);return}if(t.hasAttribute('data-d3-layout-reset')){put(orderKey()+'-sizes',{});updateOrder([]);return}if(t.hasAttribute('data-d3-resize')&&layoutEditing){const n=t.closest('[data-d3-widget]'),k=key(n),sizes=get(orderKey()+'-sizes')||{},host=widgetHost();if(!n||!host)return;const full=n.getBoundingClientRect().width>host.clientWidth*.75;sizes[k]=full?'half':'full';put(orderKey()+'-sizes',sizes);applyOrder();return}if(t.hasAttribute('data-d3-advice')){c2Tab='recs';navigate('coach');return}if(t.closest('#d3Sidebar,#d3Coach,#d3Context,.d3-workside,.d3-muscles,.d3-grip')){
  if(t.dataset.d3Go){navigate(t.dataset.d3Go);return}
  if(t.hasAttribute('data-d3-collapse')){collapsed=!collapsed;put('collapsed',collapsed);schedule();return}
  if(t.hasAttribute('data-d3-full')){full();return}
@@ -174,7 +177,7 @@ function cancelPointerDrag(commit=false){
  try{if(app.hasPointerCapture(p.id))app.releasePointerCapture(p.id)}catch{}
 }
 app.addEventListener('pointerdown',e=>{
- if(!enabled()||!layoutEditing||e.button!==0||pointerDrag||e.pointerType!=='mouse')return;
+ if(!enabled()||!layoutEditing||e.button!==0||pointerDrag||e.pointerType!=='mouse'||e.target.closest('.d3-resize'))return;
  const card=e.target.closest('[data-d3-widget]');if(!card||card.parentElement!==widgetHost())return;
  const rect=card.getBoundingClientRect();pointerDrag={id:e.pointerId,card,key:key(card),orderKey:orderKey(),startX:e.clientX,startY:e.clientY,rect,active:false,ghost:null,lastTarget:null};
 });
@@ -196,7 +199,7 @@ window.addEventListener('pointercancel',e=>{if(pointerDrag?.id===e.pointerId)can
 window.addEventListener('blur',()=>cancelPointerDrag());
 app.addEventListener('lostpointercapture',()=>cancelPointerDrag());
 app.addEventListener('dragstart',e=>{if(layoutEditing&&e.target.closest?.('[data-d3-widget]'))e.preventDefault()});
-app.addEventListener('click',e=>{if(suppressClick||(layoutEditing&&e.target.closest('[data-d3-widget]')&&!e.target.closest('.d3-grip'))){e.preventDefault();e.stopImmediatePropagation()}},true);
+app.addEventListener('click',e=>{if(suppressClick||(layoutEditing&&e.target.closest('[data-d3-widget]')&&!e.target.closest('.d3-grip,.d3-resize'))){e.preventDefault();e.stopImmediatePropagation()}},true);
 new MutationObserver(records=>{if(records.some(x=>x.target===app||x.type==='attributes'&&x.target.classList?.contains('g99w-focus')||x.target.id==='socialContent'))schedule()}).observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['data-g92-exercise','data-g92-phase','data-g99w-set']});
 new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-gym-ready','data-gym913-error','data-appearance']});
 new MutationObserver(schedule).observe(document.body,{attributes:true,attributeFilter:['data-screen','data-appearance']});

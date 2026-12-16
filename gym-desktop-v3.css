@@ -308,3 +308,21 @@ body.d3-desktop #app .d3-plan-grid.d3-editing>.d3-plan-widget :is(button,input,s
 body.d3-desktop #app .d3-plan-grid.d3-editing>.d3-drag-source{opacity:.22}
 @media(prefers-reduced-motion:no-preference){html[data-motion=on] body.d3-desktop #app .d3-plan-grid.d3-editing:not(.d3-pointer-active)>.d3-plan-widget{animation:d3ReorderWiggle .36s ease-in-out infinite alternate}}
 @media(max-width:1250px){body.d3-desktop #app .d3-plan-grid .gt91-week{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Desktop Experience V4: separate size and order preferences per dashboard. */
+body.d3-desktop #app .hp3>[data-d3-widget][data-d3-width=half]{grid-column:span 6!important}
+body.d3-desktop #app .hp3>[data-d3-widget][data-d3-width=full]{grid-column:1/-1!important}
+body.d3-desktop #app .d3-plan-grid>[data-d3-widget][data-d3-width=half]{grid-column:span 1!important}
+body.d3-desktop #app .d3-plan-grid>[data-d3-widget][data-d3-width=full]{grid-column:1/-1!important}
+body.d3-desktop #app :is(.hp3,.d3-plan-grid)>[data-d3-widget]{min-width:0;max-width:100%;align-self:start}
+body.d3-desktop #app :is(.hp3,.d3-plan-grid)>[data-d3-widget] .d3-resize{position:absolute;top:3px;right:47px;width:36px;height:30px;min-height:30px;min-width:36px;z-index:2;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:8px;color:var(--gym-accent-text);background:var(--panel);cursor:pointer}
+body.d3-desktop #app :is(.d3-resize,[data-d3-layout-reset])[hidden]{display:none!important}
+body.d3-desktop #app .d3-plan-grid [data-d3-width=half] .gt91-week{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.d3-desktop #app .g99-settings .g99-grid{align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}
+body.d3-desktop #app .g99-settings .g99-grid>.g99-card{min-height:0;align-self:start}
+body.d3-desktop #app .g99-settings .g99-card[open]>.g99-details{align-items:start}
+body.d3-desktop #app .g99-settings .g99-details>*{min-width:0;height:auto}
+.m107-sidebar-signature{text-align:center;padding:7px 0 0;color:var(--muted)}
+.m107-sidebar-signature small{display:block;font-size:9px}
+.m107-sidebar-signature button{border:0;background:transparent;color:var(--gym-accent-text);font-size:10px;font-weight:750;letter-spacing:1px;min-height:30px;padding:3px}
+@media(prefers-reduced-motion:no-preference){html[data-motion=on] body.d3-desktop .d3-navbtn{transition:background-color var(--m107-speed,.32s),color var(--m107-speed,.32s),border-color var(--m107-speed,.32s)}}

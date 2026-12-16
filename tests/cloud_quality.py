@@ -170,13 +170,13 @@ try:
         q.evaluate("go('profileBackup')")
         q.wait_for_timeout(500)
         if q.locator("#v8UpdateOverlay").is_visible():
-            # V10 first presents a timed discovery step, then the release film.
-            discover=q.get_by_role("button",name="Découvrir la mise à jour")
-            if discover.is_visible():
-                discover.click()
-            q.get_by_role("button",name="Accéder à l’application").click()
-            q.locator("#motion-release-video").wait_for(state="visible")
-            q.get_by_role("button",name="Continuer vers l’application").click()
+            # The film and release notes are separate; dismiss each visible step.
+            film=q.locator("#motion-film-end")
+            if film.is_visible():
+                film.click(timeout=20000)
+            notes=q.locator("#motion-enter")
+            if notes.is_visible():
+                notes.click(timeout=20000)
             q.locator("#v8UpdateOverlay").wait_for(state="hidden",timeout=20000)
         q.locator("#cloudCompareOpen").click()
         q.locator("#cloudConfirmChoice").wait_for()
