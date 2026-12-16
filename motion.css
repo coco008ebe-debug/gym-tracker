@@ -828,3 +828,76 @@ html.m104-committing #app,html.m104-committing #app *,html.m104-committing #nav 
 }
 #app #hp3Session>.sick-rest-card{margin:0}
 #app #gtspResults>.motion-library-more{justify-self:center}
+
+/* MOTION 10.6.6 — pause, assistant and illustrated history */
+#app .m1066-pause-line{display:flex;justify-content:flex-end;align-items:center;margin-top:3px;min-width:0}
+html[data-appearance] #app .m1066-pause-line .sick-rest-action{width:auto;min-width:0;min-height:44px;padding:4px 8px;margin:0;gap:5px;border:0!important;border-radius:10px;font-size:11px;font-weight:650;line-height:1.2;background:transparent!important;color:inherit!important;box-shadow:none!important;opacity:.9}
+#app .m1066-pause-line .sick-rest-action svg{flex-shrink:0}
+#app .m1066-pause-line .sick-rest-action:hover{opacity:1;text-decoration:underline}
+#app .sick-rest-card.m1066-pause-state{display:grid;position:relative;isolation:isolate;overflow:hidden;padding:18px 14px;min-height:184px;border-radius:15px;place-items:center;text-align:center;background:var(--panel);color:var(--ink);margin:0;--pause-tint:rgba(117,145,163,.22)}
+#app .m1066-pause-state[data-pause-reason=holiday]{--pause-tint:rgba(211,164,92,.22)}
+#app .m1066-pause-state[data-pause-reason=rest]{--pause-tint:rgba(139,113,163,.23)}
+#app .m1066-pause-state[data-pause-reason=fatigue]{--pause-tint:rgba(124,146,153,.22)}
+#app .m1066-pause-state[data-pause-reason=injury]{--pause-tint:rgba(155,131,152,.22)}
+#app .m1066-pause-state[data-pause-reason=busy]{--pause-tint:rgba(110,125,155,.22)}
+#app .m1066-pause-state[data-pause-reason=other]{--pause-tint:rgba(147,131,137,.20)}
+#app .m1066-pause-ghost{position:absolute;inset:14px;z-index:-3;display:grid;align-content:center;gap:12px;filter:blur(4px);opacity:.28;pointer-events:none;text-align:left}
+#app .m1066-pause-ghost strong{font-size:clamp(24px,6vw,36px)}
+#app .m1066-pause-ghost>div{display:flex;gap:5px}
+#app .m1066-pause-fx{position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 10% 12%,var(--pause-tint),transparent 65%),linear-gradient(135deg,var(--pause-tint),transparent 45%,var(--pause-tint))}
+#app .m1066-pause-state[data-pause-reason=illness] .m1066-pause-fx{background:repeating-linear-gradient(117deg,transparent 0 19px,rgba(164,195,211,.23) 20px 21px,transparent 23px 34px),radial-gradient(ellipse at 10% 10%,rgba(190,224,237,.6),transparent 70%),linear-gradient(135deg,var(--pause-tint),transparent,var(--pause-tint))}
+#app .m1066-pause-state[data-pause-reason=holiday] .m1066-pause-fx{background:radial-gradient(circle at 85% 12%,rgba(230,194,137,.46),transparent 55%),linear-gradient(145deg,var(--pause-tint),transparent)}
+#app .m1066-pause-state[data-pause-reason=rest] .m1066-pause-fx{background:radial-gradient(ellipse at 20% 80%,var(--pause-tint),transparent 70%),radial-gradient(ellipse at 80% 10%,var(--pause-tint),transparent 60%)}
+html[data-appearance] #app #hp3Session .m1066-pause-content :is(h2,p,small),#app .m1066-pause-content :is(h2,p,small){color:var(--ink)!important}
+#app .m1066-pause-content{display:grid;justify-items:center;gap:7px;max-width:100%;min-width:0}
+#app .m1066-pause-content .sick-rest-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:50%;background:var(--panel);color:var(--gym-accent-text)}
+html[data-appearance] #app .m1066-pause-content h2,html[data-appearance] #app #hp3Session .m1066-pause-content h2{font-size:clamp(17px,4.6vw,22px);line-height:1.23;margin:0;overflow-wrap:anywhere}
+#app .m1066-pause-content p{font-size:12px;line-height:1.45;max-width:34ch;margin:0}
+#app .m1066-pause-content button{font-size:11px;min-height:44px;background:var(--panel);color:var(--ink);padding:4px 12px;border-radius:25px}
+.m1066-pause-dialog{display:grid;gap:10px;min-width:0;color:var(--ink)}
+.m1066-reasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.m1066-reasons label{display:flex;align-items:center;gap:7px;min-width:0;min-height:48px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font-size:12px;overflow-wrap:anywhere;cursor:pointer}
+.m1066-reasons label:has(input:checked){border-color:var(--gym-accent-text);background:var(--motion-soft)}
+.m1066-reasons label input{width:16px;min-width:16px;height:16px;min-height:16px;margin:0;accent-color:var(--gym-accent-solid)}
+.m1066-reasons svg{flex-shrink:0;color:var(--gym-accent-text)}
+#app .m11-tools{min-width:0;width:100%;box-sizing:border-box;overflow:visible}
+#app .m11-tools>summary{display:grid;grid-template-columns:38px minmax(0,1fr) 22px;align-items:center;gap:10px;min-height:58px;padding:7px 0;list-style:none;color:var(--ink);margin:0;box-sizing:border-box;cursor:pointer}
+#app .m11-tools>summary::-webkit-details-marker{display:none}
+#app .m1066-assistant-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--motion-soft);color:var(--gym-accent-text)}
+#app .m1066-assistant-copy{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere;line-height:1.2}
+#app .m1066-assistant-copy small{color:var(--muted);font-size:11px;font-weight:500}
+#app .m1066-assistant-arrow{display:grid;place-items:center;transition:transform .23s ease}
+#app .m11-tools[open] .m1066-assistant-arrow{transform:rotate(90deg)}
+#app .m11-tools>div{padding-bottom:10px;min-width:0}
+#app .m11-tools button{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;width:100%;margin:0;line-height:1.25;color:var(--ink);white-space:normal;overflow-wrap:anywhere}
+@media(max-width:380px){#app .m11-tools>div{grid-template-columns:minmax(0,1fr)}}
+#app .m1066-history-preview{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:7px;align-items:start;min-width:0;margin-top:3px}
+#app .m1066-history-tile{display:grid;gap:4px;min-width:0}
+#app .m1066-history-tile>small{font-size:10px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+#app .m1066-history-image{position:relative;display:grid;place-items:center;width:100%;height:68px;min-height:0;border-radius:9px;overflow:hidden;background:var(--surface)}
+#app .m1066-history-image img{width:100%;height:100%;object-fit:contain;min-height:0}
+#app .m1066-history-image [hidden]{display:none!important}
+#app .m1066-history-image .g915-image-label{position:absolute;bottom:0;left:0;right:0;font-size:8px;background:var(--panel);color:var(--ink);text-align:center;line-height:1.2}
+#app .m1066-history-image .g915-image-missing{display:grid;justify-items:center;gap:3px;color:var(--muted);font-size:9px;text-align:center}
+#app .m1066-history-more{align-self:center;font-size:12px;font-weight:700;color:var(--gym-accent-text)}
+#app .motion-history-ex .motion-record-image{width:70px;height:70px}
+#app .motion-history-ex{grid-template-columns:70px minmax(0,1fr);align-items:center}
+#app .motion-history-card summary>i{transition:transform .24s ease}
+#app .motion-history-card[open] summary>i{transform:rotate(180deg)}
+@media(prefers-reduced-motion:no-preference){html[data-motion=on] #app .m1066-pause-fx{animation:m1066PauseIn .7s ease-out both}html[data-motion=on] #app .m1066-pause-state[data-pause-reason=illness] .m1066-pause-fx{animation:m1066Freeze .95s cubic-bezier(.2,.8,.2,1) both}html[data-motion=on] #app .m1066-pause-content{animation:m1066Content .38s .12s both}html[data-motion=on] #app .motion-history-card[open] .motion-history-ex{animation:m1066Content .25s ease both}}
+@keyframes m1066PauseIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+@keyframes m1066Freeze{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0)}}
+@keyframes m1066Content{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#app .m1066-assistant-arrow,#app .motion-history-card summary>i{transition:none}}
+html[data-appearance] #app .hp3 #hp3Session:has(>.m1066-pause-state){padding:0!important;background:var(--panel)!important;border:1px solid var(--line)!important}
+#app #hp3Session:has(>.m1066-pause-state)::before{display:none}
+#app #hp3Session>.m1066-pause-state{border:0;border-radius:inherit;width:100%;box-sizing:border-box}
+@media(prefers-reduced-motion:no-preference){
+html[data-motion=on] #app .m1066-pause-state[data-pause-reason=holiday] .m1066-pause-fx{animation:m1066Sun .85s ease-out both}
+html[data-motion=on] #app .m1066-pause-state[data-pause-reason=rest] .m1066-pause-fx{animation:m1066Rest .95s ease-out both}
+html[data-motion=on] #app .m1066-pause-state[data-pause-reason=fatigue] .m1066-pause-fx{animation:m1066Rest .7s ease-out both}
+html[data-motion=on] #app .m1066-pause-state[data-pause-reason=busy] .m1066-pause-fx{animation:m1066Busy .55s ease-out both}
+}
+@keyframes m1066Sun{from{opacity:0;transform:translate(25px,-15px) scale(.8)}to{opacity:1;transform:none}}
+@keyframes m1066Rest{from{opacity:0;transform:scale(1.13);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+@keyframes m1066Busy{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}

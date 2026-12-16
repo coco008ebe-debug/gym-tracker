@@ -277,3 +277,10 @@ html[data-appearance] #d3Coach .d3-coach-open{
 }
 html[data-appearance] body.d3-desktop #app .c2-shell{color:var(--ink)}
 html[data-appearance] body.d3-desktop #app .c2-shell :is(h1,h2,h3,p,.c2-card b){color:var(--ink)}
+
+/* MOTION 10.6.6 — full-card drag */
+body.d3-desktop #app .hp3.d3-editing>[data-d3-widget]{cursor:grab;user-select:none;-webkit-user-select:none}
+body.d3-desktop #app .hp3.d3-editing>[data-d3-widget] :is(button,a,input,select,img){cursor:grab}
+body.d3-desktop #app .hp3.d3-editing.d3-pointer-active>[data-d3-widget]{animation:none!important;rotate:0;cursor:grabbing}
+body.d3-desktop #app .hp3.d3-editing>.d3-drag-source{opacity:.22;outline:2px dashed var(--gym-accent-text);outline-offset:3px}
+#app .d3-pointer-ghost{position:fixed!important;z-index:1500!important;pointer-events:none!important;box-sizing:border-box!important;margin:0!important;opacity:.97!important;background:var(--panel);color:var(--ink);border:1px solid var(--gym-accent-text);border-radius:16px;box-shadow:0 20px 55px #0005;overflow:hidden;animation:none!important;rotate:0!important;will-change:transform}
