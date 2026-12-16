@@ -1,5 +1,5 @@
-const CACHE='gym-v192-motion-signature-experience',IMAGE_CACHE=CACHE+'-images',MAX_IMAGES=96;
-const CORE=['./','./index.html','./style.css?v=153','./app.js?v=192','./gym-913-data.js?v=153','./gym-913.js?v=153','./gym-913.css?v=153','./gym-914.js?v=153','./gym-914.css?v=153','./gym-915.js?v=192','./gym-915.css?v=153','./gym-920.css?v=154','./gym-desktop-v3.css?v=192','./gym-desktop-v3.js?v=192','./motion.css?v=192','./boot.js?v=192','./manifest.webmanifest','./manifest.webmanifest?v=187','./motion-icon.svg','./motion-icon-180.png','./motion-icon-192.png','./motion-icon-512.png','./images/nutrition/foods.svg'];
+const CACHE='gym-v193-motion-smart-notifications',IMAGE_CACHE=CACHE+'-images',MAX_IMAGES=96;
+const CORE=['./','./index.html','./style.css?v=153','./app.js?v=193','./gym-913-data.js?v=153','./gym-913.js?v=153','./gym-913.css?v=153','./gym-914.js?v=153','./gym-914.css?v=153','./gym-915.js?v=193','./gym-915.css?v=153','./gym-920.css?v=154','./gym-desktop-v3.css?v=193','./gym-desktop-v3.js?v=193','./motion.css?v=193','./boot.js?v=193','./manifest.webmanifest','./manifest.webmanifest?v=187','./motion-icon.svg','./motion-icon-180.png','./motion-icon-192.png','./motion-icon-512.png','./images/nutrition/foods.svg'];
 const coreURLs=new Set(CORE.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(async c=>{await c.addAll(CORE.map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'})));await self.skipWaiting()})));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('gym-')&&x!==CACHE&&x!==IMAGE_CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
@@ -13,4 +13,13 @@ self.addEventListener('fetch',e=>{
  if(local&&/\/motion-film-v5\/part-\d{2}\.bin$/.test(u.pathname)){e.respondWith((async()=>{let c=await caches.open(CACHE),old=await c.match(req);if(old)return old;let r=await fetch(req);if(r.ok)try{await c.put(req,r.clone())}catch{}return r})());return}
  if(req.mode==='navigate'){e.respondWith((async()=>{try{let r=await fetch(req,{cache:'no-store'});if(r.ok)return r;return (await caches.match(new URL('./index.html',self.registration.scope).href,{cacheName:CACHE}))||r}catch{return (await caches.match(new URL('./index.html',self.registration.scope).href,{cacheName:CACHE}))||Response.error()}})());return}
  if(coreURLs.has(u.href)){e.respondWith((async()=>{try{let c=await caches.open(CACHE),old=await c.match(req);if(old)return old}catch{}return fetch(req)})())}
+});
+
+/* Local notifications: only allow known internal destinations. */
+self.addEventListener('notificationclick',e=>{
+ e.notification.close();
+ const allowed=['home','program','nutrition','messages','sportCoach','stats','settings','ranks','friends','missions','updates'];
+ const page=allowed.includes(e.notification.data?.page)?e.notification.data.page:'home';
+ const url=new URL('./',self.registration.scope);url.searchParams.set('notification',page);
+ e.waitUntil((async()=>{const clients=await self.clients.matchAll({type:'window',includeUncontrolled:true});const client=clients.find(c=>c.url.startsWith(self.registration.scope)&&typeof c.focus==='function');if(client){await client.focus();client.postMessage({type:'gym-notification-open',page});return}await self.clients.openWindow(url.href)})());
 });
