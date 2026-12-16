@@ -1048,3 +1048,14 @@ dialog.m1081-overlay::backdrop{background:#1b11285c;backdrop-filter:blur(8px);-w
 .m1081-remote{display:grid;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--panel)}.m1081-remote-title{display:flex;align-items:center;gap:8px}.m1081-remote-title svg{color:var(--gym-accent-text)}.m1081-remote-title h3{margin:0!important}.m1081-remote-title small{color:var(--muted)}#m1081Diagnostic{display:grid;gap:4px;font-size:11px;color:var(--muted);overflow-wrap:anywhere}
 @media(max-width:700px),(pointer:coarse){dialog.m1081-overlay{inset:0!important;width:100vw!important;height:100dvh!important;border-radius:0!important;border:0!important}.m1081-center-head{padding-top:calc(18px + env(safe-area-inset-top,0px))}.m1081-center-foot{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}}
 @media(prefers-reduced-motion:no-preference){html[data-motion=on] dialog.m1081-overlay[open]{animation:m1081Open .32s cubic-bezier(.16,1,.3,1) both}@keyframes m1081Open{from{opacity:0;transform:translateY(-9px) scale(.98)}to{opacity:1;transform:none}}}
+
+/* Notification Control */
+.m1082-choices{display:grid;gap:8px;min-width:0;text-align:left;width:100%}
+.m1082-count{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0}
+.m1082-count b{font-size:12px}.m1082-count button,.m1082-group-toggle{min-width:0;min-height:36px;font-size:11px;white-space:normal;margin:0!important}
+.m1082-group-toggle{width:100%;margin-top:5px!important;background:var(--motion-soft);color:var(--gym-accent-text)}
+.m1082-choices .m108-setting{min-height:46px}.m1082-choices .setting-switch{flex:none}
+dialog.m1082-choice-dialog{width:min(540px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+.m1082-intro .m108-orbit{width:74px;height:74px;margin:6px auto}.m1082-intro .m108-orbit svg{width:50px;height:50px}
+.m1082-intro .m1082-actions{display:grid;gap:6px;position:sticky;bottom:-1px;background:var(--panel);padding:10px 0 3px;border-top:1px solid var(--line);z-index:2}
+.m1082-actions button{margin:0!important;min-height:44px;white-space:normal}.m1082-hint{font-size:11px;color:var(--muted)}
