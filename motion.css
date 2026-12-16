@@ -1353,3 +1353,44 @@ html[data-appearance] #app .motion-setup .m1091-levels button[aria-pressed="true
 @keyframes m1091Tap{0%{transform:translate(12px,12px);opacity:0}40%{transform:none;opacity:1}65%{transform:scale(.75)}100%{transform:none;opacity:1}}
 @media(min-width:1024px) and (hover:hover){#motion109Tour.m1091-tour{justify-content:flex-end;padding:18px}}
 @media(prefers-reduced-motion:reduce){.m1091-pointer.m1091-click{animation:none}.m1091-spot{transition:none}}
+
+/* 10.9.2 — adaptive, compact guide and cinematic first welcome */
+#motion109Tour.m1092-tour{display:block!important;background:transparent!important;padding-top:max(12px,env(safe-area-inset-top,0px))!important;padding-bottom:max(12px,env(safe-area-inset-bottom,0px))!important}
+#motion109Tour.m1092-tour section{position:fixed!important;box-sizing:border-box;width:min(310px,calc(100vw - 24px))!important;max-height:calc(100dvh - 24px);overflow:auto;gap:4px!important;padding:9px 11px!important;border-radius:16px!important;background:color-mix(in srgb,var(--panel) 94%,transparent)!important;backdrop-filter:blur(20px) saturate(150%);text-align:left;transition:top .28s ease,left .28s ease}
+#motion109Tour.m1092-tour h2{font-size:16px!important;line-height:1.2!important}
+#motion109Tour.m1092-tour p{font-size:11px!important;line-height:1.42!important}
+#motion109Tour.m1092-tour small{font-size:9px!important;letter-spacing:.5px}
+#motion109Tour.m1092-tour button{min-height:32px!important;padding:5px 9px!important;font-size:10px!important}
+#motion109Tour.m1092-tour button[data-next]{background:var(--gym-accent-solid,#641b3a)!important;color:#fff!important}
+#motion109Tour.m1092-tour .m1091-spot{box-shadow:0 0 0 3px #ffffff90,0 0 0 200vmax #170c2015;box-sizing:border-box}
+#motion109Tour.m1092-tour .m1091-pointer{width:36px;height:40px;transition:top .3s ease,left .3s ease}
+#motion109Tour.m1092-tour .m1091-pointer.m1091-click{animation:m1092Finger .65s ease both}
+@keyframes m1092Finger{0%{transform:translate(8px,14px);opacity:0}40%{transform:none;opacity:1}65%{transform:scale(.8);opacity:1}100%{transform:none;opacity:1}}
+#motion109Tour.m1092-finished section{text-align:center;gap:9px!important;padding:18px!important;animation:m1092Reveal .5s ease both}
+#motion109Tour.m1092-finished h2{font-size:26px!important}
+#motion109Tour.m1092-finished .m1091-tour-actions{justify-content:center}
+#motion109Tour [hidden]{display:none!important}
+.m1092-finish-mark{width:72px;height:72px;border-radius:50%;margin:2px auto;display:grid;place-items:center;position:relative;background:#641b3a;color:#fff}
+.m1092-finish-mark svg{width:42px;height:42px;animation:m1092Logo .85s both}
+.m1092-finish-mark i{position:absolute;inset:0;border:1px solid #a76185;border-radius:50%;animation:m1092Ring 1.4s ease-out both}
+.m1092-finish-mark i:nth-of-type(2){animation-delay:.15s}.m1092-finish-mark i:nth-of-type(3){animation-delay:.3s}
+#motion1092Welcome{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#9e5277,#641b3a 43%,#20101c 100%);color:#fff;text-align:center;transition:opacity .42s ease,transform .42s ease}
+#motion1092Welcome.exit{opacity:0;transform:scale(1.07);pointer-events:none}
+.m1092-welcome-art{position:absolute;inset:0;display:grid;place-items:center;z-index:-1;overflow:hidden}
+.m1092-welcome-art i{position:absolute;width:min(82vw,560px);aspect-ratio:1;border:1px solid #ffffff40;border-radius:50%;animation:m1092Orbit 2.8s cubic-bezier(.16,1,.3,1) both}
+.m1092-welcome-art i:nth-child(2){animation-delay:.12s}.m1092-welcome-art i:nth-child(3){animation-delay:.25s}.m1092-welcome-art i:nth-child(4){animation-delay:.38s}
+.m1092-welcome-content{width:min(90%,560px);display:grid;justify-items:center;gap:12px;padding:20px;box-sizing:border-box}
+#motion1092Welcome .film-mark{width:96px;height:96px;color:#fff;filter:drop-shadow(0 0 24px #fff5);animation:m1092Logo 1.1s cubic-bezier(.16,1,.3,1) both}
+#motion1092Welcome strong{font-size:clamp(48px,12vw,92px);line-height:1;letter-spacing:-.07em;color:#fff;animation:m1092Reveal .7s .25s both}
+#motion1092Welcome h2{font-size:clamp(19px,5vw,30px);margin:0;color:#fff;animation:m1092Reveal .7s .45s both}
+#motion1092Welcome p,#motion1092Welcome small{margin:0;color:#f6e5ee;font-size:12px;animation:m1092Reveal .7s .55s both}
+#motion1092Welcome small{font-size:10px;letter-spacing:2px}
+.m1092-welcome-line{width:110px;height:2px;border-radius:2px;background:#fff;transform-origin:left;animation:m1092Line 1.9s .3s both}
+#motion1092Welcome button{position:absolute;bottom:max(24px,env(safe-area-inset-bottom,0px));right:20px;min-height:40px;padding:8px 18px;border:1px solid #ffffff50;border-radius:24px;color:#fff;background:#ffffff16;font-size:12px}
+@keyframes m1092Logo{from{transform:scale(.38) translateY(12px);opacity:0}65%{transform:scale(1.1);opacity:1}to{transform:none;opacity:1}}
+@keyframes m1092Reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes m1092Orbit{from{transform:scale(.3);opacity:0}40%{opacity:.7}to{transform:scale(2.4);opacity:.18}}
+@keyframes m1092Ring{from{transform:scale(.8);opacity:.9}to{transform:scale(1.8);opacity:0}}
+@keyframes m1092Line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){#motion1092Welcome *,#motion109Tour.m1092-tour *{animation:none!important;transition:none!important}}
+html[data-motion=off] #motion1092Welcome *,html[data-motion=off] #motion109Tour.m1092-tour *{animation:none!important;transition:none!important}
