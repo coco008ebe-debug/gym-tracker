@@ -1317,3 +1317,39 @@ html[data-appearance] #app .motion-setup[data-m109-stage="2"] .gt81-choices butt
 .m109-tour-progress{height:4px;border-radius:10px;overflow:hidden;background:var(--line)}.m109-tour-progress i{height:100%;display:block;background:var(--gym-accent-solid);transition:width .3s ease}
 @media(min-width:1024px) and (hover:hover){#motion109Tour{justify-content:flex-end;align-items:flex-end;padding:20px}}
 @media(prefers-reduced-motion:reduce){#app .motion-setup .m109-reorder .m101-program-card,.m109-tour-progress i{transition:none}}
+
+/* 10.9.1 — onboarding visual feedback and focused tour */
+html[data-appearance] #app .motion-setup[data-m109-stage="2"] .gt81-choices button{min-height:84px!important;align-items:center!important;justify-content:center!important;position:relative;gap:6px!important;padding:9px 3px!important}
+#app .motion-setup[data-m109-stage="2"] .gt81-choices .gt81-icon-tile{box-sizing:border-box!important;flex:0 0 30px!important;width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;max-width:30px!important;max-height:30px!important;border-radius:50%!important}
+#app .motion-setup[data-m109-stage="2"] .gt81-choices .gt81-choice-mark{box-sizing:border-box!important;flex:0 0 18px!important;width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important;max-width:18px!important;max-height:18px!important;border-radius:50%!important}
+#app .motion-setup[data-m109-stage="2"] .gt81-choice-mark svg{width:12px!important;height:12px!important}
+#app .motion-setup[data-m109-stage="2"] .gt81-choice-text{flex:0 1 auto!important;min-width:0;text-align:center}
+html[data-appearance] #app .motion-setup .m1091-levels button,html[data-appearance] #app .motion-setup button.m1091-auto-card{display:flex!important;align-items:center!important;gap:10px!important;min-height:60px!important;text-align:left!important;width:100%!important;padding:10px!important;border:1px solid var(--line)!important;border-radius:14px!important;background:var(--panel)!important;color:var(--ink)!important}
+html[data-appearance] #app .motion-setup .m1091-levels button[aria-pressed="true"],html[data-appearance] #app .motion-setup button.m1091-auto-card[aria-pressed="true"]{border:2px solid var(--gym-accent-solid)!important;background:var(--motion-soft)!important;box-shadow:inset 0 0 0 1px var(--gym-accent-solid)}
+#app .motion-setup :is(.m1091-levels,.m1091-auto-card) .gt81-choice-text{flex:1;min-width:0;display:grid;gap:3px}
+#app .motion-setup .m1091-levels .gt81-level{flex:0 0 42px!important;gap:3px!important}
+#app .motion-setup .m1091-levels .gt81-level i{width:4px!important}
+#app .motion-setup :is(.m1091-levels,.m1091-auto-card) .gt81-choice-mark{flex:0 0 23px!important;width:23px!important;height:23px!important;border-radius:50%!important}
+#app .motion-setup .m1091-selection{font-size:12px;color:var(--gym-accent-text);margin:5px 0!important;line-height:1.45}
+#app .motion-setup .m1091-reason{font-size:12px;color:var(--muted);margin:2px 0!important}
+#app .motion-setup .m1091-explain summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none}
+#app .motion-setup .m1091-explain summary::-webkit-details-marker{display:none}
+#app .motion-setup .m1091-explain>div{display:grid;gap:4px;padding:8px 0;border-bottom:1px solid var(--line)}
+#app .motion-setup .m1091-explain small{font-size:11px;color:var(--muted)}
+#app .motion-setup .m1091-explain b{font-size:12px;line-height:1.4}
+#app .motion-setup .m1091-explain p{font-size:12px;line-height:1.5;margin:8px 0 0}
+#app .motion-setup .m1091-adjust{min-height:40px;border-radius:22px;font-size:12px;margin:6px 0}
+#motion109Tour.m1091-tour{background:transparent!important;align-items:flex-end;justify-content:center;padding:12px 12px calc(88px + env(safe-area-inset-bottom,0px));pointer-events:auto}
+#motion109Tour.m1091-target-bottom{align-items:flex-start!important;padding-top:calc(65px + env(safe-area-inset-top,0px))}
+#motion109Tour.m1091-tour section{position:relative;z-index:3;gap:6px;padding:12px 15px;border-radius:19px;width:min(380px,100%);background:var(--panel);box-shadow:0 8px 30px #0003}
+#motion109Tour.m1091-tour h2{font-size:20px!important}
+#motion109Tour.m1091-tour p{font-size:12px!important}
+#motion109Tour.m1091-tour button{min-height:32px!important;padding:5px 10px!important;font-size:11px!important}
+.m1091-tour-actions{display:flex;justify-content:space-between;gap:8px}
+.m1091-spot{position:fixed;z-index:1;border:2px solid var(--gym-accent-solid,#9c527a);border-radius:13px;box-shadow:0 0 0 4px #ffffff90,0 0 0 200vmax #170c202c;pointer-events:none;transition:top .15s,left .15s,width .15s,height .15s}
+.m1091-pointer{position:fixed;z-index:2;width:31px;height:31px;pointer-events:none;filter:drop-shadow(0 2px 5px #0005)}
+.m1091-pointer svg{width:100%;height:100%}.m1091-pointer[hidden],.m1091-spot[hidden]{display:none!important}
+.m1091-pointer.m1091-click{animation:m1091Tap .65s ease both}
+@keyframes m1091Tap{0%{transform:translate(12px,12px);opacity:0}40%{transform:none;opacity:1}65%{transform:scale(.75)}100%{transform:none;opacity:1}}
+@media(min-width:1024px) and (hover:hover){#motion109Tour.m1091-tour{justify-content:flex-end;padding:18px}}
+@media(prefers-reduced-motion:reduce){.m1091-pointer.m1091-click{animation:none}.m1091-spot{transition:none}}
