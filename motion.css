@@ -1255,3 +1255,12 @@ body.d3-desktop #app .m1086-day-edit{grid-column:1/-1}
 #app .m1086-body-fold[open]>summary svg{transform:rotate(180deg)}
 #app .m1086-body-fold>div{margin-top:10px;min-width:0}
 @media(max-width:700px),(pointer:coarse){#app .m1086-history-head{gap:3px}#app .m1086-progress-heading small{margin-left:auto}#app .m1086-exercise-card .progress-graph svg{max-height:170px}#app .m1086-weight{padding:10px}}
+
+/* Today's edit action is part of the same card, with separate accessible buttons. */
+#app .gt91-day.m1086-editable-day{display:grid!important;grid-template-columns:35px minmax(0,1fr);align-items:center!important;gap:7px}
+#app .m1086-day-stack{display:grid;min-width:0;gap:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+#app .m1086-day-stack.chosen{border-color:var(--gym-accent-text);background:var(--motion-soft)}
+#app .m1086-day-stack>.gt91-daycard{width:100%;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#app .m1086-day-stack .m1086-day-edit{grid-column:auto;display:flex;justify-content:flex-end;margin:0;padding:5px 8px 7px;border-top:1px solid var(--line)}
+#app .m1086-day-stack .motion-edit-day{background:var(--panel)}
+body.d3-desktop #app .d3-plan-grid .gt91-day.m1086-editable-day{grid-template-columns:minmax(0,1fr)}
