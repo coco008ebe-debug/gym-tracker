@@ -46,6 +46,32 @@ function planGrid(){
 }
 function key(n){return n.dataset.d3Widget||widgetClasses.find(c=>n.classList.contains(c))||''}
 function order(){let nodes=widgets(),keys=nodes.map(key),stored=get(orderKey());return [...new Set([...(Array.isArray(stored)?stored.filter(k=>keys.includes(k)):[]),...keys])]}
+const desktopPresets={
+ session:{label:'Séance d’abord',priority:['hp3-session','home-activity','hp3-week','hp3-shortcuts','hp3-coach','hp3-metric-block']},
+ progress:{label:'Progression d’abord',priority:['hp3-metric-block','hp3-volume','hp3-muscle-section','home-activity','hp3-league-section','hp3-session']}
+};
+function d3PresetPreview(){
+ if(page!=='home'||!layoutEditing)return;
+ const existing=order(),cards=widgets(),names={
+  'hp3-session':'Séance du jour','home-activity':'Objectif hebdomadaire','hp3-week':'Planning','hp3-shortcuts':'Accès rapides',
+  'hp3-coach':'Gym Coach','hp3-metric-block':'Performances','hp3-volume':'Volume d’entraînement',
+  'hp3-muscle-section':'Activité musculaire','hp3-league-section':'Récompenses','hp3-habits':'Habitudes',
+  'hp3-last':'Dernière séance','hp3-rank':'Classement','hp3-missions':'Missions'
+ };
+ const selection=motion101Dialog('Dispositions de l’accueil','<h2>Choisir une disposition</h2><div class="d3-preset-options">'+Object.entries(desktopPresets).map(([k,p])=>'<button type="button" data-preset="'+k+'">'+p.label+'</button>').join('')+'</div><h3>Aperçu des premières cartes</h3><ol class="d3-preset-preview" aria-live="polite"></ol><button class="primary" type="button" data-preset-apply>Appliquer cette disposition</button><button type="button" data-m101-close>Annuler</button>');
+ if(!selection)return;
+ const choices=selection.d.querySelectorAll('[data-preset]');
+ let next=existing;
+ const preview=k=>{
+  const preset=desktopPresets[k],visible=new Set(cards.filter(card=>!card.hidden).map(key));
+  next=[...new Set([...preset.priority.filter(id=>existing.includes(id)),...existing])];
+  choices.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.preset===k)));
+  selection.d.querySelector('.d3-preset-preview').innerHTML=next.filter(id=>visible.has(id)).slice(0,6).map(id=>'<li>'+esc(names[id]||id)+'</li>').join('');
+ };
+ choices.forEach(button=>button.onclick=()=>preview(button.dataset.preset));
+ selection.d.querySelector('[data-preset-apply]').onclick=()=>{selection.close();if(page==='home'&&layoutEditing)updateOrder(next)};
+ preview('session');selection.d.showModal();
+}
 function applyOrder(){
  const host=widgetHost(),nodes=widgets();
  if(!host){layoutEditing=false;editingHost=null;return}
@@ -54,7 +80,7 @@ function applyOrder(){
  let toolbar=host.querySelector(':scope > .d3-layout-tools');
  if(!toolbar){toolbar=el('div',null,'d3-layout-tools');host.prepend(toolbar)}
  if(!toolbar.querySelector('button')){
-  toolbar.innerHTML='<button type="button" aria-pressed="false" data-d3-layout></button><button type="button" data-d3-layout-reset hidden>Réinitialiser</button><span hidden>Maintiens une carte entière pour la déplacer. Utilise le bouton de largeur pour l’agrandir.</span>';
+  toolbar.innerHTML='<button type="button" aria-pressed="false" data-d3-layout></button><button type="button" data-d3-layout-reset hidden>Réinitialiser</button><button type="button" data-d3-presets hidden>Dispositions</button><span hidden>Maintiens une carte entière pour la déplacer. Utilise le bouton de largeur pour l’agrandir.</span>';
  }
  const toggle=toolbar.querySelector('button'),title=layoutEditing?'Terminer la réorganisation':'Réorganiser les cartes';
  if(toggle.dataset.label!==title){
@@ -63,6 +89,7 @@ function applyOrder(){
   toggle.setAttribute('aria-pressed',String(layoutEditing));
  }
  toolbar.querySelector('span').hidden=!layoutEditing;toolbar.querySelector('[data-d3-layout-reset]').hidden=!layoutEditing;
+ toolbar.querySelector('[data-d3-presets]').hidden=!layoutEditing||page!=='home';
  const positions=previewOrder||order();
  for(let card of nodes){
   const id=key(card);
@@ -150,7 +177,7 @@ function schedule(){if(!frame)frame=requestAnimationFrame(refresh)}
 function toggleFilter(field,i){let k=smartThemes()[i]?.[0];if(!k)return;let a=gtSport[field]||[];gtSport[field]=a.includes(k)?a.filter(x=>x!==k):[...a,k];gtSport.limit=30;render()}
 function full(){let p=document.fullscreenElement?document.exitFullscreen?.():root.requestFullscreen?.();p?.catch(()=>gxToast('info','Plein écran','Utilise F11 si le navigateur bloque cette commande.'))}
 function navigate(p){if(!nav.some(x=>x[0]===p)&&!['search','profileBackup','coach','customhome'].includes(p))return;if(page==='work')return;closeMenu();go(p);if(p==='search')requestAnimationFrame(()=>document.getElementById('v8Search')?.focus());if(p==='coach')coachOpen=false;schedule()}
-document.addEventListener('click',e=>{if(!enabled())return;let t=e.target.closest('button,[data-map]');if(menu&&!e.target.closest('#d3Context')&&!e.target.closest('.d3-grip'))closeMenu();if(!t)return;if(t.hasAttribute('data-d3-layout')){setLayoutEditing(!layoutEditing);return}if(t.hasAttribute('data-d3-layout-reset')){put(orderKey()+'-sizes',{});updateOrder([]);return}if(t.hasAttribute('data-d3-resize')&&layoutEditing){const n=t.closest('[data-d3-widget]'),k=key(n),sizes=get(orderKey()+'-sizes')||{},host=widgetHost();if(!n||!host)return;const full=n.getBoundingClientRect().width>host.clientWidth*.75;sizes[k]=full?'half':'full';put(orderKey()+'-sizes',sizes);applyOrder();return}if(t.hasAttribute('data-d3-advice')){c2Tab='recs';navigate('coach');return}if(t.closest('#d3Sidebar,#d3Coach,#d3Context,.d3-workside,.d3-muscles,.d3-grip')){
+document.addEventListener('click',e=>{if(!enabled())return;let t=e.target.closest('button,[data-map]');if(menu&&!e.target.closest('#d3Context')&&!e.target.closest('.d3-grip'))closeMenu();if(!t)return;if(t.hasAttribute('data-d3-presets')){d3PresetPreview();return}if(t.hasAttribute('data-d3-layout')){setLayoutEditing(!layoutEditing);return}if(t.hasAttribute('data-d3-layout-reset')){put(orderKey()+'-sizes',{});updateOrder([]);return}if(t.hasAttribute('data-d3-resize')&&layoutEditing){const n=t.closest('[data-d3-widget]'),k=key(n),sizes=get(orderKey()+'-sizes')||{},host=widgetHost();if(!n||!host)return;const full=n.getBoundingClientRect().width>host.clientWidth*.75;sizes[k]=full?'half':'full';put(orderKey()+'-sizes',sizes);applyOrder();return}if(t.hasAttribute('data-d3-advice')){c2Tab='recs';navigate('coach');return}if(t.closest('#d3Sidebar,#d3Coach,#d3Context,.d3-workside,.d3-muscles,.d3-grip')){
  if(t.dataset.d3Go){navigate(t.dataset.d3Go);return}
  if(t.hasAttribute('data-d3-collapse')){collapsed=!collapsed;put('collapsed',collapsed);schedule();return}
  if(t.hasAttribute('data-d3-full')){full();return}
@@ -166,7 +193,7 @@ document.addEventListener('click',e=>{if(!enabled())return;let t=e.target.closes
  if(t.hasAttribute('data-d3-clear')){el41Clear();return}
  }if(t.dataset.d3Friend!==undefined){let i=Number(t.dataset.d3Friend);if(onlineFriends[i]?.accepted)openConversation(i)}
 });
-document.addEventListener('keydown',e=>{if(!enabled()||e.defaultPrevented)return;if(e.key==='Escape'&&menu){closeMenu();return}if(e.key==='Escape'&&layoutEditing){setLayoutEditing(false);app.querySelector('[data-d3-layout]')?.focus();return}const grip=e.target.closest?.('.d3-grip');if(layoutEditing&&grip&&['ArrowUp','ArrowDown'].includes(e.key)){const o=order(),k=key(grip.parentElement);e.preventDefault();move(k,o[o.indexOf(k)+(e.key==='ArrowUp'?-1:1)]);return}if(e.key==='Escape'&&coachOpen&&!gxDialog){coachOpen=false;schedule();return}if(e.target.closest?.('.d3-muscles [data-map]')&&['Enter',' '].includes(e.key)){e.preventDefault();toggleFilter('groups',Number(e.target.dataset.map));return}if(page==='work'||gxDialog||document.querySelector('dialog[open]')||e.target.matches?.('input,textarea,select,[contenteditable=true]'))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();navigate('search')}else if(e.altKey&&/^[1-8]$/.test(e.key)){e.preventDefault();navigate(nav[Number(e.key)-1][0])}});
+document.addEventListener('keydown',e=>{if(!enabled()||e.defaultPrevented)return;if(e.key==='Escape'&&menu){closeMenu();return}if(e.key==='Escape'&&layoutEditing&&!gxDialog){setLayoutEditing(false);app.querySelector('[data-d3-layout]')?.focus();return}const grip=e.target.closest?.('.d3-grip');if(layoutEditing&&grip&&['ArrowUp','ArrowDown'].includes(e.key)){const o=order(),k=key(grip.parentElement);e.preventDefault();move(k,o[o.indexOf(k)+(e.key==='ArrowUp'?-1:1)]);return}if(e.key==='Escape'&&coachOpen&&!gxDialog){coachOpen=false;schedule();return}if(e.target.closest?.('.d3-muscles [data-map]')&&['Enter',' '].includes(e.key)){e.preventDefault();toggleFilter('groups',Number(e.target.dataset.map));return}if(page==='work'||gxDialog||document.querySelector('dialog[open]')||e.target.matches?.('input,textarea,select,[contenteditable=true]'))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();navigate('search')}else if(e.altKey&&/^[1-8]$/.test(e.key)){e.preventDefault();navigate(nav[Number(e.key)-1][0])}});
 app.addEventListener('contextmenu',e=>{if(!enabled()||!widgetHost()||e.target.closest('button:not(.d3-grip),input,select,a,textarea'))return;let n=e.target.closest('[data-d3-widget]');if(n){e.preventDefault();context(n,e.clientX,e.clientY)}});
 /* Pointer-driven drag. Preview changes are in memory until pointerup. */
 function cancelPointerDrag(commit=false){

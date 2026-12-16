@@ -1437,3 +1437,32 @@ html[data-appearance] #app .motion-calendar-card .progress-calendar button.m1094
 #app .progress-calendar .m1094-paused-day svg{width:13px;height:13px;flex:none;display:block;stroke:currentColor}
 #app .progress-calendar .m1094-day-number{font-variant-numeric:tabular-nums;line-height:1}
 @media(max-width:350px){#app .progress-calendar .m1094-paused-day svg{width:10px;height:10px}html[data-appearance] #app .motion-calendar-card .progress-calendar button.m1094-paused-day{gap:1px!important}}
+/* Workout suggestions, quick portions, and dashboard layout previews. */
+#app .motion-return-coach{margin-bottom:14px}
+.motion-return-preview{display:grid;gap:6px;list-style:none;padding:0}
+.motion-return-preview li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.motion-return-preview small{white-space:nowrap;color:var(--muted)}
+.motion-machine-picks{display:grid;gap:6px;margin:12px 0}
+.motion-machine-picks h3{margin:0 0 2px}
+.motion-machine-picks button{
+ display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:8px;text-align:left;
+ min-height:46px;margin:0;padding:6px 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);
+ white-space:normal;
+}
+.motion-machine-picks button img{width:42px;height:40px;object-fit:contain}
+.motion-machine-picks button small{display:block;color:var(--muted)}
+.motion-machine-picks button>span:last-child{font-size:.8rem;color:var(--gym-accent-text)}
+#app .motion-recent-portions{display:flex;align-items:stretch;gap:8px;overflow-x:auto;padding:8px;margin:8px 0}
+#app .motion-recent-portions h3{margin:auto 0;font-size:.86rem;max-width:65px;color:var(--ink)}
+#app .motion-recent-portions button{
+ flex:0 0 auto;max-width:230px;display:grid;grid-template-columns:32px minmax(0,1fr) 16px;align-items:center;gap:8px;
+ text-align:left;min-height:44px;margin:0;padding:6px 8px;border-radius:12px;background:var(--surface);color:var(--ink);white-space:normal;
+}
+#app .motion-recent-portions .gn4-art{width:32px;height:32px;min-width:0;margin:0}
+#app .motion-recent-portions small{display:block;color:var(--muted)}
+#app .nv8-library:has(.nv8-search:not(:placeholder-shown)) .motion-recent-portions{display:none}
+.d3-layout-tools [data-d3-presets][hidden]{display:none}
+.d3-preset-options{display:flex;flex-wrap:wrap;gap:8px}
+.d3-preset-options button[aria-pressed=true]{background:var(--motion-soft);color:var(--gym-accent-text);border-color:var(--gym-accent-text)}
+.d3-preset-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
+.d3-preset-preview li{min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
