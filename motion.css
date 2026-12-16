@@ -1429,3 +1429,11 @@ html[data-motion=on] #app .m1093-coach-glass>button{transition:background .22s e
 @media(max-height:440px){html[data-appearance] body:not(.d3-desktop):is([data-screen=sportCoach],[data-screen=coach]) #app .c2-tabs.m1093-coach-glass{position:static!important}}
 @media(min-width:1024px) and (hover:hover) and (pointer:fine){html[data-appearance] body:is([data-screen=sportCoach],[data-screen=coach]) #app .c2-tabs.m1093-coach-glass{position:sticky;top:76px;z-index:5;width:100%;margin:0}}
 @media(prefers-reduced-motion:reduce){#app .m1093-coach-glass>button{transition:none!important}}
+
+/* 10.9.4 — calendar pause icons follow saved reasons. */
+#app .motion-week-compact .gtsp-days i.m1094-pause-marker{display:grid!important;place-items:center;width:16px!important;height:16px!important;min-height:16px;line-height:1;font-style:normal;background:transparent!important;color:var(--gym-accent-text)!important;border:0!important;margin:0 auto}
+#app .gtsp-days i.m1094-pause-marker svg{display:block;width:15px;height:15px;flex:none}
+html[data-appearance] #app .motion-calendar-card .progress-calendar button.m1094-paused-day{display:flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;flex-direction:row!important;color:var(--gym-accent-text)!important;background:var(--motion-soft)!important;padding:2px!important}
+#app .progress-calendar .m1094-paused-day svg{width:13px;height:13px;flex:none;display:block;stroke:currentColor}
+#app .progress-calendar .m1094-day-number{font-variant-numeric:tabular-nums;line-height:1}
+@media(max-width:350px){#app .progress-calendar .m1094-paused-day svg{width:10px;height:10px}html[data-appearance] #app .motion-calendar-card .progress-calendar button.m1094-paused-day{gap:1px!important}}
