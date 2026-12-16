@@ -734,3 +734,97 @@ html.m104-committing #app,html.m104-committing #app *,html.m104-committing #nav 
   }
   body[data-screen=nutrition]:not(.d3-desktop) #app>.gph-secondary{display:none}
 }
+
+/* Shared library actions, grouped search and the rest day state. */
+#app .g92-library :is(.motion-library-more,.motion-library-custom){
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:48px;
+  padding:10px 14px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--panel);
+  color:var(--ink);
+  white-space:normal;
+}
+#app .g92-library .motion-library-more{
+  justify-content:center;
+  width:fit-content;
+  max-width:100%;
+  margin:12px auto 2px;
+  color:var(--gym-accent-text);
+  background:var(--motion-soft);
+  font-weight:750;
+}
+#app .g92-library .motion-library-custom>span:nth-child(2){flex:1;min-width:0}
+#app .g92-library .motion-library-custom small{display:block;color:var(--muted)}
+.motion-library-action-icon,.motion-search-icon,.sick-rest-icon{
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:36px;
+  height:36px;
+  border-radius:10px;
+  color:var(--gym-accent-text);
+  background:var(--motion-soft);
+}
+#app .motion-search-results{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+#app .motion-search-results>.m102-search-section{margin:0;align-content:start}
+#app .motion-search-page{
+  display:grid;
+  grid-template-columns:36px minmax(0,1fr) 16px;
+  align-items:center;
+  gap:10px;
+  min-height:48px;
+  text-align:left;
+  border-radius:12px;
+  padding:5px 10px;
+  margin:0;
+  background:var(--surface);
+  color:var(--ink);
+}
+#app .motion-search-page .motion-search-icon{min-width:36px;color:var(--gym-accent-text)}
+#app .motion-search-page>svg{color:var(--muted)}
+#app .motion-search-page b{overflow-wrap:anywhere}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine){
+  body.d3-desktop #app .motion-search-results{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  body.d3-desktop #app .motion-search-results>.g97-recent{grid-column:1/-1}
+}
+#app .sick-rest-action{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  min-height:44px;
+  width:100%;
+  margin:6px 0 0;
+  color:var(--gym-accent-text);
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  white-space:normal;
+}
+#app .sick-rest-card{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  min-width:0;
+  background:var(--panel);
+  color:var(--ink);
+  border-color:var(--line);
+}
+#app .sick-rest-card>div{min-width:0}
+#app .sick-rest-card :is(h1,h2,p){color:var(--ink);margin:0 0 6px}
+#app .sick-rest-card button{min-height:44px;white-space:normal}
+#app .sick-rest-dot,#app .gtsp-days i.sick{color:var(--gym-accent-text)}
+#app .hp3-days button.sick>span{background:var(--motion-soft);color:var(--gym-accent-text)}
+@media(prefers-reduced-motion:no-preference){
+  html[data-motion=on] #app .sick-rest-icon{animation:sickRestIn .50s cubic-bezier(.2,.8,.2,1) both}
+}
+@keyframes sickRestIn{
+  from{opacity:0;transform:scale(.7) rotate(-35deg)}
+  to{opacity:1;transform:scale(1) rotate(0)}
+}
+#app #hp3Session>.sick-rest-card{margin:0}
+#app #gtspResults>.motion-library-more{justify-self:center}
