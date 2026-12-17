@@ -5,6 +5,7 @@ import json
 import os
 import re
 import threading
+import time
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -30,12 +31,32 @@ failures=[]
 def check(name, value):
     if not value: raise AssertionError(name)
 def bounds(p, selector):
-    # Compare actual rendered border boxes, not document scrollWidth (which CSS may conceal).
-    data=p.locator(selector).evaluate_all("""els=>els.filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').map(e=>{let r=e.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,height:r.height,text:e.getAttribute('aria-label')||e.textContent.slice(0,60)}})""")
+    # Filter chips are horizontally scrollable. Verify each chip is reachable.
+    data=p.locator(selector).evaluate_all("""els=>els.filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').map(e=>{
+        const strip=e.closest('.motion-pills,.nv8-filters');
+        let old=0,reachable=true;
+        if(strip&&strip!==e){
+            old=strip.scrollLeft;
+            const a=e.getBoundingClientRect(),b=strip.getBoundingClientRect();
+            if(a.right>b.right||a.left<b.left)strip.scrollTo({left:old+a.left-b.left,behavior:'instant'});
+            const x=e.getBoundingClientRect(),y=strip.getBoundingClientRect();
+            reachable=x.left>=y.left-1.5&&x.right<=y.right+1.5;
+        }
+        let r=e.getBoundingClientRect(),out={left:r.left,right:r.right,width:r.width,height:r.height,text:e.getAttribute('aria-label')||e.textContent.slice(0,60),reachable};
+        if(strip&&strip!==e)strip.scrollTo({left:old,behavior:'instant'});
+        return out
+    })""")
     width=p.evaluate("document.documentElement.clientWidth")
     check(selector+" has visible elements",bool(data))
     for r in data:
-        check(f"{selector} outside viewport {r}",r["left"]>=-1.5 and r["right"]<=width+1.5)
+        check(f"{selector} outside viewport {r}",r["reachable"] and r["left"]>=-1.5 and r["right"]<=width+1.5)
+def wait_condition(p, expression, timeout=3000):
+    # Avoid Playwright eval-based waits, without relaxing the production CSP.
+    deadline=time.monotonic()+timeout/1000
+    while time.monotonic()<deadline:
+        if p.evaluate(expression): return
+        p.wait_for_timeout(50)
+    raise AssertionError("Condition not reached: "+expression)
 def click(p, selector):
     l=p.locator(selector).first
     l.evaluate("(e)=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})")
@@ -53,6 +74,15 @@ def run_case(p, name, fn):
         print("FAIL",name,str(e),flush=True)
         try: p.screenshot(path=str(OUT/(name.replace("/","_").replace(" ","_")+".png")),full_page=True,timeout=3000)
         except Exception: pass
+        # A failed assertion must not leave a native modal or dirty draft blocking
+        # later cases. The original failure remains in the report.
+        try:
+            p.reload(wait_until="domcontentloaded")
+            p.locator('html[data-gym-ready="true"][data-motion-boot="ready"]').wait_for(state="attached",timeout=12000)
+            check("isolated test recovery",p.locator("dialog[open],#v8UpdateOverlay,#udTour").count()==0)
+        except Exception as recovery_error:
+            failures.append({"case":name+"/isolation","error":str(recovery_error)})
+            print("FAIL",name+"/isolation",str(recovery_error),flush=True)
 
 with sync_playwright() as pw:
     engine=os.environ.get('GYM_BROWSER','chromium')
@@ -156,7 +186,8 @@ with sync_playwright() as pw:
                     check("drink volume",p.evaluate("gn.unit==='ml'&&Math.abs(gnDisplayQty()-330)<.01"))
                     click(p,'button[onclick="gnAdd()"]')
                     check("drink calories",p.evaluate("state.food.at(-1).foodId==='gn6-cola'&&Math.abs(state.food.at(-1).cal-138.6)<.2"))
-                    check("coach context",p.locator(".gn-coach").last.inner_text().find("boissons sucrées")>=0)
+                    p.evaluate("gnTab(3)")
+                    check("coach context",p.locator(".nv8-advice").filter(has_text="occasionnellement").count()==1 and p.locator(".nv8-advice").filter(has_text="occasionnellement").inner_text().lower().find("cola")>=0)
                     check("machine type",p.evaluate("smartMatch(library.find(x=>x.id==='lib-belt-squat'),'machine')&&exerciseWeighted(library.find(x=>x.id==='lib-belt-squat'))"))
                 finally:
                     p.evaluate("gnPersist('food',window.gt913Prior.food);gnPersist('nutritionFavorites',window.gt913Prior.fav);go('home')")
@@ -346,7 +377,7 @@ with sync_playwright() as pw:
                     bounds(p,".g915-head button[aria-label='Options']")
                     check("options accessible",p.locator(".g915-head button[aria-label='Options']").count()==1)
                     check("floating bar labels",p.locator("#g915MainLabel").inner_text()=="Je suis en place")
-                    check("workout preparation phase",p.locator('.g915-work[data-g92-phase="ready"] .g92-phase-label').count()==1)
+                    check("workout preparation phase",p.locator('.g915-work[data-g92-phase="ready"] .motion-chrono').count()==1)
                     p.evaluate("window.__g92Input=document.getElementById('g915kg')")
                     p.locator("#g915kg").fill("41")
                     check("fluid input stays mounted",p.evaluate("window.__g92Input===document.getElementById('g915kg')&&state.draft.sets['0-0'].kg==='41'"))
@@ -361,13 +392,13 @@ with sync_playwright() as pw:
                     click(p,'.g915-compact-options [data-close]')
                     # Filling fields can scroll the page on short viewports. Establish a real downward gesture.
                     p.evaluate("window.__g915Start=state.draft.focusStarted;document.activeElement?.blur();window.scrollTo(0,0)")
-                    p.wait_for_function("() => (window.scrollY<8 && !document.querySelector('#g915Float.compact'))")
+                    wait_condition(p,"() => (window.scrollY<8 && !document.querySelector('#g915Float.compact'))")
                     p.evaluate("window.scrollTo(0,180)")
-                    p.wait_for_function("() => (window.scrollY>=12)")
-                    p.wait_for_function("() => (!!document.querySelector('#g915Float.compact'))")
+                    wait_condition(p,"() => (window.scrollY>=12)")
+                    wait_condition(p,"() => (!!document.querySelector('#g915Float.compact'))")
                     check("floating bar shrinks down",p.locator("#g915Float.compact").count()==1)
                     p.evaluate("window.scrollTo(0,50)")
-                    p.wait_for_function("() => (!document.querySelector('#g915Float.compact'))")
+                    wait_condition(p,"() => (!document.querySelector('#g915Float.compact'))")
                     check("floating bar expands up",p.locator("#g915Float.compact").count()==0)
                     p.evaluate("beginSeries()")
                     check("single MOTION effort dial",p.locator(".g915-work .motion-dial").count()==1 and p.locator(".g915-work .g99w-dial").count()==0)
@@ -500,7 +531,7 @@ with sync_playwright() as pw:
                     try:
                         p.locator("#chatText").fill("Premier message")
                         p.evaluate("window.qsSendTask=sendOnlineChat();undefined")
-                        p.wait_for_function("() => (typeof window.qsResolve==='function')")
+                        wait_condition(p,"() => (typeof window.qsResolve==='function')")
                         p.locator("#chatText").fill("Deuxième message")
                         p.evaluate("render()")
                         check("draft survives re-render",p.locator("#chatText").input_value()=="Deuxième message")
@@ -701,11 +732,11 @@ with sync_playwright() as pw:
                         check("no spontaneous music",p.evaluate("window.__audioTest.notes===0"))
                         p.evaluate("""()=>{const b=document.createElement('button');b.id='audio-test-tap';b.textContent='Audio test';b.style.cssText='position:fixed;top:80px;left:8px;z-index:2147483647;width:120px;height:44px';document.body.appendChild(b)}""")
                         p.locator("#audio-test-tap").click()
-                        p.wait_for_function("() => (window.__audioTest.notes===1)",timeout=3000)
+                        wait_condition(p,"() => (window.__audioTest.notes===1)",timeout=3000)
                         check("touch sound once",p.evaluate("window.__audioTest.notes===1"))
                         p.evaluate("audioCtx.state='suspended';v8AudioLast=0")
                         p.locator("#audio-test-tap").click()
-                        p.wait_for_function("() => (window.__audioTest.notes===2)",timeout=3000)
+                        wait_condition(p,"() => (window.__audioTest.notes===2)",timeout=3000)
                         check("resumes suspended audio",p.evaluate("audioCtx.state==='running'"))
                         p.evaluate("state.profile.sound=false")
                         p.locator("#audio-test-tap").click()
@@ -716,7 +747,7 @@ with sync_playwright() as pw:
                         p.wait_for_timeout(120)
                         check("navigation category respected",p.evaluate("window.__audioTest.notes===2"))
                         p.evaluate("playGymSound('restEnd')")
-                        p.wait_for_function("() => (window.__audioTest.notes===4)",timeout=3000)
+                        wait_condition(p,"() => (window.__audioTest.notes===4)",timeout=3000)
                         check("rest alert retained",p.evaluate("window.__audioTest.notes===4"))
                     finally:
                         p.evaluate("""raw=>{document.getElementById('audio-test-tap')?.remove();window.AudioContext=window.__audioTest.original;audioCtx=window.__audioTest.oldContext;delete window.__audioTest;gt81=null;state=JSON.parse(raw);save();go('home')}""",before)

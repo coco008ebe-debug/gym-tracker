@@ -1560,3 +1560,9 @@ html[data-motion=on] body:not([data-screen=home]):not([data-screen=work]) #app :
 #app .m1098-search-footer button{min-height:44px}
 #app .ud-history-card[hidden],#app .g99-settings .g99-grid > [hidden]{display:none!important}
 #app .m1098-search :is(button,input,select):focus-visible{outline:2px solid var(--gym-accent-text);outline-offset:2px}
+
+/* MOTION 10.9.9: keep workout touch targets usable, including narrow phones. */
+html[data-appearance] #app .g99w-focus .g99w-step button{width:44px;min-width:44px;flex:0 0 44px;min-height:44px;box-sizing:border-box}
+@media(max-width:420px){
+ html[data-appearance] #app .g99w-focus .g99w-fields{grid-template-columns:minmax(0,1fr)}
+}
