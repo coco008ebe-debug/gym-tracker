@@ -1466,3 +1466,40 @@ html[data-appearance] #app .motion-calendar-card .progress-calendar button.m1094
 .d3-preset-options button[aria-pressed=true]{background:var(--motion-soft);color:var(--gym-accent-text);border-color:var(--gym-accent-text)}
 .d3-preset-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
 .d3-preset-preview li{min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+
+/* MOTION 10.9.7 — Workout PC, presentation only. Mobile and home unchanged. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html[data-appearance] body.d3-desktop[data-screen=work] #app.d3-work {
+    display:grid; grid-template-columns:minmax(190px,.95fr) minmax(0,2.4fr) minmax(175px,.85fr);
+    max-width:1600px!important; gap:clamp(12px,1.5vw,24px); align-items:start;
+    box-sizing:border-box; padding:24px clamp(16px,2.4vw,36px) 110px!important;
+  }
+  html[data-appearance] body.d3-desktop[data-screen=work] #app.d3-work>.g99w-focus {
+    grid-column:2; grid-row:1; width:100%; min-width:0; max-width:none!important;
+    box-sizing:border-box; margin:0; gap:12px;
+  }
+  html[data-appearance] body.d3-desktop[data-screen=work] #app.d3-work>.d3-workside {
+    box-sizing:border-box; min-width:0; position:sticky; top:20px; padding:16px;
+    max-height:calc(100dvh - 40px); overflow:auto; overscroll-behavior:contain;
+    background:var(--panel); border:1px solid var(--line); border-radius:12px; box-shadow:none;
+  }
+  html[data-appearance] body.d3-desktop[data-screen=work] #app #d3Exercises {grid-column:1;grid-row:1}
+  html[data-appearance] body.d3-desktop[data-screen=work] #app #d3Live {grid-column:3;grid-row:1}
+  html[data-appearance] body.d3-desktop[data-screen=work] #app .d3-workside .d3-list>button {min-height:56px;padding:10px 8px;border-radius:10px;white-space:normal}
+  html[data-appearance] body.d3-desktop[data-screen=work] #app .d3-workside .d3-list>button.active {border-color:var(--gym-accent-text);box-shadow:inset 3px 0 var(--gym-accent-text)}
+  html[data-appearance] body.d3-desktop[data-screen=work] #app .d3-workside .d3-stat {border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:14px 0}
+  html[data-appearance] body.d3-desktop[data-screen=work] #app .g99w-focus .g92-current-exercise {padding:16px;border-radius:12px;min-width:0}
+  html[data-appearance] body.d3-desktop[data-screen=work] #app .g99w-focus .g99w-picture .g99w-posepair {width:clamp(112px,12vw,172px);height:100px;max-width:100%}
+  html[data-appearance] body.d3-desktop[data-screen=work] #app .g99w-focus .g99w-edit {padding:16px;border-radius:12px;min-width:0}
+  html[data-appearance] body.d3-desktop[data-screen=work] #app .g99w-focus .g99w-step button {min-height:44px}
+  html[data-appearance] body.d3-desktop[data-screen=work] #app .g99w-focus .g99w-step input {min-width:0;font-variant-numeric:tabular-nums}
+  html[data-appearance] body.d3-desktop[data-screen=work] #app .g99w-focus .motion-dial {width:min(190px,100%)}
+  html[data-appearance] body.d3-desktop[data-screen=work] #app .g99w-focus .g99w-next {padding:10px;gap:12px;flex-wrap:wrap}
+  html[data-appearance] body.d3-desktop[data-screen=work] #app .g99w-focus :is(button,input):focus-visible {outline:2px solid var(--gym-accent-text);outline-offset:2px}
+}
+@media (min-width:1024px) and (max-width:1199px) and (hover:hover) and (pointer:fine) {
+  html[data-appearance] body.d3-desktop[data-screen=work] #app.d3-work {grid-template-columns:minmax(170px,.8fr) minmax(0,2.2fr);gap:12px}
+  html[data-appearance] body.d3-desktop[data-screen=work] #app #d3Live {grid-column:1;grid-row:2;position:static;max-height:none}
+  html[data-appearance] body.d3-desktop[data-screen=work] #app #d3Exercises {position:static;max-height:none}
+  html[data-appearance] body.d3-desktop[data-screen=work] #app.d3-work>.g99w-focus {grid-row:1/span 2}
+}
