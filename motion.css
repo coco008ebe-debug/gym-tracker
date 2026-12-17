@@ -1551,3 +1551,12 @@ html[data-motion=on] body:not(.d3-desktop):not([data-screen=home]):not([data-scr
 html[data-motion=on] body:not([data-screen=home]):not([data-screen=work]) #app :is(.m1097-card,.m1097-ex-actions,.m1097-library-tools) button:active{transform:scale(.97)}
 @media(max-width:370px){.m1097-compare-grid{grid-template-columns:1fr}.m1097-controls{gap:5px}.m1097-library-tools{padding:8px}#app .m1097-card{padding:10px}}
 @media(prefers-reduced-motion:reduce){.m1097-card,.m1097-card *,#app .m1097-ex-actions button{animation:none!important;transition:none!important;transform:none!important}}
+
+/* MOTION 10.9.8 — search and accessible version controls */
+#app .m1098-search{display:grid;gap:9px;min-width:0;margin-block:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+#app .m1098-search label{font-size:.82rem;font-weight:650}
+#app .m1098-search :is(input,select){width:100%;min-width:0;box-sizing:border-box;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:9px;padding:8px 11px}
+#app .m1098-search-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#app .m1098-search-footer button{min-height:44px}
+#app .ud-history-card[hidden],#app .g99-settings .g99-grid > [hidden]{display:none!important}
+#app .m1098-search :is(button,input,select):focus-visible{outline:2px solid var(--gym-accent-text);outline-offset:2px}
