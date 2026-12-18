@@ -2266,3 +2266,20 @@ html[data-appearance] body[data-screen="sportDetail"] #app .gtsp-tabs:not(.gtsp-
  display:flex;align-items:center;justify-content:center;min-width:0;width:100%!important;
  margin:0!important;text-align:center;white-space:normal
 }
+
+/* Centrage indépendant des styles généraux des boutons */
+html[data-appearance] body[data-screen="sportDetail"] #app .gtsp-sub{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ align-items:stretch!important;gap:4px!important;box-sizing:border-box
+}
+html[data-appearance] body[data-screen="sportDetail"] #app .gtsp-sub>button{
+ position:relative!important;display:block!important;box-sizing:border-box!important;
+ width:100%!important;min-width:0!important;max-width:none!important;
+ min-height:46px!important;height:46px!important;padding:0!important;margin:0!important;
+ text-align:center!important;line-height:1.2!important
+}
+html[data-appearance] body[data-screen="sportDetail"] #app .gtsp-sub>button>.m1001-tab-label{
+ position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;
+ width:auto!important;height:auto!important;margin:0!important;padding:0 2px!important;
+ text-align:center!important;line-height:1.2!important;pointer-events:none
+}
