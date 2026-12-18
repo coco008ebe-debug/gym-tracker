@@ -2501,3 +2501,19 @@ body #mxChat form input{font-size:16px!important}
  body[data-screen=work] #mxLaunch{top:auto;bottom:24px;right:max(22px,calc((100vw - 1200px)/2));min-height:48px}
  body[data-screen=work] #mxChat{right:max(16px,calc((100vw - 1200px)/2));bottom:82px;height:min(570px,72dvh)}
 }
+
+/* Lien secondaire après les cartes, barre complète pendant l’édition. */
+html body #app .d3-layout-tools:has(>button:first-child[aria-pressed=false]){
+ order:9999!important;grid-column:1/-1!important;justify-content:center!important;
+ margin:8px 0 16px!important;background:transparent!important;box-shadow:none!important;
+ border:0!important;position:static!important
+}
+html body #app .d3-layout-tools>button:first-child[aria-pressed=false]{
+ background:transparent!important;color:var(--muted)!important;border:0!important;
+ box-shadow:none!important;font-size:13px!important;font-weight:500!important;
+ gap:5px!important;padding:6px 10px!important;min-height:44px!important
+}
+html body #app .d3-layout-tools>button:first-child[aria-pressed=false] svg{width:16px;height:16px}
+html body #app .d3-layout-tools>button:first-child[aria-pressed=false]:is(:hover,:focus-visible){
+ color:var(--gym-accent-text)!important;background:var(--motion-soft)!important
+}
