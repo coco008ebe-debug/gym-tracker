@@ -2517,3 +2517,48 @@ html body #app .d3-layout-tools>button:first-child[aria-pressed=false] svg{width
 html body #app .d3-layout-tools>button:first-child[aria-pressed=false]:is(:hover,:focus-visible){
  color:var(--gym-accent-text)!important;background:var(--motion-soft)!important
 }
+
+/* Gym Coach — conversation et commandes en séance */
+body #mxChat{
+ grid-template-columns:minmax(0,1fr);
+ padding:12px;gap:8px;
+}
+#mxChat,#mxChat *{box-sizing:border-box;min-width:0}
+body #mxChat :is(header,footer,form,footer div){
+ position:static;width:100%;max-width:100%;margin:0;padding:0;height:auto;
+}
+body #mxChat header{padding-bottom:8px;gap:5px}
+body #mxChat header b{font-size:17px}
+body #mxChat header button{gap:4px;padding-inline:8px}
+body #mxChat>small{overflow-wrap:anywhere;line-height:1.35}
+body #mxChat .mxLog{min-height:0;scroll-padding-block:6px}
+body #mxChat .mxLog article{max-width:94%;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+body #mxChat footer div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:8px}
+body #mxChat footer div button{white-space:normal;overflow-wrap:anywhere;padding:6px;font-weight:600}
+body #mxChat form{display:grid;grid-template-columns:minmax(0,1fr) 44px}
+body #mxChat form input{width:100%;height:46px;padding-inline:13px}
+body #mxChat form button{display:grid;place-items:center;padding:0;border-radius:50%;font-size:22px;color:white}
+@media(max-width:380px){
+ body #mxChat header svg{display:none}
+ body #mxChat header b{font-size:15px}
+ body #mxChat header button{padding-inline:6px}
+}
+@media(max-width:900px){
+ body[data-screen=work] #mxLaunch{top:auto;bottom:calc(90px + env(safe-area-inset-bottom));padding:9px 13px;font-size:14px;min-height:44px}
+ body[data-screen=work] #mxChat{height:min(550px,calc(100dvh - 130px))}
+}
+@media(max-height:520px){
+ body #mxChat footer div{display:none}
+ body[data-screen=work] #mxChat{bottom:8px;height:calc(100dvh - 16px)}
+}
+body #mxChat.mxKeyboard{bottom:var(--chat-offset)!important;height:min(540px,var(--chat-space))!important}
+body #mxChat.mxCompact footer div,body #mxChat.mxCompact>small{display:none}
+body #mxChat.mxCompact{grid-template-rows:auto minmax(0,1fr) auto}
+html body #app .g92-current-exercise .g915-grow>small{display:block}
+html body #app .g92-current-exercise .g915-grow>button.g915-link{
+ display:inline-flex!important;align-items:center;justify-content:center;
+ width:auto!important;max-width:100%;min-height:40px!important;margin:6px 6px 0 0!important;
+ padding:7px 10px!important;border-radius:14px!important;background:var(--motion-soft)!important;
+ color:var(--gym-accent-text)!important;font-size:13px!important;white-space:normal!important
+}
+html body #app>.mxTools:has(>button[aria-pressed=false]){order:9999!important;position:static!important;grid-column:1/-1}
