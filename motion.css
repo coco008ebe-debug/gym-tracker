@@ -1909,3 +1909,107 @@ html[data-appearance] #app .m1097-podium-place:not(.p1) strong{background:var(--
     padding:16px;border-top:0;border-left:1px solid var(--line)
   }
 }
+
+/* Welcome choices */
+html[data-appearance] #app .motion-setup[data-m109-stage="0"] .gt81-footer{
+  box-sizing:border-box;min-width:0;margin:0;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  display:block;width:100%;background:var(--bg);border-top:1px solid var(--line)
+}
+#app .motion-setup .m996-actions{
+  display:grid;gap:10px;width:100%;max-width:460px;margin:0 auto;min-width:0
+}
+#app .motion-setup .m996-actions-title{display:grid;gap:3px;margin:0 0 4px}
+#app .motion-setup .m996-actions-title small{font-size:10px;font-weight:750;letter-spacing:1.6px;color:var(--gym-accent-text)}
+#app .motion-setup .m996-actions-title h2{font-size:clamp(20px,2.3vw,26px);margin:0;line-height:1.2}
+html[data-appearance] #app .motion-setup .gt81-footer .m996-choice{
+  box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;gap:12px;
+  width:100%;min-width:0;min-height:70px;padding:12px 14px;margin:0;
+  border:1px solid var(--line);border-radius:16px;text-align:left;white-space:normal;
+  background:var(--panel);color:var(--ink);box-shadow:none
+}
+html[data-appearance] #app .motion-setup .gt81-footer .m996-choice.main{
+  background:#641b3a;color:#fff;border-color:#641b3a
+}
+#app .motion-setup .m996-icon{
+  display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;
+  border-radius:12px;background:var(--motion-soft);color:var(--gym-accent-text)
+}
+#app .motion-setup .m996-choice.main .m996-icon{background:#ffffff24;color:#fff}
+#app .motion-setup .m996-copy{display:grid;gap:3px;flex:1;min-width:0}
+#app .motion-setup .m996-copy b{font-size:16px;line-height:1.25;color:inherit}
+html[data-appearance] #app .motion-setup .m996-copy small{font-size:12px;line-height:1.4;color:var(--muted)}
+html[data-appearance] #app .motion-setup .m996-choice.main .m996-copy small{color:#f3dfe9}
+#app .motion-setup .m996-arrow{font-size:25px;line-height:1;opacity:.8}
+html[data-appearance] #app .motion-setup .gt81-footer .m996-restore{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;
+  background:transparent;border:0;color:var(--muted);padding:8px;font-size:13px;border-radius:12px
+}
+#app .motion-setup .m996-restore:hover{text-decoration:underline}
+#app .motion-setup .m996-actions [hidden]{display:none!important}
+@media(min-width:761px) and (orientation:landscape), (min-width:1101px){
+  #app:has(.motion-setup[data-m109-stage="0"]){
+    position:fixed!important;inset:0!important;width:100%!important;max-width:none!important;
+    height:100dvh!important;max-height:none!important;margin:0!important;padding:0!important;transform:none!important
+  }
+  html[data-appearance] #app .motion-setup[data-m109-stage="0"]{
+    display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+    grid-template-rows:auto minmax(0,1fr);width:100%;height:100%;min-height:0
+  }
+  #app .motion-setup[data-m109-stage="0"] .gt81-head{grid-column:1/-1}
+  html[data-appearance] #app .motion-setup[data-m109-stage="0"] .gt81-scroll{
+    grid-column:1;grid-row:2;min-height:0;height:auto;justify-content:safe center;
+    padding:clamp(18px,3vw,44px) 12px clamp(18px,3vw,44px) clamp(20px,4vw,64px)
+  }
+  html[data-appearance] #app .motion-setup[data-m109-stage="0"] .gt81-footer{
+    grid-column:2;grid-row:2;align-self:stretch;display:flex;align-items:center;justify-content:center;
+    width:100%;min-width:0;margin:0;border:0;background:transparent;
+    padding:clamp(16px,3vw,48px) clamp(16px,4vw,64px) clamp(16px,3vw,48px) clamp(12px,2vw,32px)
+  }
+  #app .motion-setup[data-m109-stage="0"] .m996-actions{
+    padding:clamp(16px,2vw,26px);border:1px solid var(--line);border-radius:22px;
+    background:var(--panel);box-shadow:0 10px 32px #0000000c
+  }
+}
+@media(max-width:600px){
+  #app .motion-setup .m996-actions{gap:7px}
+  html[data-appearance] #app .motion-setup .gt81-footer .m996-choice{min-height:54px;padding:8px 12px}
+  #app .motion-setup .m996-actions-title{display:none}
+  #app .motion-setup .m996-icon{width:34px;height:34px;flex-basis:34px}
+}
+
+
+/* Setup navigation */
+html[data-appearance] #app .motion-setup:not([data-m109-stage="0"]) .gt81-footer{
+  display:block;box-sizing:border-box;width:100%;margin:0;border-top:1px solid var(--line);background:var(--bg);
+  padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))
+}
+#app .motion-setup .m996-nav{display:flex;align-items:center;gap:8px;width:100%;min-width:0}
+html[data-appearance] #app .motion-setup .m996-nav > button{
+  min-height:48px;width:auto;min-width:0;padding:10px 16px;margin:0;border-radius:14px;font-size:15px
+}
+html[data-appearance] #app .motion-setup .m996-nav > .gt81-primary{
+  background:#641b3a;color:#fff;border:1px solid #641b3a;min-height:52px;font-weight:700
+}
+html[data-appearance] #app .motion-setup .m996-nav > :is(.m996-back,.gt81-ghost){
+  background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:600
+}
+#app .motion-setup .m996-back{display:flex;align-items:center;justify-content:center;gap:5px;margin-right:auto!important}
+#app .motion-setup .m996-nav > .gt81-ghost{border-color:transparent!important}
+@media(min-width:761px){
+  html[data-appearance] #app .motion-setup:not([data-m109-stage="0"]) .gt81-footer{
+    padding-inline:clamp(24px,4vw,64px)
+  }
+  html[data-appearance] #app .motion-setup .m996-nav > .gt81-primary{min-width:180px}
+}
+@media(max-width:760px){
+  #app .motion-setup .m996-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  html[data-appearance] #app .motion-setup .m996-nav > button{width:100%;margin:0!important}
+  #app .motion-setup .m996-nav > .gt81-primary{grid-column:1/-1;grid-row:1}
+  #app .motion-setup .m996-nav > .m996-back{grid-column:1;grid-row:2}
+  #app .motion-setup .m996-nav > .gt81-ghost{grid-column:2;grid-row:2}
+  #app .motion-setup .m996-nav:not(:has(> .m996-back)) > .gt81-ghost{grid-column:1/-1;grid-row:auto}
+}
+#app .motion-setup .gt81-scroll{min-width:0;overflow-x:hidden}
+@media(max-width:760px){
+  #app .motion-setup .m996-nav:not(:has(> .m996-back)){grid-template-columns:1fr}
+}
