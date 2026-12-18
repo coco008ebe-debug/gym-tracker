@@ -2664,3 +2664,16 @@ html[data-appearance] #app .m1067-coach-week>button.chosen *{color:#fff!importan
 #app .g915-work .mxStartRow button{min-height:48px;width:100%;background:#681b40!important;color:#fff!important}
 #app .g915-work .mxStartRow small{color:var(--muted)}
 @media(max-width:700px){.mxImmBanner{padding:10px 12px}.mxImmBanner b{font-size:17px}#app .g915-work[data-g92-phase=ready] .g92-current-exercise{padding:12px}}
+
+.mxDialHero{display:grid;grid-template-columns:minmax(0,1fr) 116px;align-items:center;gap:12px;background:#681b40;color:#fff;border-radius:20px;padding:12px 16px;margin:12px 0}
+.mxDialName{display:grid;gap:4px;overflow-wrap:anywhere}
+.mxDialName b{font-size:20px;line-height:1.2}
+.mxDialName small{color:#f4dce8;font-size:12px}
+#app .mxDialHero .motion-chrono{margin:0;padding:0;background:transparent;border:0;box-shadow:none;display:block;color:white}
+#app .mxDialHero .motion-dial{display:block;width:100%;height:auto;max-width:116px;margin:0;color:white}
+#app .mxDialHero :is(.motion-rim,.motion-tick){stroke:#ffffff80}
+#app .mxDialHero .motion-clock-nums{fill:#fff}
+#app .mxDialHero .motion-clock-time{fill:#681b40}
+#app .mxDialHero .motion-clock-window{fill:#fff;stroke:#fff}
+#app .mxDialHero :is(.motion-clock-kicker,.motion-clock-actions,.motion-phase-info,.motion-phase-tools-host){display:none}
+@media(min-width:700px){.mxDialHero{grid-template-columns:minmax(0,1fr) 140px}.mxDialHero #app .motion-dial{max-width:140px}}
