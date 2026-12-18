@@ -1567,24 +1567,96 @@ html[data-appearance] #app .g99w-focus .g99w-step button{width:44px;min-width:44
  html[data-appearance] #app .g99w-focus .g99w-fields{grid-template-columns:minmax(0,1fr)}
 }
 
-/* MOTION 10.9.9 release */
-#v8UpdateOverlay[data-step=details] .motion-release-card:has(.m1099-note){
- display:block;min-height:0;max-height:100%;width:min(100%,510px);padding:0;overflow:hidden;background:#fcfaf7;color:#241920;border:0;border-radius:24px
+/* MOTION 10.9.9 — announcement polish (build 216).
+   Scope every override to the release card; the film and other dialogs are unchanged. */
+#v8UpdateOverlay.motion-release[data-step=details] .v8-sheet.motion-release-card:has(.m1099-note){
+ display:flex;flex-direction:column;justify-content:flex-start;gap:0;min-height:0;
+ max-height:100%;width:min(100%,510px);padding:0;overflow:hidden;
+ background:#fff;color:#241920;border:0;border-radius:24px
 }
-#v8UpdateOverlay .m1099-note{display:flex;flex-direction:column;max-height:calc(100dvh - 74px - env(safe-area-inset-top) - env(safe-area-inset-bottom));text-align:left}
-#v8UpdateOverlay .m1099-note .release-top{flex:none;padding:14px 20px;font:bold 10px system-ui;letter-spacing:1.4px;color:#641b3a}
-#v8UpdateOverlay .m1099-story{overflow:auto;min-height:0;overscroll-behavior:contain}
-#v8UpdateOverlay .m1099-hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#370e24,#81254a);padding:24px 20px}
-#v8UpdateOverlay .m1099-hero svg{position:absolute;inset:-20% -7% auto auto;width:47%;height:auto;color:#ffccd9;opacity:.16;z-index:-1}
-#v8UpdateOverlay .m1099-hero h1{font-size:clamp(26px,7vw,41px);color:#fff8f1;letter-spacing:-.045em;line-height:1.05;margin:0;text-align:left}
-#v8UpdateOverlay .m1099-story p,#v8UpdateOverlay .m1099-story ul{margin:16px 20px;padding:0;line-height:1.45;font-size:15px;color:#45353d;list-style:none}
-#v8UpdateOverlay .m1099-story li{margin:0;border-top:1px solid #e8dedf;padding:9px 0;font-size:14px;color:#45353d}
-#v8UpdateOverlay .m1099-story b{color:#721b40;margin-right:4px}
-#v8UpdateOverlay .m1099-score{display:flex;align-items:center;gap:12px;margin:0 20px 6px;padding:12px;background:#f3e7ea;color:#641b3a;border-radius:14px;font-size:13px;line-height:1.3}
-#v8UpdateOverlay .m1099-score strong{white-space:nowrap;font-size:clamp(17px,5vw,24px);letter-spacing:-.04em}
-#v8UpdateOverlay .m1099-note #motion-enter{width:auto;margin:12px 18px 16px;flex:none}
-@keyframes m1099Rise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+#v8UpdateOverlay.motion-release[data-step=details] .v8-sheet.motion-release-card .m1099-note{
+ --note-ink:#241920;--note-muted:#645860;--note-accent:#641b3a;--note-line:#e8dedf;--note-soft:#f3e7ea;
+ display:flex;flex-direction:column;min-height:0;max-height:86vh;
+ max-height:min(86dvh,calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)));
+ text-align:left;color:var(--note-ink)
+}
+html[data-appearance=dark] #v8UpdateOverlay.motion-release[data-step=details] .v8-sheet.motion-release-card:has(.m1099-note){background:#242025;color:#f7f0f3}
+html[data-appearance=dark] #v8UpdateOverlay.motion-release[data-step=details] .v8-sheet.motion-release-card .m1099-note{
+ --note-ink:#f7f0f3;--note-muted:#d1c3cb;--note-accent:#f0b5cd;--note-line:#493c45;--note-soft:#392631
+}
+#v8UpdateOverlay.motion-release .v8-sheet.motion-release-card .m1099-note .release-top{
+ flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;
+ padding:14px 20px;font:bold 10px/1.35 system-ui,sans-serif;letter-spacing:1.2px;color:var(--note-accent)
+}
+#v8UpdateOverlay.motion-release .v8-sheet.motion-release-card .m1099-note .version{
+ flex:none;color:var(--note-accent);border-color:var(--note-line);white-space:nowrap;letter-spacing:.6px
+}
+#v8UpdateOverlay.motion-release .v8-sheet.motion-release-card .m1099-story{
+ flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+ -webkit-overflow-scrolling:touch
+}
+#v8UpdateOverlay.motion-release .v8-sheet.motion-release-card .m1099-hero{
+ position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#370e24,#81254a);padding:24px 20px
+}
+#v8UpdateOverlay.motion-release .v8-sheet.motion-release-card .m1099-hero svg{
+ position:absolute;inset:-20% -7% auto auto;width:47%;height:auto;color:#ffccd9;opacity:.16;z-index:-1
+}
+#v8UpdateOverlay.motion-release .v8-sheet.motion-release-card .m1099-hero h1{
+ position:relative;font-size:clamp(25px,7vw,39px);color:#fff;-webkit-text-fill-color:#fff;
+ font-weight:800;letter-spacing:-.045em;line-height:1.10;margin:0;text-align:left;overflow-wrap:normal
+}
+#v8UpdateOverlay.motion-release .v8-sheet.motion-release-card .m1099-story > p{
+ margin:17px 20px 11px;padding:0;line-height:1.55;font-size:14px;color:var(--note-muted);overflow-wrap:break-word
+}
+#v8UpdateOverlay.motion-release .v8-sheet.motion-release-card .m1099-story > ul{
+ margin:0 20px 14px;padding:0;list-style:none
+}
+#v8UpdateOverlay.motion-release .v8-sheet.motion-release-card .m1099-story li{
+ margin:0;padding:10px 0;border-top:1px solid var(--note-line);font-size:13px;line-height:1.48;
+ color:var(--note-muted);overflow-wrap:break-word
+}
+#v8UpdateOverlay.motion-release .v8-sheet.motion-release-card .m1099-story li b{
+ display:block;margin:0 0 3px;color:var(--note-accent);font-size:14px;font-weight:750
+}
+#v8UpdateOverlay.motion-release .v8-sheet.motion-release-card .m1099-score{
+ display:flex;align-items:center;flex-wrap:wrap;gap:3px 12px;margin:0 20px 12px;padding:12px;
+ background:var(--note-soft);color:var(--note-accent);border-radius:14px;font-size:12px;line-height:1.4
+}
+#v8UpdateOverlay.motion-release .v8-sheet.motion-release-card .m1099-score strong{
+ white-space:nowrap;font-size:clamp(18px,5vw,24px);letter-spacing:-.04em;font-variant-numeric:tabular-nums
+}
+#v8UpdateOverlay.motion-release .v8-sheet.motion-release-card .m1099-note #motion-enter{
+ width:auto;min-height:48px;margin:0 18px 16px;flex:none;background:#641b3a;color:#fff;
+ font-weight:750;text-align:center;transition:transform .18s ease,background-color .18s ease;touch-action:manipulation
+}
+#v8UpdateOverlay.motion-release .v8-sheet.motion-release-card .m1099-note #motion-enter:active{transform:scale(.98)}
+#v8UpdateOverlay.motion-release .v8-sheet.motion-release-card .m1099-note #motion-enter:focus-visible{
+ outline:2px solid var(--note-accent);outline-offset:3px
+}
+@media(max-width:360px){
+ #v8UpdateOverlay.motion-release .v8-sheet.motion-release-card .m1099-note .release-top{padding:12px 16px;letter-spacing:.8px}
+ #v8UpdateOverlay.motion-release .v8-sheet.motion-release-card .m1099-hero{padding:20px 16px}
+ #v8UpdateOverlay.motion-release .v8-sheet.motion-release-card .m1099-story > p,
+ #v8UpdateOverlay.motion-release .v8-sheet.motion-release-card .m1099-story > ul,
+ #v8UpdateOverlay.motion-release .v8-sheet.motion-release-card .m1099-score{margin-inline:16px}
+}
+@keyframes motionNoteEnter216{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes motionNoteRise216{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes motionNoteMark216{from{opacity:0;transform:translateX(18px)}to{opacity:.16;transform:none}}
 @media(prefers-reduced-motion:no-preference){
- html[data-motion=on] .m1099-hero h1,html[data-motion=on] .m1099-story li,html[data-motion=on] .m1099-score{animation:m1099Rise .48s ease-out backwards}
- .m1099-story li:nth-child(1){animation-delay:.11s!important}.m1099-story li:nth-child(2){animation-delay:.19s!important}.m1099-story li:nth-child(3){animation-delay:.27s!important}.m1099-score{animation-delay:.36s!important}
+ html[data-motion=on] #v8UpdateOverlay.motion-release[data-step=details] .v8-sheet.motion-release-card:has(.m1099-note){
+  animation:motionNoteEnter216 .48s cubic-bezier(.22,.75,.22,1) both
+ }
+ html[data-motion=on] #v8UpdateOverlay.motion-release .m1099-hero h1{animation:motionNoteRise216 .55s .10s cubic-bezier(.22,.75,.22,1) both}
+ html[data-motion=on] #v8UpdateOverlay.motion-release .m1099-hero svg{animation:motionNoteMark216 .75s .12s ease-out both}
+ html[data-motion=on] #v8UpdateOverlay.motion-release .m1099-story > p{animation:motionNoteRise216 .45s .20s ease-out both}
+ html[data-motion=on] #v8UpdateOverlay.motion-release .m1099-story li{animation:motionNoteRise216 .45s .28s ease-out both}
+ html[data-motion=on] #v8UpdateOverlay.motion-release .m1099-story li:nth-child(2){animation-delay:.36s}
+ html[data-motion=on] #v8UpdateOverlay.motion-release .m1099-story li:nth-child(3){animation-delay:.44s}
+ html[data-motion=on] #v8UpdateOverlay.motion-release .m1099-score{animation:motionNoteRise216 .45s .52s ease-out both}
 }
+@media(prefers-reduced-motion:reduce){
+ #v8UpdateOverlay.motion-release .m1099-note,#v8UpdateOverlay.motion-release .m1099-note *{animation:none!important;transition:none!important}
+ #v8UpdateOverlay.motion-release .v8-sheet.motion-release-card .m1099-note #motion-enter:active{transform:none}
+}
+html[data-motion=off] #v8UpdateOverlay.motion-release .v8-sheet.motion-release-card .m1099-note #motion-enter:active{transform:none}
