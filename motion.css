@@ -2283,3 +2283,33 @@ html[data-appearance] body[data-screen="sportDetail"] #app .gtsp-sub>button>.m10
  width:auto!important;height:auto!important;margin:0!important;padding:0 2px!important;
  text-align:center!important;line-height:1.2!important;pointer-events:none
 }
+
+/* Fiche exercice : encadrement uniforme des quatre onglets */
+html[data-appearance] body[data-screen="sportDetail"] #app .gtsp-tabs.gtsp-sub{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:6px!important;align-items:stretch!important;justify-content:stretch!important;
+ width:100%!important;height:auto!important;min-height:0!important;
+ padding:6px!important;margin:10px 0 16px!important;box-sizing:border-box!important;
+ border:1px solid var(--motion-line,var(--line))!important;border-radius:18px!important;
+ overflow:hidden
+}
+html[data-appearance] body[data-screen="sportDetail"] #app .gtsp-tabs.gtsp-sub>button{
+ position:relative!important;display:grid!important;place-items:center!important;
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;
+ height:44px!important;min-height:44px!important;max-height:none!important;
+ padding:0!important;margin:0!important;border-radius:12px!important;
+ align-self:stretch!important;transform:none!important
+}
+html[data-appearance] body[data-screen="sportDetail"] #app .gtsp-tabs.gtsp-sub>button>.m1001-tab-label{
+ position:static!important;inset:auto!important;display:block!important;
+ width:auto!important;height:auto!important;padding:0 2px!important;margin:0!important;
+ line-height:1.2!important;text-align:center!important
+}
+@media(min-width:1024px){
+ html[data-appearance] body[data-screen="sportDetail"] #app .gtsp-tabs.gtsp-sub{
+  padding:7px!important;gap:8px!important;border-radius:20px!important
+ }
+ html[data-appearance] body[data-screen="sportDetail"] #app .gtsp-tabs.gtsp-sub>button{
+  height:46px!important;min-height:46px!important;border-radius:14px!important
+ }
+}
