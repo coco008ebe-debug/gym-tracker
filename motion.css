@@ -2363,3 +2363,38 @@ html[data-appearance] #app .gtsp-tabs:not(.gtsp-sub)>button svg{
  }
  html[data-appearance] #app .gtsp-tabs:not(.gtsp-sub){gap:3px!important;padding:4px!important;border-radius:14px!important}
 }
+
+/* Navigation sociale */
+html[data-appearance] #app .gc-tabs{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:6px!important;align-items:stretch!important;justify-content:stretch!important;
+ width:100%!important;max-width:none!important;box-sizing:border-box!important;
+ padding:6px!important;margin:0 0 16px!important;border:1px solid var(--motion-line,var(--line))!important;
+ border-radius:18px!important;overflow:hidden
+}
+html[data-appearance] #app .gc-tabs>button{
+ display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
+ gap:8px!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;
+ max-width:none!important;min-height:44px!important;height:auto!important;padding:8px 4px!important;
+ margin:0!important;border-radius:12px!important;text-align:center!important;line-height:1.25!important
+}
+html[data-appearance] #app .gc-tabs>button>span{display:grid!important;place-items:center!important;position:relative;margin:0!important}
+html[data-appearance] #app .gc-tabs>button>small{font-size:13px!important;margin:0!important;text-align:center!important}
+html[data-appearance] #app .gc-tabs>button svg{width:18px!important;height:18px!important;flex:0 0 18px}
+@media(max-width:600px){
+ html[data-appearance] #app .gc-tabs{gap:3px!important;padding:4px!important;border-radius:14px!important}
+ html[data-appearance] #app .gc-tabs>button{flex-direction:column!important;gap:4px!important;padding:6px 2px!important}
+ html[data-appearance] #app .gc-tabs>button>small{font-size:11px!important}
+}
+
+/* Mises à jour : résultat de vérification */
+#app .m1006-update{gap:14px;padding:clamp(14px,2vw,22px)}
+#app .m1006-update .m992-update-actions{gap:10px;align-items:stretch}
+#app .m1006-update .m992-update-actions>div{grid-template-rows:auto 1fr;gap:6px}
+#app .m1006-update .m992-update-actions button{min-height:44px;font-size:14px}
+#app .m1006-update .m992-update-actions small{font-size:12px;text-align:center}
+#app .m1006-status{display:grid;gap:4px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+#app .m1006-status b{font-size:14px}
+#app .m1006-status small{font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+#app .m1006-status[data-state="ok"],#app .m1006-status[data-state="different"]{border-color:var(--gym-accent-solid);background:var(--motion-soft)}
+@media(max-width:420px){#app .m1006-update .m992-update-actions{grid-template-columns:1fr}}
