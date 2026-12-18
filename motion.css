@@ -2413,3 +2413,31 @@ html[data-appearance] #app .gc-tabs>button svg{width:18px!important;height:18px!
 @media(prefers-reduced-motion:no-preference){
  #app .m11-tip{transition:background .16s ease,border-color .16s ease}
 }
+
+/* Studio et conversation */
+#app .m12-studio{display:grid;gap:14px;padding:clamp(14px,2vw,24px);background:var(--panel);border:1px solid var(--line);border-radius:22px}
+#app .m12-studio header,#app .m12-context,#app .m12-tools,#app .m12-card-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#app .m12-studio header,#app .m12-context{justify-content:space-between}
+#app .m12-studio h2{margin:4px 0}
+#app .m12-studio header small{letter-spacing:.12em;color:var(--muted)}
+#app .m12-switch,#app .m12-prompts,#app .m12-compose{display:flex;gap:8px;flex-wrap:wrap}
+#app :is(.m12-switch,.m12-prompts,.m12-tools,.m12-card-tools) button,#app .m12-ask{min-height:44px;border-radius:12px;padding:8px 14px}
+#app .m12-switch .on,#app .m12-ask{background:var(--motion-soft);color:var(--gym-accent-text);border:1px solid var(--gym-accent-solid)}
+#app .m12-chat{display:grid;gap:12px;min-width:0}
+#app .m12-context{padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+#app .m12-context>div{display:grid;gap:3px}
+#app .m12-thread{display:grid;gap:10px;max-height:420px;overflow:auto;align-content:start;padding:8px 2px}
+#app .m12-bubble{justify-self:start;max-width:min(90%,620px);padding:12px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line);line-height:1.5;overflow-wrap:anywhere}
+#app .m12-bubble.mine{justify-self:end;background:var(--motion-soft);color:var(--gym-accent-text)}
+#app .m12-compose input{flex:1;min-width:140px;min-height:46px}
+#app .m12-compose button{min-height:46px}
+#app .m12-ask{margin:0 0 12px;font-weight:650}
+#app .m12-tools{justify-content:flex-end;margin:8px 0 14px}
+#app .m12-tools small{color:var(--muted)}
+#app .m12-card-tools{justify-content:flex-end;margin-bottom:8px}
+#app .m12-card-tools button{min-width:44px;padding:6px}
+@media(min-width:850px){#app .m12-studio:has(.m12-chat){max-width:100%}#app .m12-chat{grid-template-columns:minmax(0,1fr) minmax(180px,.32fr)}#app .m12-chat>:not(.m12-prompts){grid-column:1/-1}#app .m12-prompts{grid-column:1/-1}}
+@media(max-width:600px){#app .m12-studio header,#app .m12-switch{width:100%}#app .m12-switch button{flex:1}#app .m12-compose{flex-wrap:nowrap}#app .m12-tools{justify-content:flex-start}}
+@media(prefers-reduced-motion:no-preference){#app .m12-card-tools button,#app .m12-ask{transition:background .16s ease,transform .16s ease}#app .m12-card-tools button:active{transform:scale(.94)}}
+#app .m12-dragging{outline:2px solid var(--gym-accent-solid);opacity:.75}
+#app .m12-card-tools button[draggable=true]{cursor:grab}
