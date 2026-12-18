@@ -2734,3 +2734,18 @@ html[data-appearance] #app .m1067-coach-week>button.chosen *{color:#fff!importan
 @media(prefers-reduced-motion:reduce){
  #app .mxWeekSession,#app .hp3-start,#app .gc-podium-person,#app .mxRest label{transition:none!important;transform:none!important}
 }
+
+#app #hp3Session{height:auto!important;min-height:0!important;align-content:start}
+#app #hp3Session .hp3-start{position:static!important;inset:auto!important;z-index:auto!important;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:12px 0!important;min-height:48px;box-shadow:none}
+#app #hp3Session .hp3-start:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#app .mxCompare,#app .mxRecoveryDays{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+#app .mxCompare h3,#app .mxRecoveryDays h3{margin:0 0 10px;font-size:16px}
+#app .mxCompareSelect{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#app .mxCompareSelect label{display:grid;gap:5px;font-size:13px;color:var(--muted)}
+#app .mxCompareSelect select{width:100%;min-width:0;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--motion-soft);color:var(--text);font:inherit}
+#app .mxCompareResult{margin:10px 0;font-weight:700;color:var(--gym-accent-text)}
+#app .mxRecoveryDays>div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:8px}
+#app .mxRecoveryDays span{display:grid;justify-items:center;gap:5px;font-size:12px;color:var(--muted)}
+#app .mxRecoveryDays i{display:grid;place-items:center;width:100%;max-width:38px;aspect-ratio:1;border-radius:12px;background:var(--motion-soft);font-style:normal}
+#app .mxRecoveryDays .active i{background:var(--gym-accent-solid);color:white}
+@media(max-width:480px){#app .mxCompareSelect{grid-template-columns:1fr}}
