@@ -2313,3 +2313,26 @@ html[data-appearance] body[data-screen="sportDetail"] #app .gtsp-tabs.gtsp-sub>b
   height:46px!important;min-height:46px!important;border-radius:14px!important
  }
 }
+
+/* Choix de fréquence et de jours */
+#app .m1003-schedule{display:grid;gap:12px;min-width:0;margin:16px 0}
+#app .m1003-schedule :is(h2,h3,p){margin:0}
+#app .m1003-frequency,#app .m1003-days{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#app .m1003-schedule button{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;
+ width:100%;min-width:0;height:auto;min-height:74px;padding:12px 16px;margin:0;
+ box-sizing:border-box;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink)
+}
+#app .m1003-schedule button span{display:grid;gap:4px;min-width:0}
+#app .m1003-schedule button small{color:var(--muted);font-size:13px;font-weight:400;white-space:normal}
+#app .m1003-schedule button i{
+ display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;
+ border:1.5px solid var(--line);border-radius:8px;font-style:normal
+}
+html[data-appearance] #app .m1003-schedule button.chosen{border-color:var(--gym-accent-solid);background:var(--motion-soft)}
+html[data-appearance] #app .m1003-schedule button.chosen i{background:#641b3a;color:#fff;border-color:#641b3a}
+#app .m1003-schedule button:disabled{opacity:.6;cursor:default}
+#app .m1003-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+#app .m1003-schedule button:focus-visible{outline:2px solid var(--gym-accent-solid);outline-offset:2px}
+@media(min-width:850px){#app .m1003-days{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){#app .m1003-frequency,#app .m1003-days{grid-template-columns:1fr}}
