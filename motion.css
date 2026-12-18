@@ -2398,3 +2398,18 @@ html[data-appearance] #app .gc-tabs>button svg{width:18px!important;height:18px!
 #app .m1006-status small{font-size:13px;line-height:1.45;overflow-wrap:anywhere}
 #app .m1006-status[data-state="ok"],#app .m1006-status[data-state="different"]{border-color:var(--gym-accent-solid);background:var(--motion-soft)}
 @media(max-width:420px){#app .m1006-update .m992-update-actions{grid-template-columns:1fr}}
+
+/* MOTION 11 */
+#app .m11-coach-brief,#app .m11-alternatives{display:grid;gap:12px;padding:clamp(14px,2vw,24px);border-radius:20px;min-width:0}
+#app .m11-coach-brief :is(h2,p),#app .m11-alternatives h3{margin:0}
+#app .m11-tip{display:grid;gap:4px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+#app .m11-tip small{color:var(--muted);line-height:1.45}
+#app :is(.gtsp-card,.panel,.gn-card,.el3-card){min-width:0;box-sizing:border-box}
+#app :is(.gtsp-tabs,.gc-tabs,.gph-primary,.gph-secondary) button{box-sizing:border-box;min-width:0}
+@media(min-width:850px) and (max-width:1366px) and (pointer:coarse){
+ #app .m11-coach-brief{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #app .m11-coach-brief>:is(h2,p,small){grid-column:1/-1}
+}
+@media(prefers-reduced-motion:no-preference){
+ #app .m11-tip{transition:background .16s ease,border-color .16s ease}
+}
