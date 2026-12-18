@@ -2176,3 +2176,54 @@ html[data-appearance] #app .motion-setup[data-m109-stage="14"] .m996-nav > .gt81
     border:0;background:transparent
   }
 }
+
+/* Confort de navigation et de lecture */
+#app .m999-selection{
+ display:grid;gap:10px;padding:14px 16px;margin:10px 0;
+ border:1px solid var(--line);border-radius:16px;background:var(--panel)
+}
+#app .m999-selection>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#app .m999-selected-list{display:flex;flex-wrap:wrap;gap:6px;max-height:100px;overflow:auto}
+#app .m999-selected-list span{background:var(--motion-soft);color:var(--gym-accent-text);border-radius:20px;padding:5px 10px;font-size:12px}
+#app .m999-selection button{min-height:44px;width:100%;margin:0}
+#app .m999-settings .m107-setting-links button{align-items:center;min-height:64px;text-align:left;gap:12px;padding:12px}
+#app .m999-settings .m107-setting-links button span{display:grid;gap:3px}
+#app .m999-settings .m107-setting-links button small{color:var(--muted);font-size:12px;font-weight:400}
+#app :is(.league-profile-row,.gc-rank-row) :is(b,strong){color:inherit}
+html[data-appearance] #app :is(.gc-rank-row.gc-orange-card,.rank-hero,.gc-chat-head) :is(b,strong,h2,h3){color:#fff!important}
+#app .fr-row>button,#app .fr-week-navigation>button{min-width:44px;min-height:44px}
+#app .fr-scope{min-height:64px}
+#app .m998-program-main,#app .m998-program-aside{min-width:0}
+#app .gc-chat .chat-stream{overscroll-behavior:contain;overflow-y:auto;scrollbar-gutter:stable;min-height:100px}
+#app .gc-chat .gc-compose{border-radius:26px!important}
+#app .gc-chat .chat-bubble{border-radius:20px;overflow-wrap:anywhere}
+#app .gc-chat .chat-bubble.out{border-bottom-right-radius:6px}
+#app .gc-chat .chat-bubble.in{border-bottom-left-radius:6px}
+#app .ud-history-card{scroll-margin-top:90px}
+#app .ud-history-card summary:focus-visible{outline:2px solid var(--gym-accent-solid);outline-offset:3px}
+#app :is(.m999-selection,.m999-settings,.av-live-options,.motion-setup,.m998-program) :is(button,input,select):focus-visible{
+ outline:2px solid var(--gym-accent-solid);outline-offset:2px
+}
+@media(min-width:600px) and (max-width:1023px),(min-width:600px) and (max-width:1366px) and (pointer:coarse){
+ html[data-appearance] #app .m999-settings .m107-setting-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #app .m999-selection{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ #app .m999-selection>div:first-child{grid-column:1/-1}
+ #app .m999-selection button{width:auto}
+ #app #frResults .fr-row{gap:12px;min-height:64px}
+ #app #frResults .fr-row>button{min-width:48px;min-height:48px}
+ #app .av-live-controls .m102-chips button{min-height:44px;padding:9px 14px}
+}
+@media(min-width:850px) and (max-width:1023px),(min-width:850px) and (max-width:1366px) and (pointer:coarse){
+ html[data-appearance] body:not(.d3-desktop) #app .av-live-layout{
+  grid-template-columns:minmax(190px,.65fr) minmax(0,1.35fr);gap:20px
+ }
+ #app .av-live-preview{position:sticky;top:80px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion-reduced="true"]) #app .m999-selection{animation:m999-appear .18s ease-out}
+ html:not([data-motion-reduced="true"]) #app .m107-setting-links button:active{transform:scale(.98)}
+}
+@keyframes m999-appear{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+ #app .m999-selection{animation:none}
+}
