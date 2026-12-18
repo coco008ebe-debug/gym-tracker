@@ -2749,3 +2749,15 @@ html[data-appearance] #app .m1067-coach-week>button.chosen *{color:#fff!importan
 #app .mxRecoveryDays i{display:grid;place-items:center;width:100%;max-width:38px;aspect-ratio:1;border-radius:12px;background:var(--motion-soft);font-style:normal}
 #app .mxRecoveryDays .active i{background:var(--gym-accent-solid);color:white}
 @media(max-width:480px){#app .mxCompareSelect{grid-template-columns:1fr}}
+
+.mxActionDialog{width:min(440px,calc(100vw - 32px));max-height:85dvh;overflow:auto;border:1px solid var(--line);border-radius:22px;padding:20px;background:var(--panel);color:var(--text);box-shadow:0 12px 50px #240a2440}
+.mxActionDialog::backdrop{background:#18121b66;backdrop-filter:blur(4px)}
+.mxActionDialog label,.mxActionCard{display:grid;gap:8px}
+.mxActionDialog select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--motion-soft);color:var(--text);font:inherit}
+.mxActionDialog footer,.mxActionCard>div:last-child{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mxActionDialog button,.mxActionCard button{min-height:42px;padding:9px 13px;border:1px solid var(--line);border-radius:12px;background:var(--motion-soft);color:var(--gym-accent-text);font:inherit;cursor:pointer}
+.mxActionDialog [data-confirm]{background:var(--gym-accent-solid);color:white}
+.mxActionCards{display:grid;gap:10px;margin-top:12px}
+.mxActionCard{padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.mxActionHead{display:flex;align-items:center;gap:10px}
+.mxActionHead img{width:52px;height:52px;object-fit:contain;border-radius:8px}
