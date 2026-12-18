@@ -30,6 +30,8 @@ with sync_playwright() as pw:
         p=ctx.new_page();p.set_default_timeout(5000); errors=[];p.on("pageerror",lambda e:errors.append(str(e)))
         try:
           p.goto(url,wait_until="domcontentloaded");p.locator("#nav button").first.wait_for()
+          p.locator('html[data-gym-ready="true"][data-motion-boot="ready"]').wait_for(state="attached",timeout=12000)
+          p.locator('#d3Sidebar').wait_for()
           for screen in ["home","program","stats","messages","profile","settings","updates","library","sportCoach","sportHistory","nutrition","performance","history","missions","coach","body","avatar","personal","audio","profileBackup","profileShare","customhome","sharedPrograms","friends","ranks","search"]:
             p.evaluate("(s)=>go(s)",screen)
             p.evaluate("()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))")
@@ -75,6 +77,7 @@ with sync_playwright() as pw:
           check(p.locator("#nav").evaluate("e=>e.getBoundingClientRect().bottom>innerHeight-60"),"mobile dock returns")
           check(not errors,str(errors));passed.append(label);print("PASS desktop",label,flush=True)
         except Exception as e:
+          print("CONTEXT",label,p.evaluate("()=>[page,document.body.className,matchMedia('(hover:hover) and (pointer:fine)').matches]"),errors[:2],flush=True)
           failed.append({"case":label,"error":str(e)});print("FAIL desktop",label,str(e),flush=True)
           try:p.screenshot(path=str(OUT/f"desktop-failure-{label}.png"),full_page=True,timeout=5000)
           except Exception:pass
