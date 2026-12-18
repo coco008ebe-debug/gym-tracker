@@ -1566,3 +1566,25 @@ html[data-appearance] #app .g99w-focus .g99w-step button{width:44px;min-width:44
 @media(max-width:420px){
  html[data-appearance] #app .g99w-focus .g99w-fields{grid-template-columns:minmax(0,1fr)}
 }
+
+/* MOTION 10.9.9 release */
+#v8UpdateOverlay[data-step=details] .motion-release-card:has(.m1099-note){
+ display:block;min-height:0;max-height:100%;width:min(100%,510px);padding:0;overflow:hidden;background:#fcfaf7;color:#241920;border:0;border-radius:24px
+}
+#v8UpdateOverlay .m1099-note{display:flex;flex-direction:column;max-height:calc(100dvh - 74px - env(safe-area-inset-top) - env(safe-area-inset-bottom));text-align:left}
+#v8UpdateOverlay .m1099-note .release-top{flex:none;padding:14px 20px;font:bold 10px system-ui;letter-spacing:1.4px;color:#641b3a}
+#v8UpdateOverlay .m1099-story{overflow:auto;min-height:0;overscroll-behavior:contain}
+#v8UpdateOverlay .m1099-hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#370e24,#81254a);padding:24px 20px}
+#v8UpdateOverlay .m1099-hero svg{position:absolute;inset:-20% -7% auto auto;width:47%;height:auto;color:#ffccd9;opacity:.16;z-index:-1}
+#v8UpdateOverlay .m1099-hero h1{font-size:clamp(26px,7vw,41px);color:#fff8f1;letter-spacing:-.045em;line-height:1.05;margin:0;text-align:left}
+#v8UpdateOverlay .m1099-story p,#v8UpdateOverlay .m1099-story ul{margin:16px 20px;padding:0;line-height:1.45;font-size:15px;color:#45353d;list-style:none}
+#v8UpdateOverlay .m1099-story li{margin:0;border-top:1px solid #e8dedf;padding:9px 0;font-size:14px;color:#45353d}
+#v8UpdateOverlay .m1099-story b{color:#721b40;margin-right:4px}
+#v8UpdateOverlay .m1099-score{display:flex;align-items:center;gap:12px;margin:0 20px 6px;padding:12px;background:#f3e7ea;color:#641b3a;border-radius:14px;font-size:13px;line-height:1.3}
+#v8UpdateOverlay .m1099-score strong{white-space:nowrap;font-size:clamp(17px,5vw,24px);letter-spacing:-.04em}
+#v8UpdateOverlay .m1099-note #motion-enter{width:auto;margin:12px 18px 16px;flex:none}
+@keyframes m1099Rise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ html[data-motion=on] .m1099-hero h1,html[data-motion=on] .m1099-story li,html[data-motion=on] .m1099-score{animation:m1099Rise .48s ease-out backwards}
+ .m1099-story li:nth-child(1){animation-delay:.11s!important}.m1099-story li:nth-child(2){animation-delay:.19s!important}.m1099-story li:nth-child(3){animation-delay:.27s!important}.m1099-score{animation-delay:.36s!important}
+}
