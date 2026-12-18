@@ -1660,3 +1660,53 @@ html[data-appearance=dark] #v8UpdateOverlay.motion-release[data-step=details] .v
  #v8UpdateOverlay.motion-release .v8-sheet.motion-release-card .m1099-note #motion-enter:active{transform:none}
 }
 html[data-motion=off] #v8UpdateOverlay.motion-release .v8-sheet.motion-release-card .m1099-note #motion-enter:active{transform:none}
+
+/* 10.9.9.1 — Weekly plan, social and settings readability */
+#app .gt91-daycard .gt91-moon{
+ display:grid!important;place-items:center!important;align-self:center;
+ width:100%!important;max-width:62px;height:53px!important;
+ padding:0!important;margin:0!important;line-height:1;text-align:center;
+}
+#app .gt91-daycard .gt91-moon svg{display:block;margin:auto;flex:none}
+#app .gt91-daycard .motion-plan-anatomy{align-self:center;display:grid;place-items:center}
+html[data-appearance] #app :is(.gc-podium-person,.gc-rank-row,.gc-chat-head,.gc-chat-head .gc-flex,.league-profile-row) :is(b,strong,h2,h3){
+ color:var(--ink)!important;
+}
+html[data-appearance] #app :is(.gc-podium-person,.gc-rank-row,.gc-chat-head) small{color:var(--muted)!important}
+html[data-appearance] #app :is(.gc-rank-row.gc-orange-card,.gc-chat-head){
+ background:#641b3a!important;color:#fff!important;border-color:#873b59!important
+}
+html[data-appearance] #app :is(.gc-rank-row.gc-orange-card,.gc-chat-head) :is(b,strong,small,h2,h3,span,button){color:#fff!important}
+html[data-appearance] #app .gc-chat-head .friend-profile-avatar{color:initial!important}
+#app .gc-chat .gc-compose{position:sticky;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:4;
+ margin:0;box-shadow:0 4px 18px #24111d18;align-self:stretch}
+@media(min-width:1024px) and (not (pointer:coarse)){
+ #app .gc-chat .gc-compose{bottom:12px}
+}
+body.ms-keyboard #app .gc-chat .gc-compose{bottom:8px}
+#app .gc-chat{min-width:0}
+#app .gc-chat .ms-chat-send{align-items:end}
+#app .m1099-setting-toggle{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center!important;gap:12px;padding:12px 0!important;margin:0!important}
+#app .m1099-setting-toggle>span{display:grid;gap:4px;min-width:0}
+#app .m1099-setting-toggle small{color:var(--muted);font-size:12px;line-height:1.4}
+#app .m1099-setting-toggle .setting-switch{margin:0!important;justify-self:end;flex:none}
+#app .m107-settings-index{gap:14px;padding:clamp(12px,3vw,20px)}
+#app .m107-settings-index>div:first-child{min-width:0}
+#app .m107-settings-index h2{line-height:1.15;overflow-wrap:anywhere}
+#app .m107-setting-links button{justify-content:flex-start;padding:10px;gap:9px;text-align:left}
+#app .m107-setting-links button span{min-width:0}
+#app .m1099-updates{display:grid;gap:12px;text-align:left}
+#app .m1099-update-head{display:flex;align-items:center;gap:12px}
+#app .m1099-update-head h2{margin:0}
+#app .m1099-update-action{display:grid;gap:5px;border-top:1px solid var(--line);padding-top:10px;min-width:0}
+#app .m1099-update-action button{width:100%;margin:0;text-align:left;min-height:44px}
+#app .m1099-update-action small{color:var(--muted);line-height:1.4}
+#app [data-release-version]{scroll-margin-top:90px;scroll-margin-bottom:80px}
+#app #v8Search{display:block;box-sizing:border-box;width:100%;min-width:0;min-height:48px;
+ margin:12px 0;padding:10px 14px;border:1px solid var(--line);border-radius:14px;
+ background:var(--surface);color:var(--ink);font-size:16px}
+#app #v8Search:focus-visible{outline:2px solid var(--gym-accent-text);outline-offset:2px}
+/* Keep typing and editing available, including native copy/paste in fields. */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=file]),
+textarea,[contenteditable=true]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}

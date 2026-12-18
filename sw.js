@@ -1,5 +1,5 @@
-const CACHE='gym-v216-motion-mobile-precision',IMAGE_CACHE=CACHE+'-images',MAX_IMAGES=96;
-const CORE=['./','./index.html','./style.css?v=153','./app.js?v=215','./gym-913-data.js?v=153','./gym-913.js?v=212','./gym-913.css?v=153','./gym-914.js?v=153','./gym-914.css?v=153','./gym-915.js?v=212','./gym-915.css?v=153','./gym-920.css?v=204','./gym-desktop-v3.css?v=214','./gym-desktop-v3.js?v=213','./motion.css?v=216','./boot.js?v=215','./motion-1097.js?v=208','./manifest.webmanifest','./manifest.webmanifest?v=187','./motion-icon.svg','./motion-icon-180.png','./motion-icon-192.png','./motion-icon-512.png','./images/nutrition/foods.svg'];
+const CACHE='gym-v217-motion-display-fixes',IMAGE_CACHE=CACHE+'-images',MAX_IMAGES=96;
+const CORE=['./','./index.html','./style.css?v=153','./app.js?v=216','./gym-913-data.js?v=153','./gym-913.js?v=212','./gym-913.css?v=153','./gym-914.js?v=153','./gym-914.css?v=153','./gym-915.js?v=212','./gym-915.css?v=153','./gym-920.css?v=204','./gym-desktop-v3.css?v=214','./gym-desktop-v3.js?v=213','./motion.css?v=217','./boot.js?v=216','./motion-1097.js?v=208','./manifest.webmanifest','./manifest.webmanifest?v=187','./motion-icon.svg','./motion-icon-180.png','./motion-icon-192.png','./motion-icon-512.png','./images/nutrition/foods.svg'];
 const coreURLs=new Set(CORE.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(async c=>{await c.addAll(CORE.map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'})));await self.skipWaiting()})));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('gym-')&&x!==CACHE&&x!==IMAGE_CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
@@ -20,8 +20,8 @@ self.addEventListener('notificationclick',e=>{
  e.notification.close();
  const allowed=['home','program','nutrition','messages','sportCoach','stats','settings','ranks','friends','missions','updates'];
  const page=allowed.includes(e.notification.data?.page)?e.notification.data.page:'home';
- const url=new URL('./',self.registration.scope);url.searchParams.set('notification',page);
- e.waitUntil((async()=>{const clients=await self.clients.matchAll({type:'window',includeUncontrolled:true});const client=clients.find(c=>c.url.startsWith(self.registration.scope)&&typeof c.focus==='function');if(client){await client.focus();client.postMessage({type:'gym-notification-open',page});return}await self.clients.openWindow(url.href)})());
+ const url=new URL('./',self.registration.scope);url.searchParams.set('notification',page);const release=e.notification.data?.release;if(page==='updates'&&/^\d+\.\d+\.\d+(?:\.\d+)?$/.test(release||''))url.searchParams.set('release',release);
+ e.waitUntil((async()=>{const clients=await self.clients.matchAll({type:'window',includeUncontrolled:true});const client=clients.find(c=>c.url.startsWith(self.registration.scope)&&typeof c.focus==='function');if(client){await client.focus();client.postMessage({type:'gym-notification-open',page,release:url.searchParams.get('release')});return}await self.clients.openWindow(url.href)})());
 });
 
 /* Incoming encrypted Web Push. No arbitrary URLs or HTML from the payload. */
