@@ -2573,3 +2573,17 @@ body #mxChat .mxLog article:not(.mxUser){max-width:100%;white-space:normal;line-
 #mxChat .mxVisual figure{margin:0;border-radius:12px;background:var(--panel);padding:4px;text-align:center}
 #mxChat .mxVisual .el3-media{height:clamp(72px,21vw,96px)}
 #mxChat .mxVisual figcaption{font-size:13px;font-weight:600;color:var(--gym-accent-text);padding-top:3px}
+
+/* Coach : accès dans le flux et programme lisible */
+html body #app #mxLaunch.mxInlineLaunch{
+ position:static!important;display:flex;justify-content:center;
+ margin:8px 0 16px auto;width:auto;min-height:44px;
+ background:var(--panel);box-shadow:none;padding:9px 16px
+}
+#app .mxProgramDay{margin:0 0 12px;padding:14px 16px}
+#app .mxProgramDay h3{margin:0 0 6px}
+#app .mxProgramDay p{margin:5px 0;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+#app .mxRestDay{color:var(--muted)}
+.motion-return-preview{list-style:none;padding:0;display:grid;gap:6px;max-height:34dvh;overflow:auto}
+.motion-return-preview li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px}
+.motion-return-preview li small{white-space:nowrap;color:var(--gym-accent-text)}
