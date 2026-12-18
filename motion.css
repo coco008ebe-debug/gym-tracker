@@ -2598,3 +2598,31 @@ html body #mxLaunch.mxFloat{position:fixed!important;top:auto!important;left:aut
 #app .mxWeekSession summary small,#app .mxWeekSession li small{color:var(--muted)}
 #app .mxWeekSession ol{padding-left:22px;margin:12px 0 0}
 #app .mxWeekSession li{padding:9px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+
+/* Lisibilité du coach et des séances */
+html body #mxLaunch.mxFloat{touch-action:pan-y;z-index:28;font-weight:650;transition:box-shadow .18s ease}
+html body #mxLaunch.mxFloat.mxLeft{left:14px;right:auto!important}
+@media(min-width:1024px) and (not (pointer:coarse)){
+ html body #mxLaunch.mxFloat{bottom:24px;right:24px}
+}
+#app .mxWeek{gap:12px}
+#app .mxWeekRest{padding:10px 14px;min-height:44px;background:var(--surface)}
+#app .mxWeekSession{padding:14px}
+#app .mxWeekSession summary:after{content:'⌄';color:var(--gym-accent-text)}
+#app .mxWeekSession[open] summary:after{content:'⌃'}
+#app .mxWeekSession li b{font-size:15px;line-height:1.4}
+#app .mxWeekSession li small{font-size:13px;line-height:1.4}
+#app .mxRestTitle p,#app .motion-return-coach p{line-height:1.55;color:var(--muted)}
+#app .c2-shell :is(.panel,details) :is(p,small){overflow-wrap:anywhere}
+#app .g92-current-exercise .g915-grow>button.g915-link{margin:5px 5px 0 0!important}
+#mxChat .mxLog article:not(.mxUser){font-size:16px!important;line-height:1.5!important}
+@media(prefers-reduced-motion:reduce){html body #mxLaunch.mxFloat{transition:none}}
+#app .c2-shell .mxRest{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+#app .c2-shell .mxRest label{display:grid;gap:8px;align-content:start;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+#app .c2-shell .mxRest label span{display:flex;align-items:center;gap:8px;font-weight:600}
+#app .c2-shell .mxRest :is(small,.primary){grid-column:1/-1}
+#app .c2-shell .mxRest select{width:100%;min-height:44px;font-size:16px}
+#app .mxRestTitle{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+#app .mxRestTitle h2{margin:0}
+#app .mxRestTitle p{margin:4px 0 0}
+#app .c2-shell .c2-compare{gap:10px;flex-wrap:wrap}
