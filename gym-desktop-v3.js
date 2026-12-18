@@ -86,7 +86,7 @@ function applyOrder(){
  const toggle=toolbar.querySelector('button'),title=layoutEditing?'Terminer la réorganisation':'Réorganiser les cartes';
  if(toggle.dataset.label!==title){
   toggle.dataset.label=title;
-  toggle.innerHTML=icon(layoutEditing?'check':'grip')+' '+title;
+  if(window.mxLayoutToggle)window.mxLayoutToggle(toggle,layoutEditing);else toggle.innerHTML=icon(layoutEditing?'check':'grip')+' '+title;
   toggle.setAttribute('aria-pressed',String(layoutEditing));
  }
  toolbar.querySelector('span').hidden=!layoutEditing;toolbar.querySelector('[data-d3-layout-reset]').hidden=!layoutEditing;
