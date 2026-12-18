@@ -326,3 +326,20 @@ body.d3-desktop #app .g99-settings .g99-details>*{min-width:0;height:auto}
 .m107-sidebar-signature small{display:block;font-size:9px}
 .m107-sidebar-signature button{border:0;background:transparent;color:var(--gym-accent-text);font-size:10px;font-weight:750;letter-spacing:1px;min-height:30px;padding:3px}
 @media(prefers-reduced-motion:no-preference){html[data-motion=on] body.d3-desktop .d3-navbtn{transition:background-color var(--m107-speed,.32s),color var(--m107-speed,.32s),border-color var(--m107-speed,.32s)}}
+
+/* Fit quick muscle filters inside the desktop library column. */
+body.d3-desktop #app .g92-library-controls .motion-filter-group .motion-pills {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(104px, 100%), 1fr));
+  width: 100%;
+  box-sizing: border-box;
+  align-items: stretch;
+  border-radius: 16px;
+}
+body.d3-desktop #app .g92-library-controls .motion-filter-group .motion-pills > button {
+  width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding-inline: 5px;
+}
