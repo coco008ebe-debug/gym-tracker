@@ -2227,3 +2227,42 @@ html[data-appearance] #app :is(.gc-rank-row.gc-orange-card,.rank-hero,.gc-chat-h
 @media(prefers-reduced-motion:reduce){
  #app .m999-selection{animation:none}
 }
+
+/* Fiches exercices : alignement des positions et des onglets */
+html[data-appearance] body[data-screen="sportDetail"] #app .g97-poses{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:clamp(8px,2vw,20px)!important;align-items:stretch;width:100%;box-sizing:border-box
+}
+html[data-appearance] body[data-screen="sportDetail"] #app .g97-poses>figure{
+ display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:center;
+ min-width:0;width:100%;margin:0!important;box-sizing:border-box;text-align:center
+}
+html[data-appearance] body[data-screen="sportDetail"] #app .g97-poses .el3-media{
+ display:grid!important;place-items:center!important;justify-self:stretch;
+ width:100%!important;min-width:0;height:clamp(110px,18vw,220px)!important;
+ padding:8px;box-sizing:border-box;overflow:hidden
+}
+html[data-appearance] body[data-screen="sportDetail"] #app .g97-poses .el3-media img{
+ display:block;position:static!important;align-self:center;justify-self:center;
+ width:auto!important;height:100%!important;max-width:100%!important;
+ max-height:100%;margin:0 auto!important;object-fit:contain;object-position:center
+}
+html[data-appearance] body[data-screen="sportDetail"] #app .g97-poses figcaption{
+ width:100%;margin:0;padding:8px 4px;box-sizing:border-box;text-align:center
+}
+html[data-appearance] body[data-screen="sportDetail"] #app .gtsp-sub{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:4px;align-items:stretch;box-sizing:border-box;width:100%
+}
+html[data-appearance] body[data-screen="sportDetail"] #app .gtsp-sub>button{
+ width:100%!important;min-width:0;margin:0!important;text-align:center;
+ justify-content:center;align-items:center;display:flex;white-space:normal
+}
+html[data-appearance] body[data-screen="sportDetail"] #app .gtsp-tabs:not(.gtsp-sub){
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:4px;align-items:stretch;width:100%;box-sizing:border-box
+}
+html[data-appearance] body[data-screen="sportDetail"] #app .gtsp-tabs:not(.gtsp-sub)>button{
+ display:flex;align-items:center;justify-content:center;min-width:0;width:100%!important;
+ margin:0!important;text-align:center;white-space:normal
+}
