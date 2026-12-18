@@ -2013,3 +2013,112 @@ html[data-appearance] #app .motion-setup .m996-nav > :is(.m996-back,.gt81-ghost)
 @media(max-width:760px){
   #app .motion-setup .m996-nav:not(:has(> .m996-back)){grid-template-columns:1fr}
 }
+
+/* Actions de configuration */
+html[data-appearance] #app .motion-setup .m996-nav:has(> .m996-back + .gt81-primary + .gt81-ghost){
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+  max-width:760px;margin:0 auto
+}
+html[data-appearance] #app .motion-setup .m996-nav:has(> .m996-back + .gt81-primary + .gt81-ghost) > button{
+  width:100%;min-width:0;min-height:52px;padding:10px 12px;border-radius:16px
+}
+html[data-appearance] #app .motion-setup .m996-nav:has(> .m996-back + .gt81-primary + .gt81-ghost) > .gt81-ghost{
+  border:1px solid var(--line)!important;background:var(--panel);color:var(--ink)
+}
+@media(max-width:600px){
+  html[data-appearance] #app .motion-setup .m996-nav:has(> .m996-back + .gt81-primary + .gt81-ghost){
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+  #app .motion-setup .m996-nav:has(> .m996-back + .gt81-primary + .gt81-ghost) > .gt81-primary{
+    grid-column:1/-1;grid-row:1
+  }
+  #app .motion-setup .m996-nav:has(> .m996-back + .gt81-primary + .gt81-ghost) > .m996-back{
+    grid-column:1;grid-row:2
+  }
+  #app .motion-setup .m996-nav:has(> .m996-back + .gt81-primary + .gt81-ghost) > .gt81-ghost{
+    grid-column:2;grid-row:2
+  }
+}
+#app .motion-setup .motion-setup-week{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+html[data-appearance] #app .motion-setup .motion-setup-week button{
+  display:grid;place-items:center;gap:3px;min-width:0;min-height:44px;padding:5px 2px;
+  border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--muted)
+}
+html[data-appearance] #app .motion-setup .motion-setup-week button.current{
+  background:var(--motion-soft);border-color:var(--gym-accent-solid);color:var(--gym-accent-text)
+}
+#app .motion-setup .motion-setup-week button small{color:inherit;font-size:11px;font-weight:650}
+html[data-appearance] #app .motion-setup .gt81-scroll > .gt81-add-main{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:50px;width:100%;padding:12px 16px;border-radius:14px;
+  background:var(--motion-soft);border:1px solid var(--gym-accent-solid);color:var(--gym-accent-text);
+  font-size:16px;font-weight:700
+}
+#app .motion-setup #gt81Results .gt81-library-actions{display:flex;gap:8px}
+html[data-appearance] #app .motion-setup #gt81Results .gt81-library-actions button{
+  display:flex;justify-content:center;align-items:center;gap:6px;min-height:48px;
+  padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:14px
+}
+html[data-appearance] #app .motion-setup #gt81Results .gt81-library-actions .gt81-add{
+  background:#641b3a;color:#fff;border-color:#641b3a
+}
+html[data-appearance] #app .motion-setup #gt81Results .gt81-library-actions .gt81-added{
+  background:var(--motion-soft);color:var(--gym-accent-text);border-color:var(--gym-accent-solid)
+}
+#app .motion-setup[data-m109-stage="14"] .m996-nav{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:640px;margin:auto
+}
+html[data-appearance] #app .motion-setup[data-m109-stage="14"] .m996-nav > button{
+  width:100%;min-height:56px;padding:12px 10px;border-radius:16px;white-space:normal
+}
+html[data-appearance] #app .motion-setup[data-m109-stage="14"] .m996-nav > .gt81-primary{
+  background:#641b3a;color:#fff;border:1px solid #641b3a
+}
+html[data-appearance] #app .motion-setup[data-m109-stage="14"] .m996-nav > .gt81-outline{
+  background:var(--panel);color:var(--ink);border:1px solid var(--line)
+}
+#app .motion-setup .m997-motion-setting{
+  border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:12px 16px!important
+}
+#app .motion-setup .m997-motion-setting .setting-switch{margin:0!important}
+@media(max-width:480px){
+  #app .motion-setup[data-m109-stage="14"] .m996-nav{grid-template-columns:1fr}
+}
+
+/* Tablettes : navigation tactile et contenu adapté à l’orientation */
+@media (min-width:600px) and (max-width:1023px), (min-width:600px) and (max-width:1180px) and (pointer:coarse){
+  html[data-appearance] body:not(.d3-desktop):not([data-screen=setup]):not([data-screen=work]) #app{
+    box-sizing:border-box;width:100%;max-width:1080px;margin-inline:auto
+  }
+  html[data-appearance] body:not(.d3-desktop):not([data-screen=setup]):not([data-screen=work]) #nav{
+    position:fixed;left:50%;right:auto;transform:translateX(-50%);
+    width:min(calc(100% - 32px),760px);max-width:760px;gap:4px;
+    padding:6px;bottom:calc(10px + env(safe-area-inset-bottom,0px))
+  }
+  html[data-appearance] body:not(.d3-desktop):not([data-screen=setup]):not([data-screen=work]) #nav button{
+    min-height:52px;min-width:0;font-size:13px;border-radius:16px
+  }
+  html[data-appearance] body:not(.d3-desktop):not([data-screen=setup]) #app .hp3.home-v7{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start
+  }
+  #app .hp3.home-v7 > :is(.hp3-greeting,.hp3-metric-block,.hp3-muscle-section){grid-column:1/-1}
+  #app .hp3.home-v7 > *{min-width:0}
+  html[data-appearance] body:not(.d3-desktop):not([data-screen=setup]) #app .hp3.home-v7 :is(.hp3-card,.hp3-metric-block){
+    box-sizing:border-box;padding:14px
+  }
+  #app .motion-setup #gt81Results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+  #app .motion-setup #gt81Results > :not(.gt81-card){grid-column:1/-1}
+  #app .motion-setup #gt81Results .gt81-library-actions button{flex:1}
+  #app .motion-setup #gt81Results .gt81-library-actions .gt81-spacer{display:none}
+}
+@media (min-width:600px) and (max-width:899px) and (orientation:portrait){
+  html[data-appearance] body:not(.d3-desktop):not([data-screen=setup]) #app .hp3.home-v7{
+    grid-template-columns:minmax(0,1fr)
+  }
+  #app .hp3.home-v7 > *{grid-column:1}
+}
+@media (min-width:900px) and (orientation:landscape) and (pointer:coarse){
+  #app .motion-setup[data-m109-stage="12"] .gt81-scroll{
+    padding-inline:clamp(24px,4vw,56px)
+  }
+}
