@@ -1,5 +1,5 @@
 /* Gym Tracker — Desktop Experience V3. Scoped to mouse/keyboard devices. */
-@media(min-width:1024px) and (hover:hover) and (pointer:fine){
+@media(min-width:1024px) and (not (pointer:coarse)){
 body.d3-desktop{--d3-side:246px;--d3-border:color-mix(in srgb,var(--accent) 18%,var(--line,#343a46));--d3-panel:color-mix(in srgb,var(--panel) 95%,var(--accent) 5%);--d3-glow:color-mix(in srgb,var(--accent) 13%,transparent);background:radial-gradient(ellipse at 85% 0%,var(--d3-glow),transparent 42%),var(--bg);min-height:100dvh}
 body.d3-desktop.d3-collapsed{--d3-side:78px}
 body.d3-desktop:not([data-screen=work]){padding-left:var(--d3-side)!important}
@@ -49,17 +49,17 @@ body.d3-desktop #app.d3-work>.g99w-focus{grid-row:1}
 .d3-coach{position:fixed;right:20px;bottom:18px;z-index:8;width:min(330px,calc(100vw - 40px));display:grid;justify-items:end;gap:0;pointer-events:none}.d3-coach>*{pointer-events:auto}.d3-coach-toggle{min-width:130px;border-radius:14px;background:var(--d3-panel);border:1px solid var(--d3-border);color:var(--gym-accent-text);box-shadow:0 10px 28px #0003;padding:10px 16px}.d3-coach-body{width:100%;padding:18px;margin-top:6px;border-radius:16px;background:var(--panel);border:1px solid var(--d3-border);box-shadow:0 15px 40px #0004;max-height:65vh;overflow:auto}.d3-coach-body h3{margin:10px 0}.d3-coach-body p{font-size:13px}.d3-coach-body button{width:100%}
 body.d3-desktop :is(button,input,select):focus-visible{outline:2px solid var(--gym-accent-text);outline-offset:3px}
 }
-@media(min-width:1024px) and (max-width:1279px) and (hover:hover) and (pointer:fine){
+@media(min-width:1024px) and (max-width:1279px) and (not (pointer:coarse)){
 body.d3-desktop{--d3-side:208px}body.d3-desktop.d3-collapsed{--d3-side:78px}
 body.d3-desktop #app .g92-library{grid-template-columns:minmax(185px,205px) minmax(0,1fr)}
 body.d3-desktop #app .hp3>.hp3-metric-block .hp3-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
 body.d3-desktop #app .gtsp-days>button{min-height:90px}
 body.d3-desktop #app.d3-work>.d3-workside{padding:10px}
 }
-@media(min-width:1024px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){body.d3-desktop :is(.d3-sidebar,.d3-coach,.d3-grip){animation:none;transition:none}}
+@media(min-width:1024px) and (not (pointer:coarse)) and (prefers-reduced-motion:reduce){body.d3-desktop :is(.d3-sidebar,.d3-coach,.d3-grip){animation:none;transition:none}}
 
 /* Native Desktop — 9.9.4 visual refinement. Original artwork, theme and engines retained. */
-@media(min-width:1024px) and (hover:hover) and (pointer:fine){
+@media(min-width:1024px) and (not (pointer:coarse)){
 body.d3-desktop{--d3-side:232px;background:var(--bg);--d3-border:color-mix(in srgb,var(--line) 88%,var(--accent) 12%);--d3-panel:var(--panel)}
 body.d3-desktop.d3-collapsed{--d3-side:76px}
 body.d3-desktop:not([data-screen=work]) #app{max-width:1800px!important;margin-inline:auto;box-sizing:border-box;padding:0 clamp(16px,2.1vw,36px) 110px!important}
@@ -155,7 +155,7 @@ html body.d3-desktop[data-screen=coach] #app .c2-tabs button{flex:1 1 110px;min-
 html[data-motion=on] .d3-coach-body{animation:d3NativeIn .18s ease-out both}
 @keyframes d3NativeIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 }
-@media(min-width:1024px) and (max-width:1250px) and (hover:hover) and (pointer:fine){
+@media(min-width:1024px) and (max-width:1250px) and (not (pointer:coarse)){
 body.d3-desktop{--d3-side:208px}
 body.d3-desktop.d3-collapsed{--d3-side:76px}
 html body.d3-desktop[data-screen=library] #app .g92-library{grid-template-columns:minmax(175px,200px) minmax(0,1fr)}
@@ -165,7 +165,7 @@ html body.d3-desktop #app .g99-settings .g99-card[open]>.g99-details{grid-templa
 }
 @media(prefers-reduced-motion:reduce){.d3-coach-body{animation:none!important}}
 
-@media(min-width:1024px) and (hover:hover) and (pointer:fine){
+@media(min-width:1024px) and (not (pointer:coarse)){
 html[data-g98=on] body.d3-desktop[data-screen=library] #app .g92-library-controls .g98-equips{display:grid;grid-template-columns:minmax(0,1fr);justify-items:stretch;align-items:stretch;gap:6px;min-width:0;width:100%;max-width:100%;padding:0;margin:0;overflow:visible}
 html[data-g98=on] body.d3-desktop[data-screen=library] #app .g92-library-controls .g98-equips button{width:100%;max-width:100%;min-width:0;height:auto;min-height:38px;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box;margin:0;padding:7px 8px}
 html body.d3-desktop[data-screen=coach] #app .c2-shell .c3-control-note{grid-column:1/-1}
@@ -176,7 +176,7 @@ html body.d3-desktop[data-screen=coach] #app .c2-shell .coach-card{margin-top:12
 }
 
 /* Native sidebar — approved prototype's icon tiles, labels, live objective and profile. */
-@media(min-width:1024px) and (hover:hover) and (pointer:fine){
+@media(min-width:1024px) and (not (pointer:coarse)){
 body.d3-desktop{--d3-side:264px}
 body.d3-desktop.d3-collapsed{--d3-side:76px}
 body.d3-desktop .d3-sidebar{padding:16px 14px;gap:9px;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;background:radial-gradient(ellipse at 10% 0%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 30%),linear-gradient(180deg,color-mix(in srgb,var(--ink) 3%,var(--panel)),var(--panel));border-right:1px solid var(--d3-border)}
@@ -208,12 +208,12 @@ body.d3-collapsed .d3-sidebar .d3-navbtn{justify-content:center;padding:5px;min-
 body.d3-collapsed .d3-sidebar .d3-account{justify-content:center;padding:6px}
 html[data-motion=on] .d3-sidebar :is(.d3-navbtn,.d3-account){transition:background .16s ease,border-color .16s ease,box-shadow .16s ease}
 }
-@media(min-width:1024px) and (max-width:1250px) and (hover:hover) and (pointer:fine){
+@media(min-width:1024px) and (max-width:1250px) and (not (pointer:coarse)){
 body.d3-desktop{--d3-side:232px}
 body.d3-desktop.d3-collapsed{--d3-side:76px}
 .d3-sidebar .d3-brand b{font-size:13px}.d3-sidebar .d3-logo{width:35px;height:35px}
 }
-@media(min-width:1024px) and (max-height:950px) and (hover:hover) and (pointer:fine){
+@media(min-width:1024px) and (max-height:950px) and (not (pointer:coarse)){
 body.d3-desktop .d3-sidebar{padding-block:10px;gap:6px}
 .d3-sidebar .d3-brand{padding-bottom:5px}.d3-sidebar .d3-nav{gap:2px}.d3-sidebar .d3-navbtn{min-height:42px;padding-block:4px}.d3-sidebar .d3-icon{width:30px;height:30px}.d3-sidebar .d3-navbtn .d3-label{gap:2px}.d3-sidebar .d3-navbtn:not(:has(.d3-label small)){min-height:35px;padding-block:2px}.d3-sidebar .d3-sidefoot{gap:6px;padding-top:4px}
 }

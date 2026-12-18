@@ -1,7 +1,8 @@
 /* Desktop V3: isolated presentation layer. No mutation of workout, account or cloud data. */
 (function(){
 'use strict';
-const media=matchMedia('(min-width:1024px) and (hover:hover) and (pointer:fine)');
+// Match deMedia() even when a desktop browser reports no pointing device.
+const media=matchMedia('(min-width:1024px) and (not (pointer:coarse))');
 const app=document.getElementById('app'),root=document.documentElement;
 if(!app)return;
 const get=k=>{try{return JSON.parse(localStorage.getItem('gym-desktop-v3-'+k)||'null')}catch{return null}};

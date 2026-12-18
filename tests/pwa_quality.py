@@ -14,6 +14,7 @@ release_version = re.search(r"function releaseNotes\(\)\{return \[\{v:'([^']+)'"
 # Use the URLs requested by the page, independently of the worker's cache list.
 entry = (root / "index.html").read_text() + (root / "boot.js").read_text()
 required_assets = sorted(set(re.findall(r"[\w.-]+\.(?:js|css|webmanifest)\?v=\d+",entry)))
+assert f'content="{release_version}-motion-cache{cache_name.split("-")[1][1:]}"' in entry, "build and service worker disagree"
 assert {"app.js","boot.js","style.css","gym-915.js","motion.css","manifest.webmanifest"} <= {x.split("?")[0] for x in required_assets}
 required_assets += ["motion-icon.svg", "motion-icon-180.png", "motion-icon-192.png", "motion-icon-512.png", "images/nutrition/foods.svg"]
 manifest = json.loads((root / "manifest.webmanifest").read_text())

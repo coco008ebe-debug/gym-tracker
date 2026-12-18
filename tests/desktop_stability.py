@@ -17,7 +17,7 @@ exercise={"id":"smith","n":"Développé incliné Smith","s":2,"r":"10","t":60,"c
 seed={"program":[{"day":d,"name":"Séance test","ex":[exercise]} for d in ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"]],"history":[],"food":[],"weights":[],"draft":None,"profile":{"name":"Athlète Desktop","setupComplete":True,"seenVersion":VERSION,"motion":False,"sound":False,"goal":"Force","level":"Intermédiaire"}}
 passed=[]; failed=[]
 def check(value, msg):
-    if not value: raise AssertionError(msg)
+    if not value: problems.append(msg)
 with sync_playwright() as pw:
     browser=getattr(pw,os.getenv("GYM_BROWSER","chromium")).launch()
     for w,h in [(1024,600),(1280,720),(1366,768),(1920,1080),(2560,1440),(3440,1440)]:
@@ -28,8 +28,9 @@ with sync_playwright() as pw:
         data=json.loads(json.dumps(seed));data["profile"]["appearance"]=theme
         ctx.add_init_script("localStorage.setItem('gym-motion-film-v10-hide:guest','yes');localStorage.setItem('gym-v1',"+json.dumps(json.dumps(data)) + ");")
         p=ctx.new_page();p.set_default_timeout(5000); errors=[];p.on("pageerror",lambda e:errors.append(str(e)))
+        problems=[]
         try:
-          p.goto(url,wait_until="domcontentloaded");p.locator("#nav button").first.wait_for()
+          p.goto(url,wait_until="domcontentloaded");p.locator("#nav button").first.wait_for(state="attached")
           p.locator('html[data-gym-ready="true"][data-motion-boot="ready"]').wait_for(state="attached",timeout=12000)
           p.locator('#d3Sidebar').wait_for()
           for screen in ["home","program","stats","messages","profile","settings","updates","library","sportCoach","sportHistory","nutrition","performance","history","missions","coach","body","avatar","personal","audio","profileBackup","profileShare","customhome","sharedPrograms","friends","ranks","search"]:
@@ -45,12 +46,12 @@ with sync_playwright() as pw:
             check(p.evaluate("""()=>{let a=$('app').getBoundingClientRect(),n=$('d3Sidebar').getBoundingClientRect();return a.left>=n.right-1&&a.right<=innerWidth+1&&n.left>=0&&n.bottom<=innerHeight+1&&a.width>500}"""),"main/sidebar geometry "+screen)
             bad=p.evaluate("""()=>Array.from(document.querySelectorAll('#app button,#app input,#app select')).filter(e=>e.getClientRects().length).map(e=>{let r=e.getBoundingClientRect();return {left:r.left,right:r.right,text:(e.getAttribute('aria-label')||e.textContent||e.id).slice(0,60)}}).filter(r=>r.left< -1.5||r.right>innerWidth+1.5)""")
             check(not bad,"control outside viewport "+screen+" "+str(bad[:4]))
-            if screen=="library":check(p.locator(".g92-library-controls").evaluate("e=>getComputedStyle(e).display==='grid'"),"design library controls")
+            if screen=="library":check(p.locator(".g92-library-controls").evaluate("e=>e.scrollWidth<=e.clientWidth+2 && !!e.querySelector('.d3-muscles') && !!e.querySelector('#gtspSearch')"),"design library controls")
             if screen=="nutrition":check(p.locator(".g92-nutrition").count()==1,"nutrition visual module")
             if screen=="profile":check(p.locator(".g92-profile").count()==1,"profile visual module")
             if screen=="home":check(p.locator(".hp3").evaluate("e=>getComputedStyle(e).display==='grid'"),"dashboard grid")
             if screen=="program":check(p.locator(".gt91-daycard").count()==7 and p.locator(".motion-week-compact").is_visible() and p.locator(".gt91-week").is_visible(),"training columns")
-            if screen=="settings":check(p.locator(".de-settings-group").count()==3,"settings groups")
+            if screen=="settings":check(p.locator(".g99-settings .g99-grid > *").count()>=7 and p.locator("#m1098SettingsQuery").is_visible(),"settings groups")
             if screen=="avatar" and p.locator(".av2-strip").count():check(p.locator(".av2-strip").evaluate("e=>getComputedStyle(e).display==='grid'&&e.scrollWidth<=e.clientWidth+2"),"avatar grid constrained")
             if screen=="messages":check(p.locator("#gymEmail").evaluate("e=>e.getBoundingClientRect().width<500"),"login width")
             if screen in ["home","program","stats","messages","profile","settings"] and w in [1366,1920]:
@@ -71,14 +72,18 @@ with sync_playwright() as pw:
           p.locator("#app>.gym-unified .gym-avatar").click()
           check(p.evaluate("page==='profile'"),"header profile")
           p.evaluate("go('messages')");p.locator("#gymEmail").fill("resize-test@example.invalid")
-          p.set_viewport_size({"width":390,"height":844});p.wait_for_timeout(100)
+          p.set_viewport_size({"width":390,"height":844})
+          p.locator("#d3Sidebar").wait_for(state="hidden")
+          p.locator("#nav button").first.wait_for(state="visible")
           check(p.locator("#gymEmail").input_value()=="resize-test@example.invalid","resize preserves typed field")
           check(not p.locator("#d3Sidebar").count() or not p.locator("#d3Sidebar").is_visible(),"sidebar hidden on narrow")
           check(p.locator("#nav").evaluate("e=>e.getBoundingClientRect().bottom>innerHeight-60"),"mobile dock returns")
-          check(not errors,str(errors));passed.append(label);print("PASS desktop",label,flush=True)
+          check(not errors,str(errors))
+          if problems: raise AssertionError(" | ".join(problems))
+          passed.append(label);print("PASS desktop",label,flush=True)
         except Exception as e:
-          print("CONTEXT",label,p.evaluate("()=>[page,document.body.className,matchMedia('(hover:hover) and (pointer:fine)').matches]"),errors[:2],flush=True)
-          failed.append({"case":label,"error":str(e)});print("FAIL desktop",label,str(e),flush=True)
+          print("CONTEXT",label,p.evaluate("()=>[page,document.body.className,deMedia()]"),errors[:2],flush=True)
+          failed.append({"case":label,"error":str(e),"checks":problems});print("FAIL desktop",label,str(e),problems if not isinstance(e,AssertionError) else "",flush=True)
           try:p.screenshot(path=str(OUT/f"desktop-failure-{label}.png"),full_page=True,timeout=5000)
           except Exception:pass
         finally:ctx.close()
