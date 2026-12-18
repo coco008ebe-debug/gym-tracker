@@ -2587,3 +2587,14 @@ html body #app #mxLaunch.mxInlineLaunch{
 .motion-return-preview{list-style:none;padding:0;display:grid;gap:6px;max-height:34dvh;overflow:auto}
 .motion-return-preview li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px}
 .motion-return-preview li small{white-space:nowrap;color:var(--gym-accent-text)}
+html body #mxLaunch.mxFloat{position:fixed!important;top:auto!important;left:auto!important;right:14px;bottom:calc(94px + env(safe-area-inset-bottom));width:auto;min-height:44px;padding:9px 14px;border-radius:28px;background:var(--panel);box-shadow:0 5px 20px #27071925}
+#app .mxWeekIntro{color:var(--muted);margin:0 0 14px}
+#app .mxWeek{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));align-items:start}
+#app .mxWeekRest,#app .mxWeekSession{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:12px 14px;min-width:0}
+#app .mxWeekRest,#app .mxWeekSession summary{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#app .mxWeekRest span,#app .mxWeekSession em{font-size:13px;color:var(--muted);font-style:normal}
+#app .mxWeekSession summary{cursor:pointer;list-style:none}
+#app .mxWeekSession summary span,#app .mxWeekSession li{display:grid;gap:4px}
+#app .mxWeekSession summary small,#app .mxWeekSession li small{color:var(--muted)}
+#app .mxWeekSession ol{padding-left:22px;margin:12px 0 0}
+#app .mxWeekSession li{padding:9px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
