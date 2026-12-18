@@ -2085,40 +2085,94 @@ html[data-appearance] #app .motion-setup[data-m109-stage="14"] .m996-nav > .gt81
   #app .motion-setup[data-m109-stage="14"] .m996-nav{grid-template-columns:1fr}
 }
 
-/* Tablettes : navigation tactile et contenu adapté à l’orientation */
-@media (min-width:600px) and (max-width:1023px), (min-width:600px) and (max-width:1180px) and (pointer:coarse){
+
+/* Structure du programme */
+#app .m998-program-body,#app .m998-program-main,#app .m998-program-aside{display:contents}
+#app .m998-day-full{display:none}
+
+/* Tablettes */
+@media (min-width:600px) and (max-width:1023px), (min-width:600px) and (max-width:1366px) and (pointer:coarse){
   html[data-appearance] body:not(.d3-desktop):not([data-screen=setup]):not([data-screen=work]) #app{
-    box-sizing:border-box;width:100%;max-width:1080px;margin-inline:auto
+    box-sizing:border-box;width:100%;max-width:1120px;margin-inline:auto;
+    --motion-gutter-left:clamp(16px,3vw,34px);
+    --motion-gutter-right:clamp(16px,3vw,34px);
+    padding-inline:var(--motion-gutter-left) var(--motion-gutter-right)
   }
   html[data-appearance] body:not(.d3-desktop):not([data-screen=setup]):not([data-screen=work]) #nav{
     position:fixed;left:50%;right:auto;transform:translateX(-50%);
-    width:min(calc(100% - 32px),760px);max-width:760px;gap:4px;
+    box-sizing:border-box;width:min(calc(100% - 32px),760px);max-width:760px;
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;
     padding:6px;bottom:calc(10px + env(safe-area-inset-bottom,0px))
   }
   html[data-appearance] body:not(.d3-desktop):not([data-screen=setup]):not([data-screen=work]) #nav button{
-    min-height:52px;min-width:0;font-size:13px;border-radius:16px
+    min-height:54px;min-width:0;font-size:13px;border-radius:16px
   }
-  html[data-appearance] body:not(.d3-desktop):not([data-screen=setup]) #app .hp3.home-v7{
+  html[data-appearance] body:not(.d3-desktop) #app .hp3.home-v7{
+    display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start
+  }
+  #app .hp3.home-v7 > *{min-width:0}
+  html[data-appearance] #app .hp3.home-v7 :is(.hp3-card,.hp3-metric-block){box-sizing:border-box;padding:16px}
+  html[data-appearance] #app .motion-setup{
+    box-sizing:border-box;width:100%;height:100%;min-height:0;
+    display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto
+  }
+  html[data-appearance] #app:has(.motion-setup){
+    position:fixed!important;inset:0!important;width:100%!important;max-width:none!important;
+    height:100dvh!important;max-height:none!important;margin:0!important;padding:0!important;transform:none!important
+  }
+  html[data-appearance] #app .motion-setup .gt81-head{grid-column:1/-1;grid-row:1}
+  html[data-appearance] #app .motion-setup .gt81-scroll{
+    grid-column:1;grid-row:2;min-height:0;height:auto;overflow:auto;
+    padding:20px clamp(20px,4vw,48px);justify-content:flex-start
+  }
+  html[data-appearance] #app .motion-setup .gt81-footer{
+    grid-column:1;grid-row:3;display:block;width:100%;margin:0;
+    padding:12px clamp(20px,4vw,48px) calc(12px + env(safe-area-inset-bottom,0px));
+    border-top:1px solid var(--line);background:var(--bg)
+  }
+  html[data-appearance] #app .motion-setup[data-m109-stage="0"] .m996-actions{
+    width:100%;max-width:680px;margin:auto;padding:12px;border:1px solid var(--line);
+    border-radius:20px;background:var(--panel)
+  }
+  html[data-appearance] #app .motion-setup .m996-nav{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:760px;margin:auto
+  }
+  html[data-appearance] #app .motion-setup .m996-nav > button{
+    width:100%;min-width:0;min-height:54px;margin:0!important;padding:10px 12px;border-radius:15px;white-space:normal
+  }
+  html[data-appearance] #app .motion-setup .m996-nav > .gt81-primary{
+    background:#641b3a;color:#fff;border:1px solid #641b3a
+  }
+  html[data-appearance] #app .motion-setup .m996-nav > :is(.m996-back,.gt81-ghost){
+    background:var(--panel);color:var(--ink);border:1px solid var(--line)!important
+  }
+  #app .motion-setup .m996-nav:not(:has(> .m996-back)){grid-template-columns:repeat(2,minmax(0,1fr))}
+  #app .motion-setup #gt81Results{
     display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start
   }
-  #app .hp3.home-v7 > :is(.hp3-greeting,.hp3-metric-block,.hp3-muscle-section){grid-column:1/-1}
-  #app .hp3.home-v7 > *{min-width:0}
-  html[data-appearance] body:not(.d3-desktop):not([data-screen=setup]) #app .hp3.home-v7 :is(.hp3-card,.hp3-metric-block){
-    box-sizing:border-box;padding:14px
-  }
-  #app .motion-setup #gt81Results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
   #app .motion-setup #gt81Results > :not(.gt81-card){grid-column:1/-1}
-  #app .motion-setup #gt81Results .gt81-library-actions button{flex:1}
+  #app .motion-setup #gt81Results .gt81-library-actions button{flex:1;min-height:48px}
   #app .motion-setup #gt81Results .gt81-library-actions .gt81-spacer{display:none}
+  #app .motion-week-compact .gtsp-days > button{min-width:0;min-height:60px}
+  #app .motion-week-compact .m998-day-short{display:none}
+  #app .motion-week-compact .m998-day-full{display:inline}
+  #app .motion-setup .gt81-add-main{min-height:52px;font-size:16px}
+  #app .motion-setup :is(button,input,select):focus-visible{outline:2px solid var(--gym-accent-solid);outline-offset:2px}
 }
-@media (min-width:600px) and (max-width:899px) and (orientation:portrait){
-  html[data-appearance] body:not(.d3-desktop):not([data-screen=setup]) #app .hp3.home-v7{
-    grid-template-columns:minmax(0,1fr)
+@media (min-width:850px) and (max-width:1023px), (min-width:850px) and (max-width:1366px) and (pointer:coarse){
+  html[data-appearance] body:not(.d3-desktop) #app .hp3.home-v7{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #app .hp3.home-v7 > :is(.hp3-greeting,.hp3-metric-block,.hp3-muscle-section){grid-column:1/-1}
+  #app .m998-program-body{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px;align-items:start}
+  #app .m998-program-main,#app .m998-program-aside{display:grid;gap:12px;align-content:start;min-width:0}
+  #app .m998-program-main > *,#app .m998-program-aside > *{min-width:0}
+  html[data-appearance] #app .motion-setup[data-m109-stage="0"]{
+    grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-rows:auto minmax(0,1fr)
   }
-  #app .hp3.home-v7 > *{grid-column:1}
-}
-@media (min-width:900px) and (orientation:landscape) and (pointer:coarse){
-  #app .motion-setup[data-m109-stage="12"] .gt81-scroll{
-    padding-inline:clamp(24px,4vw,56px)
+  html[data-appearance] #app .motion-setup[data-m109-stage="0"] .gt81-scroll{
+    grid-column:1;grid-row:2;justify-content:safe center
+  }
+  html[data-appearance] #app .motion-setup[data-m109-stage="0"] .gt81-footer{
+    grid-column:2;grid-row:2;display:flex;align-items:center;justify-content:center;
+    border:0;background:transparent
   }
 }
