@@ -2562,3 +2562,14 @@ html body #app .g92-current-exercise .g915-grow>button.g915-link{
  color:var(--gym-accent-text)!important;font-size:13px!important;white-space:normal!important
 }
 html body #app>.mxTools:has(>button[aria-pressed=false]){order:9999!important;position:static!important;grid-column:1/-1}
+body #mxChat .mxLog article:not(.mxUser){max-width:100%;white-space:normal;line-height:1.42!important}
+#mxChat .mxTitle{display:block;color:var(--gym-accent-text);font-size:16px;line-height:1.3;margin-bottom:4px}
+#mxChat .mxMuscles{display:block;font-size:14px;color:var(--muted);margin-bottom:9px}
+#mxChat .mxStep+.mxStep{border-top:1px solid var(--line);margin-top:9px;padding-top:9px}
+#mxChat .mxLog ol{padding:0 0 0 24px;margin:6px 0}
+#mxChat .mxLog li{padding-left:3px;margin:5px 0}
+#mxChat .mxLog li::marker{font-weight:700;color:var(--gym-accent-text)}
+#mxChat .mxVisual{grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0 0}
+#mxChat .mxVisual figure{margin:0;border-radius:12px;background:var(--panel);padding:4px;text-align:center}
+#mxChat .mxVisual .el3-media{height:clamp(72px,21vw,96px)}
+#mxChat .mxVisual figcaption{font-size:13px;font-weight:600;color:var(--gym-accent-text);padding-top:3px}
