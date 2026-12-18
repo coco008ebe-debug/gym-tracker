@@ -2626,3 +2626,17 @@ html body #mxLaunch.mxFloat.mxLeft{left:14px;right:auto!important}
 #app .mxRestTitle h2{margin:0}
 #app .mxRestTitle p{margin:4px 0 0}
 #app .c2-shell .c2-compare{gap:10px;flex-wrap:wrap}
+html body #mxLaunch.mxFloat{top:auto!important}
+html[data-appearance] #app .m1067-coach-week>button.chosen,
+html[data-appearance] #app .m1067-coach-week>button.chosen *{color:#fff!important}
+#app .mxWeekSession summary{gap:10px;justify-content:initial}
+#app .mxWeekSession summary>span{flex:1}
+#app .mxWeekImage{width:62px;height:62px;flex:none;border-radius:12px;overflow:hidden;background:var(--surface)}
+#app .mxWeekImage .el3-media{width:100%;height:100%;display:grid;place-items:center}
+#app .mxWeekImage img{width:100%;height:100%;object-fit:contain}
+#app .mxWeekImage .el3-fallback small{display:none}
+#app .mxWeekExercise{display:flex;align-items:center;gap:12px}
+#app .mxWeekExercise>div:last-child{display:grid;gap:4px;min-width:0}
+#app .mxWeekSession ol{list-style:none;padding:0}
+#app .mxWeekSession li{padding:10px 0}
+#app .mxWeekRest{border-radius:14px}
