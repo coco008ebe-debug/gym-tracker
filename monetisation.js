@@ -326,17 +326,20 @@
   let coachNotice=null,coachAccepted=new Set();
   const coachKey=()=> 'motion.coach.prevention.v3.'+(gymSession?.user?.id||'guest');
   const coachRefused=new Set();
-  window.mtCoachAllowed=()=>{const key=coachKey();try{return coachAccepted.has(key)||localStorage.getItem(key)==='1'}catch{return coachAccepted.has(key)}};
+  window.mtCoachAllowed=()=>{let key;try{key=coachKey();return coachAccepted.has(key)||localStorage.getItem(key)==='1'}catch{return !!key&&coachAccepted.has(key)}};
   window.mtCoachLocked=()=>'<button type="button" onclick="window.mtCoachRequest()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:16px;border-radius:18px"><span style="color:#dc2626;font-size:24px" aria-hidden="true">✕</span> Gym Coach désactivé · Consulter les conditions</button>';
   window.mtCoachRequest=()=>coachPrevention(true);
   function coachPrevention(force=false){
     const key=coachKey();
     let accepted=coachAccepted.has(key);
     try{accepted=accepted||localStorage.getItem(key)==='1'}catch{}
-    if((!force&&!['coach','sportCoach'].includes(page))||accepted){if(coachNotice){coachNotice.close();coachNotice.remove();coachNotice=null}return}
+    if(coachNotice&&coachNotice.dataset.mtCoachOwner!==key){coachNotice.close();coachNotice.remove();coachNotice=null}
+    const requestedHere=coachNotice?.dataset.mtCoachForcePage===page;
+    if((!force&&!requestedHere&&!['coach','sportCoach'].includes(page))||accepted){if(coachNotice){coachNotice.close();coachNotice.remove();coachNotice=null}return}
     let refused=coachRefused.has(key);try{refused=refused||localStorage.getItem(key)==='refused'}catch{}if(!force&&refused)return;
     if(coachNotice||document.querySelector('dialog[open]'))return;
     const d=coachNotice=el('dialog','mtCoachPrevention');
+    d.dataset.mtCoachOwner=key;d.dataset.mtCoachForcePage=force?page:'';
     d.setAttribute('aria-labelledby','mtCoachPreventionTitle');
     d.style.cssText='box-sizing:border-box;width:min(94vw,620px);max-height:88dvh;overflow:auto;padding:clamp(16px,4vw,28px);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:28px;background:var(--bg);color:inherit;line-height:1.55;box-shadow:0 24px 80px #0005';
     d.style.color=getComputedStyle(document.body).color;
