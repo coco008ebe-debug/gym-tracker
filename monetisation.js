@@ -275,6 +275,15 @@
     }
     existing.forEach(n=>n.remove());
   }
+  function decoratePremiumHero(app){
+    const own=(page==='profile'&&(typeof gp3PublicPreview==='undefined'||!gp3PublicPreview))||(page==='showcase'&&typeof showcaseTarget!=='undefined'&&showcaseTarget===gymSession?.user?.id);
+    app.querySelectorAll('.mtPremiumBanner').forEach(n=>{if(!own||!premiumActive()){n.classList.remove('mtPremiumBanner');n.querySelector('.mtPremiumSignature')?.remove()}});
+    if(!own||!premiumActive())return;
+    const hero=app.querySelector('.gp3-hero,.motion-vitrine-hero');if(!hero)return;
+    if(!document.getElementById('mtPremiumBannerStyle')){const style=el('style');style.id='mtPremiumBannerStyle';style.textContent=".mtPremiumBanner{position:relative;isolation:isolate;overflow:hidden}.mtPremiumBanner:before{content:\"\";position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(135deg,transparent 0 24px,#d9b36b30 25px 26px,transparent 27px 48px),linear-gradient(110deg,transparent 40%,#d9b36b38);border:1px solid #d9b36b;border-radius:inherit}.mtPremiumSignature{position:absolute;top:10px;right:10px;z-index:2;display:flex;align-items:center;gap:6px;padding:6px 9px;border-radius:12px;background:#171016e8;color:#ffe1a0;font:700 10px/1.2 system-ui;letter-spacing:.07em;pointer-events:none;box-shadow:0 0 14px #d9b36b45}.mtPremiumSignature svg{width:20px;height:20px;flex:none}@media(prefers-reduced-motion:no-preference){html:not(.mtNoFx) .mtPremiumSignature{animation:mtGoldGlow 3s ease-in-out infinite alternate}}@keyframes mtGoldGlow{to{box-shadow:0 0 22px #d9b36b80}}";document.head.append(style)}
+    hero.classList.add('mtPremiumBanner');
+    if(!hero.querySelector('.mtPremiumSignature')){const badge=el('span','mtPremiumSignature');badge.innerHTML='<svg viewBox="0 0 48 40" aria-hidden="true"><path fill="currentColor" d="M1 6L13 16L24 1L35 16L47 6L41 32H7ZM7 35H41V39H7Z"/></svg>';badge.append(el('span','',verified()?'PREMIUM':'PREMIUM · TEST'));hero.append(badge)}
+  }
   function enhance() {
     const app=document.getElementById('app');
     if(!app)return;
@@ -308,6 +317,7 @@
       if(hero&&showcaseTarget===gymSession?.user?.id)hero.after(membership());
       if(typeof showcaseTarget!=='undefined' && typeof gymSession!=='undefined' && showcaseTarget===gymSession?.user.id && hero)hero.after(rewards());
     }
+    decoratePremiumHero(app);
     placeAds(app);
   }
   // Local cosmetic-filter check. No third-party request or stored detection result.
