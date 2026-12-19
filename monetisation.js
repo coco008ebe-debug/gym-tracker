@@ -160,8 +160,8 @@
     return box;
   }
   const excludedPages=new Set(['setup','work','importProgram']);
-  const limits=Object.freeze({home:3,program:3,planning:2,sportDetail:2,sportCoach:2,coach:2,
-    sportHistory:1,history:1,nutrition:2,stats:2,records:2,monthly:2,performance:2});
+  const limits=Object.freeze({home:3,program:3,sportDetail:2,sportCoach:2,coach:2,
+    nutrition:2,stats:2,records:2,monthly:2,performance:2});
   const catalogInterval=8, maxRestVideos=3, restEverySets=3, minRestSeconds=20;
   // Three nutrition views, one preview, one recap and up to three distinct rest breaks.
   function slotInventory(exerciseCount) {
@@ -266,7 +266,7 @@
         }
       }
     }
-    if(!premiumActive()&&!state.draft&&['program','planning','sportHistory','sportCoach','library'].includes(page)&&!wanted.length){
+    if(!premiumActive()&&!state.draft&&['program','sportCoach','library'].includes(page)&&!wanted.length){
       const host=flowHost(app)||app;
       const anchor=[...host.children].filter(n=>!n.matches(owned+',script,style,[hidden]')&&n.getClientRects().length&&n.offsetHeight>=24).find(n=>!n.matches('h1,h2,h3,.gtsp-tabs,.gym-unified,nav'))||host.lastElementChild;
       if(anchor&&!anchor.matches(owned))wanted.push([anchor,page+'-0','display']);
