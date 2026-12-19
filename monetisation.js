@@ -37,10 +37,10 @@
         el('p','','Un espace sans publicités, avec des badges de fidélité envisagés.'));
       const content = el('div','gtm-dialog-content');
       content.append(el('h3','','À quoi sert Premium ?'),
-        el('p','','Premium est prévu pour retirer les cartes publicitaires et afficher des badges selon la durée de ton abonnement. Les badges Premium seront réservés aux abonnés et disparaîtront à la fin de l’abonnement.'),
+        el('p','','Premium est prévu pour retirer les cartes publicitaires et afficher des badges selon la durée de ton abonnement. Pour les formules mensuelle et annuelle, les badges Premium disparaîtront à l’expiration de la formule.'),
         el('p','gtm-note','Offre en préparation. Aucun paiement ni abonnement disponible pour le moment.'));
-      content.append(btn('Compris',()=>d.close()));
-      d.append(hero,content);
+      content.insertAdjacentHTML('beforeend',window.mtOffer);content.append(btn('Continuer gratuitement',()=>d.close()));
+      content.insertAdjacentHTML('beforeend',window.mtLegalFooter);d.append(hero,content);
       document.body.append(d);
       d.addEventListener('click',e=>{if(e.target===d)d.close()});
     }

@@ -29,3 +29,7 @@
   Cache-Control: no-cache, must-revalidate
 /gym-915.css
   Cache-Control: no-cache, must-revalidate
+
+/legal/*
+  Cache-Control: no-cache, must-revalidate
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'
