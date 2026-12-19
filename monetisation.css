@@ -1,0 +1,12 @@
+/* Cards remain outside workout screens and never overlay controls. */
+.gtm-card{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:18px auto;padding:16px 18px;border:1px solid color-mix(in srgb,#b47b99 35%,transparent);border-radius:20px;background:linear-gradient(120deg,rgba(146,74,108,.13),rgba(146,74,108,.035));color:inherit;max-width:100%;box-sizing:border-box}
+.gtm-copy{min-width:0;display:grid;gap:4px}.gtm-copy strong{font-size:1.04rem}.gtm-copy p,.gtm-note{margin:0;font-size:.86rem;opacity:.78}.gtm-kicker{font-size:.68rem;font-weight:700;letter-spacing:.1em;color:inherit;opacity:.75}
+.gtm-button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border:1px solid #a87b92;border-radius:999px;background:rgba(150,90,120,.14);color:inherit;font:inherit;font-size:.88rem;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.gtm-button:focus-visible,.gtm-plan select:focus-visible{outline:2px solid #bd79a0;outline-offset:3px}
+.gtm-dialog{width:min(440px,calc(100vw - 32px));max-height:85dvh;overflow:auto;box-sizing:border-box;border:1px solid #a87b92;border-radius:24px;padding:22px;background:#282127;color:#fff;box-shadow:0 20px 70px #0005}
+html[data-appearance=light] .gtm-dialog{background:#faf5f7;color:#251b22}
+.gtm-dialog::backdrop{background:#0008;backdrop-filter:blur(4px)}
+.gtm-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.gtm-heading h2{margin:0;font-size:1.3rem}
+.gtm-benefits{padding-left:22px;line-height:1.7}.gtm-plan{display:grid;gap:6px;margin:14px 0}.gtm-plan select{font:inherit;color:inherit;background:transparent;border:1px solid #a87b92;border-radius:10px;padding:9px}.gtm-plan option{color:#222;background:#fff}
+@media(max-width:440px){.gtm-card{padding:13px;gap:8px}.gtm-button{padding:8px 10px}}
+@media(prefers-reduced-motion:no-preference){.gtm-dialog[open]{animation:gtm-in .18s ease-out}@keyframes gtm-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}}
