@@ -168,3 +168,24 @@ html[data-appearance=dark] #app .gtm-ad{background:#242025;color:#e1d3db!importa
  margin-bottom:calc(120px + env(safe-area-inset-bottom,0px));
 }
 #app > .gtm-video-reserve.gtm-work-ad {min-height:112px}
+
+/* Recognizable video reserve; no fake playback or clickable placeholder. */
+#app .gtm-video-reserve{
+ display:grid;grid-template-columns:42px minmax(0,1fr);
+ grid-template-areas:"symbol label" "symbol desc";column-gap:12px;row-gap:4px;
+ align-content:center;justify-items:start;min-height:88px;padding:14px 18px;
+ text-align:left;border:1px solid #aa8298;background:#f1e8ed;color:#51233a!important;
+}
+#app .gtm-video-reserve .gtm-ad-label{grid-area:label;font-size:.75rem;font-weight:800;letter-spacing:.07em}
+#app .gtm-video-reserve .gtm-ad-placeholder{grid-area:desc;font-size:.8rem}
+#app .gtm-video-icon{
+ grid-area:symbol;display:grid;place-items:center;align-self:center;justify-self:center;
+ width:40px;height:32px;border:1px solid currentColor;border-radius:8px;opacity:.9;
+}
+#app .gtm-video-icon::before{content:"";width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:9px solid currentColor}
+html[data-appearance=dark] #app .gtm-video-reserve{background:#31232d;color:#f5dce9!important;border-color:#956480}
+#app .g99w-focus>.gtm-work-ad{
+ position:relative;grid-column:auto;align-self:stretch;width:100%;margin:24px 0;min-height:88px;
+}
+@media(min-width:1024px){#app .g99w-focus>.gtm-work-ad{margin:24px 0}}
+@media(max-width:360px){#app .gtm-video-reserve{padding:12px;column-gap:8px;grid-template-columns:36px minmax(0,1fr)}#app .gtm-video-icon{width:34px}}

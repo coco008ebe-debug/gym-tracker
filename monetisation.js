@@ -69,7 +69,10 @@
     if(name.startsWith('work-'))box.classList.add('gtm-work-ad');
     box.draggable=false;
     box.setAttribute('aria-label',format==='video'?'Emplacement publicitaire vidéo réservé':'Emplacement publicitaire réservé');
-    box.append(el('small','gtm-ad-label','Publicité'),el('span','gtm-ad-placeholder',format==='video'?'Emplacement vidéo réservé':'Emplacement réservé'));
+    if(format==='video'){
+      const symbol=el('span','gtm-video-icon');symbol.setAttribute('aria-hidden','true');
+      box.append(symbol,el('small','gtm-ad-label','Publicité vidéo'),el('span','gtm-ad-placeholder','Emplacement réservé'));
+    }else box.append(el('small','gtm-ad-label','Publicité'),el('span','gtm-ad-placeholder','Emplacement réservé'));
     return box;
   }
   function membership() {
@@ -106,7 +109,7 @@
   const excludedPages=new Set(['setup','work','importProgram']);
   const limits=Object.freeze({home:3,program:3,sportDetail:2,sportCoach:2,coach:2,
     sportHistory:1,history:1,nutrition:2,stats:2,records:2,monthly:2,performance:2});
-  const catalogInterval=8, maxRestVideos=3, restEverySets=3, minRestSeconds=30;
+  const catalogInterval=8, maxRestVideos=3, restEverySets=3, minRestSeconds=20;
   // Three nutrition views, one preview, one recap and up to three distinct rest breaks.
   function slotInventory(exerciseCount) {
     const screens=Object.values(limits).reduce((a,b)=>a+b,0)+limits.nutrition*2;
@@ -129,12 +132,12 @@
     if(!d||!d.started||d.flowPreview||d.completedAt||d.focusFinished||d.gt91PauseAt||d.seriesStarted||
        d.focusRestPaused||d.warmupEnd>now||!Number.isFinite(d.restEnd)||d.restEnd<=now)return -1;
     const done=Object.values(d.sets||{}).filter(v=>v?.done&&!v.skipped&&!v.warm).length;
-    if(done<restEverySets)return -1;
+    if(done<1)return -1;
     const ledger=restLedgerFor(d),existing=ledger.entries.indexOf(done);
     if(existing>=0)return existing;
     // At most once per group of completed series and no short-rest placements.
     if(d.restEnd-now<minRestSeconds*1000||ledger.entries.length>=maxRestVideos||
-       done<(ledger.entries.at(-1)||0)+restEverySets)return -1;
+       (ledger.entries.length>0&&done<ledger.entries.at(-1)+restEverySets))return -1;
     ledger.entries.push(done);
     try{sessionStorage.setItem('gym-ad-rest-ledger',JSON.stringify(ledger))}catch{}
     return ledger.entries.length-1;
@@ -149,10 +152,12 @@
       wanted.push([recap,'work-recap-0','video']);return
     }
     const root=app.querySelector(':scope > .g99w-focus[data-g92-phase="rest"]');
-    if(!root||root.classList.contains('m101-focus')||document.hidden)return;
+    if(!root||document.hidden)return;
+    const timerCard=root.querySelector(':scope > .motion-chrono[data-motion-phase="rest"]');
+    if(!timerCard)return;
     const slot=restSlot(d);if(slot<0)return;
-    // Put the reserved block after the workout layout, away from timer controls and the floating bar.
-    wanted.push([root,'work-rest-'+slot,'video']);
+    // Inline under the rest card, separated from its controls and the floating bar.
+    wanted.push([timerCard,'work-rest-'+slot,'video']);
     restExpiry=setTimeout(()=>{restExpiry=0;app.querySelectorAll('[data-gtm-placement^="work-rest-"]').forEach(n=>n.remove())},Math.max(1,d.restEnd-Date.now())+20);
   }
   const owned='[data-gtm-card]';
@@ -186,7 +191,7 @@
       if(grid){
         const cards=[...grid.children].filter(n=>n.matches('.el3-card'));
         for(let i=catalogInterval-1;i<cards.length;i+=catalogInterval)
-          wanted.push([cards[i],page+'-'+Math.floor(i/catalogInterval)]);
+          {const slot=Math.floor(i/catalogInterval);wanted.push([cards[i],page+'-'+slot,slot%4===0?'video':'display'])}
       }
     } else if(!premiumActive() && !state.draft && Object.hasOwn(limits,page) &&
       !(page==='sportDetail' && (typeof gtSport==='undefined'||gtSport.stage||gtSport.section!==0)) &&
@@ -203,7 +208,7 @@
         for(let slot=0;slot<count;slot++){
           const index=count===1?Math.max(0,items.length-2):Math.floor(slot*(items.length-2)/(count-1));
           const id=page==='nutrition'?page+'-tab'+gn.tab+'-'+slot:page+'-'+slot;
-          const video=(page==='home'||page==='nutrition'||page==='sportDetail')&&slot===count-1;
+          const video=(page==='home'||page==='nutrition'||page==='sportDetail')&&slot===0;
           wanted.push([items[index],id,video?'video':'display']);
         }
       }
