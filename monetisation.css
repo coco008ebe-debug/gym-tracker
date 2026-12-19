@@ -1,12 +1,49 @@
-/* Cards remain outside workout screens and never overlay controls. */
-.gtm-card{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:18px auto;padding:16px 18px;border:1px solid color-mix(in srgb,#b47b99 35%,transparent);border-radius:20px;background:linear-gradient(120deg,rgba(146,74,108,.13),rgba(146,74,108,.035));color:inherit;max-width:100%;box-sizing:border-box}
-.gtm-copy{min-width:0;display:grid;gap:4px}.gtm-copy strong{font-size:1.04rem}.gtm-copy p,.gtm-note{margin:0;font-size:.86rem;opacity:.78}.gtm-kicker{font-size:.68rem;font-weight:700;letter-spacing:.1em;color:inherit;opacity:.75}
-.gtm-button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border:1px solid #a87b92;border-radius:999px;background:rgba(150,90,120,.14);color:inherit;font:inherit;font-size:.88rem;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
-.gtm-button:focus-visible,.gtm-plan select:focus-visible{outline:2px solid #bd79a0;outline-offset:3px}
-.gtm-dialog{width:min(440px,calc(100vw - 32px));max-height:85dvh;overflow:auto;box-sizing:border-box;border:1px solid #a87b92;border-radius:24px;padding:22px;background:#282127;color:#fff;box-shadow:0 20px 70px #0005}
-html[data-appearance=light] .gtm-dialog{background:#faf5f7;color:#251b22}
-.gtm-dialog::backdrop{background:#0008;backdrop-filter:blur(4px)}
-.gtm-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.gtm-heading h2{margin:0;font-size:1.3rem}
-.gtm-benefits{padding-left:22px;line-height:1.7}.gtm-plan{display:grid;gap:6px;margin:14px 0}.gtm-plan select{font:inherit;color:inherit;background:transparent;border:1px solid #a87b92;border-radius:10px;padding:9px}.gtm-plan option{color:#222;background:#fff}
-@media(max-width:440px){.gtm-card{padding:13px;gap:8px}.gtm-button{padding:8px 10px}}
-@media(prefers-reduced-motion:no-preference){.gtm-dialog[open]{animation:gtm-in .18s ease-out}@keyframes gtm-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}}
+/* Premium et emplacements publicitaires */
+.gtm-premium,.gtm-ad{box-sizing:border-box;display:flex;align-items:center;gap:14px;margin:18px auto;padding:18px;border-radius:22px;max-width:100%;isolation:isolate}
+.gtm-premium{background:linear-gradient(120deg,#341327,#641b3a 65%,#843b60)!important;border:1px solid #995675;color:#fff4fa!important;box-shadow:0 6px 20px #641b3a25}
+.gtm-copy{display:grid;gap:5px;min-width:0}
+.gtm-premium .gtm-copy,.gtm-premium .gtm-kicker,.gtm-premium strong,.gtm-premium p{color:#fff4fa!important;opacity:1!important}
+.gtm-copy strong{font-size:1.12rem;line-height:1.25}
+.gtm-copy p{margin:0;font-size:.88rem}
+.gtm-kicker{font-size:.67rem;font-weight:750;letter-spacing:.1em;line-height:1.4}
+.gtm-mark{width:44px;height:44px;flex:none;display:grid;place-items:center;border:1px solid #ffffff50;border-radius:15px;background:#ffffff16;color:#fff4fa}
+.gtm-mark svg{width:70%;height:70%}
+.gtm-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 15px;border:1px solid #ab7893;border-radius:999px;background:#f9e8f1;color:#50152e!important;font:inherit;font-size:.88rem;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap;flex:none}
+.gtm-premium .gtm-button{margin-left:auto;background:#fff0f8;border-color:#fff0f8}
+.gtm-button:focus-visible{outline:3px solid #dc8cb5;outline-offset:3px}
+.gtm-ad{justify-content:center;text-align:center;border:1px dashed #aa8298;background:#f2e8ee;color:#593148!important;min-height:72px}
+.gtm-ad .gtm-copy *{color:inherit!important;opacity:1!important}
+html[data-appearance=dark] .gtm-ad{background:#30232c;color:#f5dce9!important}
+.gtm-dialog{width:min(480px,calc(100vw - 28px));max-height:88dvh;overflow:auto;box-sizing:border-box;border:1px solid #995675;border-radius:28px;padding:0;background:#fff5fa;color:#371628;box-shadow:0 25px 90px #0006}
+.gtm-dialog::backdrop{background:#180b18aa;backdrop-filter:blur(6px)}
+.gtm-hero{position:relative;overflow:hidden;text-align:center;padding:22px 18px 26px;background:linear-gradient(135deg,#240f21,#641b3a 60%,#913c69);color:#fff4fa}
+.gtm-hero h2,.gtm-hero p{color:#fff4fa!important;margin:8px 0}
+.gtm-hero h2{font-size:clamp(1.55rem,6vw,2.1rem);letter-spacing:-.04em}
+.gtm-art{position:relative;display:grid;place-items:center;height:138px;margin-bottom:12px;isolation:isolate}
+.gtm-art:before{content:"";position:absolute;width:130px;height:130px;background:#e97dbb;filter:blur(32px);opacity:.5;z-index:-1}
+.gtm-art .gtm-mark{width:76px;height:76px;border-radius:24px;background:linear-gradient(140deg,#a95682,#521431);box-shadow:0 8px 35px #210c25aa;z-index:1}
+.gtm-orbit{position:absolute;width:118px;height:118px;border:1px solid #ffb8df88;border-radius:50%;transform:rotateX(55deg) rotate(-25deg)}
+.gtm-orbit-two{width:148px;height:148px;border-color:#ffb8df44}
+.gtm-dialog-content{padding:22px;display:grid;gap:12px}
+.gtm-dialog-content h3,.gtm-dialog-content p{margin:0;color:#371628!important}
+.gtm-note{font-size:.86rem}
+@media(max-width:440px){.gtm-premium{flex-wrap:wrap;gap:10px;padding:14px}.gtm-premium .gtm-copy{flex:1;min-width:120px}.gtm-premium .gtm-button{margin-left:auto}.gtm-premium .gtm-mark{width:36px;height:36px}}
+@media(prefers-reduced-motion:no-preference){
+ .gtm-dialog[open]{animation:gtm-reveal .38s cubic-bezier(.16,1,.3,1)}
+ .gtm-art .gtm-mark{animation:gtm-float 3s ease-in-out infinite}
+ .gtm-orbit{animation:gtm-ring 5s linear infinite}
+ .gtm-orbit-two{animation-direction:reverse;animation-duration:7s}
+ .gtm-art:before{animation:gtm-glow 3s ease-in-out infinite}
+ .gtm-premium .gtm-button:active{transform:scale(.96)}
+ @keyframes gtm-reveal{from{opacity:0;transform:translateY(22px) scale(.93)}to{opacity:1;transform:none}}
+ @keyframes gtm-float{50%{transform:translateY(-7px) rotate(4deg)}}
+ @keyframes gtm-ring{from{transform:rotateX(55deg) rotate(0)}to{transform:rotateX(55deg) rotate(360deg)}}
+ @keyframes gtm-glow{50%{opacity:.8;transform:scale(1.15)}}
+}
+
+@media(prefers-reduced-motion:no-preference){
+ .motion-setup .gtm-premium .gtm-mark{animation:gtm-card-float 3s ease-in-out infinite}
+ .motion-setup .gtm-premium{background-size:180% 100%!important;animation:gtm-card-light 7s ease-in-out infinite}
+ @keyframes gtm-card-float{50%{transform:translateY(-3px) rotate(4deg)}}
+ @keyframes gtm-card-light{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+}

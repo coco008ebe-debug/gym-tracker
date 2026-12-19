@@ -1,109 +1,111 @@
-/* Gym Tracker · cartes partenaires et aperçu Premium. Aucun suivi publicitaire. */
+/* Gym Tracker · présentation Premium et emplacements publicitaires. */
 (function () {
   'use strict';
-  // Ajouter ici uniquement des partenariats réels et autorisés.
+  // Renseigner uniquement des partenaires réels disposant d'un accord.
   const sponsors = [];
-  const placements = new Set(['home', 'nutrition', 'library']);
-  const root = document.documentElement;
+  const placements = new Set(['home','nutrition','library','program','stats','friends','ranks','sportCoach']);
   let installed = false;
-  function safeLink(value) {
-    try {
-      const url = new URL(value);
-      return url.protocol === 'https:' && !url.username && !url.password ? url.href : '';
-    } catch { return ''; }
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
   }
-  function element(tag, cls, text) {
-    const node = document.createElement(tag);
-    if (cls) node.className = cls;
-    if (text) node.textContent = text;
-    return node;
+  function btn(label, action) {
+    const b = el('button','gtm-button',label);
+    b.type = 'button';
+    b.addEventListener('click',action);
+    return b;
   }
-  function button(label, action) {
-    const node = element('button', 'gtm-button', label);
-    node.type = 'button';
-    node.addEventListener('click', action);
-    return node;
-  }
-  function closeDialog() {
-    document.getElementById('gtm-dialog')?.close();
+  function mark() {
+    const n = el('span','gtm-mark');
+    n.setAttribute('aria-hidden','true');
+    n.innerHTML = '<svg viewBox="0 0 100 100"><path fill="currentColor" d="M0 82L22 14H40L31 82H17L25 42L10 82ZM40 82L67 14H93L69 82Z"/></svg>';
+    return n;
   }
   function openPremium() {
-    let dialog = document.getElementById('gtm-dialog');
-    if (!dialog) {
-      dialog = element('dialog', 'gtm-dialog');
-      dialog.id = 'gtm-dialog';
-      dialog.setAttribute('aria-labelledby', 'gtm-title');
-      const header = element('div', 'gtm-heading');
-      const title = element('h2', '', 'Gym Tracker Premium');
+    let d = document.getElementById('gtm-dialog');
+    if (!d) {
+      d = el('dialog','gtm-dialog');
+      d.id = 'gtm-dialog';
+      d.setAttribute('aria-labelledby','gtm-title');
+      const hero = el('div','gtm-hero');
+      const art = el('div','gtm-art');
+      art.setAttribute('aria-hidden','true');
+      art.append(el('i','gtm-orbit'),el('i','gtm-orbit gtm-orbit-two'),mark());
+      const title = el('h2','','Gym Tracker Premium');
       title.id = 'gtm-title';
-      header.append(title, button('Fermer', closeDialog));
-      dialog.append(header, element('p', 'gtm-kicker', 'APERÇU PREMIUM'),
-        element('p', '', 'Une offre facultative en préparation. Toutes tes fonctionnalités actuelles restent disponibles.'));
-      const list = element('ul', 'gtm-benefits');
-      ['Sans cartes sponsorisées', 'Personnalisation supplémentaire envisagée', 'Outils avancés de progression envisagés'].forEach(t => list.append(element('li', '', t)));
-      dialog.append(list);
-      const label = element('label', 'gtm-plan', 'Tarif envisagé ');
-      const select = element('select');
-      [['2,99 € / mois', 'month'], ['24,99 € / an', 'year']].forEach(([name, value]) => {
-        const option = element('option', '', name);
-        option.value = value;
-        select.append(option);
-      });
-      label.append(select);
-      dialog.append(label, element('p', 'gtm-note', 'Tarifs indicatifs. Aucun paiement ni abonnement disponible pour le moment.'));
-      document.body.append(dialog);
-      dialog.addEventListener('click', event => { if (event.target === dialog) closeDialog(); });
+      hero.append(art,el('small','gtm-kicker','OFFRE FACULTATIVE'),title,
+        el('p','','Ton espace Gym Tracker sans publicités.'));
+      const content = el('div','gtm-dialog-content');
+      content.append(el('h3','','À quoi sert Premium ?'),
+        el('p','','Premium est prévu pour retirer les cartes publicitaires de tes onglets. Les fonctionnalités actuelles restent accessibles gratuitement.'),
+        el('p','gtm-note','Offre en préparation. Aucun paiement ni abonnement disponible pour le moment.'));
+      content.append(btn('Compris',()=>d.close()));
+      d.append(hero,content);
+      document.body.append(d);
+      d.addEventListener('click',e=>{if(e.target===d)d.close()});
     }
-    if (!dialog.open) dialog.showModal();
+    if (!d.open) d.showModal();
   }
-  function card(pageName) {
-    const sponsor = sponsors.find(s => s && s.placement === pageName && typeof s.name === 'string' && safeLink(s.url));
-    const box = element('section', 'gtm-card');
-    box.dataset.gtmCard = 'true';
-    const copy = element('div', 'gtm-copy');
-    copy.append(element('small', 'gtm-kicker', sponsor ? 'SPONSORISÉ' : 'OFFRE GYM TRACKER'),
-      element('strong', '', sponsor ? sponsor.name : 'Découvrir Premium'));
-    if (sponsor && typeof sponsor.description === 'string') copy.append(element('p', '', sponsor.description));
-    else copy.append(element('p', '', 'Découvre l’offre en préparation.'));
-    box.append(copy);
-    if (sponsor) {
-      const link = element('a', 'gtm-button', 'Voir le partenaire');
-      link.href = safeLink(sponsor.url);
-      link.target = '_blank';
-      link.rel = 'sponsored noopener noreferrer';
-      box.append(link);
-    } else box.append(button('Découvrir', openPremium));
+  function premiumCard() {
+    const box = el('section','gtm-premium');
+    box.dataset.gtmCard = 'premium';
+    const copy = el('div','gtm-copy');
+    copy.append(el('small','gtm-kicker','GYM TRACKER PREMIUM'),el('strong','','Découvrir Premium'),
+      el('p','','Prévu pour retirer les publicités.'));
+    box.append(mark(),copy,btn('Découvrir',openPremium));
+    return box;
+  }
+  function safeLink(value) {
+    try {const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''} catch{return ''}
+  }
+  function adCard(name) {
+    const s = sponsors.find(x=>x && x.placement===name && typeof x.name==='string' && safeLink(x.url));
+    const box = el('aside','gtm-ad');
+    box.dataset.gtmCard = 'ad';
+    box.setAttribute('aria-label',s?'Publicité sponsorisée':'Emplacement publicitaire');
+    const copy = el('div','gtm-copy');
+    copy.append(el('small','gtm-kicker',s?'SPONSORISÉ':'EMPLACEMENT PUBLICITAIRE'),
+      el('strong','',s?s.name:'Ici, une pub bientôt'));
+    if(s) {
+      const a=el('a','gtm-button','Voir le partenaire');
+      a.href=safeLink(s.url);a.target='_blank';a.rel='sponsored noopener noreferrer';
+      box.append(copy,a);
+    } else box.append(copy);
     return box;
   }
   function enhance() {
     const app = document.getElementById('app');
-    if (!app || typeof page === 'undefined' || typeof state === 'undefined' || !state.profile?.setupComplete) return;
-    app.querySelectorAll('[data-gtm-card]').forEach(n => n.remove());
-    if (placements.has(page)) app.append(card(page));
-    if (page === 'profile' || page === 'settings') {
-      const box = element('section', 'gtm-card');
-      box.dataset.gtmCard = 'true';
-      const copy = element('div', 'gtm-copy');
-      copy.append(element('small', 'gtm-kicker', 'OFFRE FACULTATIVE'), element('strong', '', 'Gym Tracker Premium'),
-        element('p', '', 'Consulter les avantages envisagés.'));
-      box.append(copy, button('Voir Premium', openPremium));
-      app.append(box);
+    if(!app)return;
+    app.querySelectorAll('[data-gtm-card]').forEach(n=>n.remove());
+    const setup = app.querySelector('#gt81Scroll');
+    if(setup && typeof gt81 !== 'undefined' && gt81?.mode==='new' && [0,1].includes(gt81.stage)) {
+      const card=premiumCard();
+      const field=setup.querySelector('input#\u0067ymEmail')?.closest('label');
+      if(field && field.parentElement===setup)setup.insertBefore(card,field);
+      else if(setup.querySelector('.m996-actions'))setup.insertBefore(card,setup.querySelector('.m996-actions'));
+      else setup.append(card);
+      return;
     }
+    if(typeof page==='undefined'||typeof state==='undefined'||!state.profile?.setupComplete)return;
+    if(placements.has(page))app.append(adCard(page));
+    if(['home','profile','settings'].includes(page))app.append(premiumCard());
   }
   function install() {
-    if (installed || root.dataset.gymReady !== 'true' || typeof window.render !== 'function') return false;
-    installed = true;
-    const previous = window.render;
-    window.render = function () {
-      const result = previous.apply(this, arguments);
-      enhance();
-      return result;
-    };
+    if(installed||document.documentElement.dataset.gymReady!=='true'||typeof window.render!=='function')return false;
+    installed=true;
+    const render=window.render;
+    window.render=function(){const result=render.apply(this,arguments);enhance();return result};
+    if(typeof window.gt81Render==='function'){
+      const setupRender=window.gt81Render;
+      window.gt81Render=function(){const result=setupRender.apply(this,arguments);enhance();return result};
+    }
     enhance();
     return true;
   }
-  if (!install()) {
-    const timer = setInterval(() => { if (install() || root.dataset.gym913Error) clearInterval(timer); }, 150);
-    window.addEventListener('pagehide', () => clearInterval(timer), {once:true});
+  if(!install()){
+    const timer=setInterval(()=>{if(install()||document.documentElement.dataset.gym913Error)clearInterval(timer)},150);
+    window.addEventListener('pagehide',()=>clearInterval(timer),{once:true});
   }
 })();
