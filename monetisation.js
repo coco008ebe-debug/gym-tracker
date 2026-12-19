@@ -61,12 +61,12 @@
     label.append(input);
     const status=el('p','mtTrialStatus');status.setAttribute('role','status');
     const submit=el('button','gtm-button',active?'Confirmer le retrait':'Activer la simulation');submit.type='submit';
-    form.append(label,submit);
+    const life=el('input');life.type='checkbox';const lifeLabel=el('label','','Simuler Premium à vie ');lifeLabel.append(life);form.append(label);if(!active)form.append(lifeLabel);form.append(submit);
     form.onsubmit=e=>{
       e.preventDefault();
       if(input.value.replace(/\s/g,'')!=='0408'){status.textContent='Code incorrect. Le statut reste inchangé.';input.select();return}
       if(owner!==trialKey()||trial()!==active||verified()){status.textContent='Le profil ou le statut a changé. Rouvre cette fenêtre.';return}
-      try{if(active)localStorage.removeItem(owner);else localStorage.setItem(owner,'on')}
+      try{if(active){localStorage.removeItem(owner);localStorage.removeItem(owner+'.legacy')}else{localStorage.setItem(owner,'on');localStorage.setItem(owner+'.legacy',JSON.stringify({start:Date.now(),life:life.checked}))}}
       catch{status.textContent='Stockage indisponible sur cet appareil.';return}
       input.value='';form.remove();start.remove();
       status.textContent=active?'Simulation terminée. Retour à la version gratuite.':'Premium activé en simulation. Aucun paiement.';
@@ -213,7 +213,7 @@
     wanted.push([timerCard,'work-rest-'+slot,'video']);
     restExpiry=setTimeout(()=>{restExpiry=0;app.querySelectorAll('[data-gtm-placement^="work-rest-"]').forEach(n=>n.remove())},Math.max(1,d.restEnd-Date.now())+20);
   }
-  const owned='[data-gtm-card]';
+  const owned='[data-gtm-card],[data-gtm-legacy]';
   const skip='header,nav,button,a,form,dialog,input,select,textarea,small,h1,h2,h3,hr,script,style,[hidden],'+owned+',.settings-head,.progress-segments,.gn-tabs,.gc-tabs,.gtsp-tabs,.c2-tabs,.gtsp-footer,.gtsp-between,.motion-history-filter,.gn-notice,.gym-unified,.nav-trail,.core-resume,.hp3-greeting,.m1086-coach-context';
   const selectors={
     home:['.hp3.home-v7'],program:['.m998-program-main'],sportDetail:['.gtsp-shell'],
@@ -275,14 +275,48 @@
     }
     existing.forEach(n=>n.remove());
   }
+  const legacyRanks=[[0,'Bronze','#bd8a61'],[1,'Silver','#c4d2e0'],[3,'Gold','#efc46b'],[6,'Platinum','#b9ece7'],[12,'Diamond','#75d8ff'],[24,'Royal','#c19aff'],[36,'Elite','#ff6587'],[60,'Legend','#ffcb75'],[120,'Immortal','#e5d5ff']];
+  function legacyRead(){try{return JSON.parse(localStorage.getItem(trialKey()+'.legacy')||'{}')}catch{return {}}}
+  function legacySave(v){try{localStorage.setItem(trialKey()+'.legacy',JSON.stringify(v))}catch{}}
+  function legacyInfo(){
+    const v=legacyRead(),ent=verified()?window.gymAdEntitlement?.():null;
+    const start=Number(ent?.startedAt||(!verified()?v.start:0)),life=verified()?ent?.lifetime===true:v.life===true;
+    const now=new Date(),d=new Date(start);let m=0,p=0,days=0;
+    if(start>0&&start<=Date.now()){m=Math.max(0,(now.getFullYear()-d.getFullYear())*12+now.getMonth()-d.getMonth());const at=n=>{const x=new Date(d);x.setDate(1);x.setMonth(x.getMonth()+n);x.setDate(Math.min(d.getDate(),new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return +x};if(at(m)>+now)m--;days=Math.floor((+now-at(m))/86400000);p=(+now-at(m))/(at(m+1)-at(m))}
+    let i=legacyRanks.findLastIndex(x=>x[0]<=m),a=legacyRanks[i],b=legacyRanks[i+1]||a;
+    const f=a===b?1:Math.max(0,Math.min(1,(m+p-a[0])/(b[0]-a[0])));
+    const c='#'+[1,3,5].map(j=>Math.round(parseInt(a[2].slice(j,j+2),16)*(1-f)+parseInt(b[2].slice(j,j+2),16)*f).toString(16).padStart(2,'0')).join('');
+    const age=start>0&&start<=Date.now()?(m>=12?Math.floor(m/12)+' an'+(m>=24?'s':'')+' ': '')+(m%12?m%12+' mois ': '')+(days?days+' j':m?'':'aujourd’hui'):'Ancienneté inconnue';
+    return {v,i:life?9:i,name:life?'Eternal':a[1],c:life?'#ffe3a0':c,f:life?1:f,age:life?'Premium à vie':age,life};
+  }
+  function legacySvg(x){
+    const c=x.c,i=x.i;let art='<svg viewBox="0 0 120 120" aria-hidden="true">';
+    if(x.v.ring!==false&&!x.life)art+='<circle cx="60" cy="60" r="55" fill="none" stroke="'+c+'" opacity=".2" stroke-width="3"/><circle cx="60" cy="60" r="55" fill="none" stroke="'+c+'" stroke-width="3" stroke-dasharray="'+(345.58*x.f)+' 345.58" transform="rotate(-90 60 60)" stroke-linecap="round"/>';
+    if(i>=4)for(let k=0;k<Math.min(i,8);k++)art+='<path d="M32 '+(78-k*5)+'L'+(8+k*2)+' '+(46-k*4)+'L36 '+(59-k*4)+'Z M88 '+(78-k*5)+'L'+(112-k*2)+' '+(46-k*4)+'L84 '+(59-k*4)+'Z" fill="'+c+'" opacity=".65"/>';
+    if(i>=7)art+='<circle cx="60" cy="60" r="47" fill="none" stroke="'+c+'" stroke-dasharray="2 5"/>';
+    art+='<path d="M60 22L91 40V78L60 100L29 78V40Z" fill="#17131d" stroke="'+c+'" stroke-width="2"/>';
+    if(i>=2)art+='<path d="M60 28L85 43V75L60 92L35 75V43Z" fill="none" stroke="'+c+'" opacity=".5"/>';
+    art+=i===9?'<path d="M60 60C35 30 30 86 48 73L72 47C90 34 85 90 60 60Z" fill="none" stroke="'+c+'" stroke-width="5"/>':i>=4?'<path d="M40 53L49 43H71L80 53L60 80Z" fill="'+c+'"/><path d="M40 53H80M49 43L60 80L71 43" fill="none" stroke="white" opacity=".7"/>':i>=2?'<path d="M39 48L49 59L60 43L71 59L81 48L76 76H44Z" fill="'+c+'"/>':'<path d="M60 42L77 52L74 72L60 84L46 72L43 52Z" fill="'+c+'"/><path d="M51 62L57 68L69 54" fill="none" stroke="#17131d" stroke-width="3"/>';
+    if(i>=5)art+='<path d="M43 20L51 25L60 12L69 25L77 20L73 33H47Z" fill="'+c+'"/>';
+    if(i>=6)art+='<path d="M45 94L60 108L75 94L60 100Z" fill="'+c+'"/>';
+    return art+'</svg>';
+  }
+  function legacySettings(){const box=el('section','gtm-premium');box.dataset.gtmCard='legacy';box.style.cssText='display:grid;gap:12px;padding:16px';box.append(el('strong','','Personnaliser mon emblème Premium'));const v=legacyRead();let ring;
+    for(const [key,label] of [['badge','Afficher mon emblème'],['ring','Afficher le cercle de progression'],['time','Afficher mon ancienneté'],['pattern','Afficher le motif Premium'],['fx','Animations Premium']]){const row=el('label','',label),input=el('input');input.type='checkbox';input.checked=v[key]!==false&&(key!=='ring'||v.badge!==false);row.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:12px';row.append(input);box.append(row);if(key==='ring'){ring=input;input.disabled=v.badge===false}input.onchange=()=>{v[key]=input.checked;if(key==='badge'){if(!input.checked){v.ring=false;ring.checked=false}ring.disabled=!input.checked}legacySave(v);decoratePremiumHero(document.getElementById('app'))}}
+    return box;
+  }
   function decoratePremiumHero(app){
     const own=(page==='profile'&&(typeof gp3PublicPreview==='undefined'||!gp3PublicPreview))||(page==='showcase'&&typeof showcaseTarget!=='undefined'&&showcaseTarget===gymSession?.user?.id);
-    app.querySelectorAll('.mtPremiumBanner').forEach(n=>{if(!own||!premiumActive()){n.classList.remove('mtPremiumBanner');n.querySelector('.mtPremiumSignature')?.remove()}});
-    if(!own||!premiumActive())return;
+    if(!own||!premiumActive()){app.querySelectorAll('.mtPremiumBanner').forEach(n=>{n.classList.remove('mtPremiumBanner');n.querySelector('.mtPremiumSignature')?.remove()});return}
     const hero=app.querySelector('.gp3-hero,.motion-vitrine-hero');if(!hero)return;
-    if(!document.getElementById('mtPremiumBannerStyle')){const style=el('style');style.id='mtPremiumBannerStyle';style.textContent=".mtPremiumBanner{position:relative;isolation:isolate;overflow:hidden}.mtPremiumBanner:before{content:\"\";position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(135deg,transparent 0 24px,#d9b36b30 25px 26px,transparent 27px 48px),linear-gradient(110deg,transparent 40%,#d9b36b38);border:1px solid #d9b36b;border-radius:inherit}.mtPremiumSignature{position:absolute;top:10px;right:10px;z-index:2;display:flex;align-items:center;gap:6px;padding:6px 9px;border-radius:12px;background:#171016e8;color:#ffe1a0;font:700 10px/1.2 system-ui;letter-spacing:.07em;pointer-events:none;box-shadow:0 0 14px #d9b36b45}.mtPremiumSignature svg{width:20px;height:20px;flex:none}@media(prefers-reduced-motion:no-preference){html:not(.mtNoFx) .mtPremiumSignature{animation:mtGoldGlow 3s ease-in-out infinite alternate}}@keyframes mtGoldGlow{to{box-shadow:0 0 22px #d9b36b80}}";document.head.append(style)}
-    hero.classList.add('mtPremiumBanner');
-    if(!hero.querySelector('.mtPremiumSignature')){const badge=el('span','mtPremiumSignature');badge.innerHTML='<svg viewBox="0 0 48 40" aria-hidden="true"><path fill="currentColor" d="M1 6L13 16L24 1L35 16L47 6L41 32H7ZM7 35H41V39H7Z"/></svg>';badge.append(el('span','',verified()?'PREMIUM':'PREMIUM · TEST'));hero.append(badge)}
+    const x=legacyInfo(),v=x.v;
+    if(!document.getElementById('mtPremiumBannerStyle')){const style=el('style');style.id='mtPremiumBannerStyle';style.textContent='.mtPremiumBanner{position:relative;isolation:isolate;overflow:hidden}.mtPremiumBanner.mtLegacyPattern:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(135deg,transparent 0 24px,color-mix(in srgb,var(--legacy) 20%,transparent) 25px 26px,transparent 27px 48px);border:1px solid var(--legacy);border-radius:inherit}.mtPremiumSignature{position:absolute;top:8px;right:8px;z-index:2;display:grid;justify-items:center;gap:2px;padding:4px 6px;border-radius:12px;background:#171016e8;color:var(--legacy);font:700 10px/1.2 system-ui;pointer-events:none;max-width:38%;text-align:center}.mtPremiumSignature svg{width:clamp(42px,12vw,76px);height:auto}.mtPremiumSignature small{color:inherit;font-size:9px}@media(prefers-reduced-motion:no-preference){html:not(.mtNoFx) .mtLegacyFx .mtPremiumSignature{animation:mtLegacyGlow 3s ease-in-out infinite alternate}}@keyframes mtLegacyGlow{to{box-shadow:0 0 18px var(--legacy)}}';document.head.append(style)}
+    hero.classList.add('mtPremiumBanner');hero.classList.toggle('mtLegacyPattern',v.pattern!==false);hero.classList.toggle('mtLegacyFx',v.fx!==false);hero.style.setProperty('--legacy',x.c);
+    let badge=hero.querySelector('.mtPremiumSignature');const key=JSON.stringify([v,x.i,x.c,Math.floor(x.f*100),x.age]);if(badge?.dataset.legacy===key)return;if(badge)badge.remove();
+    if(v.badge===false&&v.time===false)return;
+    badge=el('span','mtPremiumSignature');badge.dataset.legacy=key;badge.dataset.gtmLegacy='1';
+    if(v.badge!==false){badge.innerHTML=legacySvg(x);badge.append(el('span','',x.name.toUpperCase()+(verified()?'':' · TEST')))}
+    if(v.time!==false)badge.append(el('small','',x.age));hero.append(badge);
   }
   function enhance() {
     const app=document.getElementById('app');
@@ -317,6 +351,7 @@
       if(hero&&showcaseTarget===gymSession?.user?.id)hero.after(membership());
       if(typeof showcaseTarget!=='undefined' && typeof gymSession!=='undefined' && showcaseTarget===gymSession?.user.id && hero)hero.after(rewards());
     }
+    if(premiumActive()&&page==='settings')app.append(legacySettings());
     decoratePremiumHero(app);
     placeAds(app);
   }
