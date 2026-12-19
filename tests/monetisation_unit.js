@@ -41,6 +41,13 @@ results.id='gtspResults';results.append(grid);section.append(results);
 for(let i=0;i<13;i++)grid.append(new Element('article','el3-card'));
 app.append(section);ctx.page='library';ctx.render();
 assert.equal(grid.children.filter(n=>n.dataset.gtmCard==='ad').length,3);
+for(const ad of grid.children.filter(n=>n.dataset.gtmCard==='ad')){
+  assert.match(ad.attrs['aria-label'],/réservé/);
+  assert.equal(ad.querySelectorAll('button,a').length,0);
+  assert.equal(ad.children[0].children[1].textContent,'Espace réservé à une future publicité');
+  assert.ok(ad.dataset.gtmPlacement);
+}
+
 assert.deepEqual(grid.children.map(n=>n.dataset.gtmCard==='ad'?'ad':'exercise'),
   ['exercise','exercise','exercise','exercise','ad','exercise','exercise','exercise','exercise','ad','exercise','exercise','exercise','exercise','ad','exercise']);
 ctx.render();

@@ -59,33 +59,24 @@
   function safeLink(value) {
     try {const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''} catch{return ''}
   }
-  // Promotions internes disponibles hors ligne en l’absence de partenaire.
-  const promotions = [
-    {page:'nutrition',title:'Découvre Gym Nutrition',action:'Voir la nutrition'},
-    {page:'library',title:'Explore la bibliothèque d’exercices',action:'Voir les exercices'},
-    {page:'records',title:'Retrouve tes records personnels',action:'Voir les records'},
-    {page:'friends',title:'Retrouve tes amis sur Gym Connect',action:'Voir mes amis'},
-    {page:'ranks',title:'Découvre ton classement',action:'Voir le classement'},
-    {page:'updates',title:'Découvre les nouveautés de MOTION',action:'Voir les versions'}
-  ];
+  // Emplacements réservés. Aucun lien promotionnel interne en l’absence de publicité.
   function adCard(name, slot=0) {
-    const s = sponsors.find(x=>x && x.placement===name && typeof x.name==='string' && safeLink(x.url));
-    const box = el('aside','gtm-ad');
-    box.dataset.gtmCard = 'ad';
+    const s = sponsors.find(x=>x && x.placement===name &&
+      typeof x.name==='string' && safeLink(x.url));
+    const box=el('aside','gtm-ad');
+    box.dataset.gtmCard='ad';
+    box.dataset.gtmPlacement=name+'-'+slot;
     box.draggable=false;
     box.addEventListener('dragstart',e=>e.preventDefault());
-    box.setAttribute('aria-label',s?'Publicité sponsorisée':'Promotion interne');
-    const copy = el('div','gtm-copy');
-    const choices=promotions.filter(p=>p.page!==name);
-    const promo=choices[(Math.max(0,[...new Set(['home','program','library','stats','records','nutrition','friends','ranks','settings','updates',name])].indexOf(name))+slot*2)%choices.length];
-    copy.append(el('small','gtm-kicker',s?'SPONSORISÉ':'PROMOTION INTERNE'),
-      el('strong','',s?s.name:promo.title));
+    box.setAttribute('aria-label',s?'Publicité sponsorisée':'Emplacement publicitaire réservé');
+    const copy=el('div','gtm-copy');
+    copy.append(el('small','gtm-kicker',s?'PUBLICITÉ · SPONSORISÉ':'EMPLACEMENT PUBLICITAIRE'),
+      el('strong','',s?s.name:'Espace réservé à une future publicité'));
+    box.append(copy);
     if(s) {
-      const a=el('a','gtm-button','Voir le partenaire');
-      a.href=safeLink(s.url);a.target='_blank';a.rel='sponsored noopener noreferrer';
-      box.append(copy,a);
-    } else {
-      box.append(copy,btn(promo.action,()=>{go(promo.page);window.scrollTo(0,0)}));
+      const link=el('a','gtm-button','Voir le partenaire');
+      link.href=safeLink(s.url);link.target='_blank';link.rel='sponsored noopener noreferrer';
+      box.append(link);
     }
     return box;
   }
