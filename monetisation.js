@@ -323,6 +323,54 @@
     if(v.badge!==false){badge.innerHTML=legacySvg(x);badge.append(el('span','',x.name.toUpperCase()+(verified()?'':' · TEST')))}
     if(v.time!==false)badge.append(el('small','',x.age));hero.append(badge);
   }
+  let coachNotice=null,coachAccepted=new Set();
+  function coachPrevention(){
+    const key='motion.coach.prevention.v1.'+(gymSession?.user?.id||'guest');
+    let accepted=coachAccepted.has(key);
+    try{accepted=accepted||localStorage.getItem(key)==='1'}catch{}
+    if(!['coach','sportCoach'].includes(page)||accepted){if(coachNotice){coachNotice.close();coachNotice.remove();coachNotice=null}return}
+    if(coachNotice||document.querySelector('dialog[open]'))return;
+    const d=coachNotice=el('dialog','mtCoachPrevention');
+    d.setAttribute('aria-labelledby','mtCoachPreventionTitle');
+    d.style.cssText='box-sizing:border-box;width:min(94vw,620px);max-height:88dvh;overflow:auto;padding:clamp(16px,4vw,28px);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:28px;background:var(--bg);color:inherit;line-height:1.55;box-shadow:0 24px 80px #0005';
+    d.style.color=getComputedStyle(document.body).color;
+    const sections=[
+      ['M4 12h16M12 4v16','Un coach, pas un médecin',"Gym Coach est un outil d’accompagnement sportif et nutritionnel conçu pour t’aider à progresser. Les informations, recommandations et programmes proposés sont donnés à titre indicatif et ne tiennent pas nécessairement compte de l’ensemble de ta situation médicale. Ils ne remplacent en aucun cas un diagnostic, une consultation ou un suivi par un professionnel de santé qualifié."],
+      ['M3 9v6m4-9v12m10-12v12m4-9v6M7 12h10','Respecte tes limites',"Chaque personne possède un niveau, une condition physique et des capacités de récupération différents. Adapte les charges, les répétitions, la durée et l’intensité de tes entraînements à tes capacités réelles. Prends le temps de t’échauffer et privilégie toujours la qualité d’exécution plutôt que la performance. Ne cherche jamais à dépasser tes limites uniquement pour atteindre un objectif ou battre un record."],
+      ['M2 12h5l3-7 4 14 3-7h5','Écoute ton corps',"Une douleur inhabituelle, des vertiges, des nausées, un malaise ou un essoufflement anormal ne doivent jamais être ignorés. Interromps immédiatement ton entraînement si tu ressens l’un de ces symptômes. Ne poursuis pas un exercice douloureux, même si le Coach te recommande de terminer ta série. Ta sécurité reste prioritaire sur les objectifs proposés par l’application."],
+      ['M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z','Récupération et hydratation',"La récupération fait partie intégrante de la progression musculaire. Respecte tes jours de repos, veille à dormir suffisamment et hydrate-toi régulièrement. Un entraînement excessif ou une récupération insuffisante peuvent augmenter le risque de blessure et réduire tes performances. N’hésite pas à reporter une séance lorsque ton état physique ne te permet pas de t’entraîner correctement."],
+      ['M12 7c-8-6-12 5-6 12 3 4 5 0 6 0s3 4 6 0c6-7 2-18-6-12Zm0 0c0-4 3-5 5-5','Nutrition et recommandations',"Les objectifs caloriques, les besoins nutritionnels et les recommandations alimentaires proposés par Gym Tracker sont des estimations. Ils peuvent varier selon ton âge, ton métabolisme, ton activité physique et ton état de santé. Évite les régimes extrêmes, les restrictions alimentaires excessives et la consommation de compléments inadaptés. Pour un accompagnement personnalisé, consulte un diététicien ou un médecin."],
+      ['M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6L12 2Zm0 6v5m0 3v1','Situations particulières',"Si tu souffres d’une maladie chronique, d’une blessure, de problèmes cardiovasculaires ou respiratoires, si tu es enceinte ou si tu suis un traitement médical, demande l’avis d’un professionnel de santé avant de commencer ou de modifier ton programme sportif. Les recommandations du Coach ne doivent jamais prendre le dessus sur les consignes données par ton médecin."]
+    ];
+    const summaries=["Les conseils du Coach sont indicatifs et ne remplacent pas un avis médical.","Adapte ton entraînement à tes capacités. Ne force jamais pour atteindre un objectif.","Arrête ton entraînement en cas de douleur inhabituelle ou de malaise.","Respecte tes temps de repos, ton sommeil et ton hydratation.","Les recommandations nutritionnelles sont des estimations. Évite les régimes extrêmes.","En cas de blessure ou de problème médical, consulte un professionnel de santé."];
+    const svg=path=>'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
+    d.innerHTML='<style>.mtCoachPrevention::backdrop{background:#0008;backdrop-filter:blur(8px)}.mtCoachPrevention .mtSafeCard{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:var(--panel);border:1px solid color-mix(in srgb,currentColor 10%,transparent)}.mtCoachPrevention .mtSafeCard p{margin:4px 0 0;font-size:14px;color:var(--muted)}.mtCoachPrevention .mtSafeIcon{flex:none;color:var(--gym-accent-text);padding:8px;border-radius:12px;background:color-mix(in srgb,var(--accent) 13%,transparent)}.mtCoachPrevention .mtSafeDetails summary{cursor:pointer;color:var(--gym-accent-text);font-size:13px;font-weight:650;padding:8px 0;list-style:none;display:flex;align-items:center;gap:6px;min-height:36px}.mtCoachPrevention .mtSafeDetails summary::-webkit-details-marker{display:none}.mtCoachPrevention .mtSafeDetails summary:after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .2s}.mtCoachPrevention .mtSafeDetails[open] summary:after{transform:rotate(225deg)}.mtCoachPrevention .mtSafeDetails .mtSafeLess,.mtCoachPrevention .mtSafeDetails[open] .mtSafeMore{display:none}.mtCoachPrevention .mtSafeDetails[open] .mtSafeLess{display:inline}.mtCoachPrevention button:disabled{opacity:.45;cursor:not-allowed}</style><small style="letter-spacing:1.5px;color:var(--gym-accent-text)">MOTION. / GYM COACH / SAFETY</small><div style="text-align:center;padding:20px 0"><div style="color:var(--gym-accent-text)">'+svg('M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6L12 2Zm-4 10 3 3 5-6')+'</div><h2 id="mtCoachPreventionTitle" style="font-size:clamp(25px,6vw,34px);margin:8px 0">Ta santé avant tout.</h2><p style="color:var(--muted);margin:0">Entraîne-toi intelligemment. Progresse durablement.</p></div><div style="display:grid;gap:9px">'+sections.map(([path,title,desc],i)=>'<section class="mtSafeCard"><span class="mtSafeIcon">'+svg(path)+'</span><div style="min-width:0;flex:1"><strong>'+title+'</strong><p>'+desc+'</p></div></section>').join('')+'</div><p style="font-size:13px;color:var(--muted)">En cas de douleur thoracique, de perte de connaissance ou de difficulté respiratoire importante, contacte les secours (15 ou 112 en France).</p>';
+    d.insertAdjacentHTML('beforeend','<p style="font-weight:600">La progression est un objectif. Ta santé est une priorité. Aucun exercice, aucune performance et aucun record ne justifient de mettre ta santé en danger.</p>');
+    const label=el('label','');label.style.cssText='display:flex;align-items:center;gap:10px;padding:14px 0;font-size:14px';
+    const check=document.createElement('input');check.type='checkbox';check.style.cssText='width:20px;height:20px;flex:none;accent-color:var(--accent)';
+    label.append(check,document.createTextNode('J’ai lu et compris les recommandations de sécurité.'));
+    const accept=btn('Accéder à Gym Coach',()=>{if(!check.checked||!readyAt||performance.now()<readyAt)return;coachAccepted.add(key);try{localStorage.setItem(key,'1')}catch{}d.close();d.remove();coachNotice=null});
+    let readyAt=0, countdown=null;
+    function resetCountdown(){
+      clearInterval(countdown);countdown=null;readyAt=0;accept.disabled=true;accept.textContent='Accéder à Gym Coach';
+    }
+    function tickCountdown(){
+      if(!d.isConnected||!d.open||!check.checked){resetCountdown();return}
+      const left=Math.max(0,Math.ceil((readyAt-performance.now())/1000));
+      accept.disabled=left>0;
+      accept.textContent=left>0?'Patiente '+left+' s…':'Accéder à Gym Coach';
+      if(!left){clearInterval(countdown);countdown=null}
+    }
+    accept.disabled=true;
+    check.addEventListener('change',()=>{
+      resetCountdown();
+      if(check.checked){readyAt=performance.now()+3000;tickCountdown();countdown=setInterval(tickCountdown,100)}
+    });
+    d.addEventListener('close',resetCountdown,{once:true});
+    accept.style.cssText='width:100%;min-height:48px;white-space:normal;background:var(--accent);color:var(--gym-accent-on,#fff);border:0;border-radius:16px;padding:12px';
+    d.append(label);
+    d.append(accept);d.addEventListener('cancel',e=>e.preventDefault());document.body.append(d);d.showModal();
+  }
   function enhance() {
     const app=document.getElementById('app');
     if(!app)return;
@@ -333,6 +381,7 @@
     const setup=app.querySelector('#gt81Scroll');
     if(setup){clearRestExpiry();app.querySelectorAll('.gtm-ad').forEach(n=>n.remove());return;}
     if(typeof page==='undefined'||typeof state==='undefined'||!state.profile?.setupComplete){clearRestExpiry();app.querySelectorAll('.gtm-ad').forEach(n=>n.remove());return;}
+    coachPrevention();
     if(active&&['home','profile','settings'].includes(page)&&!(page==='profile'&&typeof gp3PublicPreview!=='undefined'&&gp3PublicPreview)){
       const banner=el('section','gtm-premium mtPass');banner.dataset.gtmCard='trial';
       const copy=el('div','gtm-copy');copy.append(el('small','gtm-kicker','MOTION. / PREMIUM'),el('strong','','Ton espace Premium'),el('p','','Profite de MOTION sans emplacement publicitaire.'));
