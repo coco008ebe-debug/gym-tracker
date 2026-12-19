@@ -52,4 +52,10 @@ assert.deepEqual(grid.children.map(n=>n.dataset.gtmCard==='ad'?'ad':'exercise'),
   ['exercise','exercise','exercise','exercise','ad','exercise','exercise','exercise','exercise','ad','exercise','exercise','exercise','exercise','ad','exercise']);
 ctx.render();
 assert.equal(grid.children.filter(n=>n.dataset.gtmCard==='ad').length,3);
-console.log('10 onglets, espacement et 13 exercices : OK');
+for(const page of ['home','sportCoach','coach','sportHistory']){
+  ctx.page=page;ctx.render();
+  assert.ok(app.querySelectorAll('.gtm-ad').some(n=>n.dataset.gtmPlacement===page+'-3'),page);
+}
+assert.equal(ctx.gymAdSlotInventory(709).catalog,177);
+assert.equal(ctx.gymAdSlotInventory(709).total,274);
+console.log('Espacement, emplacements supplémentaires et inventaire : OK');
