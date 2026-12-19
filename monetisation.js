@@ -109,6 +109,7 @@
   }
   // Future entitlement adapter: supply only a server-confirmed active subscription.
   function premiumActive(){return verified()||trial()}
+  window.mtAvatarPremium=premiumActive;
   function verified() {
     try {const v=window.gymAdEntitlement?.();return v?.active===true &&
       v?.verified===true && Number(v.expiresAt)>Date.now()} catch{return false}
@@ -311,23 +312,34 @@
     return box;
   }
   function decoratePremiumHero(app){
-    const own=(page==='profile'&&(typeof gp3PublicPreview==='undefined'||!gp3PublicPreview))||(page==='showcase'&&typeof showcaseTarget!=='undefined'&&showcaseTarget===gymSession?.user?.id);
-    if(!own||!premiumActive()){app.querySelectorAll('.mtPremiumBanner').forEach(n=>{n.classList.remove('mtPremiumBanner');n.querySelector('.mtPremiumSignature')?.remove()});return}
-    const hero=app.querySelector('.gp3-hero,.motion-vitrine-hero');if(!hero)return;
-    const x=legacyInfo(),v=x.v;
-    if(!document.getElementById('mtPremiumBannerStyle')){const style=el('style');style.id='mtPremiumBannerStyle';style.textContent='.mtPremiumBanner{position:relative;isolation:isolate;overflow:hidden}.mtPremiumBanner.mtLegacyPattern:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-radial-gradient(circle at 48% 52%,transparent 0 22px,color-mix(in srgb,var(--legacy) 16%,transparent) 23px 24px,transparent 25px 44px),repeating-linear-gradient(135deg,transparent 0 24px,color-mix(in srgb,var(--legacy) 20%,transparent) 25px 26px,transparent 27px 48px),linear-gradient(120deg,transparent 28%,color-mix(in srgb,var(--legacy) 10%,transparent) 28% 36%,transparent 36% 43%,color-mix(in srgb,var(--legacy) 8%,transparent) 43% 51%,transparent 51%);border:1px solid var(--legacy);border-radius:inherit}.mtPremiumSignature{position:absolute;top:8px;left:8px;z-index:3;display:grid;justify-items:center;gap:3px;padding:7px 12px;margin:0;border-radius:15px;background:linear-gradient(120deg,#21151d,#39272b);color:var(--legacy);border:1px solid var(--legacy);font:750 13px/1.4 system-ui;pointer-events:none;max-width:42%;text-align:center}.mtPremiumSignature svg{width:clamp(38px,7vw,56px);height:auto}.mtPremiumSignature small{color:inherit;font-size:10px;opacity:.9}@media(prefers-reduced-motion:no-preference){html:not(.mtNoFx) .mtLegacyFx .mtPremiumSignature{animation:mtLegacyGlow 3s ease-in-out infinite alternate}}@keyframes mtLegacyGlow{to{box-shadow:0 0 18px var(--legacy)}}';document.head.append(style)}
-    hero.classList.add('mtPremiumBanner');hero.classList.toggle('mtLegacyPattern',v.pattern!==false);hero.classList.toggle('mtLegacyFx',v.fx!==false);hero.style.setProperty('--legacy',x.c);
-    let badge=hero.querySelector('.mtPremiumSignature');const key=JSON.stringify([v,x.i,x.c,Math.floor(x.f*100),x.age]);if(badge?.dataset.legacy===key)return;if(badge)badge.remove();
-    if(v.badge===false&&v.time===false)return;
-    badge=el('span','mtPremiumSignature');badge.dataset.legacy=key;badge.dataset.gtmLegacy='1';
-    if(v.badge!==false){badge.innerHTML=legacySvg(x);badge.append(el('span','',x.name.toUpperCase()+(verified()?'':' · TEST')))}
-    if(v.time!==false)badge.append(el('small','',x.age));hero.append(badge);
+    if(!app)return;
+    const own=page==='profile'||(page==='showcase'&&typeof showcaseTarget!=='undefined'&&showcaseTarget===gymSession?.user?.id);
+    if(!own)return;
+    const heroes=app.querySelectorAll('.gp3-hero,.motion-vitrine-hero');
+    const active=premiumActive(),x=legacyInfo(),v=x.v;
+    for(const hero of heroes){
+      hero.classList.toggle('mtPremiumBanner',active);
+      hero.classList.toggle('mtLegacyPattern',active&&v.pattern!==false);
+      hero.classList.toggle('mtLegacyFx',active&&v.fx!==false);
+      hero.style.setProperty('--legacy',active?x.c:'#a4a8b7');
+      let badge=hero.querySelector('.mtPremiumSignature');
+      const key=JSON.stringify([active,v,x.i,x.c,Math.floor(x.f*100),x.age,verified()]);
+      if(badge?.dataset.legacy===key)continue;
+      if(badge)badge.remove();
+      badge=el('div','mtPremiumSignature');badge.dataset.legacy=key;badge.dataset.gtmLegacy='1';
+      if(active&&v.badge!==false)badge.innerHTML=legacySvg(x);
+      const copy=el('div','mtPremiumSignatureCopy');
+      copy.append(el('strong','',active?(verified()?'Gym Tracker Premium':'Premium · Essai local'):'Membre Gym Tracker'));
+      if(active&&v.badge!==false)copy.append(el('small','',x.name.toUpperCase()));
+      if(active&&v.time!==false)copy.append(el('small','',x.age));
+      badge.append(copy);hero.append(badge);
+    }
   }
   let coachNotice=null,coachAccepted=new Set();
   const coachKey=()=> 'motion.coach.prevention.v3.'+(gymSession?.user?.id||'guest');
   const coachRefused=new Set();
   window.mtCoachAllowed=()=>{let key;try{key=coachKey();return coachAccepted.has(key)||localStorage.getItem(key)==='1'}catch{return !!key&&coachAccepted.has(key)}};
-  window.mtCoachLocked=()=>'<button type="button" onclick="window.mtCoachRequest()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:16px;border-radius:18px"><span style="display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:#681b3b;color:#fff1f6;border:2px solid #cf819f;font-size:24px" aria-hidden="true">✕</span> Gym Coach verrouillé · Accepte les conditions pour activer ton coach</button>';
+  window.mtCoachLocked=()=>'<button type="button" class="av50-coach-card" onclick="window.mtCoachRequest()"><b aria-hidden="true">✕</b><span><strong>Gym Coach verrouillé</strong><small>Accepte les conditions pour activer ton analyse personnalisée.</small></span></button>';
   window.mtCoachRequest=()=>coachPrevention(true);
   function coachPrevention(force=false){
     const key=coachKey();
@@ -392,7 +404,7 @@
     document.documentElement.classList.toggle('mtCoachConsentLocked',!coachAllowed);
     if(!document.getElementById('mtCoachConsentStyle')){
       const style=el('style');style.id='mtCoachConsentStyle';
-      style.textContent='html.mtCoachConsentLocked #mxLaunch,html.mtCoachConsentLocked #mxChat{display:none!important;visibility:hidden!important;pointer-events:none!important}';
+      style.textContent='html.mtCoachConsentLocked #mxChat{display:none!important;visibility:hidden!important;pointer-events:none!important}';
       document.head.append(style);
     }
     if(!coachAllowed)document.getElementById('mxChat')?.remove();
@@ -415,13 +427,13 @@
     }
     if(page==='profile'){
       const hero=app.querySelector('.gp3-hero,.motion-vitrine-hero');
-      if(hero)hero.after(membership());
-      else if(typeof gp3Tab!=='undefined' && gp3Tab==='Profil')app.append(membership());
+      if(!hero&&typeof gp3Tab!=='undefined'&&gp3Tab==='Profil')app.append(membership());
+      
       if(typeof gp3Tab!=='undefined' && gp3Tab==='Vitrine' && (typeof gp3PublicPreview==='undefined'||!gp3PublicPreview))app.append(rewards());
     }
     if(page==='showcase'){
       const hero=app.querySelector('.motion-vitrine-hero');
-      if(hero&&showcaseTarget===gymSession?.user?.id)hero.after(membership());
+      
       if(typeof showcaseTarget!=='undefined' && typeof gymSession!=='undefined' && showcaseTarget===gymSession?.user.id && hero)hero.after(rewards());
     }
     if(premiumActive()&&page==='settings')app.append(legacySettings());
