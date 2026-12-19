@@ -60,21 +60,34 @@
   function safeLink(value) {
     try {const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''} catch{return ''}
   }
-  function adCard(name) {
+  // Promotions internes disponibles hors ligne en l’absence de partenaire.
+  const promotions = [
+    {page:'nutrition',title:'Découvre Gym Nutrition',action:'Voir la nutrition'},
+    {page:'library',title:'Explore la bibliothèque d’exercices',action:'Voir les exercices'},
+    {page:'records',title:'Retrouve tes records personnels',action:'Voir les records'},
+    {page:'friends',title:'Retrouve tes amis sur Gym Connect',action:'Voir mes amis'},
+    {page:'ranks',title:'Découvre ton classement',action:'Voir le classement'},
+    {page:'updates',title:'Découvre les nouveautés de MOTION',action:'Voir les versions'}
+  ];
+  function adCard(name, slot=0) {
     const s = sponsors.find(x=>x && x.placement===name && typeof x.name==='string' && safeLink(x.url));
     const box = el('aside','gtm-ad');
     box.dataset.gtmCard = 'ad';
     box.draggable=false;
     box.addEventListener('dragstart',e=>e.preventDefault());
-    box.setAttribute('aria-label',s?'Publicité sponsorisée':'Emplacement publicitaire');
+    box.setAttribute('aria-label',s?'Publicité sponsorisée':'Promotion interne');
     const copy = el('div','gtm-copy');
-    copy.append(el('small','gtm-kicker',s?'SPONSORISÉ':'EMPLACEMENT PUBLICITAIRE'),
-      el('strong','',s?s.name:'Ici, une pub bientôt'));
+    const choices=promotions.filter(p=>p.page!==name);
+    const promo=choices[(Math.max(0,[...adPages].indexOf(name))+slot*2)%choices.length];
+    copy.append(el('small','gtm-kicker',s?'SPONSORISÉ':'PROMOTION INTERNE'),
+      el('strong','',s?s.name:promo.title));
     if(s) {
       const a=el('a','gtm-button','Voir le partenaire');
       a.href=safeLink(s.url);a.target='_blank';a.rel='sponsored noopener noreferrer';
       box.append(copy,a);
-    } else box.append(copy);
+    } else {
+      box.append(copy,btn(promo.action,()=>{go(promo.page);window.scrollTo(0,0)}));
+    }
     return box;
   }
   function membership() {
@@ -108,34 +121,54 @@
     box.querySelector('.gtm-button').textContent='Voir Premium';
     return box;
   }
-  function placeAds(app) {
-    // Les emplacements sont déterminés par le code et ne sont pas déplaçables.
-    if(!['home','nutrition','program','library','stats','sportCoach','sportHistory','friends','ranks','profile','settings'].includes(page))return;
-    if(page==='profile' && typeof gp3PublicPreview!=='undefined' && gp3PublicPreview)return;
-    const blocked='button,a,form,nav,dialog,details,.gp3-identity,.ph-identity,.motion-vitrine-identity,.gtm-premium,.gtm-membership,.gtm-rewards,.gtm-ad';
-    const candidates=[...app.querySelectorAll('section.panel,div.panel,.g99-card,.m1097-card,.gtsp-card')].filter(n=>{
-      if(!n.parentElement || n.closest(blocked) || !n.getClientRects().length)return false;
-      if(n.matches('.motion-vitrine-hero,.gp3-hero,.ph-hero')||n.closest('.motion-vitrine-hero,.gp3-hero,.ph-hero'))return false;
-      return !n.parentElement.closest('section.panel,div.panel,.g99-card,.m1097-card,.gtsp-card');
-    });
-    const count=Math.min(3,candidates.length);
-    for(let i=0;i<count;i++){
-      const anchor=candidates[Math.floor((i+1)*candidates.length/(count+1))];
-      const ad=adCard(page);
-      ad.dataset.gtmPlacement=String(i);
-      anchor.after(ad);
+  // Chaque écran possède son propre flux. Les annonces restent hors des formulaires,
+  // listes interactives, grilles et commandes de séance.
+  const adPages = new Set([
+    'home','program','planning','library','sportCoach','sportHistory','history',
+    'stats','performance','records','monthly','muscles','body','coach','missions',
+    'nutrition','friends','ranks','messages','profile','settings','updates',
+    'profileBackup','profileShare','audio','customhome'
+  ]);
+  const hosts = [
+    '.gn-shell','.progress-screen','.motion-history','.gc-content',
+    '.ie-settings','.g99-shell','.gtsp-shell','.gp3-shell','.ph-menu'
+  ];
+  function flowHost(app) {
+    // Préférer le conteneur de l’écran, en évitant les cartes imbriquées.
+    for (const selector of hosts) {
+      const node=app.querySelector(selector);
+      if(node && !node.closest('details,form,dialog'))return node;
     }
-    if(count<2){
-      const host=app.children.length===1 && app.firstElementChild?.children.length>2 ? app.firstElementChild : app;
-      const children=[...host.children].filter(n=>!n.matches(blocked) && !n.hasAttribute('data-gtm-card') && n.getClientRects().length);
-      for(let i=count;i<2;i++){
-        const ad=adCard(page);
-        ad.dataset.gtmPlacement=String(i);
-        const anchor=children[Math.floor((i+1)*children.length/3)];
-        if(anchor && anchor.parentElement===host)anchor.after(ad);
-        else if(i===0)host.prepend(ad);
-        else host.append(ad);
-      }
+    const shell=app.querySelector(':scope > .gc-shell');
+    return shell || app;
+  }
+  function placeAds(app) {
+    if(!adPages.has(page))return;
+    if(page==='profile' && typeof gp3PublicPreview!=='undefined' && gp3PublicPreview)return;
+    if(page==='nutrition' && typeof gn!=='undefined' && gn.view!=='main')return;
+    const host=flowHost(app);
+    const skip='header,nav,button,a,form,details,dialog,input,select,textarea,.gtm-premium,.gtm-membership,.gtm-rewards,.gtm-ad,.settings-head';
+    const items=[...host.children].filter(n=>!n.matches(skip) &&
+      !n.hasAttribute('data-gtm-card') && n.getClientRects().length);
+    // Garder les publicités dans le flux vertical des écrans, même si le contenu
+    // est court. Les blocs sont espacés dans les longues pages.
+    const count=items.length>=5?3:2;
+    const anchors=[];
+    for(let i=0;i<count;i++){
+      const anchor=items[Math.min(items.length-1,Math.floor((i+1)*items.length/(count+1)))];
+      if(anchor && !anchors.includes(anchor))anchors.push(anchor);
+    }
+    anchors.forEach((anchor,i)=>{
+      const ad=adCard(page,i);
+      ad.dataset.gtmPlacement=page+'-'+i;
+      ad.classList.add('gtm-ad-secondary');
+      anchor.after(ad);
+    });
+    for(let i=anchors.length;i<count;i++){
+      const ad=adCard(page,i);
+      ad.dataset.gtmPlacement=page+'-'+i;
+      ad.classList.add('gtm-ad-secondary');
+      host.append(ad);
     }
   }
   function enhance() {
@@ -151,8 +184,11 @@
       return;
     }
     if(typeof page==='undefined'||typeof state==='undefined'||!state.profile?.setupComplete)return;
-    if(['home','nutrition','program','stats','library','sportCoach','friends','ranks','profile','settings'].includes(page)){
-      app.prepend(offer());
+    if(adPages.has(page) && !(page==='profile' && typeof gp3PublicPreview!=='undefined' && gp3PublicPreview)){
+      const card=offer();
+      const header=app.querySelector(':scope > .gym-unified');
+      if(header)header.after(card);
+      else app.prepend(card);
     }
     if(page==='profile'){
       const hero=app.querySelector('.gp3-hero,.motion-vitrine-hero');
