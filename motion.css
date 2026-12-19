@@ -1442,16 +1442,39 @@ html[data-appearance] #app .motion-calendar-card .progress-calendar button.m1094
 .motion-return-preview{display:grid;gap:6px;list-style:none;padding:0}
 .motion-return-preview li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
 .motion-return-preview small{white-space:nowrap;color:var(--muted)}
-.motion-machine-picks{display:grid;gap:6px;margin:12px 0}
+.motion-machine-picks{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:12px 0;min-width:0}
 .motion-machine-picks h3{margin:0 0 2px}
-.motion-machine-picks button{
- display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:8px;text-align:left;
- min-height:46px;margin:0;padding:6px 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);
+.g915-full-picker .motion-machine-picks button{
+ display:grid;grid-template-columns:clamp(48px,14vw,64px) minmax(0,1fr) max-content;
+ align-items:center;gap:10px;text-align:left;width:100%;min-width:0;max-width:100%;
+ box-sizing:border-box;min-height:56px;margin:0;padding:8px;
+ border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);
  white-space:normal;
 }
-.motion-machine-picks button img{width:42px;height:40px;object-fit:contain}
-.motion-machine-picks button small{display:block;color:var(--muted)}
-.motion-machine-picks button>span:last-child{font-size:.8rem;color:var(--gym-accent-text)}
+.g915-full-picker .motion-machine-picks button>.g915-thumb{
+ display:grid;place-items:center;box-sizing:border-box;position:relative;
+ grid-column:1;width:100%;max-width:100%;height:auto;aspect-ratio:1;min-width:0;
+ padding:4px;overflow:hidden;border-radius:12px;
+}
+.g915-full-picker .motion-machine-picks button>.g915-thumb img{
+ display:block;width:100%;height:100%;max-width:100%;max-height:100%;
+ object-fit:contain;position:static;
+}
+.g915-full-picker .motion-machine-picks button>.g915-thumb img[hidden]{display:none}
+.g915-full-picker .motion-machine-picks button>span:nth-child(2){
+ grid-column:2;display:grid;gap:4px;min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;
+}
+.g915-full-picker .motion-machine-picks button b{display:block;min-width:0;line-height:1.28}
+.g915-full-picker .motion-machine-picks button small{display:block;min-width:0;line-height:1.35;color:var(--muted)}
+.g915-full-picker .motion-machine-picks button>span:last-child{
+ grid-column:3;justify-self:end;font-size:.8rem;color:var(--gym-accent-text);white-space:nowrap;
+}
+/* Only a programmatically focused heading; controls keep their keyboard focus indicator. */
+.g915-full-picker h2[tabindex="-1"]:focus{outline:none}
+@media(max-width:360px){
+ .g915-full-picker .motion-machine-picks button{gap:7px;padding:7px;grid-template-columns:48px minmax(0,1fr) max-content}
+ .g915-full-picker .motion-machine-picks button>span:last-child{font-size:.72rem}
+}
 #app .motion-recent-portions{display:flex;align-items:stretch;gap:8px;overflow-x:auto;padding:8px;margin:8px 0}
 #app .motion-recent-portions h3{margin:auto 0;font-size:.86rem;max-width:65px;color:var(--ink)}
 #app .motion-recent-portions button{
