@@ -113,6 +113,23 @@
   }
   // Répartir les annonces après des contenus distincts, y compris après filtrage.
   const excludedPages=new Set(['setup','work','importProgram']);
+  // Les deux accès au Coach ont chacun leur emplacement supplémentaire.
+  const earlyPages=new Set(['home','sportCoach','coach','sportHistory']);
+  // Écrans navigables, hors séance active, import et bibliothèque.
+  const inventoryPages=[
+    'home','program','sportCoach','sportHistory','sportDetail','flexTraining',
+    'stats','history','records','monthly','performance','muscles','coach','missions',
+    'nutrition','messages','friends','ranks','profile','personal','avatar','showcase',
+    'body','settings','updates','audio','search','customhome','profileBackup',
+    'profileShare','sharedPrograms'
+  ];
+  const standardSlots=3;
+  function slotInventory(exerciseCount) {
+    const catalog=Math.max(1,Math.floor(Math.max(0,exerciseCount)/4));
+    return {screens:inventoryPages.length*standardSlots+earlyPages.size,
+      catalog,total:inventoryPages.length*standardSlots+earlyPages.size+catalog};
+  }
+
   const flowSelectors={
     nutrition:['.gn-shell'],
     stats:['#progressContent','.progress-screen'],
@@ -157,6 +174,10 @@
   function placeAds(app) {
     if(excludedPages.has(page) || (page==='profile' && typeof gp3PublicPreview!=='undefined' && gp3PublicPreview))return;
     if(page==='library'){placeCatalogAds(app);return}
+    if(earlyPages.has(page)){
+      const featured=app.querySelector(':scope > .gtm-featured');
+      if(featured)addAdAfter(featured,standardSlots);
+    }
     const host=flowHost(app);
     let items=visibleContent(host);
     // Un écran enveloppé dans une seule section peut contenir plusieurs cartes.
@@ -166,6 +187,7 @@
       if(nested.length>=2){items=nested}
     }
     if(!items.length) {
+      if(earlyPages.has(page))return;
       // Même les écrans courts disposent d’un emplacement après le contenu.
       const last=[...host.children].filter(n=>!n.matches('script,style,nav,header') && !n.hasAttribute('data-gtm-card')).at(-1);
       if(last)addAdAfter(last,0);
@@ -173,7 +195,7 @@
       return;
     }
     // Chaque annonce est précédée d’au moins un contenu distinct.
-    const count=Math.min(3,Math.max(1,Math.floor(items.length/2)));
+    const count=Math.min(standardSlots,Math.max(1,Math.floor(items.length/2)));
     for(let i=0;i<count;i++){
       const index=Math.min(items.length-1,Math.floor((i+1)*items.length/count)-1);
       addAdAfter(items[index],i);
@@ -214,6 +236,8 @@
   function install() {
     if(installed||document.documentElement.dataset.gymReady!=='true'||typeof window.render!=='function')return false;
     installed=true;
+    // Inventaire des emplacements possibles, le catalogue dépend des exercices affichés.
+    window.gymAdSlotInventory=(exerciseCount=typeof gtSportAll==='function'?gtSportAll().length:0)=>slotInventory(exerciseCount);
     const render=window.render;
     window.render=function(){const result=render.apply(this,arguments);enhance();return result};
     if(typeof window.gt81Render==='function'){
