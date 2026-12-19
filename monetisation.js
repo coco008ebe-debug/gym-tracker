@@ -315,24 +315,30 @@
     if(!app)return;
     const own=page==='profile'||(page==='showcase'&&typeof showcaseTarget!=='undefined'&&showcaseTarget===gymSession?.user?.id);
     if(!own)return;
-    const heroes=app.querySelectorAll('.gp3-hero,.motion-vitrine-hero');
-    const active=premiumActive(),x=legacyInfo(),v=x.v;
-    for(const hero of heroes){
+    const active=premiumActive(),x=legacyInfo(),v=x.v,isVerified=verified();
+    for(const hero of app.querySelectorAll('.gp3-hero,.motion-vitrine-hero')){
+      const cover=hero.querySelector('.m1086-cover,.motion-vitrine-cover,.g99-cover');
+      if(!cover)continue;
       hero.classList.toggle('mtPremiumBanner',active);
-      hero.classList.toggle('mtLegacyPattern',active&&v.pattern!==false);
       hero.classList.toggle('mtLegacyFx',active&&v.fx!==false);
+      hero.classList.remove('mtLegacyPattern');
       hero.style.setProperty('--legacy',active?x.c:'#a4a8b7');
+      cover.classList.add('mtIdentityCover');
+      cover.classList.toggle('mtIdentityPattern',active&&v.pattern!==false);
       let badge=hero.querySelector('.mtPremiumSignature');
-      const key=JSON.stringify([active,v,x.i,x.c,Math.floor(x.f*100),x.age,verified()]);
-      if(badge?.dataset.legacy===key)continue;
+      const key=JSON.stringify([active,v,x.i,x.c,Math.floor(x.f*100),x.age,isVerified]);
+      if(badge?.dataset.legacy===key&&badge.parentElement===cover)continue;
       if(badge)badge.remove();
       badge=el('div','mtPremiumSignature');badge.dataset.legacy=key;badge.dataset.gtmLegacy='1';
       if(active&&v.badge!==false)badge.innerHTML=legacySvg(x);
       const copy=el('div','mtPremiumSignatureCopy');
-      copy.append(el('strong','',active?(verified()?'Gym Tracker Premium':'Premium · Essai local'):'Membre Gym Tracker'));
-      if(active&&v.badge!==false)copy.append(el('small','',x.name.toUpperCase()));
-      if(active&&v.time!==false)copy.append(el('small','',x.age));
-      badge.append(copy);hero.append(badge);
+      copy.append(el('strong','',active?'PREMIUM':'MEMBRE'));
+      if(active&&v.badge!==false)copy.append(el('small','mtIdentityRank',x.name.toUpperCase()));
+      if(active&&v.time!==false)copy.append(el('small','mtIdentityAge',x.age));
+      if(active&&!isVerified)copy.append(el('small','mtIdentityLocal','Essai local'));
+      badge.append(copy);
+      // The visible colored cover, not the profile card underneath.
+      cover.append(badge);
     }
   }
   let coachNotice=null,coachAccepted=new Set();
