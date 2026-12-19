@@ -19,11 +19,17 @@ const b=document.createElement('button');b.type='button';b.textContent=label;b.s
 b.onclick=fn;d.append(b);return b
 }
 const rules='<details><summary>Conditions d’utilisation · 15 ans et plus</summary><p>Gym Tracker est réservé aux personnes de 15 ans ou plus. Les mineurs utilisent le service sous la responsabilité de leurs représentants légaux. Respecte les autres membres. Harcèlement, menaces, contenus sexuels, discriminations et diffusion de données privées sans autorisation sont interdits.</p><p>Depuis une vitrine, tu peux masquer un membre sur cet appareil ou préparer un signalement à transmettre manuellement.</p></details>';
-function age(){
+function age(entry=false){
 return new Promise(resolve=>{
-const d=panel('Créer mon compte','<p>Âge minimum de 15 ans. Ton âge sert uniquement à ce contrôle et ne sera pas enregistré par ce formulaire.</p><label>Âge en années<input type="number" min="15" max="120" required inputmode="numeric" style="display:block;width:100%;font-size:18px;padding:10px"></label>'+rules+'<label style="display:block;margin:16px 0"><input type="checkbox" required style="width:20px;height:20px"> J’accepte les conditions d’utilisation.</label><div role="alert"></div>');
-let ok=false;d.onclose=()=>resolve(ok);
-action(d,'Continuer',()=>{const [n,c]=d.querySelectorAll('input');if(!n.checkValidity()||!c.checked){d.querySelector('[role=alert]').textContent=!n.checkValidity()?'Indique un âge valide de 15 ans minimum.':'Accepte les conditions pour créer ton compte.';return}ok=true;d.close()});action(d,'Annuler')
+const d=panel(entry?'Bienvenue sur Gym Tracker':'Créer mon compte','<p>'+(entry?'Même sans compte, indique ton âge et accepte les conditions pour accéder au site. ':'')+'Âge minimum de 15 ans. Ton âge sert uniquement à ce contrôle et ne sera pas enregistré par ce formulaire.</p><label>Âge en années<input type="number" autocomplete="off" min="15" max="120" required inputmode="numeric" style="display:block;width:100%;font-size:18px;padding:10px"></label>'+rules+'<label style="display:block;margin:16px 0"><input type="checkbox" autocomplete="off" required style="width:20px;height:20px"> J’accepte les conditions d’utilisation.</label><div role="alert"></div>');
+let ok=false;
+if(entry){
+ d.id='motionEntryGate';
+ d.addEventListener('cancel',e=>e.preventDefault());
+ d.querySelector('input').focus();
+}
+d.onclose=()=>resolve(ok);
+action(d,'Continuer',()=>{const [n,c]=d.querySelectorAll('input');const valid=n.checkValidity()&&Number.isInteger(n.valueAsNumber)&&n.valueAsNumber>=15&&n.valueAsNumber<=120;if(!valid||!c.checked){d.querySelector('[role=alert]').textContent=!valid?'Indique un âge valide de 15 ans minimum.':'Accepte les conditions pour créer ton compte.';return}ok=true;d.close()});if(!entry)action(d,'Annuler')
 })
 }
 const pref='motion.ads.preference.1.';
