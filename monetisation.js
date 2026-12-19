@@ -110,9 +110,9 @@
     return {screens,catalog,total:screens+catalog};
   }
   const owned='[data-gtm-card]';
-  const skip='header,nav,button,a,form,dialog,input,select,textarea,small,h1,h2,h3,hr,script,style,[hidden],'+owned+',.settings-head,.progress-segments,.gn-tabs,.gc-tabs,.gtsp-tabs,.c2-tabs,.gtsp-footer,.gtsp-between,.motion-history-filter,.gn-notice,.gym-unified,.nav-trail,.core-resume';
+  const skip='header,nav,button,a,form,dialog,input,select,textarea,small,h1,h2,h3,hr,script,style,[hidden],'+owned+',.settings-head,.progress-segments,.gn-tabs,.gc-tabs,.gtsp-tabs,.c2-tabs,.gtsp-footer,.gtsp-between,.motion-history-filter,.gn-notice,.gym-unified,.nav-trail,.core-resume,.hp3-greeting,.m1086-coach-context';
   const selectors={
-    program:['.m998-program-main'],sportDetail:['.gtsp-shell'],
+    home:['.hp3.home-v7'],program:['.m998-program-main'],sportDetail:['.gtsp-shell'],
     sportCoach:['.c2-shell'],coach:['.c2-shell'],
     nutrition:['.gn-shell'],stats:['#progressContent','.progress-screen'],
     records:['#progressContent','.progress-screen'],monthly:['#progressContent','.progress-screen'],
