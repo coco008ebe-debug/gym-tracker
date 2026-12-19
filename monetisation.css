@@ -189,3 +189,48 @@ html[data-appearance=dark] #app .gtm-video-reserve{background:#31232d;color:#f5d
 }
 @media(min-width:1024px){#app .g99w-focus>.gtm-work-ad{margin:24px 0}}
 @media(max-width:360px){#app .gtm-video-reserve{padding:12px;column-gap:8px;grid-template-columns:36px minmax(0,1fr)}#app .gtm-video-icon{width:34px}}
+
+/* Premium · essai local */
+html.mtPremiumDemo .gym-brandmark,html.mtPremiumDemo .d3-label b{filter:drop-shadow(0 1px 5px #c6934250)}
+html.mtPremiumDemo .gym-brandmark{box-shadow:0 0 0 2px #dbab60!important}
+html.mtPremiumDemo .gym-brandname::after,html.mtPremiumDemo .d3-label b::after{content:"✦ PREMIUM";display:inline-block;vertical-align:middle;border:1px solid #e6bd77;border-radius:20px;margin-left:5px;padding:2px 6px;background:#401729;color:#ffe3a3;font:800 9px/1.2 system-ui;letter-spacing:.04em}
+html.mtPremiumDemo #nav{border-top-color:#dbab60!important}
+html.mtPremiumDemo #nav [aria-current=page]{box-shadow:inset 0 -2px #dca85a!important}
+html.mtPremiumDemo .motion-caption{color:var(--ink)!important}
+html body .mtPass{background:radial-gradient(ellipse at 94% 0,#8c4135,transparent 58%),linear-gradient(112deg,#260f21,#631638)!important;border-color:#deb475!important;margin:12px auto!important;position:relative;overflow:hidden}
+html body .mtPass .gtm-mark{color:#ffe0a6;border-color:#e4b96a}
+html body .mtPass .gtm-kicker{color:#ffdc91!important;letter-spacing:.13em}
+html body .mtPass .gtm-button{color:#401829!important;background:#ffdfaa!important}
+#gtm-dialog .gtm-hero{padding:10px 20px 14px;background:radial-gradient(ellipse at 50% 30%,#a04467,#591733 56%,#270e20)}
+#gtm-dialog .gtm-art{height:122px;margin:0}
+#gtm-dialog .gtm-dialog-content{padding:14px;gap:6px}
+#gtm-dialog .gtm-hero h2{font-size:23px;margin:2px 0}
+#gtm-dialog .mtClose{position:absolute;right:12px;top:12px;width:40px;height:40px;min-width:0;padding:0;border-radius:50%;font:24px/1 system-ui;background:#310f22;color:#fff;z-index:3}
+#gtm-dialog .gtm-art .gtm-mark{position:relative;overflow:hidden;border-color:#fbd492;color:#ffe9ba}
+#gtm-dialog .gtm-art .gtm-mark:after,.mtPass:after{content:"";position:absolute;inset:-40% -80%;background:linear-gradient(115deg,transparent 40%,#fff5cf70 50%,transparent 60%);pointer-events:none;transform:translateX(-100%)}
+.mtSpark{position:absolute;display:block;width:4px;height:9px;border-radius:100%;background:#ffe5a7;opacity:0;transform:rotate(var(--angle)) translateY(-38px)}
+html body .mtTrial{border-radius:18px;padding:15px;display:grid;gap:10px;background:#fff8ee;color:#4b1730;text-align:center;border:1px solid #dfb67c;min-width:0}
+#mtTourPremium .mtTrial{margin:16px 16px 0}
+html body .mtTrial small{font:800 11px/1.4 system-ui;letter-spacing:.08em;color:#6b3241!important}
+html body .mtTrial .gtm-button{display:block;width:100%;white-space:normal;margin:0;padding:12px 10px;background:#681934!important;color:#fff!important}
+html body .mtTrialForm[hidden]{display:none!important}
+html body .mtTrialForm label{display:block;font:600 14px/1.4 system-ui;color:#40192b}
+html body .mtTrialForm input{box-sizing:border-box;width:100%;padding:12px 4px;margin:8px 0;text-align:center;background:white;border:1px solid #9a7482;border-radius:12px;color:#391523!important;-webkit-text-fill-color:#391523;letter-spacing:.5em;font-size:20px}
+.mtTrialStatus:empty{display:none}
+html body .mtTrialStatus{margin:0;color:#51152e!important;font-size:14px}
+#gtm-dialog .mtOffer{margin:4px auto}
+#gtm-dialog .mtOffer p{color:#fff!important}
+html body .mtConfirmed{background:linear-gradient(115deg,#fffcf4,#ffe5b6);font-weight:700}
+@keyframes mpSpark{0%{opacity:0;transform:rotate(var(--angle)) translateY(-24px) scale(.3)}35%{opacity:1}100%{opacity:0;transform:rotate(var(--angle)) translateY(-78px) scale(.5)}}
+@keyframes mpBling{0%{opacity:.2;transform:scale(.6) rotate(-17deg)}65%{opacity:1;transform:scale(1.09) rotate(4deg)}100%{opacity:1;transform:none}}
+@keyframes mpShine{to{transform:translateX(100%)}}
+@keyframes mpGlow{50%{box-shadow:0 0 26px #e6aa63;transform:scale(1.015)}}
+@media(prefers-reduced-motion:no-preference){
+html:not(.mtNoFx) #gtm-dialog[open] .mtSpark{animation:mpSpark .85s .22s ease-out both}
+html:not(.mtNoFx) #gtm-dialog[open] .gtm-art .gtm-mark{animation:mpBling .66s cubic-bezier(.15,.77,.3,1) both}
+html:not(.mtNoFx) #gtm-dialog[open] .gtm-art .gtm-mark:after{animation:mpShine 1.15s .36s ease both}
+html:not(.mtNoFx) .mtConfirmed{animation:mpGlow .75s ease}
+html:not(.mtNoFx) .mtPass:after{animation:mpShine 1.35s .2s ease both}
+}
+html.mtNoFx #gtm-dialog,html.mtNoFx #gtm-dialog *{animation:none!important}
+@media(max-width:390px){html.mtPremiumDemo .gym-brandname::after{content:"✦";padding:2px 4px}}
