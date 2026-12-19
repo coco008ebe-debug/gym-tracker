@@ -3,7 +3,6 @@
   'use strict';
   // Renseigner uniquement des partenaires réels disposant d'un accord.
   const sponsors = [];
-  const placements = new Set(['home','nutrition','library','program','stats','friends','ranks','sportCoach']);
   let installed = false;
   function el(tag, cls, text) {
     const n = document.createElement(tag);
@@ -78,7 +77,7 @@
     box.setAttribute('aria-label',s?'Publicité sponsorisée':'Promotion interne');
     const copy = el('div','gtm-copy');
     const choices=promotions.filter(p=>p.page!==name);
-    const promo=choices[(Math.max(0,[...adPages].indexOf(name))+slot*2)%choices.length];
+    const promo=choices[(Math.max(0,[...new Set(['home','program','library','stats','records','nutrition','friends','ranks','settings','updates',name])].indexOf(name))+slot*2)%choices.length];
     copy.append(el('small','gtm-kicker',s?'SPONSORISÉ':'PROMOTION INTERNE'),
       el('strong','',s?s.name:promo.title));
     if(s) {
@@ -121,54 +120,72 @@
     box.querySelector('.gtm-button').textContent='Voir Premium';
     return box;
   }
-  // Chaque écran possède son propre flux. Les annonces restent hors des formulaires,
-  // listes interactives, grilles et commandes de séance.
-  const adPages = new Set([
-    'home','program','planning','library','sportCoach','sportHistory','history',
-    'stats','performance','records','monthly','muscles','body','coach','missions',
-    'nutrition','friends','ranks','messages','profile','settings','updates',
-    'profileBackup','profileShare','audio','customhome'
-  ]);
-  const hosts = [
-    '.gn-shell','.progress-screen','.motion-history','.gc-content',
-    '.ie-settings','.g99-shell','.gtsp-shell','.gp3-shell','.ph-menu'
-  ];
+  // Répartir les annonces après des contenus distincts, y compris après filtrage.
+  const excludedPages=new Set(['setup','work','importProgram']);
+  const flowSelectors={
+    nutrition:['.gn-shell'],
+    stats:['#progressContent','.progress-screen'],
+    performance:['#progressContent','.progress-screen'],
+    records:['#progressContent','.progress-screen'],
+    monthly:['#progressContent','.progress-screen'],
+    sportHistory:['#motionHistoryResults','.motion-history'],
+    history:['#motionHistoryResults','.motion-history'],
+    friends:['.gc-content'], ranks:['.gc-content'], messages:['.gc-content'],
+    settings:['.ie-settings','.g99-shell'],
+    updates:['.ph-menu'], profile:['.gp3-shell']
+  };
+  const owned='[data-gtm-card]';
+  const skip='header,nav,button,a,form,dialog,input,select,textarea,.gtm-premium,.gtm-membership,.gtm-rewards,.gtm-ad,.settings-head,.progress-segments,.gn-tabs,.gc-tabs,.gtsp-tabs';
   function flowHost(app) {
-    // Préférer le conteneur de l’écran, en évitant les cartes imbriquées.
-    for (const selector of hosts) {
+    for(const selector of flowSelectors[page]||[]) {
       const node=app.querySelector(selector);
-      if(node && !node.closest('details,form,dialog'))return node;
+      if(node && !node.closest('details,form,dialog') && node.getClientRects().length)return node;
     }
-    const shell=app.querySelector(':scope > .gc-shell');
-    return shell || app;
+    return app;
+  }
+  function visibleContent(host) {
+    return [...host.children].filter(n=>!n.matches(skip) && !n.hasAttribute('data-gtm-card') &&
+      n.getClientRects().length && getComputedStyle(n).visibility!=='hidden' &&
+      !n.matches('script,style,small,hr'));
+  }
+  function addAdAfter(anchor, slot) {
+    const ad=adCard(page,slot);
+    ad.dataset.gtmPlacement=page+'-'+slot;
+    ad.classList.add('gtm-ad-secondary');
+    anchor.after(ad);
+  }
+  function placeCatalogAds(app) {
+    const grid=app.querySelector('#gtspResults .el3-results');
+    if(!grid)return;
+    const cards=[...grid.children].filter(n=>n.matches('.el3-card'));
+    if(!cards.length){addAdAfter(grid,0);return}
+    // Une annonce après chaque groupe complet de quatre exercices.
+    for(let i=3,slot=0;i<cards.length;i+=4,slot++)addAdAfter(cards[i],slot);
+    if(cards.length>0 && cards.length<4)addAdAfter(cards.at(-1),0);
   }
   function placeAds(app) {
-    if(!adPages.has(page))return;
-    if(page==='profile' && typeof gp3PublicPreview!=='undefined' && gp3PublicPreview)return;
-    if(page==='nutrition' && typeof gn!=='undefined' && gn.view!=='main')return;
+    if(excludedPages.has(page) || (page==='profile' && typeof gp3PublicPreview!=='undefined' && gp3PublicPreview))return;
+    if(page==='library'){placeCatalogAds(app);return}
     const host=flowHost(app);
-    const skip='header,nav,button,a,form,details,dialog,input,select,textarea,.gtm-premium,.gtm-membership,.gtm-rewards,.gtm-ad,.settings-head';
-    const items=[...host.children].filter(n=>!n.matches(skip) &&
-      !n.hasAttribute('data-gtm-card') && n.getClientRects().length);
-    // Garder les publicités dans le flux vertical des écrans, même si le contenu
-    // est court. Les blocs sont espacés dans les longues pages.
-    const count=items.length>=5?3:2;
-    const anchors=[];
-    for(let i=0;i<count;i++){
-      const anchor=items[Math.min(items.length-1,Math.floor((i+1)*items.length/(count+1)))];
-      if(anchor && !anchors.includes(anchor))anchors.push(anchor);
+    let items=visibleContent(host);
+    // Un écran enveloppé dans une seule section peut contenir plusieurs cartes.
+    if(items.length===1 && items[0]!==app && items[0].matches('section,div') &&
+       !items[0].closest('form,details,dialog')) {
+      const nested=visibleContent(items[0]);
+      if(nested.length>=2){items=nested}
     }
-    anchors.forEach((anchor,i)=>{
-      const ad=adCard(page,i);
-      ad.dataset.gtmPlacement=page+'-'+i;
-      ad.classList.add('gtm-ad-secondary');
-      anchor.after(ad);
-    });
-    for(let i=anchors.length;i<count;i++){
-      const ad=adCard(page,i);
-      ad.dataset.gtmPlacement=page+'-'+i;
-      ad.classList.add('gtm-ad-secondary');
-      host.append(ad);
+    if(!items.length) {
+      // Même les écrans courts disposent d’un emplacement après le contenu.
+      const last=[...host.children].filter(n=>!n.matches('script,style,nav,header') && !n.hasAttribute('data-gtm-card')).at(-1);
+      if(last)addAdAfter(last,0);
+      else host.append(adCard(page,0));
+      return;
+    }
+    // Chaque annonce est précédée d’au moins un contenu distinct.
+    const count=Math.min(3,Math.max(1,Math.floor(items.length/2)));
+    for(let i=0;i<count;i++){
+      const index=Math.min(items.length-1,Math.floor((i+1)*items.length/count)-1);
+      addAdAfter(items[index],i);
     }
   }
   function enhance() {
@@ -184,7 +201,7 @@
       return;
     }
     if(typeof page==='undefined'||typeof state==='undefined'||!state.profile?.setupComplete)return;
-    if(adPages.has(page) && !(page==='profile' && typeof gp3PublicPreview!=='undefined' && gp3PublicPreview)){
+    if(!excludedPages.has(page) && !(page==='profile' && typeof gp3PublicPreview!=='undefined' && gp3PublicPreview)){
       const card=offer();
       const header=app.querySelector(':scope > .gym-unified');
       if(header)header.after(card);
@@ -213,6 +230,20 @@
       window.gt81Render=function(){const result=setupRender.apply(this,arguments);enhance();return result};
     }
     enhance();
+    // Les recherches, filtres et sous-onglets modifient aussi le DOM sans render().
+    const app=document.getElementById('app');
+    if(app && typeof MutationObserver==='function'){
+      let pending=false;
+      const observer=new MutationObserver(records=>{
+        const external=records.some(r=>[...r.addedNodes,...r.removedNodes].some(n=>
+          n.nodeType===1 && !n.matches(owned) && !n.closest(owned)));
+        if(!external || pending)return;
+        pending=true;
+        requestAnimationFrame(()=>{pending=false;enhance()});
+      });
+      observer.observe(app,{childList:true,subtree:true});
+      window.addEventListener('pagehide',()=>observer.disconnect(),{once:true});
+    }
     return true;
   }
   if(!install()){
