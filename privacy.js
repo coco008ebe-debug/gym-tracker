@@ -1,5 +1,7 @@
 window.mtOffer="<section class=\"mtOffer\" aria-label=\"Gym Tracker Premium\"><small>MOTION. &nbsp; / &nbsp; PREMIUM</small><h2>Ta séance, sans publicité.</h2><p>Les trois formules prévoient le retrait des annonces et des badges de fidélité sur ta vitrine. Les badges restent visibles tant que Premium est actif.</p><div class=\"mtPlans\"><details class=\"mtPlan\"><summary><span>Mensuel<em>Pour essayer Premium</em></span><span>4,99 €<em>par mois</em></span></summary><p>Renouvellement prévu chaque mois. Sur 12 mois, le total serait de 59,88 €. Après résiliation, les avantages resteraient actifs jusqu’à la fin du mois payé.</p></details><details class=\"mtPlan\"><summary><span>Annuel<em>19,89 € de moins sur 12 mois</em></span><span>39,99 €<em>par an</em></span></summary><p>Un paiement annuel, soit environ 3,33 € par mois. L’économie de 33 % est calculée par rapport à 12 paiements mensuels. En cas de résiliation, tu gardes les avantages jusqu’à la fin de l’année payée.</p></details><details class=\"mtPlan\"><summary><span>À vie<em>Sans renouvellement</em></span><span>119,99 €<em>une seule fois</em></span></summary><p>Un seul paiement pour ce compte, sans échéance mensuelle ou annuelle. Les avantages resteraient actifs pendant la durée d’exploitation de Gym Tracker. Les modalités en cas de fermeture du service restent à définir.</p></details></div><p>Tarifs envisagés · Offre en préparation. Aucun paiement ni abonnement aujourd’hui. Le suivi gratuit reste disponible.</p></section>";
 window.mtLegalFooter="<div class=\"mtLegal\" role=\"navigation\" aria-label=\"Informations juridiques\"><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"/legal/\"><strong>Centre juridique &amp; confidentialité</strong></a><div><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"/legal/mentions-legales\">Mentions légales</a> <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"/legal/confidentialite\">Confidentialité</a> <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"/legal/cgu\">CGU</a> <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"/legal/contact\">Contact</a></div></div>";
+const mtBuildNumber=document.querySelector('meta[name="gym-build"]').content.split('-')[0];
+if(/^[0-9.]+$/.test(mtBuildNumber))window.mtLegalFooter=window.mtLegalFooter.slice(0,-6)+'<small class="mtVersion">MOTION. · v'+mtBuildNumber+'</small></div>';
 document.addEventListener('click',e=>{if(e.target.closest?.('a[href^="/legal/"]'))try{localStorage.setItem('motion.legal.theme',document.documentElement.dataset.appearance)}catch{}},true);
 window.motionPrivacy=(()=>{
 const owner=()=>gymSession?.user?.id||'local';
@@ -21,10 +23,10 @@ function action(d,label,fn=()=>d.close()){
 const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='display:block;width:100%;margin:8px 0;padding:12px;border-radius:14px;background:#781b40;color:white;font:600 16px system-ui;height:auto;white-space:normal';
 b.onclick=fn;d.append(b);return b
 }
-const rules='<details><summary>Conditions d’utilisation · 15 ans et plus</summary><p>Gym Tracker est réservé aux personnes de 15 ans ou plus. Les mineurs utilisent le service sous la responsabilité de leurs représentants légaux. Respecte les autres membres. Harcèlement, menaces, contenus sexuels, discriminations et diffusion de données privées sans autorisation sont interdits.</p><p>Depuis une vitrine, tu peux masquer un membre sur cet appareil ou préparer un signalement à transmettre manuellement.</p></details>'+window.mtLegalFooter;
+const rules='<details><summary>Conditions d’utilisation · 15 ans et plus</summary><p>Gym Tracker est réservé aux personnes de 15 ans ou plus. Les mineurs utilisent le service sous la responsabilité de leurs représentants légaux. Respecte les autres membres. Harcèlement, menaces, contenus sexuels, discriminations et diffusion de données privées sans autorisation sont interdits.</p><p>Depuis une vitrine, tu peux masquer un membre sur cet appareil ou préparer un signalement à transmettre manuellement.</p></details>';
 function age(entry=false){
 return new Promise(resolve=>{
-const d=panel(entry?'Bienvenue sur Gym Tracker':'Créer mon compte','<p>'+(entry?'Même sans compte, indique ton âge et accepte les conditions pour accéder au site. ':'')+'Âge minimum de 15 ans. Ton âge sert uniquement à ce contrôle et ne sera pas enregistré par ce formulaire.</p><label>Âge en années<input type="number" autocomplete="off" min="15" max="120" required inputmode="numeric" style="display:block;width:100%;font-size:18px;padding:10px"></label>'+rules+'<label style="display:block;margin:16px 0"><input type="checkbox" autocomplete="off" required style="width:20px;height:20px"> J’accepte les conditions d’utilisation.</label><div role="alert"></div>');
+const d=panel(entry?'Bienvenue sur Gym Tracker':'Créer mon compte','<p>'+(entry?'Même sans compte, ':'Inscription · ')+'accès dès 15 ans. L’âge saisi ici n’est pas enregistré.</p><label>Âge en années<input type="number" autocomplete="off" min="15" max="120" required inputmode="numeric" style="display:block;width:100%;font-size:18px;padding:10px"></label>'+rules+'<label style="display:block;margin:16px 0"><input type="checkbox" autocomplete="off" required style="width:20px;height:20px"> J’accepte les conditions d’utilisation.</label><div role="alert"></div>');
 let ok=false;
 if(entry){
  d.id='motionEntryGate';
@@ -32,7 +34,10 @@ if(entry){
  d.querySelector('input').focus();
 }
 d.onclose=()=>resolve(ok);
-action(d,'Continuer',()=>{const [n,c]=d.querySelectorAll('input');const valid=n.checkValidity()&&Number.isInteger(n.valueAsNumber)&&n.valueAsNumber>=15&&n.valueAsNumber<=120;if(!valid||!c.checked){d.querySelector('[role=alert]').textContent=!valid?'Indique un âge valide de 15 ans minimum.':'Accepte les conditions pour créer ton compte.';return}ok=true;d.close()});if(!entry)action(d,'Annuler')
+action(d,'Continuer',()=>{const [n,c]=d.querySelectorAll('input');const valid=n.checkValidity()&&Number.isInteger(n.valueAsNumber)&&n.valueAsNumber>=15&&n.valueAsNumber<=120;if(!valid||!c.checked){d.querySelector('[role=alert]').textContent=!valid?'Indique un âge valide de 15 ans minimum.':'Accepte les conditions pour continuer.';return}ok=true;d.close()});d.classList.add('mtCompact');
+const controls=document.createElement('div');controls.className='mpActions';const next=d.lastElementChild;
+if(!entry)action(controls,'Annuler',()=>d.close());else controls.style.gridTemplateColumns='1fr';
+controls.append(next);d.append(controls);d.insertAdjacentHTML('beforeend',window.mtLegalFooter)
 })
 }
 const pref='motion.ads.preference.1.';
@@ -44,7 +49,7 @@ function choose(x){if(save(k,x)){status.textContent='Choix actuel · '+x;d.query
 const details=d.querySelector('details');action(details,'Autoriser les annonces contextuelles',()=>choose('contextuelles uniquement'));
 for(const [label,x] of [['Accepter','accepté'],['Refuser','refusé']])d.insertBefore(action(d,label,()=>choose(x)),details);
 for(const id of list())action(d.lastElementChild.tagName==='DETAILS'?d.lastElementChild:d,'Débloquer · '+id.slice(0,8),()=>{if(save(key(),list().filter(x=>x!==id))){d.close();refreshOnline();settings()}});
-action(d,'Fermer')
+action(d,'Fermer');d.insertAdjacentHTML('beforeend',window.mtLegalFooter)
 }
 function block(){
 const id=showcaseTarget;if(!id||id===owner()||!confirm('Masquer ce membre, ses messages et ses invitations pour ce compte sur cet appareil ? Il pourra toujours écrire côté serveur.'))return;
@@ -62,7 +67,7 @@ function terms(name){
  const d=panel('Avant de continuer','<p class="mpIntro"></p>'+rules+'<label class="mpCheck"><input type="checkbox" autocomplete="off"><span>Je confirme avoir au moins 15 ans et j’accepte les conditions d’utilisation.</span></label><div role="alert"></div>');
  d.querySelector('.mpIntro').textContent='Bienvenue, '+name+' ! Ces règles s’appliquent aussi si tu continues sans compte.';
  let ok=false;d.onclose=()=>resolve(ok);
- const actions=document.createElement('div');actions.className='mpActions';d.append(actions);
+ const actions=document.createElement('div');actions.className='mpActions';d.append(actions);d.classList.add('mtCompact');d.insertAdjacentHTML('beforeend',window.mtLegalFooter);
  action(actions,'Retour',()=>d.close());
  action(actions,'Continuer',()=>{const c=d.querySelector('input');if(!c.checked){d.querySelector('[role=alert]').textContent='Coche la case pour continuer.';c.focus();return}ok=true;d.close()})
  })
