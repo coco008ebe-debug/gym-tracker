@@ -328,3 +328,62 @@ html:not(.mtNoFx) .mtLegacyFx .mtPremiumSignature{animation:av50Bling 3s ease-in
 @media(max-width:700px){.av-live-shell .av-live-layout{grid-template-columns:minmax(0,1fr)}.av-live-shell .av-live-preview{position:relative;top:auto}.av-live-shell .av2-orbit{max-width:220px}.av50-items{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}}
 
 .av50-models{display:flex;gap:8px;margin:12px 0}.av50-models button{flex:1;padding:12px;border-radius:16px}.av50-models .chosen{outline:2px solid var(--gym-accent-solid,#9e395c);outline-offset:-2px}
+
+
+/* MOTION 51 — Status physically inside the profile cover. */
+html body #app .mtIdentityCover{
+  position:relative!important;isolation:isolate;overflow:hidden!important;
+  min-height:clamp(150px,15vw,184px)!important;
+  box-sizing:border-box!important;
+}
+html body #app .mtPremiumBanner .mtIdentityCover.mtIdentityPattern{
+  background-image:
+    radial-gradient(circle at 73% 10%,transparent 0 35px,#ffffff15 36px 37px,transparent 38px 62px,#ffffff0c 63px 64px,transparent 65px),
+    repeating-linear-gradient(135deg,transparent 0 36px,#ffffff12 37px 38px,transparent 39px 72px),
+    linear-gradient(125deg,#2c1724 0%,color-mix(in srgb,var(--legacy) 38%,#32212a) 100%)!important;
+}
+html body #app .mtPremiumBanner .mtIdentityCover.mtIdentityPattern:after{
+  content:"";position:absolute;z-index:0;pointer-events:none;right:21%;top:10%;
+  width:clamp(42px,8vw,95px);aspect-ratio:1;border:1px solid #ffffff24;
+  border-radius:14px;transform:rotate(32deg);box-shadow:28px 20px 0 -12px #ffffff12;
+}
+html body #app .mtPremiumBanner .mtIdentityCover:not(.mtIdentityPattern){
+  background-image:linear-gradient(125deg,#2c1724 0%,color-mix(in srgb,var(--legacy) 38%,#32212a) 100%)!important;
+}
+html body #app .mtIdentityCover>.mtPremiumSignature{
+  position:absolute!important;left:clamp(12px,1.8vw,24px)!important;bottom:clamp(10px,1.2vw,17px)!important;
+  top:auto!important;right:auto!important;z-index:3!important;
+  display:flex!important;align-items:center!important;gap:8px!important;
+  margin:0!important;padding:7px 12px!important;
+  width:max-content!important;max-width:calc(58% - 12px)!important;min-width:0!important;
+  border-radius:13px!important;border:1px solid #ffffff3d!important;
+  background:linear-gradient(135deg,#251923db,#3c2935b8)!important;
+  color:#fff8f1!important;box-shadow:0 6px 15px #140b123d;
+  text-align:left!important;pointer-events:none;
+}
+html body #app .mtPremiumBanner .mtIdentityCover>.mtPremiumSignature{border-color:var(--legacy)!important}
+html body #app .mtIdentityCover .mtPremiumSignature>svg{
+  flex:0 0 auto!important;width:clamp(35px,4.5vw,56px)!important;height:auto!important;max-height:56px!important;
+  filter:drop-shadow(0 1px 5px #0005);
+}
+html body #app .mtIdentityCover .mtPremiumSignatureCopy{min-width:0;display:grid;gap:2px!important}
+html body #app .mtIdentityCover .mtPremiumSignatureCopy>strong{
+  color:#fff8f1!important;font-size:clamp(12px,1.3vw,16px)!important;
+  line-height:1.15!important;letter-spacing:.11em!important;white-space:nowrap!important
+}
+html body #app .mtIdentityCover .mtPremiumSignatureCopy>small{color:#f4dfdf!important;font-size:10px!important;line-height:1.15!important;letter-spacing:0!important;overflow-wrap:anywhere}
+html body #app .mtIdentityCover .mtPremiumSignatureCopy>.mtIdentityRank{color:var(--legacy,#e9d8b7)!important;font-size:10px!important;font-weight:800;letter-spacing:.06em!important}
+html body #app .mtIdentityCover .mtPremiumSignatureCopy>.mtIdentityLocal{font-size:9px!important;opacity:.82}
+html body #app .mtIdentityCover>strong{
+  position:absolute!important;right:clamp(10px,2vw,24px)!important;bottom:10px!important;
+  max-width:42%!important;margin:0!important;color:#fff4e8!important;opacity:.83;
+  font-size:clamp(20px,4.4vw,62px)!important;line-height:1!important;white-space:nowrap!important;
+  letter-spacing:-.07em!important;text-align:right!important;z-index:1!important
+}
+html body #app .mtIdentityCover>.m103-cover-word{right:12px!important;bottom:-17px!important;font-size:clamp(58px,10vw,130px)!important;z-index:0}
+@media(max-width:520px){
+  html body #app .mtIdentityCover{min-height:145px!important}
+  html body #app .mtIdentityCover>.mtPremiumSignature{max-width:calc(65% - 10px)!important;padding:6px 8px!important;gap:5px!important}
+  html body #app .mtIdentityCover>.mtPremiumSignature>svg{width:37px!important}
+  html body #app .mtIdentityCover>strong{font-size:clamp(18px,7vw,34px)!important;max-width:36%!important}
+}
