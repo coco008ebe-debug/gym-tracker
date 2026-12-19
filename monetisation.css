@@ -47,3 +47,25 @@ html[data-appearance=dark] .gtm-ad{background:#30232c;color:#f5dce9!important}
  @keyframes gtm-card-float{50%{transform:translateY(-3px) rotate(4deg)}}
  @keyframes gtm-card-light{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 }
+
+.gtm-featured{position:relative;overflow:hidden;border-color:#ac6b90;box-shadow:0 6px 22px #641b3a35}
+.gtm-featured .gtm-mark{width:48px;height:48px}
+.gtm-membership,.gtm-rewards{box-sizing:border-box;margin:14px 0;padding:16px;border:1px solid #a87b92;border-radius:20px;background:#f6e8f0;color:#482438!important}
+.gtm-membership *,.gtm-rewards *{color:#482438}
+html[data-appearance=dark] .gtm-membership,html[data-appearance=dark] .gtm-rewards{background:#30212c;color:#f8e1ee!important}
+html[data-appearance=dark] .gtm-membership *,html[data-appearance=dark] .gtm-rewards *{color:#f8e1ee}
+.gtm-rewards h3,.gtm-rewards p{margin:8px 0}
+.gtm-reward-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.gtm-reward{display:grid;justify-items:center;gap:5px;text-align:center;padding:10px 3px;border:1px solid #a87b9277;border-radius:14px}
+.gtm-reward small{font-size:.68rem}
+.gtm-medal{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#d9aa87,#885941);border:2px solid #eac1a3;font-weight:800;color:#2d1720!important}
+.gtm-medal-1{background:linear-gradient(135deg,#e1e4ed,#9097a8)}
+.gtm-medal-2{background:linear-gradient(135deg,#ffdf88,#b07a2a)}
+.gtm-medal-3{background:linear-gradient(135deg,#e2a8ff,#8744b6)}
+.gtm-ad-secondary{min-height:54px;margin:12px auto}
+@media(prefers-reduced-motion:no-preference){
+ .gtm-featured .gtm-mark{animation:gtm-card-float 3s ease-in-out infinite}
+ .gtm-featured:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#ffffff18 50%,transparent 65%);transform:translateX(-100%);animation:gtm-shine 6s ease-in-out infinite}
+ @keyframes gtm-shine{0%,55%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+ @keyframes gtm-card-float{50%{transform:translateY(-3px) rotate(4deg)}}
+}

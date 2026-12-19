@@ -35,11 +35,11 @@
       art.append(el('i','gtm-orbit'),el('i','gtm-orbit gtm-orbit-two'),mark());
       const title = el('h2','','Gym Tracker Premium');
       title.id = 'gtm-title';
-      hero.append(art,el('small','gtm-kicker','OFFRE FACULTATIVE'),title,
-        el('p','','Ton espace Gym Tracker sans publicités.'));
+      hero.append(art,el('small','gtm-kicker','GYM TRACKER PREMIUM'),title,
+        el('p','','Un espace sans publicités, avec des badges de fidélité envisagés.'));
       const content = el('div','gtm-dialog-content');
       content.append(el('h3','','À quoi sert Premium ?'),
-        el('p','','Premium est prévu pour retirer les cartes publicitaires de tes onglets. Les fonctionnalités actuelles restent accessibles gratuitement.'),
+        el('p','','Premium est prévu pour retirer les cartes publicitaires et afficher des badges selon la durée de ton abonnement. Les badges Premium seront réservés aux abonnés et disparaîtront à la fin de l’abonnement.'),
         el('p','gtm-note','Offre en préparation. Aucun paiement ni abonnement disponible pour le moment.'));
       content.append(btn('Compris',()=>d.close()));
       d.append(hero,content);
@@ -75,22 +75,77 @@
     } else box.append(copy);
     return box;
   }
+  function membership() {
+    // Aucun service de facturation connecté : aucun abonnement ne peut être confirmé.
+    const box=el('section','gtm-membership');
+    box.dataset.gtmCard='membership';
+    const copy=el('div','gtm-copy');
+    copy.append(el('small','gtm-kicker','STATUT DU PROFIL'),el('strong','','Membre'),
+      el('p','','Aucun abonnement Premium actif.'));
+    box.append(copy);
+    return box;
+  }
+  function rewards() {
+    const box=el('section','gtm-rewards');
+    box.dataset.gtmCard='rewards';
+    box.append(el('small','gtm-kicker','GYM TRACKER PREMIUM'),el('h3','','Badges de fidélité'),
+      el('p','','Membre Premium pourra afficher des badges selon le nombre de mois d’abonnement. Aperçus verrouillés pour le moment. Les badges seront perdus à la fin de l’abonnement, y compris après résiliation.'));
+    const grid=el('div','gtm-reward-grid');
+    [1,3,6,12].forEach((months,i)=>{
+      const item=el('div','gtm-reward');
+      const medal=el('span','gtm-medal gtm-medal-'+i,String(months));
+      item.append(medal,el('b','',months===1?'1 mois':months+' mois'),el('small','','Aperçu verrouillé'));
+      grid.append(item);
+    });
+    box.append(grid,btn('Découvrir Premium',openPremium));
+    return box;
+  }
+  function offer() {
+    const box=premiumCard();
+    box.classList.add('gtm-featured');
+    box.querySelector('.gtm-button').textContent='Voir Premium';
+    return box;
+  }
   function enhance() {
-    const app = document.getElementById('app');
+    const app=document.getElementById('app');
     if(!app)return;
     app.querySelectorAll('[data-gtm-card]').forEach(n=>n.remove());
-    const setup = app.querySelector('#gt81Scroll');
-    if(setup && typeof gt81 !== 'undefined' && gt81?.mode==='new' && [0,1].includes(gt81.stage)) {
-      const card=premiumCard();
-      const field=setup.querySelector('input#\u0067ymEmail')?.closest('label');
-      if(field && field.parentElement===setup)setup.insertBefore(card,field);
-      else if(setup.querySelector('.m996-actions'))setup.insertBefore(card,setup.querySelector('.m996-actions'));
-      else setup.append(card);
+    const setup=app.querySelector('#gt81Scroll');
+    if(setup && typeof gt81!=='undefined' && gt81?.mode==='new' && [0,1].includes(gt81.stage)) {
+      const field=setup.querySelector('input#gymEmail')?.closest('label');
+      const anchor=field||setup.querySelector('.m996-actions');
+      if(anchor?.parentElement===setup)setup.insertBefore(offer(),anchor);
+      else setup.append(offer());
       return;
     }
     if(typeof page==='undefined'||typeof state==='undefined'||!state.profile?.setupComplete)return;
-    if(placements.has(page))app.append(adCard(page));
-    if(['home','profile','settings'].includes(page))app.append(premiumCard());
+    if(['home','nutrition','program','stats','library','sportCoach','friends','ranks','profile','settings'].includes(page)){
+      app.prepend(offer());
+    }
+    if(placements.has(page)) {
+      app.append(adCard(page));
+      if(['home','nutrition','program','stats','library'].includes(page)) {
+        const second=adCard(page);
+        second.classList.add('gtm-ad-secondary');
+        const label=second.querySelector('.gtm-kicker');
+        if(label)label.textContent='ESPACE PUBLICITAIRE';
+        const first=app.querySelector('[data-gtm-card="ad"]');
+        if(first?.parentElement===app)app.insertBefore(second,first);
+      }
+    }
+    if(page==='profile') {
+      const vitrine=app.querySelector('.motion-vitrine-hero');
+      if(vitrine)vitrine.append(membership());
+      const identity=app.querySelector('.gp3-identity');
+      if(identity)identity.append(membership());
+      else if(typeof gp3Tab!=='undefined' && gp3Tab==='Profil')app.append(membership());
+      if(typeof gp3Tab!=='undefined' && gp3Tab==='Vitrine' && (typeof gp3PublicPreview==='undefined'||!gp3PublicPreview))app.append(rewards());
+    }
+    if(page==='showcase') {
+      const hero=app.querySelector('.motion-vitrine-hero');
+      if(hero)hero.append(membership());
+      if(typeof showcaseTarget!=='undefined' && typeof gymSession!=='undefined' && showcaseTarget===gymSession?.user.id && hero)hero.after(rewards());
+    }
   }
   function install() {
     if(installed||document.documentElement.dataset.gymReady!=='true'||typeof window.render!=='function')return false;
