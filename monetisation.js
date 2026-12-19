@@ -349,8 +349,24 @@
     const label=el('label','');label.style.cssText='display:flex;align-items:center;gap:10px;padding:14px 0;font-size:14px';
     const check=document.createElement('input');check.type='checkbox';check.style.cssText='width:20px;height:20px;flex:none;accent-color:var(--accent)';
     label.append(check,document.createTextNode('J’ai lu et compris les recommandations de sécurité.'));
-    const accept=btn('Accéder à Gym Coach',()=>{if(!check.checked)return;coachAccepted.add(key);try{localStorage.setItem(key,'1')}catch{}d.close();d.remove();coachNotice=null});
-    accept.disabled=true;check.addEventListener('change',()=>{accept.disabled=!check.checked});
+    const accept=btn('Accéder à Gym Coach',()=>{if(!check.checked||!readyAt||performance.now()<readyAt)return;coachAccepted.add(key);try{localStorage.setItem(key,'1')}catch{}d.close();d.remove();coachNotice=null});
+    let readyAt=0, countdown=null;
+    function resetCountdown(){
+      clearInterval(countdown);countdown=null;readyAt=0;accept.disabled=true;accept.textContent='Accéder à Gym Coach';
+    }
+    function tickCountdown(){
+      if(!d.isConnected||!d.open||!check.checked){resetCountdown();return}
+      const left=Math.max(0,Math.ceil((readyAt-performance.now())/1000));
+      accept.disabled=left>0;
+      accept.textContent=left>0?'Patiente '+left+' s…':'Accéder à Gym Coach';
+      if(!left){clearInterval(countdown);countdown=null}
+    }
+    accept.disabled=true;
+    check.addEventListener('change',()=>{
+      resetCountdown();
+      if(check.checked){readyAt=performance.now()+3000;tickCountdown();countdown=setInterval(tickCountdown,100)}
+    });
+    d.addEventListener('close',resetCountdown,{once:true});
     accept.style.cssText='width:100%;min-height:48px;white-space:normal;background:var(--accent);color:var(--gym-accent-on,#fff);border:0;border-radius:16px;padding:12px';
     d.append(label);
     d.append(accept);d.addEventListener('cancel',e=>e.preventDefault());document.body.append(d);d.showModal();
