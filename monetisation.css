@@ -69,3 +69,11 @@ html[data-appearance=dark] .gtm-membership *,html[data-appearance=dark] .gtm-rew
  @keyframes gtm-shine{0%,55%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
  @keyframes gtm-card-float{50%{transform:translateY(-3px) rotate(4deg)}}
 }
+
+/* Le statut occupe sa propre ligne sous l’identité. */
+.gtm-membership,.gtm-rewards,.gtm-ad{min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+.gtm-membership .gtm-copy{min-width:0;overflow-wrap:normal}
+.gtm-ad{margin:18px 0;break-inside:avoid}
+.gtm-ad[draggable]{-webkit-user-drag:none}
+
+.gtm-ad{grid-column:1 / -1;align-self:stretch}

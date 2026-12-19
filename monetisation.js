@@ -64,6 +64,8 @@
     const s = sponsors.find(x=>x && x.placement===name && typeof x.name==='string' && safeLink(x.url));
     const box = el('aside','gtm-ad');
     box.dataset.gtmCard = 'ad';
+    box.draggable=false;
+    box.addEventListener('dragstart',e=>e.preventDefault());
     box.setAttribute('aria-label',s?'Publicité sponsorisée':'Emplacement publicitaire');
     const copy = el('div','gtm-copy');
     copy.append(el('small','gtm-kicker',s?'SPONSORISÉ':'EMPLACEMENT PUBLICITAIRE'),
@@ -106,6 +108,36 @@
     box.querySelector('.gtm-button').textContent='Voir Premium';
     return box;
   }
+  function placeAds(app) {
+    // Les emplacements sont déterminés par le code et ne sont pas déplaçables.
+    if(!['home','nutrition','program','library','stats','sportCoach','sportHistory','friends','ranks','profile','settings'].includes(page))return;
+    if(page==='profile' && typeof gp3PublicPreview!=='undefined' && gp3PublicPreview)return;
+    const blocked='button,a,form,nav,dialog,details,.gp3-identity,.ph-identity,.motion-vitrine-identity,.gtm-premium,.gtm-membership,.gtm-rewards,.gtm-ad';
+    const candidates=[...app.querySelectorAll('section.panel,div.panel,.g99-card,.m1097-card,.gtsp-card')].filter(n=>{
+      if(!n.parentElement || n.closest(blocked) || !n.getClientRects().length)return false;
+      if(n.matches('.motion-vitrine-hero,.gp3-hero,.ph-hero')||n.closest('.motion-vitrine-hero,.gp3-hero,.ph-hero'))return false;
+      return !n.parentElement.closest('section.panel,div.panel,.g99-card,.m1097-card,.gtsp-card');
+    });
+    const count=Math.min(3,candidates.length);
+    for(let i=0;i<count;i++){
+      const anchor=candidates[Math.floor((i+1)*candidates.length/(count+1))];
+      const ad=adCard(page);
+      ad.dataset.gtmPlacement=String(i);
+      anchor.after(ad);
+    }
+    if(count<2){
+      const host=app.children.length===1 && app.firstElementChild?.children.length>2 ? app.firstElementChild : app;
+      const children=[...host.children].filter(n=>!n.matches(blocked) && !n.hasAttribute('data-gtm-card') && n.getClientRects().length);
+      for(let i=count;i<2;i++){
+        const ad=adCard(page);
+        ad.dataset.gtmPlacement=String(i);
+        const anchor=children[Math.floor((i+1)*children.length/3)];
+        if(anchor && anchor.parentElement===host)anchor.after(ad);
+        else if(i===0)host.prepend(ad);
+        else host.append(ad);
+      }
+    }
+  }
   function enhance() {
     const app=document.getElementById('app');
     if(!app)return;
@@ -122,30 +154,18 @@
     if(['home','nutrition','program','stats','library','sportCoach','friends','ranks','profile','settings'].includes(page)){
       app.prepend(offer());
     }
-    if(placements.has(page)) {
-      app.append(adCard(page));
-      if(['home','nutrition','program','stats','library'].includes(page)) {
-        const second=adCard(page);
-        second.classList.add('gtm-ad-secondary');
-        const label=second.querySelector('.gtm-kicker');
-        if(label)label.textContent='ESPACE PUBLICITAIRE';
-        const first=app.querySelector('[data-gtm-card="ad"]');
-        if(first?.parentElement===app)app.insertBefore(second,first);
-      }
-    }
-    if(page==='profile') {
-      const vitrine=app.querySelector('.motion-vitrine-hero');
-      if(vitrine)vitrine.append(membership());
-      const identity=app.querySelector('.gp3-identity');
-      if(identity)identity.append(membership());
+    if(page==='profile'){
+      const hero=app.querySelector('.gp3-hero,.motion-vitrine-hero');
+      if(hero)hero.after(membership());
       else if(typeof gp3Tab!=='undefined' && gp3Tab==='Profil')app.append(membership());
       if(typeof gp3Tab!=='undefined' && gp3Tab==='Vitrine' && (typeof gp3PublicPreview==='undefined'||!gp3PublicPreview))app.append(rewards());
     }
-    if(page==='showcase') {
+    if(page==='showcase'){
       const hero=app.querySelector('.motion-vitrine-hero');
-      if(hero)hero.append(membership());
+      if(hero)hero.after(membership());
       if(typeof showcaseTarget!=='undefined' && typeof gymSession!=='undefined' && showcaseTarget===gymSession?.user.id && hero)hero.after(rewards());
     }
+    placeAds(app);
   }
   function install() {
     if(installed||document.documentElement.dataset.gymReady!=='true'||typeof window.render!=='function')return false;
