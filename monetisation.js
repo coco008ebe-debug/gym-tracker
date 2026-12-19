@@ -332,10 +332,25 @@
     if(coachNotice||document.querySelector('dialog[open]'))return;
     const d=coachNotice=el('dialog','mtCoachPrevention');
     d.setAttribute('aria-labelledby','mtCoachPreventionTitle');
-    d.style.cssText='box-sizing:border-box;width:min(92vw,480px);max-height:85dvh;overflow:auto;padding:24px;border:1px solid #92506a;border-radius:24px;background:#20151c;color:#fff;line-height:1.55';
-    d.innerHTML='<small>MOTION. · PRÉVENTION &amp; SÉCURITÉ</small><h2 id="mtCoachPreventionTitle">Ta santé avant tout.</h2><p>Gym Coach n’est ni un médecin ni un professionnel de santé. Ses conseils sont informatifs et ne remplacent pas un avis médical personnalisé.</p><ul><li>Respecte tes limites et adapte les charges à tes capacités.</li><li>Ne force jamais en cas de douleur ou de fatigue excessive.</li><li>Arrête ton entraînement en cas de malaise ou de douleur inhabituelle.</li><li>Consulte un professionnel de santé en cas de doute, de blessure ou de problème médical.</li></ul><p><strong>La progression ne doit jamais se faire au détriment de ta santé.</strong></p>';
-    const accept=btn('J’ai compris, accéder au Coach',()=>{coachAccepted.add(key);try{localStorage.setItem(key,'1')}catch{}d.close();d.remove();coachNotice=null});
-    accept.style.cssText='width:100%;min-height:48px;white-space:normal;background:#711d3c;color:white;border:0;border-radius:14px;padding:12px';
+    d.style.cssText='box-sizing:border-box;width:min(94vw,620px);max-height:88dvh;overflow:auto;padding:clamp(16px,4vw,28px);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:28px;background:var(--bg);color:inherit;line-height:1.55;box-shadow:0 24px 80px #0005';
+    d.style.color=getComputedStyle(document.body).color;
+    const sections=[
+      ['M4 12h16M12 4v16','Un coach, pas un médecin','Les recommandations sont informatives et peuvent être incomplètes ou inadaptées. Elles ne constituent ni un diagnostic, ni un traitement, ni un suivi médical personnalisé.'],
+      ['M3 9v6m4-9v12m10-12v12m4-9v6M7 12h10','Respecte tes limites','Échauffe-toi, adapte les charges et les répétitions à ton niveau. Privilégie la technique et une progression graduelle. Ne force pas pour atteindre un objectif.'],
+      ['M2 12h5l3-7 4 14 3-7h5','Écoute ton corps','Arrête immédiatement en cas de douleur inhabituelle, de vertiges, de malaise ou d’essoufflement anormal. Ne reprends pas tant que la cause reste incertaine.'],
+      ['M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z','Récupération et hydratation','Respecte les temps de repos, dors suffisamment et hydrate-toi régulièrement. Évite de solliciter intensément un muscle encore douloureux.'],
+      ['M12 7c-8-6-12 5-6 12 3 4 5 0 6 0s3 4 6 0c6-7 2-18-6-12Zm0 0c0-4 3-5 5-5','Nutrition et recommandations','Les calories et besoins nutritionnels sont des estimations. Évite les régimes extrêmes, les restrictions excessives et les compléments non adaptés.'],
+      ['M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6L12 2Zm0 6v5m0 3v1','Situations particulières','En cas de blessure, de maladie, de grossesse ou de traitement médical, demande un avis professionnel avant de modifier ton entraînement.']
+    ];
+    const svg=path=>'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
+    d.innerHTML='<style>.mtCoachPrevention::backdrop{background:#0008;backdrop-filter:blur(8px)}.mtCoachPrevention .mtSafeCard{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:var(--panel);border:1px solid color-mix(in srgb,currentColor 10%,transparent)}.mtCoachPrevention .mtSafeCard p{margin:4px 0 0;font-size:14px;color:var(--muted)}.mtCoachPrevention .mtSafeIcon{flex:none;color:var(--gym-accent-text);padding:8px;border-radius:12px;background:color-mix(in srgb,var(--accent) 13%,transparent)}.mtCoachPrevention button:disabled{opacity:.45;cursor:not-allowed}</style><small style="letter-spacing:1.5px;color:var(--gym-accent-text)">MOTION. / GYM COACH / SAFETY</small><div style="text-align:center;padding:20px 0"><div style="color:var(--gym-accent-text)">'+svg('M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6L12 2Zm-4 10 3 3 5-6')+'</div><h2 id="mtCoachPreventionTitle" style="font-size:clamp(25px,6vw,34px);margin:8px 0">Ta santé avant tout.</h2><p style="color:var(--muted);margin:0">Entraîne-toi intelligemment. Progresse durablement.</p></div><div style="display:grid;gap:9px">'+sections.map(([path,title,desc])=>'<section class="mtSafeCard"><span class="mtSafeIcon">'+svg(path)+'</span><div><strong>'+title+'</strong><p>'+desc+'</p></div></section>').join('')+'</div><p style="font-size:13px;color:var(--muted)">En cas de douleur thoracique, de perte de connaissance ou de difficulté respiratoire importante, contacte les secours (15 ou 112 en France).</p>';
+    const label=el('label','');label.style.cssText='display:flex;align-items:center;gap:10px;padding:14px 0;font-size:14px';
+    const check=document.createElement('input');check.type='checkbox';check.style.cssText='width:20px;height:20px;flex:none;accent-color:var(--accent)';
+    label.append(check,document.createTextNode('J’ai lu et compris les recommandations de sécurité.'));
+    const accept=btn('Accéder à Gym Coach',()=>{if(!check.checked)return;coachAccepted.add(key);try{localStorage.setItem(key,'1')}catch{}d.close();d.remove();coachNotice=null});
+    accept.disabled=true;check.addEventListener('change',()=>{accept.disabled=!check.checked});
+    accept.style.cssText='width:100%;min-height:48px;white-space:normal;background:var(--accent);color:var(--gym-accent-on,#fff);border:0;border-radius:16px;padding:12px';
+    d.append(label);
     d.append(accept);d.addEventListener('cancel',e=>e.preventDefault());document.body.append(d);d.showModal();
   }
   function enhance() {
