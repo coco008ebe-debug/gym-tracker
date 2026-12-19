@@ -325,7 +325,7 @@
   }
   let coachNotice=null,coachAccepted=new Set();
   function coachPrevention(){
-    const key='motion.coach.prevention.v1.'+(gymSession?.user?.id||'guest');
+    const key='motion.coach.prevention.v2.'+(gymSession?.user?.id||'guest');
     let accepted=coachAccepted.has(key);
     try{accepted=accepted||localStorage.getItem(key)==='1'}catch{}
     if(!['coach','sportCoach'].includes(page)||accepted){if(coachNotice){coachNotice.close();coachNotice.remove();coachNotice=null}return}
@@ -335,6 +335,7 @@
     d.style.cssText='box-sizing:border-box;width:min(94vw,620px);max-height:88dvh;overflow:auto;padding:clamp(16px,4vw,28px);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:28px;background:var(--bg);color:inherit;line-height:1.55;box-shadow:0 24px 80px #0005';
     d.style.color=getComputedStyle(document.body).color;
     const sections=[
+      ['M4 5h16v12H9l-5 4V5M8 9h8M8 13h5','Fonctionnement de Gym Coach',"Gym Coach est un outil automatisé d’accompagnement sportif et nutritionnel, fondé sur des algorithmes et des règles prédéfinies. Il ne s’agit pas d’un interlocuteur humain ni d’une intelligence artificielle conversationnelle générative. Ses réponses peuvent être incomplètes, imprécises ou inadaptées. Il ne dispose pas de jugement médical et ne peut pas évaluer précisément ton état de santé. Utilise ses recommandations comme une aide à la décision, et non comme des instructions à suivre systématiquement."],
       ['M4 12h16M12 4v16','Un coach, pas un médecin',"Gym Coach est un outil d’accompagnement sportif et nutritionnel conçu pour t’aider à progresser. Les informations, recommandations et programmes proposés sont donnés à titre indicatif et ne tiennent pas nécessairement compte de l’ensemble de ta situation médicale. Ils ne remplacent en aucun cas un diagnostic, une consultation ou un suivi par un professionnel de santé qualifié."],
       ['M3 9v6m4-9v12m10-12v12m4-9v6M7 12h10','Respecte tes limites',"Chaque personne possède un niveau, une condition physique et des capacités de récupération différents. Adapte les charges, les répétitions, la durée et l’intensité de tes entraînements à tes capacités réelles. Prends le temps de t’échauffer et privilégie toujours la qualité d’exécution plutôt que la performance. Ne cherche jamais à dépasser tes limites uniquement pour atteindre un objectif ou battre un record."],
       ['M2 12h5l3-7 4 14 3-7h5','Écoute ton corps',"Une douleur inhabituelle, des vertiges, des nausées, un malaise ou un essoufflement anormal ne doivent jamais être ignorés. Interromps immédiatement ton entraînement si tu ressens l’un de ces symptômes. Ne poursuis pas un exercice douloureux, même si le Coach te recommande de terminer ta série. Ta sécurité reste prioritaire sur les objectifs proposés par l’application."],
