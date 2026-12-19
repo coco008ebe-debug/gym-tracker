@@ -113,3 +113,16 @@ html[data-appearance=dark] .gtm-membership *,html[data-appearance=dark] .gtm-rew
  #app .gtm-ad{flex-wrap:wrap}
  .gtm-ad .gtm-button{margin-left:0}
 }
+
+/* Les promotions occupent une rangée entière dans les grilles d’exercices. */
+#app .el3-results > .gtm-ad {
+ grid-column:1 / -1;
+ width:100%;
+ margin:4px 0;
+ min-height:54px;
+}
+#app .gtm-ad {break-inside:avoid;align-self:stretch}
+#app .gtm-ad .gtm-button {flex-shrink:0}
+@media(max-width:380px){
+ #app .gtm-ad .gtm-button {flex-shrink:1;white-space:normal}
+}
