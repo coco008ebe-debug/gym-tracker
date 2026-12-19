@@ -60,13 +60,16 @@
     try {const v=window.gymAdEntitlement?.();return v?.active===true &&
       v?.verified===true && Number(v.expiresAt)>Date.now()} catch{return false}
   }
-  function adCard(name, slot=0) {
+  function adCard(name, slot=0, format='display') {
     const box=el('aside','gtm-ad');
     box.dataset.gtmCard='ad';
     box.dataset.gtmPlacement=name+'-'+slot;
+    box.dataset.gtmFormats=format==='video'?'display,video':'display';
+    if(format==='video')box.classList.add('gtm-video-reserve');
+    if(name.startsWith('work-'))box.classList.add('gtm-work-ad');
     box.draggable=false;
-    box.setAttribute('aria-label','Emplacement publicitaire réservé');
-    box.append(el('small','gtm-ad-label','Publicité'),el('span','gtm-ad-placeholder','Emplacement réservé'));
+    box.setAttribute('aria-label',format==='video'?'Emplacement publicitaire vidéo réservé':'Emplacement publicitaire réservé');
+    box.append(el('small','gtm-ad-label','Publicité'),el('span','gtm-ad-placeholder',format==='video'?'Emplacement vidéo réservé':'Emplacement réservé'));
     return box;
   }
   function membership() {
@@ -101,13 +104,56 @@
     return box;
   }
   const excludedPages=new Set(['setup','work','importProgram']);
-  const limits=Object.freeze({home:2,program:2,sportDetail:1,sportCoach:1,coach:1,
-    sportHistory:1,history:1,nutrition:2,stats:1,records:1,monthly:1,performance:1});
-  const catalogInterval=12;
+  const limits=Object.freeze({home:3,program:3,sportDetail:2,sportCoach:2,coach:2,
+    sportHistory:1,history:1,nutrition:2,stats:2,records:2,monthly:2,performance:2});
+  const catalogInterval=8, maxRestVideos=3, restEverySets=3, minRestSeconds=30;
+  // Three nutrition views, one preview, one recap and up to three distinct rest breaks.
   function slotInventory(exerciseCount) {
-    const screens=Object.values(limits).reduce((a,b)=>a+b,0);
+    const screens=Object.values(limits).reduce((a,b)=>a+b,0)+limits.nutrition*2;
+    const workout=maxRestVideos+2;
     const catalog=Math.floor(Math.max(0,Number(exerciseCount)||0)/catalogInterval);
-    return {screens,catalog,total:screens+catalog};
+    return {screens,catalog,workout,restVideos:maxRestVideos,total:screens+catalog+workout};
+  }
+  let restLedger={session:'',entries:[]},restExpiry=0;
+  function restLedgerFor(d) {
+    const session=String(d.started||'');
+    if(restLedger.session!==session){
+      restLedger={session,entries:[]};
+      try{const saved=JSON.parse(sessionStorage.getItem('gym-ad-rest-ledger')||'null');
+        if(saved?.session===session&&Array.isArray(saved.entries))restLedger.entries=saved.entries.filter(Number.isInteger).slice(0,maxRestVideos);
+      }catch{}
+    }
+    return restLedger;
+  }
+  function restSlot(d,now=Date.now()) {
+    if(!d||!d.started||d.flowPreview||d.completedAt||d.focusFinished||d.gt91PauseAt||d.seriesStarted||
+       d.focusRestPaused||d.warmupEnd>now||!Number.isFinite(d.restEnd)||d.restEnd<=now)return -1;
+    const done=Object.values(d.sets||{}).filter(v=>v?.done&&!v.skipped&&!v.warm).length;
+    if(done<restEverySets)return -1;
+    const ledger=restLedgerFor(d),existing=ledger.entries.indexOf(done);
+    if(existing>=0)return existing;
+    // At most once per group of completed series and no short-rest placements.
+    if(d.restEnd-now<minRestSeconds*1000||ledger.entries.length>=maxRestVideos||
+       done<(ledger.entries.at(-1)||0)+restEverySets)return -1;
+    ledger.entries.push(done);
+    try{sessionStorage.setItem('gym-ad-rest-ledger',JSON.stringify(ledger))}catch{}
+    return ledger.entries.length-1;
+  }
+  function clearRestExpiry(){if(restExpiry){clearTimeout(restExpiry);restExpiry=0}}
+  function workoutPlacement(app,wanted) {
+    const d=state.draft;if(!d||d.gt91PauseAt||d.seriesStarted)return;
+    const preview=app.querySelector('.g915-preview .g915-preview-list');
+    const recap=app.querySelector('.m102-recap');
+    if(d.flowPreview&&preview){wanted.push([preview,'work-preview-0','display']);return}
+    if((d.focusFinished||d.completedAt)&&recap&&Object.values(d.sets||{}).some(v=>v?.done)){
+      wanted.push([recap,'work-recap-0','video']);return
+    }
+    const root=app.querySelector(':scope > .g99w-focus[data-g92-phase="rest"]');
+    if(!root||root.classList.contains('m101-focus')||document.hidden)return;
+    const slot=restSlot(d);if(slot<0)return;
+    // Put the reserved block after the workout layout, away from timer controls and the floating bar.
+    wanted.push([root,'work-rest-'+slot,'video']);
+    restExpiry=setTimeout(()=>{restExpiry=0;app.querySelectorAll('[data-gtm-placement^="work-rest-"]').forEach(n=>n.remove())},Math.max(1,d.restEnd-Date.now())+20);
   }
   const owned='[data-gtm-card]';
   const skip='header,nav,button,a,form,dialog,input,select,textarea,small,h1,h2,h3,hr,script,style,[hidden],'+owned+',.settings-head,.progress-segments,.gn-tabs,.gc-tabs,.gtsp-tabs,.c2-tabs,.gtsp-footer,.gtsp-between,.motion-history-filter,.gn-notice,.gym-unified,.nav-trail,.core-resume,.hp3-greeting,.m1086-coach-context';
@@ -133,7 +179,9 @@
   }
   function placeAds(app) {
     const wanted=[];
-    if(!premiumActive() && !state.draft && page==='library'){
+    clearRestExpiry();
+    if(!premiumActive() && page==='work'){workoutPlacement(app,wanted)}
+    else if(!premiumActive() && !state.draft && page==='library'){
       const grid=app.querySelector('#gtspResults .el3-results');
       if(grid){
         const cards=[...grid.children].filter(n=>n.matches('.el3-card'));
@@ -150,18 +198,21 @@
         if(items.length===1 && items[0].matches('section,div')){
           const nested=visibleContent(items[0]);if(nested.length>=2)items=nested;
         }
-        // Insert only after real content. Two slots need three intervening content blocks.
-        if(items.length>=2){
-          const count=limits[page]===2&&items.length>=4?2:1;
-          const indices=count===2?[0,items.length-2]:[Math.max(0,items.length-2)];
-          indices.forEach((i,slot)=>wanted.push([items[i],page+'-'+slot]));
+        // Spare at least two content blocks between ads, and keep the last content/control separate.
+        const count=Math.min(limits[page],Math.floor(items.length/2));
+        for(let slot=0;slot<count;slot++){
+          const index=count===1?Math.max(0,items.length-2):Math.floor(slot*(items.length-2)/(count-1));
+          const id=page==='nutrition'?page+'-tab'+gn.tab+'-'+slot:page+'-'+slot;
+          const video=(page==='home'||page==='nutrition'||page==='sportDetail')&&slot===count-1;
+          wanted.push([items[index],id,video?'video':'display']);
         }
       }
     }
     const existing=new Map([...app.querySelectorAll('.gtm-ad[data-gtm-placement]')].map(n=>[n.dataset.gtmPlacement,n]));
-    for(const [anchor,id] of wanted){
+    for(const [anchor,id,format='display'] of wanted){
       let ad=existing.get(id);existing.delete(id);
-      if(!ad)ad=adCard(page,Number(id.split('-').at(-1)));
+      if(ad&&ad.dataset.gtmFormats!==(format==='video'?'display,video':'display')){ad.remove();ad=null}
+      if(!ad){const end=id.lastIndexOf('-');ad=adCard(id.slice(0,end),Number(id.slice(end+1)),format)}
       if(anchor.nextElementSibling!==ad)anchor.after(ad);
     }
     existing.forEach(n=>n.remove());
@@ -171,8 +222,8 @@
     if(!app)return;
     app.querySelectorAll('[data-gtm-card]:not(.gtm-ad)').forEach(n=>n.remove());
     const setup=app.querySelector('#gt81Scroll');
-    if(setup){app.querySelectorAll('.gtm-ad').forEach(n=>n.remove());return;}
-    if(typeof page==='undefined'||typeof state==='undefined'||!state.profile?.setupComplete){app.querySelectorAll('.gtm-ad').forEach(n=>n.remove());return;}
+    if(setup){clearRestExpiry();app.querySelectorAll('.gtm-ad').forEach(n=>n.remove());return;}
+    if(typeof page==='undefined'||typeof state==='undefined'||!state.profile?.setupComplete){clearRestExpiry();app.querySelectorAll('.gtm-ad').forEach(n=>n.remove());return;}
     if(!premiumActive() && !excludedPages.has(page) && !(page==='profile' && typeof gp3PublicPreview!=='undefined' && gp3PublicPreview)){
       const card=offer();
       const header=app.querySelector(':scope > .gym-unified');
@@ -205,6 +256,8 @@
     }
     enhance();
     window.addEventListener('gym-ad-entitlement-changed',enhance);
+    document.addEventListener('visibilitychange',()=>{if(typeof page!=='undefined'&&page==='work'&&document.getElementById('app'))placeAds(document.getElementById('app'))});
+    window.addEventListener('pagehide',clearRestExpiry,{once:true});
     // Les recherches, filtres et sous-onglets modifient aussi le DOM sans render().
     const app=document.getElementById('app');
     if(app && typeof MutationObserver==='function'){
