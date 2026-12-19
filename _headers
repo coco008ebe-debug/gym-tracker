@@ -1,3 +1,15 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: geolocation=(), microphone=(), payment=(), usb=()
+  Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'self'; upgrade-insecure-requests
+/auth
+  Cache-Control: private, no-store
+/auth.html
+  Cache-Control: private, no-store
+/auth-return.js
+  Cache-Control: private, no-store
 /
   Cache-Control: no-cache, must-revalidate
 /index.html
