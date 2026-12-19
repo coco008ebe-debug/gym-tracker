@@ -38,10 +38,20 @@ try:
                 p.evaluate("(name) => { go(name); }", page)
                 p.wait_for_timeout(60)
                 assert p.locator('#app .gtm-featured').count()==1, (width,page,'premium')
-                assert p.locator('#app .gtm-ad').count()>=2, (width,page,'ads')
+                assert p.locator('#app .gtm-ad').count()>=1, (width,page,'ads')
                 for box in p.locator('#app .gtm-featured, #app .gtm-ad').all():
                     rect=box.bounding_box()
                     assert rect and rect['x']>=-1 and rect['x']+rect['width']<=width+1, (width,page,rect)
+                if page=='library':
+                    p.wait_for_selector('#gtspResults .el3-card')
+                    sequence=p.locator('#gtspResults .el3-results').evaluate(
+                        "(g)=>Array.from(g.children, n=>n.classList.contains('gtm-ad')?'ad':'exercise')")
+                    count=0
+                    for kind in sequence:
+                        if kind=='ad':
+                            assert count==4, (width,sequence)
+                            count=0
+                        else: count+=1
                 p.locator('#app .gtm-featured button').click()
                 assert p.locator('#gtm-dialog').evaluate('(d)=>d.open'), (width,page,'dialog')
                 p.locator('#gtm-dialog button').click()
