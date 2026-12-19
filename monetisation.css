@@ -191,9 +191,9 @@ html[data-appearance=dark] #app .gtm-video-reserve{background:#31232d;color:#f5d
 @media(max-width:360px){#app .gtm-video-reserve{padding:12px;column-gap:8px;grid-template-columns:36px minmax(0,1fr)}#app .gtm-video-icon{width:34px}}
 
 /* Premium · essai local */
-html.mtPremiumDemo .gym-brandmark,html.mtPremiumDemo .d3-label b{filter:drop-shadow(0 1px 5px #c6934250)}
+html.mtPremiumDemo .gym-brandmark,html.mtPremiumDemo .d3-brand .d3-label > b{filter:drop-shadow(0 1px 5px #c6934250)}
 html.mtPremiumDemo .gym-brandmark{box-shadow:0 0 0 2px #dbab60!important}
-html.mtPremiumDemo .gym-brandname::after,html.mtPremiumDemo .d3-label b::after{content:"✦ PREMIUM";display:inline-block;vertical-align:middle;border:1px solid #e6bd77;border-radius:20px;margin-left:5px;padding:2px 6px;background:#401729;color:#ffe3a3;font:800 9px/1.2 system-ui;letter-spacing:.04em}
+html.mtPremiumDemo .gym-unified > .gym-brandname::after,html.mtPremiumDemo .d3-brand .d3-label > b::after{content:"✦ PREMIUM";display:inline-block;vertical-align:middle;border:1px solid #e6bd77;border-radius:20px;margin-left:5px;padding:2px 6px;background:#401729;color:#ffe3a3;font:800 9px/1.2 system-ui;letter-spacing:.04em}
 html.mtPremiumDemo #nav{border-top-color:#dbab60!important}
 html.mtPremiumDemo #nav [aria-current=page]{box-shadow:inset 0 -2px #dca85a!important}
 html.mtPremiumDemo .motion-caption{color:var(--ink)!important}
@@ -233,4 +233,40 @@ html:not(.mtNoFx) .mtConfirmed{animation:mpGlow .75s ease}
 html:not(.mtNoFx) .mtPass:after{animation:mpShine 1.35s .2s ease both}
 }
 html.mtNoFx #gtm-dialog,html.mtNoFx #gtm-dialog *{animation:none!important}
-@media(max-width:390px){html.mtPremiumDemo .gym-brandname::after{content:"✦";padding:2px 4px}}
+@media(max-width:390px){html.mtPremiumDemo .gym-unified > .gym-brandname::after{content:"✦";padding:2px 4px}}
+
+html body dialog.mtAccessNotice[open]{margin:auto;box-sizing:border-box;max-height:90dvh;width:min(92vw,460px);overflow:auto;overscroll-behavior:contain;border:1px solid #b6899d;border-radius:24px;padding:22px;background:#fffafc;color:#271a22;font:15px/1.45 system-ui;text-align:left}
+html[data-appearance=dark] body dialog.mtAccessNotice[open]{background:#241f23;color:#fff4fa}
+html body dialog.mtAccessNotice :is(p,h2,small){color:inherit!important}
+.mtAccessNotice::backdrop{background:#1d0918ec}
+.mtAccessNotice h2{line-height:1.15;font-size:24px;margin:12px 0}
+.mtAccessNotice .gtm-button{width:100%;background:#711938!important;color:#fff!important}
+.mtAccessNotice [role=status]:empty{display:none}
+
+/* A single badge in the header, and the personal account avatar. */
+html.mtPremiumDemo .gym-unified .gym-avatar{outline:2px solid #d6aa64;outline-offset:3px}
+html.mtPremiumDemo .d3-brand .d3-label > b::after{display:block;width:max-content;margin:3px 0 0;font-size:9px}
+html.mtPremiumDemo .gym-unified > .gym-brandname::after{font-size:9px;white-space:nowrap}
+html body #mtPremiumWelcome[open]{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:clamp(16px,4vw,30px);width:min(92vw,460px);max-height:92dvh;overflow:auto;overscroll-behavior:contain;color:#fff4e8!important;background:radial-gradient(ellipse at 50% 12%,#6b3046,#271522 44%,#171016 82%)!important;border:1px solid #af8650;border-radius:28px;box-shadow:0 24px 80px #130a14bb;text-align:center;isolation:isolate}
+#mtPremiumWelcome::backdrop{background:#130b15d9;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#mtPremiumWelcome .mtThanksArt{height:clamp(114px,20vh,170px);display:grid;place-items:center;position:relative;overflow:hidden}
+#mtPremiumWelcome .mtThanksHalo{position:absolute;inset:0;background:radial-gradient(ellipse,#c8995466,transparent 65%)}
+#mtPremiumWelcome .gtm-mark{width:82px;height:82px;border-radius:23px;background:linear-gradient(140deg,#722944,#381323);border:1px solid #e7bd77;color:#ffe9b7;box-shadow:0 0 35px #d4a76255;z-index:1}
+#mtPremiumWelcome .gtm-mark svg{width:60px;height:60px}
+#mtPremiumWelcome .mtThanksParticle{position:absolute;display:block;width:4px;height:4px;border-radius:50%;background:#ffe0a2;opacity:.7;transform:rotate(var(--angle)) translateY(var(--distance));pointer-events:none}
+#mtPremiumWelcome .mtThanksLabel{font:750 11px/1.5 system-ui;letter-spacing:.18em;color:#e8c180!important}
+#mtPremiumWelcome h2{color:#fff4e8!important;font-size:clamp(24px,6vw,32px);line-height:1.15;letter-spacing:-.04em;margin:10px 0}
+#mtPremiumWelcome p{color:#e0cfd6!important;line-height:1.45;margin:8px 0;font-size:14px}
+#mtPremiumWelcome .mtThanksBenefits{border:1px solid #795d49;border-radius:16px;padding:12px 14px;list-style:none;text-align:left;margin:16px 0;color:#fff5e8;font-size:14px}
+#mtPremiumWelcome .mtThanksBenefits li{padding:5px 0}
+#mtPremiumWelcome .mtThanksBenefits li::before{content:"✓";color:#ecc888;margin-right:8px;font-weight:800}
+#mtPremiumWelcome p.mtThanksNote{font-size:12px;color:#dfc5cc!important}
+#mtPremiumWelcome .gtm-button{width:100%;margin-top:8px;color:#2d1720!important;background:linear-gradient(120deg,#f9dea1,#d4a764)!important;border-color:#f1ce8a;font-weight:800;padding:13px 10px}
+@keyframes mtThanksBurst{0%{opacity:0;transform:rotate(var(--angle)) translateY(12px) scale(.1)}40%{opacity:1}100%{opacity:.7;transform:rotate(var(--angle)) translateY(var(--distance)) scale(1)}}
+@keyframes mtThanksRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+html:not(.mtNoFx) #mtPremiumWelcome[open]{animation:gtm-reveal .48s cubic-bezier(.16,1,.3,1)}
+html:not(.mtNoFx) #mtPremiumWelcome .gtm-mark{animation:mpBling 1s cubic-bezier(.15,.77,.3,1) both}
+html:not(.mtNoFx) #mtPremiumWelcome .mtThanksParticle{animation:mtThanksBurst 1.6s var(--delay) ease-out both}
+html:not(.mtNoFx) #mtPremiumWelcome h2,html:not(.mtNoFx) #mtPremiumWelcome .mtThanksBenefits{animation:mtThanksRise .7s .3s ease-out both}
+}

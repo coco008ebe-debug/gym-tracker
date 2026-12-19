@@ -25,6 +25,30 @@
   function trialKey(){return 'motion.demo.premium.v1.'+(gymSession?.user?.id||'guest')}
   function trial(){try{return localStorage.getItem(trialKey())==='on'}catch{return false}}
   function chime(success=false){try{playGymSound(success?'premiumOn':'premiumOpen')}catch{}}
+  function celebratePremium(parent){
+    if(document.getElementById('mtPremiumWelcome'))return;
+    const d=el('dialog','mtPremiumWelcome');d.id='mtPremiumWelcome';
+    d.setAttribute('aria-labelledby','mtThanksTitle');
+    const art=el('div','mtThanksArt');art.setAttribute('aria-hidden','true');
+    const halo=el('div','mtThanksHalo');art.append(halo,mark());
+    for(let i=0;i<32;i++){
+      const spark=el('i','mtThanksParticle');
+      spark.style.setProperty('--angle',i*137.508+'deg');
+      spark.style.setProperty('--distance',(38+(i%7)*10)+'px');
+      spark.style.setProperty('--delay',(i%5)*.11+'s');
+      art.append(spark)
+    }
+    const label=el('small','mtThanksLabel','MOTION. / PREMIUM');
+    const title=el('h2','','Merci pour ton soutien.');title.id='mtThanksTitle';
+    const intro=el('p','','Bienvenue dans une expérience sans publicité.');
+    const list=el('ul','mtThanksBenefits');
+    ['Emplacements publicitaires masqués','Statut Premium sur cet appareil','Accès à toutes tes fonctionnalités habituelles'].forEach(t=>list.append(el('li','',t)));
+    const note=el('p','mtThanksNote','Simulation active · aucun paiement ni abonnement réel.');
+    const enter=btn('Bienvenue dans Premium',()=>d.close());
+    d.append(art,label,title,intro,list,note,enter);
+    d.onclose=()=>{d.remove();if(parent.open)parent.close()};
+    document.body.append(d);d.showModal();chime(true);
+  }
   function controls(dialog){
     const owner=trialKey(),active=trial(),wrap=el('div','mtTrial');
     if(verified())return el('p','','Ton abonnement est déjà actif.');
@@ -49,9 +73,9 @@
       wrap.classList.add('mtConfirmed');dialog.classList.toggle('mtUnlocked',!active);
       const title=dialog.querySelector('#gtm-title');if(title)title.textContent=active?'Gym Tracker Premium':'Premium · Essai actif';
       const exit=dialog.querySelector('.mtTrialExit');if(exit)exit.textContent='Continuer';
-      chime(!active);window.dispatchEvent(new Event('gym-ad-entitlement-changed'));
+      if(active)chime(false);window.dispatchEvent(new Event('gym-ad-entitlement-changed'));
       const finish=btn('Terminer',()=>dialog.close());wrap.append(finish);finish.focus({preventScroll:true});
-      wrap.scrollIntoView({block:'nearest'});
+      wrap.scrollIntoView({block:'nearest'});if(!active)celebratePremium(dialog);
     };
     wrap.append(el('small','',active?'ESSAI ACTIF · SUR CET APPAREIL':'MODE TEST · SANS PAIEMENT'),start,form,status);
     return wrap
@@ -263,7 +287,7 @@
     if(typeof page==='undefined'||typeof state==='undefined'||!state.profile?.setupComplete){clearRestExpiry();app.querySelectorAll('.gtm-ad').forEach(n=>n.remove());return;}
     if(active&&['home','profile','settings'].includes(page)&&!(page==='profile'&&typeof gp3PublicPreview!=='undefined'&&gp3PublicPreview)){
       const banner=el('section','gtm-premium mtPass');banner.dataset.gtmCard='trial';
-      const copy=el('div','gtm-copy');copy.append(el('small','gtm-kicker','MOTION. / PREMIUM'),el('strong','','Essai actif'),el('p','','Sans emplacement publicitaire sur cet appareil.'));
+      const copy=el('div','gtm-copy');copy.append(el('small','gtm-kicker','MOTION. / PREMIUM'),el('strong','','Ton espace Premium'),el('p','','Profite de MOTION sans emplacement publicitaire.'));
       banner.append(mark(),copy,btn('Gérer',openPremium));
       const h=app.querySelector(':scope > .gym-unified');if(h)h.after(banner);else app.prepend(banner)
     }
@@ -286,9 +310,59 @@
     }
     placeAds(app);
   }
+  // Local cosmetic-filter check. No third-party request or stored detection result.
+  function maskedAdSignal(){
+    const host=el('div','mtLocalMeasure');
+    host.style.cssText='position:fixed;top:0;left:-5000px;width:320px;height:60px;pointer-events:none;overflow:hidden';
+    host.setAttribute('aria-hidden','true');
+    const probes=['mtMeasureControl','adsbox ad-banner ad-unit','adsbygoogle ad-placement pub_300x250'].map(cls=>{
+      const n=el('div',cls);n.style.cssText='width:300px;height:12px;display:block';host.append(n);return n
+    });
+    try{
+      document.body.append(host);
+      const hidden=n=>{const style=getComputedStyle(n);return !n.isConnected||!n.offsetWidth||!n.offsetHeight||style.visibility==='hidden'||style.display==='none'};
+      return !hidden(probes[0])&&(hidden(probes[1])||hidden(probes[2]))
+    }finally{host.remove()}
+  }
+  function installAccessCheck(){
+    let modal=null,timer,sequence=0;
+    function unlock(){if(modal){modal.close();modal.remove();modal=null}}
+    function lock(){
+      if(modal){modal.querySelector('[role=status]').textContent='Le filtrage est encore détecté. Vérifie les réglages de ce site puis actualise la page.';return}
+      const d=modal=el('dialog','mtAccessNotice');
+      d.setAttribute('aria-labelledby','mtAccessTitle');
+      d.innerHTML='<small>MOTION. · GYM TRACKER</small><h2 id="mtAccessTitle">Bloqueur de publicité détecté</h2><p>Pour accéder à la version gratuite, autorise les annonces uniquement sur ce site. Désactive le bloqueur pour Gym Tracker puis vérifie à nouveau.</p><p>Sur Safari, ouvre le menu de la page et vérifie les bloqueurs de contenu. Sur ordinateur, consulte les extensions du navigateur.</p><p>Tu peux toujours refuser les cookies publicitaires. Ce choix ne bloque pas ton accès.</p><p role="status" aria-live="polite"></p>';
+      d.append(btn('Vérifier à nouveau',check));
+      d.insertAdjacentHTML('beforeend',window.mtLegalFooter);
+      d.addEventListener('cancel',e=>e.preventDefault());document.body.append(d);d.showModal()
+    }
+    function check(){
+      const run=++sequence;clearTimeout(timer);
+      if(premiumActive()){unlock();return}
+      if(document.hidden)return;
+      if(modal)modal.querySelector('[role=status]').textContent='Vérification en cours…';
+      let first;
+      try{first=maskedAdSignal()}catch{unlock();return}
+      timer=setTimeout(()=>{
+        if(run!==sequence||document.hidden)return;
+        try{if(!premiumActive()&&first&&maskedAdSignal())lock();else unlock()}catch{unlock()}
+      },350)
+    }
+    check();
+    window.addEventListener('pageshow',check);
+    window.addEventListener('focus',check);
+    document.addEventListener('visibilitychange',check);
+    window.addEventListener('gym-ad-entitlement-changed',check);
+    window.addEventListener('storage',e=>{if(!e.key||e.key===trialKey())check()});
+    let last=trialKey()+'|'+premiumActive();
+    new MutationObserver(()=>{const now=trialKey()+'|'+premiumActive();if(now!==last){last=now;check()}}).observe(document.getElementById('app'),{childList:true});
+    document.addEventListener('toggle',e=>{
+      if(modal?.open&&e.target!==modal&&e.target.matches?.('dialog[open]')){modal.close();modal.showModal()}
+    },true)
+  }
   function install() {
     if(installed||document.documentElement.dataset.gymReady!=='true'||typeof window.render!=='function')return false;
-    installed=true;
+    installed=true;installAccessCheck();
     // Inventaire des emplacements possibles, le catalogue dépend des exercices affichés.
     window.gymAdSlotInventory=(exerciseCount=typeof gtSportAll==='function'?gtSportAll().length:0)=>slotInventory(exerciseCount);
     const render=window.render;
