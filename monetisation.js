@@ -388,7 +388,14 @@
     app.querySelectorAll('[data-gtm-card]:not(.gtm-ad)').forEach(n=>n.remove());
     const active=trial();document.documentElement.classList.toggle('mtNoFx',state?.profile?.motion===false||state?.profile?.performanceMode===true);
     document.documentElement.classList.toggle('mtPremiumDemo',active);
-    if(!window.mtCoachAllowed()){document.getElementById('mxChat')?.remove();const launch=document.getElementById('mxLaunch');if(launch){launch.innerHTML='<span style="color:#dc2626">✕</span> Gym Coach';launch.onclick=()=>window.mtCoachRequest()}}
+    const coachAllowed=window.mtCoachAllowed();
+    document.documentElement.classList.toggle('mtCoachConsentLocked',!coachAllowed);
+    if(!document.getElementById('mtCoachConsentStyle')){
+      const style=el('style');style.id='mtCoachConsentStyle';
+      style.textContent='html.mtCoachConsentLocked #mxLaunch,html.mtCoachConsentLocked #mxChat{display:none!important;visibility:hidden!important;pointer-events:none!important}';
+      document.head.append(style);
+    }
+    if(!coachAllowed)document.getElementById('mxChat')?.remove();
     const setting=app.querySelector('#mtTrialSettings');if(setting&&setting.textContent!==window.mtPremiumTitle())setting.textContent=window.mtPremiumTitle();
     const setup=app.querySelector('#gt81Scroll');
     if(setup){clearRestExpiry();app.querySelectorAll('.gtm-ad').forEach(n=>n.remove());return;}
