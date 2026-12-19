@@ -126,3 +126,11 @@ html[data-appearance=dark] .gtm-membership *,html[data-appearance=dark] .gtm-rew
 @media(max-width:380px){
  #app .gtm-ad .gtm-button {flex-shrink:1;white-space:normal}
 }
+
+/* Espace publicitaire réservé avant la connexion d’un fournisseur. */
+#app .gtm-ad:not(:has(a)) {
+ justify-content:center;
+ text-align:center;
+ border-style:dashed;
+}
+#app .gtm-ad .gtm-copy {align-items:center}
