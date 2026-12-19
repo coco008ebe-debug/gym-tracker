@@ -54,5 +54,15 @@ const area=d.querySelector('textarea');
 action(d,'Préparer le texte',async()=>{if(!area.value.trim())return area.focus();if(!area.readOnly){area.value='Gym Tracker · profil '+id+' · '+new Date().toISOString()+'\n'+area.value;area.readOnly=true}area.select();let s=d.querySelector('[role=status]');try{await navigator.clipboard.writeText(area.value);s.textContent='Copié. Aucun envoi effectué.'}catch{s.textContent='Copie le texte sélectionné. Aucun envoi effectué.'}});
 action(d,'Fermer')
 }
-return {age,blocked,settings,block,report}
+function terms(name){
+ return new Promise(resolve=>{
+ const d=panel('Avant de continuer','<p class="mpIntro"></p>'+rules+'<label class="mpCheck"><input type="checkbox" autocomplete="off"><span>Je confirme avoir au moins 15 ans et j’accepte les conditions d’utilisation.</span></label><div role="alert"></div>');
+ d.querySelector('.mpIntro').textContent='Bienvenue, '+name+' ! Ces règles s’appliquent aussi si tu continues sans compte.';
+ let ok=false;d.onclose=()=>resolve(ok);
+ const actions=document.createElement('div');actions.className='mpActions';d.append(actions);
+ action(actions,'Retour',()=>d.close());
+ action(actions,'Continuer',()=>{const c=d.querySelector('input');if(!c.checked){d.querySelector('[role=alert]').textContent='Coche la case pour continuer.';c.focus();return}ok=true;d.close()})
+ })
+}
+return {terms,age,blocked,settings,block,report}
 })();
