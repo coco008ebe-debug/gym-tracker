@@ -323,6 +323,21 @@
     if(v.badge!==false){badge.innerHTML=legacySvg(x);badge.append(el('span','',x.name.toUpperCase()+(verified()?'':' · TEST')))}
     if(v.time!==false)badge.append(el('small','',x.age));hero.append(badge);
   }
+  let coachNotice=null,coachAccepted=new Set();
+  function coachPrevention(){
+    const key='motion.coach.prevention.v1.'+(gymSession?.user?.id||'guest');
+    let accepted=coachAccepted.has(key);
+    try{accepted=accepted||localStorage.getItem(key)==='1'}catch{}
+    if(!['coach','sportCoach'].includes(page)||accepted){if(coachNotice){coachNotice.close();coachNotice.remove();coachNotice=null}return}
+    if(coachNotice||document.querySelector('dialog[open]'))return;
+    const d=coachNotice=el('dialog','mtCoachPrevention');
+    d.setAttribute('aria-labelledby','mtCoachPreventionTitle');
+    d.style.cssText='box-sizing:border-box;width:min(92vw,480px);max-height:85dvh;overflow:auto;padding:24px;border:1px solid #92506a;border-radius:24px;background:#20151c;color:#fff;line-height:1.55';
+    d.innerHTML='<small>MOTION. · PRÉVENTION &amp; SÉCURITÉ</small><h2 id="mtCoachPreventionTitle">Ta santé avant tout.</h2><p>Gym Coach n’est ni un médecin ni un professionnel de santé. Ses conseils sont informatifs et ne remplacent pas un avis médical personnalisé.</p><ul><li>Respecte tes limites et adapte les charges à tes capacités.</li><li>Ne force jamais en cas de douleur ou de fatigue excessive.</li><li>Arrête ton entraînement en cas de malaise ou de douleur inhabituelle.</li><li>Consulte un professionnel de santé en cas de doute, de blessure ou de problème médical.</li></ul><p><strong>La progression ne doit jamais se faire au détriment de ta santé.</strong></p>';
+    const accept=btn('J’ai compris, accéder au Coach',()=>{coachAccepted.add(key);try{localStorage.setItem(key,'1')}catch{}d.close();d.remove();coachNotice=null});
+    accept.style.cssText='width:100%;min-height:48px;white-space:normal;background:#711d3c;color:white;border:0;border-radius:14px;padding:12px';
+    d.append(accept);d.addEventListener('cancel',e=>e.preventDefault());document.body.append(d);d.showModal();
+  }
   function enhance() {
     const app=document.getElementById('app');
     if(!app)return;
@@ -333,6 +348,7 @@
     const setup=app.querySelector('#gt81Scroll');
     if(setup){clearRestExpiry();app.querySelectorAll('.gtm-ad').forEach(n=>n.remove());return;}
     if(typeof page==='undefined'||typeof state==='undefined'||!state.profile?.setupComplete){clearRestExpiry();app.querySelectorAll('.gtm-ad').forEach(n=>n.remove());return;}
+    coachPrevention();
     if(active&&['home','profile','settings'].includes(page)&&!(page==='profile'&&typeof gp3PublicPreview!=='undefined'&&gp3PublicPreview)){
       const banner=el('section','gtm-premium mtPass');banner.dataset.gtmCard='trial';
       const copy=el('div','gtm-copy');copy.append(el('small','gtm-kicker','MOTION. / PREMIUM'),el('strong','','Ton espace Premium'),el('p','','Profite de MOTION sans emplacement publicitaire.'));
