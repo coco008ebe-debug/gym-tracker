@@ -3130,7 +3130,7 @@ function mtSocialPrompt(kind,proceed,back){
  if(!yes&&full&&mtMember()===owner){const k=mtRulesKey();mtSocialRefusals().add(k);try{localStorage.setItem(k,'refused')}catch{}}
  d.close();d.remove();if(yes)proceed();else back?.()};
  cancel.onclick=()=>done(false);ok.onclick=()=>done(true);d.oncancel=e=>{e.preventDefault();done(false)};
- document.body.append(d);d.showModal();body.focus({preventScroll:true});body.scrollTop=0
+ document.body.append(d);d.showModal();const root=document.documentElement,priorRoot=root.style.overflow,priorBody=document.body.style.overflow;root.style.overflow='hidden';document.body.style.overflow='hidden';d.addEventListener('close',()=>{root.style.overflow=priorRoot;document.body.style.overflow=priorBody},{once:true});body.focus({preventScroll:true});body.scrollTop=0
 }
 function mtSocialGate(next,back){if(mtSocialReady())return next();mtSocialPrompt('rules',next,back)}
 
