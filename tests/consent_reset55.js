@@ -21,7 +21,7 @@ function scenario({confirms=[true,true],writeSuccess=true,failConsentWrite=false
   ]);
   let confirmIndex=0;
   const localStorage={get length(){return values.size},key(i){return [...values.keys()][i]??null},removeItem(k){values.delete(k)},getItem(k){return values.get(k)??null},setItem(k,v){if(failConsentWrite&&k.startsWith('motion.coach.prevention.'))throw Error('quota');values.set(k,v)}};
-  let ctx={localStorage,window:{},gymSession:null,base:[{day:'Lundi'}],state:{profile:{setupComplete:true}},end:3,editing:true,selected:0,confirm:()=>confirms[confirmIndex++],save:()=>writeSuccess,cloudStop:()=>{},navClearMemory:()=>{},go:()=>{},closeCoachNotice:()=>{}};
+  let ctx={localStorage,window:{},gymSession:null,base:[{day:'Lundi'}],state:{profile:{setupComplete:true}},end:3,editing:true,selected:0,gxAsk:(_title,_detail,action)=>{if(confirms[confirmIndex++])action()},save:()=>writeSuccess,cloudStop:()=>{},navClearMemory:()=>{},go:()=>{},closeCoachNotice:()=>{}};
   vm.createContext(ctx);
   vm.runInContext(decisions+'\n'+core,ctx);
   const evalIn=s=>vm.runInContext(s,ctx);
