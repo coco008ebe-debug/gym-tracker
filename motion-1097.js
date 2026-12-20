@@ -17,15 +17,31 @@ function panel(title,body,cls=''){return '<section class="panel m1097-card '+cls
 function dialog(title,html,setup){let q=motion101Dialog(title,'<div class="m1097-dialog"><div class="m1097-head"><h2>'+esc(title)+'</h2><button type="button" data-m101-close aria-label="Fermer">Fermer</button></div>'+html+'</div>');if(!q)return;setup?.(q);q.d.showModal();q.d.querySelector('[data-m101-close]').focus({preventScroll:true})}
 function lookup(id){return gtSportAll().find(e=>e.id===id)}
 function remember(id){account();if(!id)return;let r=read('recent',[]);if(!Array.isArray(r))r=[];write('recent',[id,...r.filter(x=>x!==id)].slice(0,8))}
-function compareToolbar(){account();let rec=read('recent',[]);if(!Array.isArray(rec))rec=[];let items=rec.map(lookup).filter(Boolean).slice(0,5);return '<div class="m1097-library-tools"><div class="m1097-head"><small>EXERCICES RÉCENTS</small>'+button('Comparer ('+comparison.length+'/2)','data-m1097-compare '+(comparison.length===2?'':'disabled'))+'</div>'+(items.length?'<div class="m1097-chips">'+items.map(e=>button(esc(e.n),'data-m1097-preview="'+gtSportKey(e)+'"')).join('')+'</div>':'<small>Les exercices consultés apparaîtront ici.</small>')+'</div>'}
-function updateLibrary(){let t=document.querySelector('#app .m1097-library-tools');if(t)t.outerHTML=compareToolbar();document.querySelectorAll('#app [data-m1097-pick]').forEach(b=>{let e=gtSportAll()[Number(b.dataset.m1097Pick)],on=!!e&&comparison.includes(e.id);b.setAttribute('aria-pressed',String(on));b.textContent=on?'Sélectionné':'Comparer'})}
+function compareToolbar(){account();return button('Comparer'+(comparison.length?' ('+comparison.length+'/2)':''),'class="m55-compare-button" data-m1097-compare')}
+function updateLibrary(){let t=document.querySelector('#app [data-m1097-compare]');if(t)t.outerHTML=compareToolbar()}
 function exerciseInfo(e){let poses=el3Poses(e);return '<div class="m1097-exercise-poses">'+el3Media(e,0,true)+(poses.length>1?el3Media(e,1,true):'')+'</div><h3>'+esc(e.n)+'</h3><p>'+esc(anatomy[e.id]?.muscles||'Exercice personnalisé')+'</p><p>'+esc(el3Equipment(e))+'</p><small>'+esc(exerciseTimed(e)?'Maintien':exerciseWeighted(e)?'Avec résistance':'Sans charge')+'</small>'}
 function preview(i){let e=gtSportAll()[i];if(!e)return;remember(e.id);updateLibrary();dialog('Aperçu de l’exercice',exerciseInfo(e)+button('Ouvrir la fiche complète','data-m1097-full')+button(comparison.includes(e.id)?'Retirer de la comparaison':'Ajouter à la comparaison','data-m1097-modal-pick'),q=>{q.d.querySelector('[data-m1097-full]').onclick=()=>{q.close();gtSportOpen(i)};q.d.querySelector('[data-m1097-modal-pick]').onclick=()=>{togglePick(e.id);q.close()}})}
 function togglePick(id){account();if(comparison.includes(id))comparison=comparison.filter(x=>x!==id);else if(comparison.length<2)comparison.push(id);else {gxToast('info','Comparaison','Retire un exercice avant d’en sélectionner un autre.');return}updateLibrary()}
-function compare(){let e=comparison.map(lookup).filter(Boolean);if(e.length!==2)return;dialog('Comparer deux exercices','<div class="m1097-compare-grid">'+e.map(x=>'<article>'+exerciseInfo(x)+'</article>').join('')+'</div><small>Compare le matériel et les muscles ciblés ; aucune charge recommandée n’est inventée.</small>')}
+function compare(){
+ account();comparison=comparison.filter(id=>lookup(id)).slice(0,2);
+ dialog('Comparer deux exercices','<div class="m55-compare-picker"><input type="search" data-m55-ex-query aria-label="Rechercher un exercice à comparer" placeholder="Rechercher un exercice…"><div data-m55-selected></div><div class="m55-compare-results" data-m55-results></div><button class="primary" data-m55-show>Comparer les deux exercices</button></div>',q=>{
+  const picker=q.d.querySelector('.m55-compare-picker'),input=picker.querySelector('[data-m55-ex-query]'),results=picker.querySelector('[data-m55-results]'),picked=picker.querySelector('[data-m55-selected]'),show=picker.querySelector('[data-m55-show]');
+  let query='';
+  function paint(){
+   const all=gtSportAll(),rec=read('recent',[]),recent=Array.isArray(rec)?rec.map(lookup).filter(Boolean):[],filtered=query?all.filter(x=>smartNorm(x.n+' '+(anatomy[x.id]?.muscles||'')+' '+el3Equipment(x)).includes(query)):Array.from(new Map([...recent,...all].map(x=>[x.id,x])).values());
+   picked.innerHTML='<small>'+comparison.length+'/2 exercices sélectionnés</small>'+comparison.map(id=>lookup(id)).filter(Boolean).map(x=>button(esc(x.n)+' ×','data-m55-choice="'+gtSportKey(x)+'" aria-label="Retirer '+esc(x.n)+'"')).join('');
+   results.innerHTML=(!query&&recent.length?'<small>Exercices récents en premier</small>':'')+filtered.slice(0,18).map(x=>button('<span>'+esc(x.n)+'</span><small>'+esc(el3Equipment(x))+'</small><b>'+(comparison.includes(x.id)?'✓':'+')+'</b>','data-m55-choice="'+gtSportKey(x)+'" aria-pressed="'+comparison.includes(x.id)+'"')).join('')+(!filtered.length?'<p>Aucun exercice correspondant.</p>':'');
+   show.disabled=comparison.length!==2;
+  }
+  input.addEventListener('input',()=>{query=smartNorm(input.value);paint()});
+  picker.addEventListener('click',ev=>{let b=ev.target.closest('[data-m55-choice]');if(b){const x=gtSportAll()[Number(b.dataset.m55Choice)];if(x){togglePick(x.id);paint()}}});
+  show.onclick=()=>{const chosen=comparison.map(lookup).filter(Boolean);if(chosen.length!==2)return;picker.innerHTML='<div class="m1097-compare-grid">'+chosen.map(x=>'<article>'+exerciseInfo(x)+'</article>').join('')+'</div><button type="button" data-m55-reselect>Modifier la sélection</button>';picker.querySelector('[data-m55-reselect]').onclick=()=>{q.close();compare()}};
+  paint();
+ });
+}
 wrap('gtSportOpen',(old,args)=>{let e=gtSportAll()[args[0]];if(e)remember(e.id);return old(...args)});
-wrap('gtSportCatalog',(old,args)=>old(...args).replace('<div id="gtspResults"></div>',compareToolbar()+'<div id="gtspResults"></div>'));
-wrap('el3Card',(old,args)=>{let e=args[0],i=gtSportKey(e);account();let on=comparison.includes(e.id);return old(...args).replace('<div class="el3-actions">','<div class="m1097-ex-actions">'+button('Aperçu','data-m1097-preview="'+i+'"')+button(on?'Sélectionné':'Comparer','data-m1097-pick="'+i+'" aria-pressed="'+on+'"')+'</div><div class="el3-actions">')});
+wrap('gtSportCatalog',(old,args)=>old(...args).replace('<!--m55-library-compare-->',compareToolbar()));
+
 let metric='volume',span=7,offset=0;
 function periodRows(n,off){let end=shiftProgressDate(date(),-off),start=shiftProgressDate(end,1-n);return {start,end,rows:progressValid().filter(h=>h.date>=start&&h.date<=end)}}
 function comparisonData(){let a=periodRows(span,offset),b=periodRows(span,offset+span),ta=progressTotals(a.rows),tb=progressTotals(b.rows);return {a,b,ta,tb}}
