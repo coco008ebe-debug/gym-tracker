@@ -53,10 +53,20 @@ html[data-appearance] body[data-screen=profileBackup] #app button.danger{
 html[data-appearance] body #app>.mtLegal:not(.mtCard)>div{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-width:0}
 html[data-appearance] body #app>.mtLegal:not(.mtCard) a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;white-space:normal;overflow-wrap:anywhere;color:var(--m54-accent)!important;-webkit-text-fill-color:var(--m54-accent)!important}
 html[data-appearance] body #app>.mtLegal:not(.mtCard) strong{color:inherit!important;-webkit-text-fill-color:inherit!important}
+/* A single bottom clearance belongs to #app, never to the legal footer. */
+html[data-appearance] body:not([data-screen=setup]):not([data-screen=work]) #app>.mtLegal:not(.mtCard){
+  padding:12px 6px 6px!important;margin:12px auto 0!important;height:auto!important;min-height:0!important;
+  flex:0 0 auto!important;order:10000!important;scroll-margin-bottom:var(--m55-bottom-clearance,90px);
+}
+html[data-appearance] body #app .progress-screen>#progressCalendarHost+.gu-empty{margin:0 0 12px!important;width:100%;min-width:0}
 @media(max-width:1023px),(pointer:coarse),(hover:none){
-  html[data-appearance] body:not(.d3-desktop):not([data-screen=setup]):not([data-screen=work]) #app>.mtLegal:not(.mtCard){
-    padding-bottom:calc(max(150px,var(--motion-nav-clearance,90px),var(--ms-nav-height,64px)) + env(safe-area-inset-bottom,0px) + 32px)!important;
-    flex-shrink:0!important;scroll-margin-bottom:calc(var(--motion-nav-clearance,90px) + 20px);
+  html[data-appearance] body:not(.d3-desktop):not([data-screen=setup]):not([data-screen=work]):not(.ms-keyboard):not([data-screen=coach]):not([data-screen=sportCoach]):not(:has(.gc-chat,.gc-chat-mode)) #app:has(>.mtLegal:not(.mtCard)){
+    --m55-bottom-clearance:calc(max(var(--motion-nav-clearance,0px),calc(max(54px,var(--ms-nav-height,62px)) + env(safe-area-inset-bottom,0px) + 22px)) + var(--ms-timer-height,0px));
+    padding-bottom:var(--m55-bottom-clearance)!important;
   }
-  html[data-appearance] body:not(.d3-desktop)[data-screen=profileBackup] #app:has(>.mtLegal:not(.mtCard)){padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
+}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine){
+  html[data-appearance] body.d3-desktop:not([data-screen=setup]):not([data-screen=work]):not([data-screen=coach]):not([data-screen=sportCoach]):not(:has(.gc-chat,.gc-chat-mode)) #app:has(>.mtLegal:not(.mtCard)){
+    padding-bottom:28px!important;
+  }
 }
