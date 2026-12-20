@@ -273,7 +273,9 @@
     }
     if(!premiumActive()&&!state.draft&&page==='program'){
       const tools=app.querySelector('.m55-sport-tools');
-      if(tools&&tools.getClientRects().length&&tools.offsetHeight>=48&&!wanted.some(([anchor])=>anchor===tools))wanted.push([tools,'program-tools-0','display']);
+      const coach=tools?.previousElementSibling?.matches('.gtsp-coach')?tools.previousElementSibling:null;
+      const anchor=coach||tools;
+      if(tools&&tools.getClientRects().length&&tools.offsetHeight>=48&&!wanted.some(([a])=>a===anchor))wanted.push([anchor,'program-tools-0','display']);
     }
     const existing=new Map([...app.querySelectorAll('.gtm-ad[data-gtm-placement]')].map(n=>[n.dataset.gtmPlacement,n]));
     for(const [anchor,id,format='display'] of wanted){
@@ -448,7 +450,7 @@
     });
     d.addEventListener('close',resetCountdown,{once:true});
     accept.style.cssText='width:100%;min-height:48px;white-space:normal;background:var(--accent);color:var(--gym-accent-ink,#fff);border:0;border-radius:16px;padding:12px;font-variant-numeric:tabular-nums;font-weight:700';
-    const link=el('a','','Consulter les conditions générales d’utilisation');link.href='/legal/cgu#coach';link.target='_blank';link.rel='noopener noreferrer';d.append(link,label,accept);
+    const link=el('a','','Consulter les conditions générales d’utilisation');link.href='/legal/cgu.html#coach';link.target='_blank';link.rel='noopener noreferrer';d.append(link,label,accept);
     const refuse=()=>{rememberCoachDecision(key,'refused');closeCoachNotice(d);window.render()};
     const reject=btn('Refuser et quitter',refuse);reject.classList.add('mtCoachReject54');reject.style.cssText='width:100%;margin-top:8px;min-height:48px;color:inherit;background:var(--panel);border:1px solid currentColor';d.append(reject);d.addEventListener('cancel',e=>{e.preventDefault();refuse()});document.body.append(d);lockCoachBackground(d);try{d.showModal()}catch(error){d.mtCoachUnlock?.();d.remove();coachNotice=null;throw error}
     const start=d.querySelector('[data-mt-coach-start]');start?.focus({preventScroll:true});d.scrollTop=0;
@@ -563,6 +565,8 @@
       window.gt81Render=function(){const result=setupRender.apply(this,arguments);enhance();return result};
     }
     enhance();
+    const launchObserver=new MutationObserver(()=>{if(document.documentElement.dataset.motionBoot==='ready'){launchObserver.disconnect();requestAnimationFrame(enhance)}});
+    if(document.documentElement.dataset.motionBoot!=='ready')launchObserver.observe(document.documentElement,{attributes:true,attributeFilter:['data-motion-boot']});
     window.addEventListener('gym-ad-entitlement-changed',enhance);window.addEventListener('storage',e=>{
       const coachChanged=!e.key||e.key.startsWith('motion.coach.prevention.');
       if(coachChanged){if(!e.key){coachAccepted.clear();coachRefused.clear()}else{coachAccepted.delete(e.key);coachRefused.delete(e.key)}}

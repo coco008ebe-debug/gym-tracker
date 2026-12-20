@@ -234,25 +234,6 @@ html[data-appearance] body #app .m1067-week .m1067-coach-session{margin:6px 0!im
 }
 
 
-/* Gym Connect refusal: only a generic non-interactive preview, never private social data. */
-html[data-appearance] body #app .m55-social-locked{
- position:relative;isolation:isolate;overflow:hidden;min-width:0;max-width:620px;width:100%;margin:12px auto!important;padding:14px!important;
- border:1px solid var(--m54-edge)!important;border-radius:20px!important;background:var(--m54-card)!important;color:var(--m54-ink)!important;
-}
-html[data-appearance] body #app .m55-social-preview{display:grid;gap:12px;filter:blur(5px);opacity:.48;pointer-events:none;user-select:none;min-height:240px;padding:8px;min-width:0}
-html[data-appearance] body #app .m55-social-preview-title{font-size:23px;font-weight:800}
-html[data-appearance] body #app .m55-social-preview-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;text-align:center;font-size:12px}
-html[data-appearance] body #app .m55-social-preview-tabs span{padding:9px 3px;border-radius:10px;background:var(--m54-field)}
-html[data-appearance] body #app .m55-social-preview-row{display:flex;align-items:center;gap:10px;border:1px solid var(--m54-edge);border-radius:12px;padding:10px}
-html[data-appearance] body #app .m55-social-preview-row i{width:38px;height:38px;border-radius:50%;background:var(--m54-field);flex:none}
-html[data-appearance] body #app .m55-social-preview-row small{display:block;color:var(--m54-muted)}
-html[data-appearance] body #app .m55-social-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;padding:16px;background:color-mix(in srgb,var(--m54-card) 68%,transparent)}
-html[data-appearance] body #app .m55-social-cross{width:50px;height:50px;border-radius:50%;background:#681b40;color:#fff;display:grid;place-items:center;font-size:35px;font-weight:600;line-height:1;border:2px solid #e8a4c0;flex:none}
-html[data-appearance] body #app .m55-social-overlay h2{color:var(--m54-ink)!important;margin:0!important;font-size:19px!important;line-height:1.2}
-html[data-appearance] body #app .m55-social-overlay p{max-width:310px;font-size:14px!important;color:var(--m54-ink)!important;margin:0!important;line-height:1.4}
-html[data-appearance] body #app .m55-social-overlay button{width:auto!important;min-height:44px!important;margin:4px 0 0!important;padding:9px 16px!important;background:#681b40!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#681b40!important}
-
-
 /* MOTION in-app confirmation dialogs: safe-area centered, readable in every palette. */
 html[data-appearance] body dialog.gx-dialog.ms-confirm-dialog[open]{
  position:fixed!important;inset:0!important;margin:auto!important;width:min(420px,calc(100vw - 24px))!important;
@@ -351,8 +332,227 @@ html[data-appearance] body #gtm-dialog.m55-premium-dialog .mtLegal{--mtink:var(-
 /* MOTION 56: responsive locked previews and compact Premium layout. */
 html[data-appearance] body .m55-coach-float-lock{overflow:visible!important;min-width:0;gap:8px}
 html[data-appearance] body .m55-coach-float-lock>.m55-locked-art{overflow:visible!important;flex-shrink:0;padding:3px;box-sizing:border-box}
-html[data-appearance] body #app .m55-social-locked{min-height:290px;isolation:isolate;overflow:hidden}
-html[data-appearance] body #app .m55-social-preview{padding:16px;filter:blur(6px);opacity:.55}
-html[data-appearance] body #app .m55-social-overlay{padding:16px;overflow-wrap:anywhere}
 html[data-appearance] body #gtm-dialog.m55-premium-dialog .mtPlan summary>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
-@media(max-width:380px){html[data-appearance] body #gtm-dialog.m55-premium-dialog .mtPlan summary{align-items:flex-start;flex-direction:column}html[data-appearance] body #app .m55-social-overlay button{max-width:100%;white-space:normal}}
+@media(max-width:380px){html[data-appearance] body #gtm-dialog.m55-premium-dialog .mtPlan summary{align-items:flex-start;flex-direction:column}}
+
+/* Responsive card layout refresh: reclaim unused columns and remove empty ad reserves. */
+/* Keep reserved advertising placements visible until a provider fills them. */
+#app :is(.hp3,.gtsp-shell,.g92-library,.g92-progress,.gn-shell,.gc-shell,.ie-settings,.g99-shell){box-sizing:border-box;min-width:0;width:100%;max-width:none}
+#app :is(.el3-grid,.nv8-mealgrid,.nv8-foodgrid,.g99-grid,.ie-settings){align-items:stretch}
+#app :is(.el3-grid,.nv8-foodgrid,.g99-grid){grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:clamp(10px,1.2vw,16px)}
+#app .nv8-mealgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(10px,1.2vw,16px)}
+#app .ie-settings{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(10px,1.2vw,16px)}
+#app .g92-progress #progressContent{grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));align-items:start;gap:clamp(10px,1.2vw,18px)}
+#app .g92-progress #progressContent>:is(h1,p.muted,.progress-kpis,.motion-record-advice){grid-column:1/-1}
+#app :is(.el3-card,.nv8-card,.gc-card,.progress-card,.ie-setting-group,.g99-card){min-width:0;max-width:100%;height:auto}
+#app :is(.el3-card,.nv8-card,.gc-card,.progress-card,.ie-setting-group,.g99-card) :is(h2,h3,p,b,small,span){overflow-wrap:anywhere}
+@media(min-width:1024px) and (not (pointer:coarse)){
+ body.d3-desktop:not([data-screen=work]) #app{width:100%;max-width:1880px!important;margin-inline:auto;padding-inline:clamp(22px,2.4vw,48px)!important}
+ body.d3-desktop #app .g92-library .el3-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));align-items:stretch}
+ body.d3-desktop #app .el3-grid .el3-media{width:100%;height:auto;aspect-ratio:1.2;max-height:220px}
+ body.d3-desktop #app .hp3.home-v7{grid-template-columns:repeat(12,minmax(0,1fr));align-items:start}
+ body.d3-desktop #app .hp3.home-v7>*{min-width:0}
+ body.d3-desktop #app :is(.gtsp-shell,.g92-progress,.gn-shell,.ie-settings,.g99-shell){margin-inline:auto}
+}
+@media(min-width:680px) and (max-width:1023px){
+ #app{padding-inline:clamp(18px,3vw,32px)!important}
+ #app .g92-library .el3-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));align-items:stretch}
+ #app .g92-progress #progressContent{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+ #app .hp3.home-v7{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ #app .hp3.home-v7>:is(.hp3-greeting,.hp3-metric-block,.hp3-muscle-section,.hp3-shortcuts,.hp3-week,.hp3-league-section){grid-column:1/-1}
+}
+@media(max-width:679px){
+ #app :is(.el3-grid,.nv8-foodgrid,.g99-grid){grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:9px}
+ #app :is(.nv8-mealgrid,.ie-settings,.g92-progress #progressContent){grid-template-columns:minmax(0,1fr);gap:10px}
+ #app .g92-progress #progressContent>:is(h1,p.muted,.progress-kpis,.motion-record-advice){grid-column:1}
+ #app .hp3.home-v7{grid-template-columns:minmax(0,1fr);gap:10px}
+ #app .hp3.home-v7>*{grid-column:1;min-width:0}
+ #app :is(.el3-media,.el3-media img){max-width:100%}
+}
+
+/* Home dashboard: preserve every reserved ad slot and keep the main cards adjacent. */
+@media(min-width:1024px) and (not (pointer:coarse)){
+ html body.d3-desktop #app .hp3.home-v7>.gtm-ad{display:flex!important;visibility:visible!important;opacity:1!important;align-self:start;height:max-content;min-height:84px;margin:6px 0;padding-block:12px}
+ html body.d3-desktop #app .hp3.home-v7>[data-gtm-placement^="home-"]{order:0!important}
+ html body.d3-desktop #app .hp3.home-v7>[data-gtm-placement="home-0"] ,
+ html body.d3-desktop #app .hp3.home-v7>[data-gtm-placement="home-1"]{grid-column:span 6!important}
+ html body.d3-desktop #app .hp3.home-v7>[data-gtm-placement="home-2"]{order:2!important;grid-column:1/-1!important}
+ html body.d3-desktop #app .hp3.home-v7>[data-gtm-placement="home-0"].gtm-video-reserve{min-height:108px}
+ html body.d3-desktop #app .hp3.home-v7>#hp3Session,
+ html body.d3-desktop #app .hp3.home-v7>.home-activity{order:1!important;align-self:start;min-width:0}
+ html body.d3-desktop #app .ie-settings{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;align-items:stretch}
+ html body.d3-desktop #app .ie-settings>.ui9-intro,
+ html body.d3-desktop #app .ie-settings>.ie-profile-card,
+ html body.d3-desktop #app .ie-settings>.de-settings-group,
+ html body.d3-desktop #app .ie-settings>.ie-version{grid-column:1!important;width:100%;max-width:none;box-sizing:border-box}
+ html body.d3-desktop #app .ie-settings>.de-settings-group{display:block;margin:0 0 12px}
+}
+@media(max-width:1023px){
+ #app .hp3.home-v7>[data-gtm-placement^="home-"]{align-self:start;height:max-content;min-height:84px}
+}
+
+/* Phone and tablet home order: session, one reserved ad, weekly goal. */
+@media(max-width:1023px){
+ #app .hp3.home-v7>.hp3-greeting{order:0!important}
+ #app .hp3.home-v7>#hp3Session{order:1!important}
+ #app .hp3.home-v7>[data-gtm-placement="home-0"]{order:2!important;grid-column:1!important}
+ #app .hp3.home-v7>.home-activity{order:3!important}
+ #app .hp3.home-v7>[data-gtm-placement="home-1"]{order:90!important}
+ #app .hp3.home-v7>[data-gtm-placement="home-2"]{order:100!important}
+ #app .hp3.home-v7>[data-gtm-placement^="home-"]{display:flex!important;visibility:visible!important;opacity:1!important;align-self:start;height:max-content;min-height:84px;margin:6px 0}
+ #app .hp3.home-v7>[data-gtm-placement="home-0"].gtm-video-reserve{min-height:96px}
+ #app .hp3.home-v7>*:not(.hp3-greeting):not(#hp3Session):not(.home-activity):not([data-gtm-placement]){order:20}
+}
+
+/* Social account labels: keep words and handles intact on compact screens. */
+html body .mtLegal .mtSocialLinks a>span,
+html body .mtLegal .mtSocialLinks a>b{min-width:0;white-space:nowrap;overflow-wrap:normal;word-break:normal}
+html body .mtLegal .mtSocialLinks a>b{font-size:clamp(9px,2.4vw,10px)}
+@media(max-width:560px){
+ html body .mtLegal .mtSocialLinks>div{grid-template-columns:minmax(0,1fr);max-width:360px}
+ html body .mtLegal .mtSocialLinks a{grid-template-columns:24px minmax(0,1fr);min-height:54px;padding-inline:12px}
+}
+
+/* Settings follow Profile's grouped-card pattern without narrow desktop columns. */
+html body #app .ie-settings{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:0!important;align-items:stretch}
+html body #app .ie-settings .ie-copy{min-width:0;overflow-wrap:normal;word-break:normal}
+html body #app .ie-settings .ie-copy b,
+html body #app .ie-settings .ie-copy small{white-space:normal;overflow-wrap:normal;word-break:normal}
+html body #app .ie-settings .ie-setting-row{width:100%;max-width:100%;min-width:0;box-sizing:border-box;justify-content:flex-start}
+html body #app .ie-settings .ie-chevron{margin-left:auto}
+@media(min-width:1024px) and (not (pointer:coarse)){
+ html body.d3-desktop #app .ie-settings{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+ html body.d3-desktop #app .ie-settings>.de-settings-group{display:block!important;grid-column:1!important;width:100%;margin:0 0 12px}
+}
+
+/* Réglages reprennent la présentation groupée de Profil / Mon espace. */
+html body #app .g99-settings .g99-grid{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:0;align-items:stretch}
+html body #app .g99-settings .g99-settings-category{margin:20px 0 9px!important}
+html body #app .g99-settings .g99-card{border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:none}
+html body #app .g99-settings .g99-card:not(.g99-section){padding:0;overflow:hidden}
+html body #app .g99-settings .g99-card:not(.g99-section)>.g99-section-head{display:none}
+html body #app .g99-settings .g99-card:not(.g99-section)>.g99-action{min-height:67px;padding:12px;margin:0;border:0}
+html body #app .g99-settings .g99-section{padding:12px 14px}
+html body #app .g99-settings .g99-section summary{min-height:58px}
+html body #app .g99-settings .g99-section[open]{margin-bottom:10px}
+html body #app .g99-settings .g99-grid>:is(.g99-card:not(.g99-section))+.g99-card:not(.g99-section){margin-top:-1px;border-radius:0}
+html body #app .g99-settings .g99-grid>.g99-card:not(.g99-section):has(+.g99-card:not(.g99-section)){border-radius:0}
+html body #app .g99-settings .g99-grid>.g99-card:not(.g99-section):has(+.g99-settings-category){border-radius:0 0 20px 20px}
+html body #app .g99-settings .g99-grid>.g99-settings-category+.g99-section{border-radius:20px 20px 0 0}
+html body #app .g99-settings .g99-grid>.g99-settings-category+.g99-card:not(.g99-section){border-radius:20px 20px 0 0}
+html body #app .g99-settings .g99-grid>.g99-card:nth-child(2) .g99-tile{--g99-item-tint:#b49aff}
+html body #app .g99-settings .g99-grid>.g99-card:nth-child(3) .g99-tile{--g99-item-tint:#b49aff}
+html body #app .g99-settings .g99-grid>.g99-card:nth-child(4) .g99-tile{--g99-item-tint:#ff9355}
+html body #app .g99-settings .g99-grid>.g99-card:nth-child(10) .g99-tile{--g99-item-tint:#b49aff}
+html body #app .g99-settings .g99-grid>.g99-card:nth-child(6) .g99-tile{--g99-item-tint:#69b8ff}
+html body #app .g99-settings .g99-grid>.g99-card:nth-child(7) .g99-tile{--g99-item-tint:#69b8ff}
+html body #app .g99-settings .g99-grid>.g99-card:nth-child(8) .g99-tile{--g99-item-tint:#b49aff}
+html body #app .g99-settings .g99-grid>.g99-card:nth-child(11) .g99-tile{--g99-item-tint:#56d9a1}
+html body #app .g99-settings .g99-grid>.g99-card .g99-tile{background:color-mix(in srgb,var(--g99-item-tint,var(--gym-accent-solid)) 13%,var(--panel));color:var(--g99-item-tint,var(--gym-accent-text));border:1px solid color-mix(in srgb,var(--g99-item-tint,var(--gym-accent-solid)) 13%,var(--line));border-radius:12px}
+@media(min-width:700px){html body #app .g99-settings .g99-grid{grid-template-columns:minmax(0,1fr)!important}}
+
+
+/* Compte : une grille dense, avec une hauteur propre à chaque carte. */
+html body.d3-desktop #app .g99-account{max-width:1120px;margin-inline:auto}
+html body.d3-desktop #app .g99-account .g99-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:12px}
+html body.d3-desktop #app .g99-account .g99-card{height:auto;min-height:0;align-self:start;padding:14px;border-radius:16px}
+html body.d3-desktop #app .g99-account .g99-card .g99-section-head{align-items:center;margin-bottom:10px}
+html body.d3-desktop #app .g99-account .g99-card .g99-section-head h2{font-size:16px;line-height:1.2}
+html body.d3-desktop #app .g99-account .g99-card .g99-section-head small{font-size:12px}
+html body.d3-desktop #app .g99-account .g99-action{padding:9px 0;min-height:58px}
+html body.d3-desktop #app .g99-account .g99-action .g99-copy{min-width:0}
+html body.d3-desktop #app .g99-account .g99-action .g99-copy b{font-size:12px;line-height:1.25}
+html body.d3-desktop #app .g99-account .g99-action .g99-copy small{font-size:11px;line-height:1.35}
+html body.d3-desktop #app .g99-account .g99-card p{line-height:1.45}
+@media(max-width:900px){html body.d3-desktop #app .g99-account .g99-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){html body.d3-desktop #app .g99-account .g99-grid{grid-template-columns:minmax(0,1fr)}}
+
+@media(max-width:620px){html body #app .g99-account .g99-grid{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:10px;align-items:start}html body #app .g99-account .g99-card{height:auto;min-height:0;padding:14px;border-radius:17px}html body #app .g99-account .g99-card .g99-section-head{gap:10px;margin-bottom:8px}html body #app .g99-account .g99-card .g99-section-head h2{font-size:16px;line-height:1.25}html body #app .g99-account .g99-card .g99-section-head small{font-size:12px;line-height:1.35}html body #app .g99-account .g99-action{min-height:56px;padding:9px 0}html body #app .g99-account .g99-action .g99-copy{min-width:0}html body #app .g99-account .g99-action .g99-copy b{font-size:13px;line-height:1.25}html body #app .g99-account .g99-action .g99-copy small{font-size:11px;line-height:1.35}html body #app .g99-account input:not([type=checkbox]):not([type=radio]),html body #app .g99-account button{max-width:100%;box-sizing:border-box}}
+
+/* Les panneaux de réglages gardent l'en-tête complet des cartes Compte. */
+html body #app .g99-settings .g99-card:not(.g99-section){padding:14px;overflow:visible}
+html body #app .g99-settings .g99-card:not(.g99-section)>.g99-section-head{display:flex;align-items:center;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+html body #app .g99-settings .g99-card:not(.g99-section)>.g99-action{min-height:58px;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:0}
+html body #app .g99-settings .g99-card:not(.g99-section)>.g99-action:first-of-type{border-top:0}
+html body #app .g99-settings .g99-section{padding:14px;border-radius:20px}
+html body #app .g99-settings .g99-section summary{min-height:58px}
+html body #app .g99-settings .g99-section[open]{margin-bottom:10px}
+
+/* Sous-pages Sécurité : mêmes cartes et en-têtes que Réglages. */
+html body #app .m1084-page{max-width:900px;margin-inline:auto}
+html body #app .m1084-page-head{margin:8px 0 16px}
+html body #app .m1084-page-head h1{margin:4px 0;font-size:clamp(24px,3vw,34px);line-height:1.15}
+html body #app .m1084-page-head p{margin:5px 0;color:var(--muted)}
+html body #app .m1084-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink)}
+html body #app .m1084-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px}
+html body #app .m1084-settings .m1084-setting-group,html body #app .m1084-settings .m1084-menu{min-width:0;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:none}
+html body #app .m1084-settings .m1084-setting-group h3{margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:15px}
+html body #app .m1084-settings .m108-setting{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent)}
+html body #app .m1084-settings .m108-setting:last-child{border-bottom:0}
+html body #app .m1084-settings .m108-setting>span{min-width:0}
+html body #app .m1084-settings .m108-setting b,html body #app .m1084-settings .m108-setting small{display:block}
+html body #app .m1084-settings .m108-setting small{margin-top:3px;color:var(--muted);line-height:1.4}
+html body #app .m1084-settings .g99-action{display:flex;width:100%;min-height:60px;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:0;text-align:left}
+html body #app .m1084-settings .m1084-help{color:var(--muted);line-height:1.5}
+html body #app .m1084-settings .m1084-times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html body #app .m1084-settings input,html body #app .m1084-settings select{max-width:100%;box-sizing:border-box}
+@media(max-width:620px){html body #app .m1084-settings{grid-template-columns:minmax(0,1fr)}html body #app .m1084-page-head{margin-top:4px}html body #app .m1084-settings .m1084-setting-group,html body #app .m1084-settings .m1084-menu{padding:12px;border-radius:16px}}
+
+/* Palette douce des rubriques de réglages Sécurité. */
+html body #app .m1084-settings .m108-setting:nth-of-type(4n+1) input{accent-color:#69b8ff}
+html body #app .m1084-settings .m108-setting:nth-of-type(4n+2) input{accent-color:#b49aff}
+html body #app .m1084-settings .m108-setting:nth-of-type(4n+3) input{accent-color:#ff9355}
+html body #app .m1084-settings .m108-setting:nth-of-type(4n) input{accent-color:#56cfa0}
+html body #app .m1084-settings .m1084-setting-group{position:relative}
+html body #app .m1084-settings .m1084-setting-group:before{content:'';position:absolute;left:14px;top:14px;width:4px;height:24px;border-radius:4px;background:var(--m108-tint,#69b8ff)}
+html body #app .m1084-settings .m1084-setting-group h3{padding-left:12px}
+html body #app .m1084-settings .m1084-setting-group:nth-child(4n+1){--m108-tint:#69b8ff}
+html body #app .m1084-settings .m1084-setting-group:nth-child(4n+2){--m108-tint:#b49aff}
+html body #app .m1084-settings .m1084-setting-group:nth-child(4n+3){--m108-tint:#ff9355}
+html body #app .m1084-settings .m1084-setting-group:nth-child(4n){--m108-tint:#56cfa0}
+html body #app .m1084-settings .g99-action .g99-tile{background:color-mix(in srgb,var(--m108-tint,#69b8ff) 13%,var(--panel));color:var(--m108-tint,#69b8ff);border:1px solid color-mix(in srgb,var(--m108-tint,#69b8ff) 20%,var(--line));border-radius:11px}
+
+/* Palette pastel pour les cartes Compte / Sécurité et données. */
+html body #app .g99-account .g99-grid>.g99-card:nth-child(1){--g99-item-tint:#ff9355}
+html body #app .g99-account .g99-grid>.g99-card:nth-child(2){--g99-item-tint:#69b8ff}
+html body #app .g99-account .g99-grid>.g99-card:nth-child(3){--g99-item-tint:#b49aff}
+html body #app .g99-account .g99-grid>.g99-card:nth-child(4){--g99-item-tint:#56cfa0}
+html body #app .g99-account .g99-card .g99-tile{background:color-mix(in srgb,var(--g99-item-tint,#69b8ff) 13%,var(--panel));color:var(--g99-item-tint,#69b8ff);border:1px solid color-mix(in srgb,var(--g99-item-tint,#69b8ff) 20%,var(--line));border-radius:11px}
+
+/* Infos perso : palette cohérente et champs organisés selon la largeur. */
+html body #app .g99-personal .g99-personal-preview{border-radius:20px;padding:16px;background:linear-gradient(135deg,color-mix(in srgb,#ff9355 12%,var(--panel)),var(--panel));border-color:color-mix(in srgb,#ff9355 22%,var(--line))}
+html body #app .g99-personal .g99-personal-preview>.g99-tile{background:color-mix(in srgb,#ff9355 14%,var(--panel));color:#ff9355;border:1px solid color-mix(in srgb,#ff9355 20%,var(--line));border-radius:12px}
+html body #app .g99-personal .g99-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:12px}
+html body #app .g99-personal .g99-grid>.g99-card{height:auto;min-height:0;align-self:start;padding:15px;border-radius:18px}
+html body #app .g99-personal .g99-grid>.g99-card:nth-child(1){--g99-item-tint:#ff9355}
+html body #app .g99-personal .g99-grid>.g99-card:nth-child(2){--g99-item-tint:#69b8ff}
+html body #app .g99-personal .g99-grid>.g99-card:nth-child(3){--g99-item-tint:#b49aff}
+html body #app .g99-personal .g99-grid>.g99-card .g99-tile{background:color-mix(in srgb,var(--g99-item-tint) 13%,var(--panel));color:var(--g99-item-tint);border:1px solid color-mix(in srgb,var(--g99-item-tint) 20%,var(--line));border-radius:11px}
+html body #app .g99-personal .g99-grid>.g99-card>.g99-section-head{padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+html body #app .g99-personal .personal-card{grid-template-columns:minmax(0,1fr);gap:12px}
+html body #app .g99-personal .personal-field{min-width:0}
+html body #app .g99-personal .personal-field :is(input,select){width:100%;min-width:0;box-sizing:border-box}
+html body #app .g99-personal .g99-save{border-radius:17px;padding:14px}
+@media(max-width:900px){html body #app .g99-personal .g99-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){html body #app .g99-personal .g99-grid{grid-template-columns:minmax(0,1fr)}html body #app .g99-personal .g99-grid>.g99-card{padding:14px;border-radius:16px}html body #app .g99-personal .g99-personal-preview{padding:14px}}
+
+/* Répartition compacte des cartes de l'accueil sur ordinateur. */
+@media(min-width:1024px) and (not (pointer:coarse)){
+ html body.d3-desktop #app .hp3.home-v7{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:row dense;gap:12px;align-items:start}
+ html body.d3-desktop #app .hp3.home-v7>.hp3-greeting{grid-column:1/-1;order:0!important}
+ html body.d3-desktop #app .hp3.home-v7>[data-gtm-placement="home-0"],html body.d3-desktop #app .hp3.home-v7>[data-gtm-placement="home-1"]{grid-column:span 6!important;order:1!important}
+ html body.d3-desktop #app .hp3.home-v7>#hp3Session,html body.d3-desktop #app .hp3.home-v7>.home-activity{grid-column:span 6;order:2!important}
+ html body.d3-desktop #app .hp3.home-v7>.hp3-metric-block{grid-column:1/-1;order:3!important}
+ html body.d3-desktop #app .hp3.home-v7>[data-gtm-placement="home-2"]{grid-column:1/-1!important;order:4!important}
+ html body.d3-desktop #app .hp3.home-v7>.hp3-volume,html body.d3-desktop #app .hp3.home-v7>.hp3-muscle-section{grid-column:span 6;order:5!important}
+ html body.d3-desktop #app .hp3.home-v7>.hp3-coach{grid-column:span 6;order:6!important}
+ html body.d3-desktop #app .hp3.home-v7>.hp3-league-section,html body.d3-desktop #app .hp3.home-v7>.hp3-habits{grid-column:span 6;order:7!important}
+ html body.d3-desktop #app .hp3.home-v7>*{min-width:0}
+}
+/* Barre de raccourcis Sport : cinq accès alignés sur une seule rangée. */
+html body #app .gtsp-shell>.gtsp-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:stretch;width:100%;margin:0 0 12px;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+html body #app .gtsp-shell>.gtsp-tabs>button{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:44px;padding:9px 10px;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--muted);white-space:nowrap}
+html body #app .gtsp-shell>.gtsp-tabs>button.chosen{background:color-mix(in srgb,var(--gym-accent-solid) 13%,var(--panel));border-color:color-mix(in srgb,var(--gym-accent-solid) 20%,var(--line));color:var(--gym-accent-text)}
+html body #app .gtsp-shell>.gtsp-tabs>button svg{width:18px;height:18px;flex:none}
+@media(max-width:760px){html body #app .gtsp-shell>.gtsp-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px}html body #app .gtsp-shell>.gtsp-tabs>button{white-space:normal;min-height:46px;font-size:12px}}
+@media(max-width:420px){html body #app .gtsp-shell>.gtsp-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
