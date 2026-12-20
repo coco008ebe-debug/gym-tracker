@@ -343,3 +343,11 @@ body.d3-desktop #app .g92-library-controls .motion-filter-group .motion-pills > 
   overflow-wrap: anywhere;
   padding-inline: 5px;
 }
+
+/* MOTION 56: compact full-width exercise catalog, without legacy sidebar gaps. */
+html body.d3-desktop[data-screen=library] #app .g92-library.m55-library{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;align-content:start;align-items:start;gap:14px}
+html body.d3-desktop[data-screen=library] #app .g92-library.m55-library>*{grid-column:1;grid-row:auto;min-width:0;width:100%;margin:0;box-sizing:border-box}
+html body.d3-desktop[data-screen=library] #app .g92-library.m55-library>.g92-library-controls{position:static;display:flex;flex-direction:column;gap:10px}
+html body.d3-desktop[data-screen=library] #app .m55-library .el41-actions{display:flex;flex-wrap:wrap;gap:8px}
+html body.d3-desktop[data-screen=library] #app .m55-library .el41-actions>button{flex:0 1 auto;width:auto}
+html body.d3-desktop[data-screen=library] #app .m55-library .el3-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
