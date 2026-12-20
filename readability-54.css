@@ -347,3 +347,12 @@ html[data-appearance] body #gtm-dialog.m55-premium-dialog .mtTrial :is(p,label){
 html[data-appearance] body #gtm-dialog.m55-premium-dialog .mtTrialExit{width:100%!important;min-height:44px!important;background:var(--m54-field)!important;color:var(--m54-ink)!important;-webkit-text-fill-color:var(--m54-ink)!important;border:1px solid var(--m54-edge)!important;box-shadow:none!important}
 html[data-appearance] body #gtm-dialog.m55-premium-dialog .mtLegal{--mtink:var(--m54-accent);--mtline:var(--m54-edge);margin-top:14px!important}
 @media(max-width:360px){html[data-appearance] body #gtm-dialog .gtm-dialog-content{padding:12px!important}html[data-appearance] body #gtm-dialog .m55-premium-hero{gap:9px;padding-left:12px!important;min-height:72px}html[data-appearance] body #gtm-dialog .m55-premium-hero .gtm-mark{width:38px!important;height:38px!important;min-width:38px}}
+
+/* MOTION 56: responsive locked previews and compact Premium layout. */
+html[data-appearance] body .m55-coach-float-lock{overflow:visible!important;min-width:0;gap:8px}
+html[data-appearance] body .m55-coach-float-lock>.m55-locked-art{overflow:visible!important;flex-shrink:0;padding:3px;box-sizing:border-box}
+html[data-appearance] body #app .m55-social-locked{min-height:290px;isolation:isolate;overflow:hidden}
+html[data-appearance] body #app .m55-social-preview{padding:16px;filter:blur(6px);opacity:.55}
+html[data-appearance] body #app .m55-social-overlay{padding:16px;overflow-wrap:anywhere}
+html[data-appearance] body #gtm-dialog.m55-premium-dialog .mtPlan summary>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:380px){html[data-appearance] body #gtm-dialog.m55-premium-dialog .mtPlan summary{align-items:flex-start;flex-direction:column}html[data-appearance] body #app .m55-social-overlay button{max-width:100%;white-space:normal}}
