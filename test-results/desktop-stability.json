@@ -1,0 +1,19 @@
+{
+  "passed": 12,
+  "failed": 0,
+  "successes": [
+    "1024x600-dark",
+    "1024x600-light",
+    "1280x720-dark",
+    "1280x720-light",
+    "1366x768-dark",
+    "1366x768-light",
+    "1920x1080-dark",
+    "1920x1080-light",
+    "2560x1440-dark",
+    "2560x1440-light",
+    "3440x1440-dark",
+    "3440x1440-light"
+  ],
+  "failures": []
+}

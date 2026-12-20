@@ -1,0 +1,35 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: geolocation=(), microphone=(), payment=(), usb=()
+  Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'self'; upgrade-insecure-requests
+/auth
+  Cache-Control: private, no-store
+/auth.html
+  Cache-Control: private, no-store
+/auth-return.js
+  Cache-Control: private, no-store
+/
+  Cache-Control: no-cache, must-revalidate
+/index.html
+  Cache-Control: no-cache, must-revalidate
+/sw.js
+  Cache-Control: no-store, max-age=0, must-revalidate
+/boot.js
+  Cache-Control: no-cache, must-revalidate
+/app.js
+  Cache-Control: no-cache, must-revalidate
+/gym-913.js
+  Cache-Control: no-cache, must-revalidate
+/gym-913-data.js
+  Cache-Control: no-cache, must-revalidate
+
+/gym-915.js
+  Cache-Control: no-cache, must-revalidate
+/gym-915.css
+  Cache-Control: no-cache, must-revalidate
+
+/legal/*
+  Cache-Control: no-cache, must-revalidate
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'
