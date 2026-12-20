@@ -166,7 +166,7 @@
   const catalogInterval=8, maxRestVideos=3, restEverySets=3, minRestSeconds=20;
   // Three nutrition views, one preview, one recap and up to three distinct rest breaks.
   function slotInventory(exerciseCount) {
-    const screens=Object.values(limits).reduce((a,b)=>a+b,0)+limits.nutrition*2;
+    const screens=Object.values(limits).reduce((a,b)=>a+b,0)+limits.nutrition*2+1;
     const workout=maxRestVideos+2;
     const catalog=Math.floor(Math.max(0,Number(exerciseCount)||0)/catalogInterval);
     return {screens,catalog,workout,restVideos:maxRestVideos,total:screens+catalog+workout};
@@ -271,6 +271,10 @@
       const host=flowHost(app)||app;
       const anchor=[...host.children].filter(n=>!n.matches(owned+',script,style,[hidden]')&&n.getClientRects().length&&n.offsetHeight>=24).find(n=>!n.matches('h1,h2,h3,.gtsp-tabs,.gym-unified,nav'))||host.lastElementChild;
       if(anchor&&!anchor.matches(owned))wanted.push([anchor,page+'-0','display']);
+    }
+    if(!premiumActive()&&!state.draft&&page==='program'){
+      const tools=app.querySelector('.m55-sport-tools');
+      if(tools&&tools.getClientRects().length&&tools.offsetHeight>=48&&!wanted.some(([anchor])=>anchor===tools))wanted.push([tools,'program-tools-0','display']);
     }
     const existing=new Map([...app.querySelectorAll('.gtm-ad[data-gtm-placement]')].map(n=>[n.dataset.gtmPlacement,n]));
     for(const [anchor,id,format='display'] of wanted){
