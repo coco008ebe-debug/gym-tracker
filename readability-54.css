@@ -132,3 +132,29 @@ html[data-appearance] body #app .m55-express button:focus-visible{outline:2px so
 html[data-appearance] body #app .m55-express .m55-express-footer{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:3px;font-size:11px;color:var(--m54-muted);text-transform:capitalize}
 html[data-appearance] body #app .m55-express .m55-express-footer button{font-size:11px!important;color:var(--m54-accent)!important;min-height:32px!important;background:transparent!important;border:0!important;padding:2px 6px!important}
 @media(min-width:1024px) and (hover:hover) and (pointer:fine){html[data-appearance] body #app .m55-express .m55-express-head{max-width:520px;margin:0 auto!important}}
+
+
+/* Same Date Express layout in Sport > Programme, with the original planning statuses. */
+html[data-appearance] body #app .m55-sport-express{--m55-mark-done:#26754b;--m55-mark-extra:#7947a8;--m55-mark-pause:#a04414;--m55-mark-running:#2367a6;--m55-mark-muted:#746775}
+html[data-appearance=dark] body #app .m55-sport-express{--m55-mark-done:#91d7ad;--m55-mark-extra:#d4a9ff;--m55-mark-pause:#ffba8d;--m55-mark-running:#a5cdff;--m55-mark-muted:#c1b4c0}
+html[data-appearance] body #app .m55-sport-express .m55-date i,
+html[data-appearance] body #app .m55-sport-express .m55-marker{
+  visibility:visible!important;display:inline-grid!important;place-items:center;flex:none;width:10px;height:10px;
+  background:transparent!important;border:0!important;border-radius:0!important;font-size:10px!important;
+  font-weight:750!important;font-style:normal!important;line-height:1!important;color:var(--m54-accent)!important;
+}
+html[data-appearance] body #app .m55-sport-express :is(.done i,.m55-marker.done){color:var(--m55-mark-done)!important}
+html[data-appearance] body #app .m55-sport-express :is(.extra i,.m55-marker.extra){color:var(--m55-mark-extra)!important}
+html[data-appearance] body #app .m55-sport-express :is(.sick i,.m55-marker.sick){color:var(--m55-mark-pause)!important}
+html[data-appearance] body #app .m55-sport-express :is(.running i,.m55-marker.running){color:var(--m55-mark-running)!important}
+html[data-appearance] body #app .m55-sport-express :is(.rest i,.past i,.m55-marker.rest,.m55-marker.past){color:var(--m55-mark-muted)!important}
+html[data-appearance] body #app .m55-sport-express .m55-sport-footer{
+ display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;
+ border-top:1px solid var(--m54-edge);margin-top:5px;padding-top:4px;
+}
+html[data-appearance] body #app .m55-sport-express .m55-sport-footer>small{font-size:11px!important;color:var(--m54-muted)!important;margin:0!important;align-self:center}
+html[data-appearance] body #app .m55-sport-express .m55-sport-legend{min-width:0;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html[data-appearance] body #app .m55-sport-express .m55-sport-legend[open]{flex:1 0 100%}
+html[data-appearance] body #app .m55-sport-express .m55-sport-legend summary{display:list-item!important;text-align:right;font-size:11px!important;min-height:27px!important;padding:5px 2px!important;color:var(--m54-accent)!important;font-weight:650}
+html[data-appearance] body #app .m55-sport-express .m55-sport-legend>div{display:flex;flex-wrap:wrap;gap:5px 12px;padding:3px 0}
+html[data-appearance] body #app .m55-sport-express .m55-sport-legend>div>span{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--m54-muted)!important}
