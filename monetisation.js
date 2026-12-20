@@ -82,15 +82,14 @@
   }
   function openPremium(){
     if(document.getElementById('gtm-dialog'))return;
-    const d=el('dialog','gtm-dialog');d.id='gtm-dialog';d.setAttribute('aria-labelledby','gtm-title');
-    const hero=el('div','gtm-hero'),art=el('div','gtm-art');art.setAttribute('aria-hidden','true');
-    art.append(el('i','gtm-orbit'),el('i','gtm-orbit gtm-orbit-two'),mark());
-    for(let i=0;i<12;i++){const spark=el('i','mtSpark');spark.style.setProperty('--angle',i*30+'deg');art.append(spark)}
+    const d=el('dialog','gtm-dialog m55-premium-dialog');d.id='gtm-dialog';d.setAttribute('aria-labelledby','gtm-title');
+    const hero=el('div','gtm-hero m55-premium-hero');
     const title=el('h2','',trial()?'Premium · Essai actif':'Gym Tracker Premium');title.id='gtm-title';
-    const close=btn('×',()=>d.close());close.classList.add('mtClose');close.setAttribute('aria-label','Fermer');
-    hero.append(art,title,close);
-    const content=el('div','gtm-dialog-content');content.append(controls(d));
+    const close=btn('',()=>d.close());close.classList.add('mtClose','m55-premium-close');close.setAttribute('aria-label','Fermer');close.title='Fermer';
+    hero.append(mark(),title,close);
+    const content=el('div','gtm-dialog-content');content.tabIndex=0;content.setAttribute('aria-label','Formules et informations Premium');
     content.insertAdjacentHTML('beforeend',window.mtOffer);
+    content.append(controls(d));
     const exit=btn(premiumActive()?'Continuer':'Continuer gratuitement',()=>d.close());exit.classList.add('mtTrialExit');content.append(exit);
     content.insertAdjacentHTML('beforeend',window.mtLegalFooter);d.append(hero,content);
     document.body.append(d);d.onclose=()=>d.remove();d.showModal();chime()
