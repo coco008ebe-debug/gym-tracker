@@ -153,7 +153,7 @@ function workout(){
 }
 function libraryPanel(){
  if(page!=='library')return;
- let host=app.querySelector('.g92-library'),controls=host?.querySelector('.g92-library-controls');if(!controls)return;
+ let host=app.querySelector('.g92-library'),controls=host?.querySelector('.g92-library-controls');if(!controls)return;if(host.classList.contains('m55-library')){controls.querySelector('.d3-muscles')?.remove();return}
  let side=controls.querySelector('.d3-muscles');if(!side){side=el('div',null,'d3-muscles');controls.append(side)}
  let themes=smartThemes(),active=themes.map(([k],i)=>gtSport.groups?.includes(k)?i:-1).filter(i=>i>0&&i<11);
  markup(side,'<small class="d3-kicker">ANATOMIE INTERACTIVE</small>'+g97BodyMap(true,active)+'<div class="d3-musclebuttons">'+themes.slice(1,11).map(([k,n],i)=>'<button type="button" data-d3-muscle="'+(i+1)+'" aria-pressed="'+active.includes(i+1)+'" class="'+(active.includes(i+1)?'active':'')+'">'+esc(n)+'</button>').join('')+'</div><small class="d3-kicker">MATÉRIEL</small><div class="d3-musclebuttons">'+themes.slice(11).map(([k,n],i)=>'<button type="button" data-d3-equip="'+(i+11)+'" aria-pressed="'+!!gtSport.equipments?.includes(k)+'" class="'+(gtSport.equipments?.includes(k)?'active':'')+'">'+esc(n)+'</button>').join('')+'</div><button type="button" data-d3-clear>Effacer les filtres</button>');
