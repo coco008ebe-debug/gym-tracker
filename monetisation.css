@@ -387,3 +387,122 @@ html body #app .mtIdentityCover>.m103-cover-word{right:12px!important;bottom:-17
   html body #app .mtIdentityCover>.mtPremiumSignature>svg{width:37px!important}
   html body #app .mtIdentityCover>strong{font-size:clamp(18px,7vw,34px)!important;max-width:36%!important}
 }
+
+/* MOTION 53 — compact live studio and edge-to-edge Premium identity. */
+html body #app .av-live-shell .av-live-preview{
+  box-sizing:border-box!important;display:grid!important;grid-template-columns: minmax(0,1fr);
+  align-items:center!important;justify-items:center!important;gap:12px!important;
+  padding:12px!important;min-width:0!important;min-height:0!important;height:auto!important;
+  border:1px solid var(--line)!important;border-radius:20px!important;
+  background:var(--panel)!important;box-shadow:0 4px 16px #0000000c!important;
+}
+html body #app .av-live-shell .av-live-preview>.av2-orbit{
+  grid-column:auto!important;grid-row:auto!important;
+  display:block!important;width:min(100%,280px)!important;max-width:none!important;
+  height:auto!important;aspect-ratio:1!important;box-sizing:border-box!important;
+  padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;
+  border-radius:20px!important;background:transparent!important;overflow:hidden!important;
+}
+html body #app .av-live-shell .av-live-preview>.av2-orbit>.av2-portrait{
+  display:grid!important;place-items:center!important;width:100%!important;height:100%!important;
+  max-width:none!important;max-height:none!important;flex-basis:auto!important;
+  padding:0!important;margin:0!important;border:1px solid #ffffff36!important;
+  border-radius:inherit!important;box-sizing:border-box!important;box-shadow:none!important;
+}
+html body #app .av-live-shell .av-live-preview .av50-art{
+  display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+}
+html body #app .av-live-shell .av53-preview-info{
+  display:grid;gap:5px;align-content:center;justify-items:center;width:100%;min-width:0;
+  text-align:center;
+}
+html body #app .av-live-shell .av53-preview-info>small{
+  display:block;margin:0!important;font-size:11px!important;line-height:1.2!important;white-space:normal;
+}
+html body #app .av-live-shell .av53-preview-kicker{font-weight:750;letter-spacing:.07em;color:var(--muted)}
+html body #app .av-live-shell .av53-preview-info>b{font-size:clamp(17px,2.4vw,22px)!important;line-height:1.15!important;margin:0!important}
+html body #app .av-live-shell .av53-preview-status{color:var(--muted)}
+html body #app .av-live-shell .av53-preview-info .av50-actions{
+  display:grid!important;grid-template-columns:40px 40px minmax(0,1fr);gap:5px!important;
+  width:100%;max-width:290px;align-items:stretch;margin-top:3px;
+}
+html body #app .av-live-shell .av53-preview-info .av50-actions>button{
+  box-sizing:border-box!important;min-width:0!important;width:100%!important;min-height:40px!important;
+  height:auto!important;margin:0!important;padding:5px!important;font-size:17px!important;
+  line-height:1.2!important;border-radius:11px!important;
+}
+html body #app .av-live-shell .av53-preview-info .av50-actions>.av53-random{
+  font-size:12px!important;white-space:normal!important;overflow-wrap:anywhere;font-weight:700;
+}
+@media(max-width:759px){
+  html body #app .av-live-shell .av-live-layout{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+  html body #app .av-live-shell .av-live-preview{
+    position:sticky!important;top:66px!important;z-index:5;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)!important;
+    padding:9px!important;gap:10px!important;justify-items:stretch!important;
+  }
+  html body #app .av-live-shell .av-live-preview>.av2-orbit{width:min(100%,166px)!important;justify-self:center}
+  html body #app .av-live-shell .av53-preview-info{justify-items:start;text-align:left;gap:4px}
+  html body #app .av-live-shell .av53-preview-info .av50-actions{grid-template-columns:repeat(2,minmax(0,1fr));max-width:190px}
+  html body #app .av-live-shell .av53-preview-info .av50-actions>button{min-height:34px!important}
+  html body #app .av-live-shell .av53-preview-info .av50-actions>.av53-random{grid-column:1/-1}
+}
+@media(min-width:760px){
+  html body #app .av-live-shell .av-live-layout{grid-template-columns:minmax(180px,.9fr) minmax(0,1.1fr)!important;gap:14px!important}
+  html body #app .av-live-shell .av-live-preview{position:sticky!important;top:80px!important;align-self:start}
+}
+@media(max-height:500px){
+  html body #app .av-live-shell .av-live-preview{position:relative!important;top:auto!important}
+}
+
+/* The active subscription owns the entire cover. A custom manual cover is preserved for free accounts. */
+html body #app .g99-profile .gp3-hero.mtPremiumBanner{
+  padding:0 16px 16px!important;overflow:hidden!important;
+}
+html body #app .motion-vitrine-hero.mtPremiumBanner{padding:0 16px 16px!important;overflow:hidden!important}
+html body #app .g99-profile .gp3-hero.mtPremiumBanner>.g99-cover.mtIdentityCover,
+html body #app .motion-vitrine-hero.mtPremiumBanner>.motion-vitrine-cover.mtIdentityCover{
+  box-sizing:border-box!important;display:block!important;position:relative!important;
+  width:calc(100% + 32px)!important;max-width:none!important;
+  margin:0 -16px 12px!important;padding:0!important;
+  height:clamp(150px,27vw,210px)!important;min-height:150px!important;
+  border:0!important;border-radius:0!important;overflow:hidden!important;isolation:isolate;
+  background:radial-gradient(ellipse at 92% 10%,color-mix(in srgb,var(--legacy) 40%,#251e25),transparent 72%),linear-gradient(125deg,color-mix(in srgb,var(--legacy) 30%,#17151c),color-mix(in srgb,var(--legacy) 54%,#201720))!important;
+}
+html body #app .g99-profile .gp3-hero.mtPremiumBanner>.g99-cover.mtIdentityCover.mtIdentityPattern,
+html body #app .motion-vitrine-hero.mtPremiumBanner>.motion-vitrine-cover.mtIdentityCover.mtIdentityPattern{
+  background:repeating-linear-gradient(130deg,transparent 0 34px,#ffffff15 35px 36px,transparent 37px 70px),radial-gradient(ellipse at 92% 10%,color-mix(in srgb,var(--legacy) 44%,#251e25),transparent 72%),linear-gradient(125deg,color-mix(in srgb,var(--legacy) 30%,#17151c),color-mix(in srgb,var(--legacy) 54%,#201720))!important;
+}
+html body #app .mtPremiumBanner>.mtIdentityCover>.mtPremiumSignature{
+  position:absolute!important;inset:43px 16px 14px!important;
+  width:auto!important;max-width:none!important;min-width:0!important;height:auto!important;
+  padding:0!important;margin:0!important;gap:12px!important;align-items:center!important;
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  color:#fff!important;animation:none!important;
+}
+html body #app .mtPremiumBanner>.mtIdentityCover>.mtPremiumSignature>svg{
+  width:clamp(58px,15vw,92px)!important;height:auto!important;max-height:none!important;flex:none!important;
+}
+html body #app .mtPremiumBanner>.mtIdentityCover .mtPremiumSignatureCopy{gap:3px!important;min-width:0}
+html body #app .mtPremiumBanner>.mtIdentityCover .mtPremiumSignatureCopy>strong{
+  font-size:clamp(19px,4.6vw,32px)!important;color:#fff!important;letter-spacing:.11em!important;line-height:1.05!important;
+}
+html body #app .mtPremiumBanner>.mtIdentityCover .mtPremiumSignatureCopy>.mtIdentityRank{
+  font-size:clamp(12px,3vw,16px)!important;color:color-mix(in srgb,var(--legacy) 68%,white)!important;letter-spacing:.13em!important;
+}
+html body #app .mtPremiumBanner>.mtIdentityCover .mtPremiumSignatureCopy>small{font-size:12px!important;line-height:1.2!important;color:#fff!important}
+html body #app .mtPremiumBanner>.mtIdentityCover .mtPremiumSignatureCopy>.mtIdentityLocal{font-size:10px!important;color:#ffefeb!important}
+html body #app .mtPremiumBanner>.mtIdentityCover>small{
+  position:absolute!important;top:15px!important;left:16px!important;z-index:2!important;
+  color:#fff!important;font-size:11px!important;line-height:1.1!important;letter-spacing:.16em!important;
+}
+html body #app .mtPremiumBanner>.mtIdentityCover>strong{
+  position:absolute!important;top:12px!important;bottom:auto!important;right:16px!important;
+  max-width:none!important;z-index:2!important;font-size:clamp(19px,4vw,28px)!important;color:#fff!important;opacity:.82;
+}
+html body #app .mtPremiumBanner>.mtIdentityCover>.m103-cover-word{pointer-events:none;opacity:.13!important;z-index:0!important}
+html body #app .mtPremiumBanner>.mtIdentityCover>.m1086-cover-edit{display:none!important}
+html body #app .mtPremiumBanner>.motion-vitrine-cover>svg{position:absolute!important;right:16px!important;top:12px!important;z-index:2!important;color:white!important}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.mtNoFx) body #app .mtPremiumBanner.mtLegacyFx>.mtIdentityCover>.mtPremiumSignature>svg{animation:av53Emblem 3s ease-in-out infinite alternate}
+  @keyframes av53Emblem{to{filter:drop-shadow(0 0 10px var(--legacy))}}
+}
