@@ -344,7 +344,21 @@
   let coachNotice=null,coachAccepted=new Set();
   const coachKey=()=> 'motion.coach.prevention.v3.'+(gymSession?.user?.id||'guest');
   const coachRefused=new Set();
-  window.mtCoachAllowed=()=>{let key;try{key=coachKey();return coachAccepted.has(key)||localStorage.getItem(key)==='1'}catch{return !!key&&coachAccepted.has(key)}};
+  // Memory is only a fallback for a decision that could not be persisted.
+  function coachDecision(key){
+    if(coachAccepted.has(key))return '1';
+    if(coachRefused.has(key))return 'refused';
+    try{return localStorage.getItem(key)}catch{return null}
+  }
+  function rememberCoachDecision(key,value){
+    coachAccepted.delete(key);coachRefused.delete(key);
+    try{localStorage.setItem(key,value)}catch{(value==='1'?coachAccepted:coachRefused).add(key)}
+  }
+  window.mtCoachAllowed=()=>{try{return coachDecision(coachKey())==='1'}catch{return false}};
+  window.mtCoachResetLocalDecisions=()=>{
+    coachAccepted.clear();coachRefused.clear();
+    if(coachNotice)closeCoachNotice(coachNotice);
+  };
   window.mtCoachLocked=()=>'<button type="button" class="av50-coach-card" onclick="window.mtCoachRequest()"><b aria-hidden="true">✕</b><span><strong>Gym Coach verrouillé</strong><small>Accepte les conditions pour activer ton analyse personnalisée.</small></span></button>';
   window.mtCoachRequest=()=>coachPrevention(true);
   // Coach modal: isolate scrolling from the page; restore the position and inline styles on exit.
@@ -384,12 +398,11 @@
   }
   function coachPrevention(force=false){
     const key=coachKey();
-    let accepted=coachAccepted.has(key);
-    try{accepted=accepted||localStorage.getItem(key)==='1'}catch{}
+    const accepted=coachDecision(key)==='1';
     if(coachNotice&&coachNotice.dataset.mtCoachOwner!==key){closeCoachNotice(coachNotice)}
     const requestedHere=coachNotice?.dataset.mtCoachForcePage===page;
     if((!force&&!requestedHere&&!['coach','sportCoach'].includes(page))||accepted){if(coachNotice){closeCoachNotice(coachNotice)}return}
-    let refused=coachRefused.has(key);try{refused=refused||localStorage.getItem(key)==='refused'}catch{}if(!force&&refused)return;
+    const refused=coachDecision(key)==='refused';if(!force&&refused)return;
     if(coachNotice||document.querySelector('dialog[open]'))return;
     const d=coachNotice=el('dialog','mtCoachPrevention');
     d.dataset.mtCoachOwner=key;d.dataset.mtCoachForcePage=force?page:'';
@@ -407,12 +420,12 @@
     ];
     const summaries=["Les conseils du Coach sont indicatifs et ne remplacent pas un avis médical.","Adapte ton entraînement à tes capacités. Ne force jamais pour atteindre un objectif.","Arrête ton entraînement en cas de douleur inhabituelle ou de malaise.","Respecte tes temps de repos, ton sommeil et ton hydratation.","Les recommandations nutritionnelles sont des estimations. Évite les régimes extrêmes.","En cas de blessure ou de problème médical, consulte un professionnel de santé."];
     const svg=path=>'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
-    d.innerHTML='<style>.mtCoachPrevention [data-mt-coach-start]:focus{outline:none}.mtCoachPrevention::backdrop{background:#0008;backdrop-filter:blur(8px)}.mtCoachPrevention .mtSafeCard{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:var(--panel);border:1px solid color-mix(in srgb,currentColor 10%,transparent)}.mtCoachPrevention .mtSafeCard p{margin:4px 0 0;font-size:14px;color:var(--muted)}.mtCoachPrevention .mtSafeIcon{flex:none;color:var(--gym-accent-text);padding:8px;border-radius:12px;background:color-mix(in srgb,var(--accent) 13%,transparent)}.mtCoachPrevention .mtSafeDetails summary{cursor:pointer;color:var(--gym-accent-text);font-size:13px;font-weight:650;padding:8px 0;list-style:none;display:flex;align-items:center;gap:6px;min-height:36px}.mtCoachPrevention .mtSafeDetails summary::-webkit-details-marker{display:none}.mtCoachPrevention .mtSafeDetails summary:after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .2s}.mtCoachPrevention .mtSafeDetails[open] summary:after{transform:rotate(225deg)}.mtCoachPrevention .mtSafeDetails .mtSafeLess,.mtCoachPrevention .mtSafeDetails[open] .mtSafeMore{display:none}.mtCoachPrevention .mtSafeDetails[open] .mtSafeLess{display:inline}.mtCoachPrevention button:disabled{opacity:1!important;cursor:not-allowed;background:#e7dce2!important;color:#542038!important;border:1px solid #b99aaa!important;-webkit-text-fill-color:#542038!important}html[data-appearance=dark] .mtCoachPrevention button:disabled{background:#392732!important;color:#f5dbe7!important;border-color:#795468!important;-webkit-text-fill-color:#f5dbe7!important}</style><small data-mt-coach-start tabindex="-1" autofocus style="letter-spacing:1.5px;color:var(--gym-accent-text)">MOTION. / GYM COACH / SAFETY · 11.0.0.0.54</small><div style="text-align:center;padding:20px 0"><div style="color:var(--gym-accent-text)">'+svg('M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6L12 2Zm-4 10 3 3 5-6')+'</div><h2 id="mtCoachPreventionTitle" style="font-size:clamp(25px,6vw,34px);margin:8px 0">Conditions d’accès à Gym Coach</h2><p style="color:var(--muted);margin:0">Pour accéder à Gym Coach, tu dois lire et accepter les conditions d’utilisation et les recommandations de prévention.</p></div><div style="display:grid;gap:9px">'+sections.map(([path,title,desc],i)=>'<section class="mtSafeCard"><span class="mtSafeIcon">'+svg(path)+'</span><div style="min-width:0;flex:1"><strong>'+title+'</strong><p>'+desc+'</p></div></section>').join('')+'</div><p style="font-size:13px;color:var(--muted)">En cas de douleur thoracique, de perte de connaissance ou de difficulté respiratoire importante, contacte les secours (15 ou 112 en France).</p>';
+    d.innerHTML='<style>.mtCoachPrevention [data-mt-coach-start]:focus{outline:none}.mtCoachPrevention::backdrop{background:#0008;backdrop-filter:blur(8px)}.mtCoachPrevention .mtSafeCard{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:var(--panel);border:1px solid color-mix(in srgb,currentColor 10%,transparent)}.mtCoachPrevention .mtSafeCard p{margin:4px 0 0;font-size:14px;color:var(--muted)}.mtCoachPrevention .mtSafeIcon{flex:none;color:var(--gym-accent-text);padding:8px;border-radius:12px;background:color-mix(in srgb,var(--accent) 13%,transparent)}.mtCoachPrevention .mtSafeDetails summary{cursor:pointer;color:var(--gym-accent-text);font-size:13px;font-weight:650;padding:8px 0;list-style:none;display:flex;align-items:center;gap:6px;min-height:36px}.mtCoachPrevention .mtSafeDetails summary::-webkit-details-marker{display:none}.mtCoachPrevention .mtSafeDetails summary:after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .2s}.mtCoachPrevention .mtSafeDetails[open] summary:after{transform:rotate(225deg)}.mtCoachPrevention .mtSafeDetails .mtSafeLess,.mtCoachPrevention .mtSafeDetails[open] .mtSafeMore{display:none}.mtCoachPrevention .mtSafeDetails[open] .mtSafeLess{display:inline}.mtCoachPrevention button:disabled{opacity:1!important;cursor:not-allowed;background:#e7dce2!important;color:#542038!important;border:1px solid #b99aaa!important;-webkit-text-fill-color:#542038!important}html[data-appearance=dark] .mtCoachPrevention button:disabled{background:#392732!important;color:#f5dbe7!important;border-color:#795468!important;-webkit-text-fill-color:#f5dbe7!important}</style><small data-mt-coach-start tabindex="-1" autofocus style="letter-spacing:1.5px;color:var(--gym-accent-text)">MOTION. / GYM COACH / SAFETY · 11.0.0.0.55</small><div style="text-align:center;padding:20px 0"><div style="color:var(--gym-accent-text)">'+svg('M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6L12 2Zm-4 10 3 3 5-6')+'</div><h2 id="mtCoachPreventionTitle" style="font-size:clamp(25px,6vw,34px);margin:8px 0">Conditions d’accès à Gym Coach</h2><p style="color:var(--muted);margin:0">Pour accéder à Gym Coach, tu dois lire et accepter les conditions d’utilisation et les recommandations de prévention.</p></div><div style="display:grid;gap:9px">'+sections.map(([path,title,desc],i)=>'<section class="mtSafeCard"><span class="mtSafeIcon">'+svg(path)+'</span><div style="min-width:0;flex:1"><strong>'+title+'</strong><p>'+desc+'</p></div></section>').join('')+'</div><p style="font-size:13px;color:var(--muted)">En cas de douleur thoracique, de perte de connaissance ou de difficulté respiratoire importante, contacte les secours (15 ou 112 en France).</p>';
     d.insertAdjacentHTML('beforeend','<p style="font-weight:600">La progression est un objectif. Ta santé est une priorité. Aucun exercice, aucune performance et aucun record ne justifient de mettre ta santé en danger.</p>');
     const label=el('label','');label.style.cssText='display:flex;align-items:center;gap:10px;padding:14px 0;font-size:14px';
     const check=document.createElement('input');check.type='checkbox';check.style.cssText='width:20px;height:20px;flex:none;accent-color:var(--accent)';
     label.append(check,document.createTextNode('J’ai lu et j’accepte les conditions d’utilisation et les recommandations de prévention.'));
-    const accept=btn('Accéder à Gym Coach',()=>{if(!check.checked||!readyAt||performance.now()<readyAt)return;coachAccepted.add(key);try{localStorage.setItem(key,'1')}catch{}closeCoachNotice(d);coachRefused.delete(key);window.render()});
+    const accept=btn('Accéder à Gym Coach',()=>{if(!check.checked||!readyAt||performance.now()<readyAt)return;rememberCoachDecision(key,'1');closeCoachNotice(d);window.render()});
     let readyAt=0, countdown=null;
     function resetCountdown(){
       clearInterval(countdown);countdown=null;readyAt=0;accept.disabled=true;accept.textContent='Accéder à Gym Coach';
@@ -433,7 +446,7 @@
     d.addEventListener('close',resetCountdown,{once:true});
     accept.style.cssText='width:100%;min-height:48px;white-space:normal;background:var(--accent);color:var(--gym-accent-on,#fff);border:0;border-radius:16px;padding:12px;font-variant-numeric:tabular-nums;font-weight:700';
     const link=el('a','','Consulter les conditions générales d’utilisation');link.href='/legal/cgu#coach';link.target='_blank';link.rel='noopener noreferrer';d.append(link,label,accept);
-    const refuse=()=>{coachRefused.add(key);try{localStorage.setItem(key,'refused')}catch{}closeCoachNotice(d);window.render()};
+    const refuse=()=>{rememberCoachDecision(key,'refused');closeCoachNotice(d);window.render()};
     const reject=btn('Refuser et quitter',refuse);reject.classList.add('mtCoachReject54');reject.style.cssText='width:100%;margin-top:8px;min-height:48px;color:inherit;background:var(--panel);border:1px solid currentColor';d.append(reject);d.addEventListener('cancel',e=>{e.preventDefault();refuse()});document.body.append(d);lockCoachBackground(d);try{d.showModal()}catch(error){d.mtCoachUnlock?.();d.remove();coachNotice=null;throw error}
     const start=d.querySelector('[data-mt-coach-start]');start?.focus({preventScroll:true});d.scrollTop=0;
     requestAnimationFrame(()=>{if(d.open)d.scrollTop=0});
@@ -546,7 +559,11 @@
       window.gt81Render=function(){const result=setupRender.apply(this,arguments);enhance();return result};
     }
     enhance();
-    window.addEventListener('gym-ad-entitlement-changed',enhance);window.addEventListener('storage',e=>{if(!e.key||e.key===trialKey())enhance()});
+    window.addEventListener('gym-ad-entitlement-changed',enhance);window.addEventListener('storage',e=>{
+      const coachChanged=!e.key||e.key.startsWith('motion.coach.prevention.');
+      if(coachChanged){if(!e.key){coachAccepted.clear();coachRefused.clear()}else{coachAccepted.delete(e.key);coachRefused.delete(e.key)}}
+      if(coachChanged||e.key===trialKey())enhance();
+    });
     document.addEventListener('visibilitychange',()=>{if(typeof page!=='undefined'&&page==='work'&&document.getElementById('app'))placeAds(document.getElementById('app'))});
     window.addEventListener('pagehide',clearRestExpiry,{once:true});
     // Les recherches, filtres et sous-onglets modifient aussi le DOM sans render().
