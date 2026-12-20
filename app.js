@@ -3128,9 +3128,9 @@ function mtSocialPrompt(kind,proceed,back){
  const done=yes=>{if(!d.open)return;if(yes&&mtMember()!==owner)yes=false;
  if(yes&&full){if(!check.checked)return;if(!mtRemember(mtRulesKey())){d.querySelector('[role=alert]').textContent='Impossible de mémoriser ton choix. Vérifie le stockage du navigateur.';return}mtSocialRefusals().delete(mtRulesKey())}
  if(!yes&&full&&mtMember()===owner){const k=mtRulesKey();mtSocialRefusals().add(k);try{localStorage.setItem(k,'refused')}catch{}}
- d.close();d.remove();if(yes)proceed();else back?.()};
+ root.style.overflow=priorRoot;document.body.style.overflow=priorBody;d.close();d.remove();if(yes)proceed();else back?.()};
  cancel.onclick=()=>done(false);ok.onclick=()=>done(true);d.oncancel=e=>{e.preventDefault();done(false)};
- document.body.append(d);d.showModal();const root=document.documentElement,priorRoot=root.style.overflow,priorBody=document.body.style.overflow;root.style.overflow='hidden';document.body.style.overflow='hidden';d.addEventListener('close',()=>{root.style.overflow=priorRoot;document.body.style.overflow=priorBody},{once:true});body.focus({preventScroll:true});body.scrollTop=0
+ document.body.append(d);d.showModal();const root=document.documentElement,priorRoot=root.style.overflow,priorBody=document.body.style.overflow;root.style.overflow='hidden';document.body.style.overflow='hidden';body.focus({preventScroll:true});body.scrollTop=0
 }
 function mtSocialGate(next,back){if(mtSocialReady())return next();mtSocialPrompt('rules',next,back)}
 
