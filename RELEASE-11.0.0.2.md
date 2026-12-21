@@ -33,3 +33,11 @@ Ce document décrit la préparation avant envoi. Le résultat effectif de la pub
 
 Ajout et publication immédiate autorisés ensuite par l'utilisateur : `https://discord.gg/nhA2Nkryzp`.
 Le lien rejoint Instagram et TikTok dans le pied de page commun, avec ouverture dans un nouvel onglet et icône dédiée. Version conservée : **11.0.0.2** ; build/cache actualisés à **302** pour distribuer ce changement aux installations PWA.
+
+## Centre d'aide
+
+Centre MOTION Help Center ajouté à la version **11.0.0.2** : 18 catégories et 185 questions/réponses locales, recherche, liens directs, retours utiles et formulaire de rapport copiable sans envoi automatique.
+
+La navigation depuis les réglages et le menu bureau reste dans l'application. Les liens depuis la connexion, les pages juridiques et le pied de page ouvrent `help.html` plutôt que de relancer l'application. La page et ses ressources sont précachées pour l'utilisation hors connexion. Aucun service externe ni changement cloud.
+
+Correction du rendu responsive, des styles de l'en-tête et du balisage de la grille de catégories. Validation : syntaxe JavaScript, données FAQ (18 catégories, 185 identifiants uniques), navigation interne sans rechargement, vues à 1050 px et 390 px, recherche, lien direct, tests d'accès, mise en page, baseline sécurité et PWA hors connexion. Build/cache PWA : **304**.

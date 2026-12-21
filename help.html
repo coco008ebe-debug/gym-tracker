@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr" data-appearance="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#641b3a">
+<meta name="referrer" content="no-referrer">
+<title>MOTION Help Center · Gym Tracker</title>
+<link rel="icon" href="/motion-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/motion-help.css?v=1">
+<style>
+:root{color-scheme:light;--bg:#edebe8;--panel:#faf9f7;--surface:#f2efed;--ink:#201c20;--muted:#756970;--line:#dcd6d5;--gym-accent-text:#781b40}
+:root[data-appearance=dark]{color-scheme:dark;--bg:#171417;--panel:#242025;--surface:#302a31;--ink:#f7f0f3;--muted:#c3b4be;--line:#493d48;--gym-accent-text:#ffb6d2}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+.help-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,4vw,36px);border-bottom:1px solid var(--line);background:var(--panel)}
+.help-top a{color:var(--gym-accent-text);text-decoration:none;font-weight:700}.help-top a:first-child{color:var(--ink);font-weight:900;letter-spacing:-.03em}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>
+try{const p=JSON.parse(localStorage.getItem('gym-v1')||'{}').profile||{},v=JSON.parse(localStorage.getItem('gym-visual-v3')||'{}');let m=v.mode||'inherit',light=m==='light'||m==='inherit'&&(p.appearance==='auto'?matchMedia('(prefers-color-scheme: light)').matches:p.appearance!=='dark');document.documentElement.dataset.appearance=light?'light':'dark'}catch{}
+</script>
+</head>
+<body data-screen="help">
+<header class="help-top"><a href="/">MOTION. <span>BY GYM TRACKER</span></a><a href="/legal/index.html">Centre juridique</a></header>
+<main id="motionHelp"></main>
+<script src="/motion-help-data.js?v=1"></script>
+<script src="/motion-help.js?v=1"></script>
+<script>window.motionHelp?.mount('#motionHelp')</script>
+</body>
+</html>
