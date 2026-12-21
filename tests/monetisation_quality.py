@@ -1,23 +1,22 @@
 """Responsive Premium and advertising checks using fictional local data."""
 import json
+import re
 import os
 import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from local_http import LocalHTTP
 
 root = Path(__file__).resolve().parents[1]
-class Quiet(SimpleHTTPRequestHandler):
-    def log_message(self, *_): pass
-
-server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(root)))
-threading.Thread(target=server.serve_forever, daemon=True).start()
+server=LocalHTTP()
 seed = {
     'program': [{'day': d, 'name': 'À configurer', 'ex': []} for d in
                 ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche']],
     'history': [], 'weights': [], 'food': [], 'draft': None,
-    'profile': {'name':'Test', 'setupComplete': True, 'motionTermsV1': True, 'motion': False}
+    'profile': {'name':'Test', 'setupComplete': True, 'motionTermsV1': True, 'motion': False,
+                'seenVersion': re.search(r"function releaseNotes\(\)\{return \[\{v:'([^']+)'",(root/'app.js').read_text(encoding='utf-8')).group(1)}
 }
 pages = ['home','program','planning','library','sportCoach','sportHistory','history',
          'stats','performance','records','monthly','muscles','body','coach','missions',
@@ -30,7 +29,9 @@ try:
         browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'), args=['--no-sandbox'])
         for width, height in [(320,568),(375,667),(390,844),(768,1024),(1280,800)]:
             context = browser.new_context(viewport={'width':width,'height':height})
-            context.add_init_script('localStorage.setItem("motion.social.rules.v1.guest","yes");localStorage.setItem("motion.coach.prevention.v3.guest","1");localStorage.setItem("gym-v1", '+json.dumps(json.dumps(seed,ensure_ascii=False))+')')
+            context.route('**/*',lambda r:r.continue_() if r.request.url.startswith(f'http://127.0.0.1:{server.server_port}/') else r.abort())
+            session={'user':{'id':'00000000-0000-4000-8000-000000000001'},'access_token':'fixture-only','refresh_token':'fixture-only','expires_at':9999999999}
+            context.add_init_script('localStorage.setItem("gym-auth-v1",'+json.dumps(json.dumps(session))+');localStorage.setItem("motion.social.rules.v1.00000000-0000-4000-8000-000000000001","yes");localStorage.setItem("motion.coach.prevention.v3.00000000-0000-4000-8000-000000000001","1");localStorage.setItem("gym-v1", '+json.dumps(json.dumps(seed,ensure_ascii=False))+')')
             p=context.new_page()
             errors=[]
             p.on('pageerror', lambda e: errors.append(str(e)))

@@ -4,11 +4,9 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from local_http import LocalHTTP
 ROOT=Path(__file__).resolve().parents[1]
-class Quiet(SimpleHTTPRequestHandler):
-    def log_message(self,*_): pass
-server=ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(ROOT)))
-threading.Thread(target=server.serve_forever,daemon=True).start()
+server=LocalHTTP()
 url=f"http://127.0.0.1:{server.server_port}/"
 def expect(value, name):
     assert value, name

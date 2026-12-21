@@ -1,0 +1,23 @@
+{
+  "passed": 18,
+  "checks": [
+    "module nutrition chargé",
+    "quantité du placard enregistrée",
+    "modification remplace la quantité disponible",
+    "placard persistant après rechargement",
+    "recette ajoutée au menu prévisionnel sans modifier le journal",
+    "liste générée depuis les ingrédients réels du menu",
+    "recettes décomposées en aliments",
+    "placard et courses inclus dans la sauvegarde locale validée",
+    "sauvegarde avec quantité de courses invalide refusée",
+    "nouveaux inventaires exclus du contrat cloud",
+    "produit coché conservé lorsque la quantité ne change pas",
+    "produit manuel conservé lors de la régénération",
+    "quantité de courses modifiable",
+    "changement de quantité réactive le produit dans l’interface",
+    "liste et quantités persistantes après rechargement",
+    "liste de courses bloque le défilement du fond",
+    "retrait explicite du placard fonctionne",
+    "aucune erreur JavaScript: "
+  ]
+}

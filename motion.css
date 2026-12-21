@@ -2870,3 +2870,64 @@ html[data-appearance=dark] body .mtLegal .mtSocialLinks .mtSocialTikTok{color:#f
 .m55-social-nav-locked:focus-visible{outline:2px solid var(--gym-accent-text);outline-offset:-2px}
 #app .m55-social-locked{position:relative}
 #app .m55-social-lock-cross{width:34px;height:34px;margin:0 auto 12px;border-width:2px}
+/* Local quality presets reuse the existing glass and motion variables. */
+.motion-quality-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.motion-quality-options button{display:flex;flex-direction:column;gap:6px;min-width:0;white-space:normal;text-align:left;padding:12px;border-radius:16px;background:var(--panel);color:var(--ink);border:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+.motion-quality-options button small{color:inherit;opacity:.8;line-height:1.45}
+.motion-quality-options button[aria-pressed=true]{border-color:var(--gym-accent-text);box-shadow:inset 0 0 0 1px var(--gym-accent-text)}
+html[data-performance=balanced] :is(.mtThanksParticle,.m1067-credits-orbit,.mtPremiumSignature)::after{animation:none!important}
+html[data-performance=balanced] :is(.mtThanksParticle,.m1067-credits-orbit){animation:none!important}
+html[data-performance=performance] :is(.gtm-dialog,.gx-dialog,.mtCoachPrevention,.g99-card,.hp3-card,#mxChat){backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+html[data-performance=performance] :is(.mtThanksParticle,.m1067-credits-orbit){display:none!important}
+@media(max-width:430px){.motion-quality-options{grid-template-columns:1fr}.motion-quality-options button{gap:3px}}
+@supports not (backdrop-filter:blur(1px)){
+ :is(.gx-dialog,.gtm-dialog,.mtCoachPrevention){background:var(--bg,#faf9f7)!important}
+}
+/* Reuse the catalogue illustrations and current anatomy silhouettes. */
+.motion-coach-exercise{display:grid;gap:8px;padding:12px 0;border-top:1px solid color-mix(in srgb,currentColor 15%,transparent)}
+.motion-coach-exercise>:is(img,.gtsp-thumb){max-width:90px;max-height:90px}
+.motion-coach-exercise small,.motion-express-exercise small{display:block;line-height:1.45;opacity:.8}
+.motion-coach-exercise>div{display:flex;flex-wrap:wrap;gap:6px}
+.motion-coach-exercise button{font:inherit;padding:8px 10px;min-height:40px;border-radius:12px;white-space:normal}
+.motion-express-form{display:grid;gap:12px;margin:12px 0}
+.motion-express-form label{display:grid;gap:6px;min-width:0}
+.motion-express-form :is(input,select){max-width:100%;min-width:0;font:inherit}
+.motion-express-form fieldset{display:flex;flex-wrap:wrap;gap:12px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:16px;padding:12px}
+.motion-express-form fieldset label{display:flex;align-items:center;gap:6px}
+.motion-express-form input[type=checkbox]{width:20px;height:20px}
+.motion-express-exercise{display:flex;gap:10px;align-items:center;margin:10px 0}
+.motion-express-exercise>:first-child{flex:none;max-width:65px;max-height:65px}
+.motion-express-result>button{display:block;width:100%;white-space:normal;margin-top:8px}
+.motion-recovery-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.motion-recovery-groups button{display:grid;gap:6px;min-width:0;white-space:normal;text-align:left;border-left:5px solid var(--recovery-color,#929292)}
+[data-recovery-state=unknown]{--recovery-color:#929292}
+[data-recovery-state=advanced]{--recovery-color:#409d69}
+[data-recovery-state=intermediate]{--recovery-color:#c49c2b}
+[data-recovery-state=fatigued]{--recovery-color:#d67b2d}
+[data-recovery-state=recent],[data-recovery-state=caution]{--recovery-color:#cf4949}
+.motion-recovery-map .motion-zone{fill:var(--recovery-color,#929292)!important;opacity:.8;cursor:pointer}
+.motion-recovery-map .motion-zone:focus{outline:2px solid currentColor;opacity:1}
+.motion-recovery-detail{margin:14px 0;line-height:1.55}
+.motion-recovery>button{white-space:normal;margin:6px 0;min-height:44px}
+.motion-recovery>small{display:block;font-size:12px;line-height:1.5}
+@media(min-width:768px){.motion-recovery-groups{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.motion-pantry-form,.motion-shopping-form{display:grid;gap:10px;margin:12px 0}
+:is(.motion-pantry-form,.motion-shopping-form) label{display:grid;gap:5px;text-align:left;min-width:0}
+:is(.motion-pantry-form,.motion-shopping-form) :is(input,select){max-width:100%;min-width:0;font:inherit}
+.motion-food-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,currentColor 15%,transparent);text-align:left}
+.motion-food-row>:first-child{flex:1;min-width:100px}
+.motion-food-row small,.motion-pantry-recipe small{display:block;line-height:1.45;opacity:.8}
+.motion-food-row input[type=number]{width:90px;max-width:100%;font:inherit}
+.motion-food-row input[type=checkbox]{width:20px;height:20px}
+.motion-food-row button,.motion-pantry-recipe button{white-space:normal;min-height:40px}
+.motion-pantry-recipe{display:grid;gap:8px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,currentColor 15%,transparent)}
+.motion-daily-check{margin:14px 0;text-align:left}
+.motion-daily-check form{display:grid;gap:10px;margin-top:12px}
+.motion-daily-check label{display:grid;gap:6px;min-width:0}
+.motion-daily-check :is(input,select){max-width:100%;min-width:0;font:inherit}
+.motion-food-row>label:first-child{display:flex;align-items:center;gap:8px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}
+.motion-food-row>label:nth-child(2){display:flex;align-items:center;gap:6px;flex:none;min-width:0}
+.motion-food-row input[type=number]{width:75px}
+.motion-food-row input[type=checkbox]{flex:none}
+.motion-food-row>button{width:auto;flex:none;padding:8px;font-size:12px;min-height:44px}
+@media(min-width:1024px){html body.d3-desktop #app .g99-details>.settings-card:has(.motion-quality-options){grid-column:1/-1}}

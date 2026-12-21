@@ -2,11 +2,9 @@
 import re
 import json
 import struct
-import threading
-from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from local_http import LocalHTTP
 
 root = Path(__file__).resolve().parents[1]
 cache_name = re.search(r"\bCACHE='([^']+)'", (root / "sw.js").read_text(encoding="utf-8")).group(1)
@@ -25,15 +23,7 @@ for size in (180, 192, 512):
     assert struct.unpack(">II", raw[16:24]) == (size, size)
 
 
-class Quiet(SimpleHTTPRequestHandler):
-    def log_message(self, *_): pass
-    def translate_path(self, path):
-        mapped = Path(super().translate_path(path))
-        html_path = Path(str(mapped) + ".html")
-        return str(html_path if not mapped.suffix and html_path.is_file() else mapped)
-
-server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(root)))
-threading.Thread(target=server.serve_forever, daemon=True).start()
+server = LocalHTTP()
 url = f"http://127.0.0.1:{server.server_port}/"
 try:
     with sync_playwright() as pw:
@@ -45,6 +35,8 @@ try:
         page.goto(url+"manifest.webmanifest")
         page.evaluate("caches.open('gym-v100')")
         page.goto(url, wait_until="domcontentloaded")
+        page.locator('html[data-gym-ready="true"]').wait_for(state="attached")
+        page.locator('html[data-motion-boot="ready"]').wait_for(state="attached")
         assert page.locator('link[rel="apple-touch-icon"]').get_attribute("href") == "motion-icon-180.png"
         assert page.locator('link[rel="icon"][type="image/svg+xml"]').get_attribute("href") == "motion-icon.svg"
         for size in (180, 192, 512):

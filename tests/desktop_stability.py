@@ -5,13 +5,11 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from local_http import LocalHTTP
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"test-results"; OUT.mkdir(exist_ok=True)
 VERSION=re.search(r"function releaseNotes\(\)\{return \[\{v:'([^']+)'",(ROOT/"app.js").read_text(encoding="utf-8")).group(1)
-class Quiet(SimpleHTTPRequestHandler):
-    def log_message(self,*_): pass
-server=ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(ROOT)))
-threading.Thread(target=server.serve_forever,daemon=True).start()
+server=LocalHTTP()
 url=f"http://127.0.0.1:{server.server_port}/"
 exercise={"id":"smith","n":"Développé incliné Smith","s":2,"r":"10","t":60,"c":""}
 seed={"program":[{"day":d,"name":"Séance test","ex":[exercise]} for d in ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"]],"history":[],"food":[],"weights":[],"draft":None,"profile":{"name":"Athlète Desktop","setupComplete":True,"motionTermsV1":True,"seenVersion":VERSION,"motion":False,"sound":False,"goal":"Force","level":"Intermédiaire"}}
@@ -44,7 +42,8 @@ with sync_playwright() as pw:
             check(p.locator("#app>.gym-unified .de-crumb>b").text_content()==p.evaluate("dePageLabel(page)"),"breadcrumb page "+screen)
             check(p.locator("#app>.gym-unified").evaluate("""e=>{let b=e.getBoundingClientRect(),a=Array.from(e.querySelectorAll('.m1083-header-actions button'),x=>x.getBoundingClientRect());return b.height<=76&&a.length===3&&a.every((r,i)=>r.width>=40&&r.left>=b.left&&r.right<=b.right+1&&(!i||r.left>=a[i-1].right-1))&&a[2].right-a[0].left<=180}"""),"compact grouped header "+screen)
             check(p.evaluate("""()=>{let a=$('app').getBoundingClientRect(),n=$('d3Sidebar').getBoundingClientRect();return a.left>=n.right-1&&a.right<=innerWidth+1&&n.left>=0&&n.bottom<=innerHeight+1&&a.width>500}"""),"main/sidebar geometry "+screen)
-            if w>=1920 and screen!="work":check(p.locator("#app").evaluate("e=>e.getBoundingClientRect().width<=1642"),"large-screen content remains bounded")
+            # The desktop script's final presentation layer caps content at 1880px.
+            if w>=1920 and screen!="work":check(p.locator("#app").evaluate("e=>e.getBoundingClientRect().width<=1882"),"large-screen content remains bounded")
             bad=p.evaluate("""()=>Array.from(document.querySelectorAll('#app button,#app input,#app select')).filter(e=>e.getClientRects().length).map(e=>{let r=e.getBoundingClientRect();return {left:r.left,right:r.right,text:(e.getAttribute('aria-label')||e.textContent||e.id).slice(0,60)}}).filter(r=>r.left< -1.5||r.right>innerWidth+1.5)""")
             check(not bad,"control outside viewport "+screen+" "+str(bad[:4]))
             if screen=="library":check(p.locator(".g92-library-controls").evaluate("e=>e.scrollWidth<=e.clientWidth+2 && !!e.querySelector('.m55-muscle-filter .motion-pills') && !!e.querySelector('#gtspSearch')"),"design library controls")
@@ -62,9 +61,10 @@ with sync_playwright() as pw:
           p.locator(".m55-sport-express .m55-date").nth(2).click();check(p.evaluate("selected===2"),"calendar selection")
           p.locator('#d3Sidebar [data-d3-go="stats"]').click();p.locator('#progressPeriods button[data-period="7"]').click();check(p.evaluate("progressPeriod===7"),"period selection")
           p.locator('#d3Sidebar [data-d3-go="home"]').click();p.evaluate("discoverUpdate()")
-          check(p.locator("#v8UpdateOverlay #motion-enter").count()==1,"release final button")
+          release_enter=p.locator("#v8UpdateOverlay #motion-enter, #v8UpdateOverlay .ie-release-actions button")
+          check(release_enter.count()==1,"release final button")
           check(p.locator("#d3Sidebar").evaluate("e=>e.inert"),"modal sidebar inert")
-          p.locator("#v8UpdateOverlay #motion-enter").click();check(p.evaluate("page==='home'&&!$('d3Sidebar').inert"),"release returns")
+          release_enter.click();check(p.evaluate("page==='home'&&!$('d3Sidebar').inert"),"release returns")
           p.locator("#app>.gym-unified .gym-bell").click()
           check(p.locator("dialog.m1083-glass[open]").is_visible(),"notifications open")
           p.locator("dialog.m1083-glass [data-m101-close]").click()

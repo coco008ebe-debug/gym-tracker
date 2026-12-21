@@ -10,16 +10,13 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from local_http import LocalHTTP
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = re.search(r"function releaseNotes\(\)\{return \[\{v:'([^']+)'", (ROOT/"app.js").read_text(encoding="utf-8")).group(1)
 OUT = ROOT / "test-results"
 OUT.mkdir(exist_ok=True)
-class Quiet(SimpleHTTPRequestHandler):
-    def log_message(self, *_): pass
-
-server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT)))
-threading.Thread(target=server.serve_forever, daemon=True).start()
+server=LocalHTTP()
 url = f"http://127.0.0.1:{server.server_port}/"
 exercise = {"id":"smith","n":"Développé incliné Smith — exercice de test au nom particulièrement long","s":2,"r":"10","t":60,"c":""}
 hold = {"id":"lib-kettlebell-rack-hold","n":"Maintien kettlebell aux épaules","s":1,"r":"30 s","t":60,"c":""}
@@ -546,10 +543,12 @@ with sync_playwright() as pw:
                 p.evaluate("state.draft=null;go('settings');discoverUpdate(releaseNotes()[0].v)")
                 check("same app visible and inert",p.evaluate("page==='settings'&&$('app').inert&&!!$('app').getClientRects().length"))
                 check("current MOTION details",p.locator("#v8UpdateOverlay.motion-release[data-step='details']").count()==1)
-                check("current version in release",p.locator("#v8UpdateOverlay .release-top .version").inner_text()==VERSION)
+                version=p.locator("#v8UpdateOverlay .release-top .version, #v8UpdateOverlay .ie-release-hero small")
+                check("current version in release",version.inner_text().endswith(VERSION))
                 check("release notes visible",p.locator("#v8UpdateOverlay ul li").count()>0)
-                bounds(p,"#v8UpdateOverlay #motion-enter")
-                click(p,"#v8UpdateOverlay #motion-enter")
+                current_enter="#v8UpdateOverlay #motion-enter, #v8UpdateOverlay .ie-release-actions button"
+                bounds(p,current_enter)
+                click(p,current_enter)
                 check("returns to same screen",p.evaluate("page==='settings'&&!$('app').inert&&!$('v8UpdateOverlay')"))
                 check("settings groups and icons",p.locator(".g99-settings .g99-grid > *").count()>=7 and p.locator("#nav button strong svg").count()==5)
                 bounds(p,".g99-tabs button")

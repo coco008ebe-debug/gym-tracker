@@ -31,7 +31,7 @@ app.append(header,new Element('section'),new Element('section'),new Element('sec
 const nutritionHost=new Element('section','gn-shell');
 nutritionHost.append(new Element('section'),new Element('section'),new Element('section'));
 app.append(nutritionHost);
-const document={documentElement:{dataset:{gymReady:'true'},classList:{toggle(){}}},body,head:new Element('head'),createElement:t=>new Element(t),getElementById:id=>id==='app'?app:null,addEventListener(){}};
+const document={documentElement:{dataset:{gymReady:'true'},classList:{toggle(){}}},body,head:new Element('head'),createElement:t=>new Element(t),getElementById:id=>id==='app'?app:null,querySelector:s=>body.querySelector(s),addEventListener(){}};
 class MutationObserver {constructor(){} observe(){} disconnect(){}}
 const ctx={document,window:null,page:'home',state:{profile:{setupComplete:true}},gymSession:null,gn:{view:'main',tab:0},render(){},URL,addEventListener(){},scrollTo(){},go(){},setTimeout,clearTimeout,setInterval,clearInterval,MutationObserver,getComputedStyle:()=>({visibility:'visible'})};
 ctx.window=ctx;

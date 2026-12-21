@@ -1,0 +1,189 @@
+{
+  "passed": 32,
+  "checks": [
+    {
+      "width": 390,
+      "palette": "inherit",
+      "quality": "ultra",
+      "bodyContrast": 15.99
+    },
+    {
+      "width": 390,
+      "palette": "inherit",
+      "quality": "balanced",
+      "bodyContrast": 15.99
+    },
+    {
+      "width": 390,
+      "palette": "inherit",
+      "quality": "performance",
+      "bodyContrast": 15.99
+    },
+    {
+      "width": 390,
+      "palette": "oled",
+      "quality": "ultra",
+      "bodyContrast": 18.71
+    },
+    {
+      "width": 390,
+      "palette": "oled",
+      "quality": "balanced",
+      "bodyContrast": 18.71
+    },
+    {
+      "width": 390,
+      "palette": "oled",
+      "quality": "performance",
+      "bodyContrast": 18.71
+    },
+    {
+      "width": 390,
+      "palette": "dark",
+      "quality": "ultra",
+      "bodyContrast": 16.29
+    },
+    {
+      "width": 390,
+      "palette": "dark",
+      "quality": "balanced",
+      "bodyContrast": 16.29
+    },
+    {
+      "width": 390,
+      "palette": "dark",
+      "quality": "performance",
+      "bodyContrast": 16.29
+    },
+    {
+      "width": 390,
+      "palette": "light",
+      "quality": "ultra",
+      "bodyContrast": 15.99
+    },
+    {
+      "width": 390,
+      "palette": "light",
+      "quality": "balanced",
+      "bodyContrast": 15.99
+    },
+    {
+      "width": 390,
+      "palette": "light",
+      "quality": "performance",
+      "bodyContrast": 15.99
+    },
+    {
+      "width": 390,
+      "palette": "graphite",
+      "quality": "ultra",
+      "bodyContrast": 14.3
+    },
+    {
+      "width": 390,
+      "palette": "graphite",
+      "quality": "balanced",
+      "bodyContrast": 14.3
+    },
+    {
+      "width": 390,
+      "palette": "graphite",
+      "quality": "performance",
+      "bodyContrast": 14.3
+    },
+    {
+      "width": 1280,
+      "palette": "inherit",
+      "quality": "ultra",
+      "bodyContrast": 15.99
+    },
+    {
+      "width": 1280,
+      "palette": "inherit",
+      "quality": "balanced",
+      "bodyContrast": 15.99
+    },
+    {
+      "width": 1280,
+      "palette": "inherit",
+      "quality": "performance",
+      "bodyContrast": 15.99
+    },
+    {
+      "width": 1280,
+      "palette": "oled",
+      "quality": "ultra",
+      "bodyContrast": 18.71
+    },
+    {
+      "width": 1280,
+      "palette": "oled",
+      "quality": "balanced",
+      "bodyContrast": 18.71
+    },
+    {
+      "width": 1280,
+      "palette": "oled",
+      "quality": "performance",
+      "bodyContrast": 18.71
+    },
+    {
+      "width": 1280,
+      "palette": "dark",
+      "quality": "ultra",
+      "bodyContrast": 16.29
+    },
+    {
+      "width": 1280,
+      "palette": "dark",
+      "quality": "balanced",
+      "bodyContrast": 16.29
+    },
+    {
+      "width": 1280,
+      "palette": "dark",
+      "quality": "performance",
+      "bodyContrast": 16.29
+    },
+    {
+      "width": 1280,
+      "palette": "light",
+      "quality": "ultra",
+      "bodyContrast": 15.99
+    },
+    {
+      "width": 1280,
+      "palette": "light",
+      "quality": "balanced",
+      "bodyContrast": 15.99
+    },
+    {
+      "width": 1280,
+      "palette": "light",
+      "quality": "performance",
+      "bodyContrast": 15.99
+    },
+    {
+      "width": 1280,
+      "palette": "graphite",
+      "quality": "ultra",
+      "bodyContrast": 14.3
+    },
+    {
+      "width": 1280,
+      "palette": "graphite",
+      "quality": "balanced",
+      "bodyContrast": 14.3
+    },
+    {
+      "width": 1280,
+      "palette": "graphite",
+      "quality": "performance",
+      "bodyContrast": 14.3
+    }
+  ],
+  "autoAppearance": [
+    "dark",
+    "light"
+  ]
+}

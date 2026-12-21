@@ -2,6 +2,32 @@
 
 Application personnelle de suivi de musculation.
 
+Le suivi de la mission MOTION du 21 décembre 2026, l'inventaire des modules,
+les vérifications et les limites sont dans [MOTION-DEVELOPMENT.md](MOTION-DEVELOPMENT.md).
+Le développement courant conserve la version applicative `11.0.0.1` ; aucune publication automatique.
+
+Les adaptateurs `motion-intelligence.js` et `motion-nutrition.js` réutilisent le
+catalogue, les bilans, les programmes, le planificateur alimentaire et Workout Live.
+Le placard et les courses sont inclus dans la sauvegarde locale et exclus de Gym Cloud.
+
+Tests locaux sans compte réel :
+
+```text
+node tests/motion_intelligence_unit.cjs
+node tests/motion_nutrition_unit.cjs
+node tests/storage_actions.cjs
+node tests/workout915_quality.js
+python tests/motion_foundation.py
+python tests/sport_intelligence.py
+python tests/nutrition_planner.py
+python tests/product_regressions.py
+python tests/pwa_quality.py
+```
+
+Les tests navigateur utilisent Playwright avec Chromium. Le serveur HTTP de test
+utilise uniquement Node et écoute sur l'interface locale. Aucun service distant,
+paiement ou abonnement n'est nécessaire pour ces tests.
+
 Exercise data by [RepDB (repdb.co)](https://repdb.co).
 
 Photographies optionnelles pour les démonstrations féminines : Wikimedia Commons, [PTPioneer](https://www.ptpioneer.com/) ([TRX squat](https://commons.wikimedia.org/wiki/File:TRX_exercise_Squat_2.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)), [Klewis425](https://commons.wikimedia.org/wiki/File:Single_Leg_Bridge.jpg) ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)), [Nenad Stojkovic](https://commons.wikimedia.org/wiki/File:Woman_doing_squat_workout_in_gym_with_barbell.jpg) ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)). Photos non retouchées, éventuellement affichées en miniature.

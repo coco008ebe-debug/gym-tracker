@@ -44,8 +44,8 @@ function addExercise(id,replace=false){
  else{copy.s=Math.max(1,Math.min(100,Number(copy.s)||3));d.ex.push(copy);delete d.completedAt}return true},replace?'Exercice remplacé':'Exercice ajouté');
 }
 function openDialog(label,body,bind){
- if(gxDialog)return;const d=document.createElement('dialog'),prior=document.activeElement;d.className='gx-dialog gw914-dialog';d.setAttribute('aria-label',label);d.innerHTML='<div class="gx-handle"></div><div class="gw914-dialog-head"><h2>'+esc(label)+'</h2><button type="button" data-close aria-label="Fermer">×</button></div>'+body;document.body.appendChild(d);gxDialog=d;
- const close=()=>{if(gxDialog!==d)return;gxDialog=null;d.close();d.remove();if(prior?.isConnected)prior.focus({preventScroll:true})};
+ if(gxDialog)return;const d=document.createElement('dialog'),prior=document.activeElement;d.className='gx-dialog gw914-dialog';d.setAttribute('aria-label',label);d.innerHTML='<div class="gx-handle"></div><div class="gw914-dialog-head"><h2>'+esc(label)+'</h2><button type="button" data-close aria-label="Fermer">×</button></div>'+body;document.body.appendChild(d);gxDialog=d;window.mtLockBackground?.(d);
+ const close=()=>{if(gxDialog!==d)return;gxDialog=null;d.close();d.mtCoachUnlock?.();d.remove();if(prior?.isConnected)prior.focus({preventScroll:true})};
  d.querySelector('[data-close]').onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();close()});bind(d,close);d.showModal();
 }
 function pick(replace=false){

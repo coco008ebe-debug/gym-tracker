@@ -16,7 +16,7 @@ const d=document.createElement('dialog');
 d.style.cssText='box-sizing:border-box;width:min(92vw,440px);max-height:82dvh;overflow:auto;border:1px solid #8886;border-radius:22px;padding:22px;margin:auto;font:16px/1.45 system-ui;text-align:left';
 d.className='motionPrivacyPanel';d.setAttribute('aria-label',title);
 d.innerHTML='<small>MOTION / GYM TRACKER</small><h2 style="color:inherit;margin:8px 0">'+title+'</h2>'+html;
-document.body.append(d);
+document.body.append(d);window.mtLockBackground?.(d);
 d.addEventListener('close',()=>d.remove(),{once:true});
 d.showModal();return d
 }

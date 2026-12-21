@@ -1,0 +1,17 @@
+{
+  "passed": 12,
+  "checks": [
+    "widget masqué par le réglage existant",
+    "masquage du widget persistant",
+    "widget réactivable",
+    "offre Premium accessible avec le compte fictif connecté",
+    "simulation Premium active pour le compte connecté",
+    "activation ouvre la présentation Premium existante",
+    "fermeture des deux fenêtres Premium restaure le fond",
+    "Premium masque les emplacements et leurs espaces",
+    "emblème masqué désactive son cercle",
+    "désactivation rétablit la version gratuite",
+    "déconnexion relance réellement l’application sans statut Premium",
+    "aucune erreur JavaScript: "
+  ]
+}

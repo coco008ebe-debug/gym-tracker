@@ -23,7 +23,14 @@
   }
   // Simulation locale uniquement. Aucun droit serveur ou achat.
   function trialKey(){return 'motion.demo.premium.v1.'+(gymSession?.user?.id||'guest')}
-  function trial(){try{return localStorage.getItem(trialKey())==='on'}catch{return false}}
+  function trial(){try{return !!gymSession?.user?.id&&localStorage.getItem(trialKey())==='on'}catch{return false}}
+  function requireAccount(){
+    if(gymSession?.user?.id)return true;
+    document.getElementById('gtm-dialog')?.close();
+    if(coachNotice)closeCoachNotice(coachNotice);
+    g99Go('account');
+    return false;
+  }
   function chime(success=false){try{playGymSound(success?'premiumOn':'premiumOpen')}catch{}}
   function celebratePremium(parent){
     if(document.getElementById('mtPremiumWelcome'))return;
@@ -44,12 +51,14 @@
     const list=el('ul','mtThanksBenefits');
     ['Emplacements publicitaires masqués','Statut Premium sur cet appareil','Accès à toutes tes fonctionnalités habituelles'].forEach(t=>list.append(el('li','',t)));
     const note=el('p','mtThanksNote','Simulation active · aucun paiement ni abonnement réel.');
-    const enter=btn('Bienvenue dans Premium',()=>d.close());
+    const finish=()=>{d.close();d.mtCoachUnlock?.();if(parent.open){parent.close();parent.mtCoachUnlock?.()}};
+    const enter=btn('Bienvenue dans Premium',finish);
     d.append(art,label,title,intro,list,note,enter);
-    d.onclose=()=>{d.remove();if(parent.open)parent.close()};
-    document.body.append(d);d.showModal();chime(true);
+    d.onclose=()=>{finish();d.remove()};
+    document.body.append(d);lockCoachBackground(d);d.showModal();chime(true);
   }
   function controls(dialog){
+    if(!gymSession?.user?.id){const box=el('div','mtTrial');box.append(el('p','','Connecte-toi pour accéder à Premium. L’inscription est gratuite et sécurisée.'),btn('Créer un compte gratuit / Se connecter',requireAccount));return box}
     const owner=trialKey(),active=trial(),wrap=el('div','mtTrial');
     if(verified())return el('p','','Ton abonnement est déjà actif.');
     const start=btn(active?'Retirer le statut Premium':'Simuler l’abonnement Premium',()=>{
@@ -64,6 +73,7 @@
     const life=el('input');life.type='checkbox';const lifeLabel=el('label','','Simuler Premium à vie ');lifeLabel.append(life);form.append(label);if(!active)form.append(lifeLabel);form.append(submit);
     form.onsubmit=e=>{
       e.preventDefault();
+      if(!gymSession?.user?.id){requireAccount();return}
       if(input.value.replace(/\s/g,'')!=='0408'){status.textContent='Code incorrect. Le statut reste inchangé.';input.select();return}
       if(owner!==trialKey()||trial()!==active||verified()){status.textContent='Le profil ou le statut a changé. Rouvre cette fenêtre.';return}
       try{if(active){localStorage.removeItem(owner);localStorage.removeItem(owner+'.legacy')}else{localStorage.setItem(owner,'on');localStorage.setItem(owner+'.legacy',JSON.stringify({start:Date.now(),life:life.checked}))}}
@@ -81,6 +91,7 @@
     return wrap
   }
   function openPremium(){
+    if(!requireAccount())return;
     if(document.getElementById('gtm-dialog'))return;
     const d=el('dialog','gtm-dialog m55-premium-dialog');d.id='gtm-dialog';d.setAttribute('aria-labelledby','gtm-title');
     const hero=el('div','gtm-hero m55-premium-hero');
@@ -92,7 +103,7 @@
     content.append(controls(d));
     const exit=btn(premiumActive()?'Continuer':'Continuer gratuitement',()=>d.close());exit.classList.add('mtTrialExit');content.append(exit);
     content.insertAdjacentHTML('beforeend',window.mtLegalFooter);d.append(hero,content);
-    document.body.append(d);d.onclose=()=>d.remove();d.showModal();chime()
+    document.body.append(d);d.onclose=()=>d.remove();lockCoachBackground(d);d.showModal();chime()
   }
   window.mtOpenPremium=openPremium;
   window.mtTrialTour=d=>{const exit=d.querySelector(':scope > button');exit.classList.add('mtTrialExit');if(premiumActive())exit.textContent='Continuer';d.querySelector('.mtOfferScroll').prepend(controls(d));chime()};
@@ -110,7 +121,7 @@
   function premiumActive(){return verified()||trial()}
   window.mtAvatarPremium=premiumActive;
   function verified() {
-    try {const v=window.gymAdEntitlement?.();return v?.active===true &&
+    try {if(!gymSession?.user?.id)return false;const v=window.gymAdEntitlement?.();return v?.active===true &&
       v?.verified===true && Number(v.expiresAt)>Date.now()} catch{return false}
   }
   function adCard(name, slot=0, format='display') {
@@ -347,6 +358,22 @@
     }
   }
   let coachNotice=null,coachAccepted=new Set();
+  const guestTrialKey='motion.coach.guestTrial.v1',guestTrialDuration=10*60*1000;
+  let guestTrialStart=null,guestTrialTimer=null;
+  function coachGuestRemaining(){
+    let start=guestTrialStart;
+    try{const saved=Number(localStorage.getItem(guestTrialKey));if(saved>0)start=saved}catch{}
+    if(!start){start=Date.now();guestTrialStart=start;try{localStorage.setItem(guestTrialKey,String(start))}catch{}}
+    return Math.max(0,Math.min(guestTrialDuration,start+guestTrialDuration-Date.now()));
+  }
+  function coachGuestExpired(){return !gymSession?.user?.id&&coachGuestRemaining()<=0}
+  function scheduleCoachGuestExpiry(){
+    clearTimeout(guestTrialTimer);guestTrialTimer=null;
+    if(!gymSession?.user?.id&&coachDecision(coachKey())==='1'){
+      const remaining=coachGuestRemaining();
+      if(remaining>0)guestTrialTimer=setTimeout(()=>{if(!gymSession?.user?.id)window.render()},remaining+20);
+    }
+  }
   const coachKey=()=> 'motion.coach.prevention.v3.'+(gymSession?.user?.id||'guest');
   const coachRefused=new Set();
   // Memory is only a fallback for a decision that could not be persisted.
@@ -359,17 +386,23 @@
     coachAccepted.delete(key);coachRefused.delete(key);
     try{localStorage.setItem(key,value)}catch{(value==='1'?coachAccepted:coachRefused).add(key)}
   }
-  window.mtCoachAllowed=()=>{try{return coachDecision(coachKey())==='1'}catch{return false}};
+  window.mtCoachAllowed=()=>{try{return coachDecision(coachKey())==='1'&&!coachGuestExpired()}catch{return false}};
   window.mtCoachResetLocalDecisions=()=>{
     coachAccepted.clear();coachRefused.clear();
     if(coachNotice)closeCoachNotice(coachNotice);
   };
-  window.mtCoachLocked=()=>'<button type="button" class="av50-coach-card" onclick="window.mtCoachRequest()"><b aria-hidden="true">✕</b><span><strong>Gym Coach verrouillé</strong><small>Accepte les conditions pour activer ton analyse personnalisée.</small></span></button>';
-  window.mtCoachRequest=()=>coachPrevention(true);
+  window.mtCoachLocked=()=>'<button type="button" class="av50-coach-card" onclick="window.mtCoachRequest()"><b aria-hidden="true">✕</b><span><strong>Gym Coach verrouillé</strong><small>'+(!gymSession?.user?.id&&coachDecision(coachKey())==='1'&&coachGuestExpired()?'Essai terminé. Connecte-toi pour continuer. L’inscription est gratuite et sécurisée.':'Accepte les conditions pour activer ton analyse personnalisée. Sans compte : essai gratuit de 10 minutes.')+'</small></span></button>';
+  window.mtCoachRequest=()=>{if(!gymSession?.user?.id&&coachDecision(coachKey())==='1'&&coachGuestExpired()){requireAccount();return}coachPrevention(true)};
   // Coach modal: isolate scrolling from the page; restore the position and inline styles on exit.
+  let backgroundLock=null;
+  const backgroundDialogs=new Set();
   function lockCoachBackground(d){
+    if(backgroundDialogs.has(d))return;
     const root=document.documentElement,body=document.body,x=window.scrollX,y=window.scrollY;
+    const previous=document.activeElement;
+    if(!backgroundLock){
     const saved=[];
+    backgroundLock={saved,x,y};
     function set(node,key,value){saved.push([node,key,node.style.getPropertyValue(key),node.style.getPropertyPriority(key)]);node.style.setProperty(key,value,'important')}
     set(root,'overflow','hidden');set(root,'overscroll-behavior','none');
     set(body,'overflow','hidden');set(body,'overscroll-behavior','none');
@@ -377,13 +410,22 @@
     if(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){
       set(body,'position','fixed');set(body,'top',-y+'px');set(body,'left',-x+'px');set(body,'width','100%');
     }
+    }
+    backgroundDialogs.add(d);
+    const top=()=>[...backgroundDialogs].at(-1)===d;
     function inside(e,x,y){const r=d.getBoundingClientRect();return d.contains(e.target)&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom}
-    function atEdge(delta){return delta<0&&d.scrollTop<=0||delta>0&&d.scrollTop+d.clientHeight>=d.scrollHeight-1}
-    function wheel(e){if(!inside(e,e.clientX,e.clientY)||atEdge(e.deltaY))e.preventDefault()}
+    function canScroll(target,delta){
+      for(let node=target?.nodeType===1?target:target?.parentElement;node&&d.contains(node);node=node.parentElement){
+        if((node===d||/(auto|scroll)/.test(getComputedStyle(node).overflowY))&&node.scrollHeight>node.clientHeight+1&&
+          (delta<0?node.scrollTop>0:node.scrollTop+node.clientHeight<node.scrollHeight-1))return true;
+      }
+      return false;
+    }
+    function wheel(e){if(top()&&!e.ctrlKey&&(!inside(e,e.clientX,e.clientY)||!canScroll(e.target,e.deltaY)))e.preventDefault()}
     let lastY=null;
     function touchStart(e){lastY=e.touches[0]?.clientY??null}
-    function touchMove(e){const t=e.touches[0];if(!t)return;const delta=lastY==null?0:lastY-t.clientY;lastY=t.clientY;if(!inside(e,t.clientX,t.clientY)||(e.touches.length===1&&atEdge(delta)))e.preventDefault()}
-    function keys(e){if(!d.contains(e.target)&&['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' ','Spacebar'].includes(e.key))e.preventDefault()}
+    function touchMove(e){const t=e.touches[0];if(!t||!top()||e.touches.length>1)return;const delta=lastY==null?0:lastY-t.clientY;lastY=t.clientY;if(!inside(e,t.clientX,t.clientY)||!canScroll(e.target,delta))e.preventDefault()}
+    function keys(e){if(top()&&!d.contains(e.target)&&['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' ','Spacebar'].includes(e.key))e.preventDefault()}
     document.addEventListener('wheel',wheel,{capture:true,passive:false});
     document.addEventListener('touchstart',touchStart,{capture:true,passive:true});
     document.addEventListener('touchmove',touchMove,{capture:true,passive:false});
@@ -391,8 +433,13 @@
     let unlocked=false;
     const unlock=()=>{if(unlocked)return;unlocked=true;
       document.removeEventListener('wheel',wheel,true);document.removeEventListener('touchstart',touchStart,true);document.removeEventListener('touchmove',touchMove,true);document.removeEventListener('keydown',keys,true);
-      for(const [node,key,value,priority] of saved.reverse()){if(value)node.style.setProperty(key,value,priority);else node.style.removeProperty(key)}
-      window.scrollTo({left:x,top:y,behavior:'instant'});
+      backgroundDialogs.delete(d);
+      if(!backgroundDialogs.size&&backgroundLock){
+        const {saved,x,y}=backgroundLock;backgroundLock=null;
+        for(const [node,key,value,priority] of saved.reverse()){if(value)node.style.setProperty(key,value,priority);else node.style.removeProperty(key)}
+        window.scrollTo({left:x,top:y,behavior:'instant'});
+        if(previous?.isConnected)previous.focus({preventScroll:true});
+      }
     };
     d.addEventListener('close',unlock,{once:true});d.mtCoachUnlock=unlock;
   }
@@ -404,6 +451,7 @@
   }
   function coachPrevention(force=false){
     const key=coachKey();
+    if(coachNotice&&(!coachNotice.isConnected||!coachNotice.open)){coachNotice.mtCoachUnlock?.();coachNotice.remove();coachNotice=null}
     const accepted=coachDecision(key)==='1';
     if(coachNotice&&coachNotice.dataset.mtCoachOwner!==key){closeCoachNotice(coachNotice)}
     const requestedHere=coachNotice?.dataset.mtCoachForcePage===page;
@@ -428,6 +476,7 @@
     d.innerHTML='<style>.mtCoachPrevention{color:var(--ink,#201c20)!important;background:var(--bg,#faf9f7)!important}.mtCoachPrevention :is(h2,p,strong,label,li){color:var(--ink,#201c20)!important}.mtCoachPrevention a{color:var(--gym-accent-text)!important}.mtCoachPrevention [data-mt-coach-start]:focus{outline:none}.mtCoachPrevention::backdrop{background:#0008;backdrop-filter:blur(8px)}.mtCoachPrevention .mtSafeCard{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:var(--panel);border:1px solid color-mix(in srgb,currentColor 10%,transparent)}.mtCoachPrevention .mtSafeCard p{margin:4px 0 0;font-size:14px;color:var(--muted)!important}.mtCoachPrevention .mtSafeIcon{flex:none;color:var(--gym-accent-text);padding:8px;border-radius:12px;background:color-mix(in srgb,var(--accent) 13%,transparent)}.mtCoachPrevention .mtSafeDetails summary{cursor:pointer;color:var(--gym-accent-text);font-size:13px;font-weight:650;padding:8px 0;list-style:none;display:flex;align-items:center;gap:6px;min-height:36px}.mtCoachPrevention .mtSafeDetails summary::-webkit-details-marker{display:none}.mtCoachPrevention .mtSafeDetails summary:after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .2s}.mtCoachPrevention .mtSafeDetails[open] summary:after{transform:rotate(225deg)}.mtCoachPrevention .mtSafeDetails .mtSafeLess,.mtCoachPrevention .mtSafeDetails[open] .mtSafeMore{display:none}.mtCoachPrevention .mtSafeDetails[open] .mtSafeLess{display:inline}.mtCoachPrevention button:disabled{opacity:1!important;cursor:not-allowed;background:#e7dce2!important;color:#542038!important;border:1px solid #b99aaa!important;-webkit-text-fill-color:#542038!important}html[data-appearance=dark] .mtCoachPrevention button:disabled{background:#392732!important;color:#f5dbe7!important;border-color:#795468!important;-webkit-text-fill-color:#f5dbe7!important}</style><small data-mt-coach-start tabindex="-1" autofocus style="letter-spacing:1.5px;color:var(--gym-accent-text)">MOTION. / GYM COACH / SAFETY · '+esc(window.GYM_VERSION||window.releaseNotes?.()?.[0]?.v||'11.0.0.0.57')+'</small><div style="text-align:center;padding:20px 0"><div style="color:var(--gym-accent-text)">'+svg('M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6L12 2Zm-4 10 3 3 5-6')+'</div><h2 id="mtCoachPreventionTitle" style="font-size:clamp(25px,6vw,34px);margin:8px 0">Conditions d’accès à Gym Coach</h2><p style="color:var(--muted)!important;margin:0">Pour accéder à Gym Coach, tu dois lire et accepter les conditions d’utilisation et les recommandations de prévention.</p></div><div style="display:grid;gap:9px">'+sections.map(([path,title,desc],i)=>'<section class="mtSafeCard"><span class="mtSafeIcon">'+svg(path)+'</span><div style="min-width:0;flex:1"><strong>'+title+'</strong><p>'+desc+'</p></div></section>').join('')+'</div><p style="font-size:13px;color:var(--muted)!important">En cas de douleur thoracique, de perte de connaissance ou de difficulté respiratoire importante, contacte les secours (15 ou 112 en France).</p>';
     d.insertAdjacentHTML('beforeend','<p style="font-weight:600">La progression est un objectif. Ta santé est une priorité. Aucun exercice, aucune performance et aucun record ne justifient de mettre ta santé en danger.</p>');
     const label=el('label','');label.style.cssText='display:flex;align-items:center;gap:10px;padding:14px 0;font-size:14px';
+    if(!gymSession?.user?.id)d.append(el('p','','Essaie Gym Coach gratuitement pendant 10 minutes après acceptation. Ensuite, connecte-toi pour continuer. L’inscription est gratuite et sécurisée.'));
     const check=document.createElement('input');check.type='checkbox';check.style.cssText='width:20px;height:20px;flex:none;accent-color:var(--accent)';
     label.append(check,document.createTextNode('J’ai lu et j’accepte les conditions d’utilisation et les recommandations de prévention.'));
     const accept=btn('Accéder à Gym Coach',()=>{if(!check.checked||!readyAt||performance.now()<readyAt)return;rememberCoachDecision(key,'1');closeCoachNotice(d);window.render()});
@@ -464,6 +513,22 @@
     const active=trial();document.documentElement.classList.toggle('mtNoFx',state?.profile?.motion===false||state?.profile?.performanceMode===true);
     document.documentElement.classList.toggle('mtPremiumDemo',active);
     const coachAllowed=window.mtCoachAllowed();
+    scheduleCoachGuestExpiry();
+    const guestAccepted=!gymSession?.user?.id&&coachDecision(coachKey())==='1';
+    const guestExpired=guestAccepted&&coachGuestExpired();
+    const lockedCard=app.querySelector('[data-coach-locked]');
+    if(lockedCard&&guestExpired){
+      const copy=lockedCard.querySelectorAll('small');
+      if(copy[0])copy[0].textContent='Essai gratuit terminé';
+      if(copy[1])copy[1].textContent='Connecte-toi pour continuer avec Gym Coach. L’inscription est gratuite et sécurisée.';
+      const action=lockedCard.querySelector('.hp3-violet b');if(action)action.textContent='Créer un compte / Se connecter';
+    }
+    const launcher=document.querySelector('#mxLaunch .av50-coach-lock small');
+    if(launcher)launcher.textContent=guestExpired?'Connexion gratuite requise':'Accepte les conditions';
+    if(guestAccepted&&coachAllowed&&['coach','sportCoach'].includes(page)){
+      let note=app.querySelector('[data-gtm-card="coach-trial"]');
+      if(!note){note=el('section','gtm-premium');note.dataset.gtmCard='coach-trial';note.append(el('p','','Gym Coach : essai sans compte de 10 minutes. Connecte-toi pour continuer ensuite. L’inscription est gratuite et sécurisée.'),btn('Créer un compte gratuit / Se connecter',requireAccount));app.append(note)}
+    }
     document.documentElement.classList.toggle('mtCoachConsentLocked',!coachAllowed);
     if(!document.getElementById('mtCoachConsentStyle')){
       const style=el('style');style.id='mtCoachConsentStyle';
@@ -556,6 +621,12 @@
   function install() {
     if(installed||document.documentElement.dataset.gymReady!=='true'||typeof window.render!=='function')return false;
     installed=true;installAccessCheck();
+    // The launcher may hold a click handler created before the consent wrapper.
+    document.addEventListener('click',e=>{
+      if(e.target.closest?.('#mxLaunch')&&!window.mtCoachAllowed()){
+        e.preventDefault();e.stopImmediatePropagation();window.mtCoachRequest();
+      }
+    },true);
     // Inventaire des emplacements possibles, le catalogue dépend des exercices affichés.
     window.gymAdSlotInventory=(exerciseCount=typeof gtSportAll==='function'?gtSportAll().length:0)=>slotInventory(exerciseCount);
     const render=window.render;
@@ -570,8 +641,9 @@
     window.addEventListener('gym-ad-entitlement-changed',enhance);window.addEventListener('storage',e=>{
       const coachChanged=!e.key||e.key.startsWith('motion.coach.prevention.');
       if(coachChanged){if(!e.key){coachAccepted.clear();coachRefused.clear()}else{coachAccepted.delete(e.key);coachRefused.delete(e.key)}}
-      if(coachChanged||e.key===trialKey())enhance();
+      if(coachChanged||e.key===guestTrialKey||e.key==='gym-auth-v1'||e.key===trialKey())window.render();
     });
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden){scheduleCoachGuestExpiry();if(!gymSession?.user?.id&&coachDecision(coachKey())==='1'&&coachGuestExpired())window.render()}});
     document.addEventListener('visibilitychange',()=>{if(typeof page!=='undefined'&&page==='work'&&document.getElementById('app'))placeAds(document.getElementById('app'))});
     window.addEventListener('pagehide',clearRestExpiry,{once:true});
     // Les recherches, filtres et sous-onglets modifient aussi le DOM sans render().
