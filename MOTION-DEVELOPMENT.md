@@ -2,6 +2,7 @@
 
 Mission du 21 décembre 2026. Branche : `development/motion-foundation`.
 Commit local des développements et des preuves : `ae29883`.
+Mise à jour : publication **11.0.0.2** explicitement autorisée ensuite par l'utilisateur. La préparation correspondante est décrite dans [RELEASE-11.0.0.2.md](RELEASE-11.0.0.2.md). Les restrictions de publication et états « non publié » ci-dessous décrivent le lot initial avant cette autorisation ; les restrictions sur les bases et règles cloud restent applicables.
 Budget : 0 €. Travail local ; aucune publication, écriture distante ou nouvelle automatisation autorisée.
 
 ## Point de départ vérifié

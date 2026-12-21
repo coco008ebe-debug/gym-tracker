@@ -1,0 +1,30 @@
+# MOTION 11.0.0.2 — publication autorisée
+
+Autorisation explicite de l'utilisateur le 21 décembre 2026 : publier le lot sous le numéro **11.0.0.2**.
+
+## Contenu
+
+- Gym Coach : contexte des contraintes et cartes interactives.
+- Gym Express : génération locale, alternatives, sauvegarde et moteur Live existant.
+- Gym Recovery : silhouettes interactives, estimation indicative et bilan quotidien.
+- Nutrition : placard, menu et liste de courses ; inventaires dans la sauvegarde locale.
+- Modes Ultra, Balanced et Performance ; corrections de persistance et de fenêtres.
+- Accès Premium connecté et essai invité du Coach limité à dix minutes.
+
+## Préparation
+
+- Ancienne production Git : `7917588` (11.0.0.1).
+- Développements validés : `ae29883` ; rapport : `4fdefc2`.
+- Version applicative : `11.0.0.2` ; build : `11.0.0.2-motion-cache301` ; cache : `gym-v301-11.0.0.2`.
+- Les anciennes notes sont conservées. Aucune fenêtre de nouveautés ni film ne s'ouvre automatiquement après mise à jour.
+- Aucun changement de base de données, de règles cloud ou de paiement.
+
+## Vérification de publication
+
+La publication sera vérifiée avec le commit distant, le contrôle **Cloudflare Pages** associé et, si l'accès est possible, les ressources effectivement servies.
+
+Le contrôle de production précédent confirme le projet Cloudflare **gymtracker**, relié à `main`, et l'hôte `gymtracker-84u.pages.dev`. Le domaine `gymtracker.pages.dev` fourni dans la mission ne doit pas être présenté comme un déploiement vérifié de ce dépôt sans preuve supplémentaire.
+
+Préparation vérifiée : syntaxe JavaScript, cohérence version/cache, passage de 11.0.0.1 à 11.0.0.2, absence de fenêtre automatique, consultation explicite des notes, contrôles unitaires, parcours Premium/Coach/Express/Recovery/Nutrition et fonctionnement PWA hors connexion réussis.
+
+Ce document décrit la préparation avant envoi. Le résultat effectif de la publication est donné par le contrôle Cloudflare Pages associé au commit de `main` et par le rapport final de la conversation ; il ne se déduit pas de la seule présence de ce fichier.
