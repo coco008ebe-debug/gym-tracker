@@ -1,6 +1,7 @@
 # MOTION — suivi de développement
 
 Mission du 21 décembre 2026. Branche : `development/motion-foundation`.
+Commit local des développements et des preuves : `ae29883`.
 Budget : 0 €. Travail local ; aucune publication, écriture distante ou nouvelle automatisation autorisée.
 
 ## Point de départ vérifié
@@ -204,7 +205,7 @@ Rendus réellement inspectés : réglages à 390 et 1280 px, Express, Recovery, 
 
 Deux modules JavaScript autonomes ajoutés, sans dépendance de production, sans changement de framework. Le serveur de test n'utilise que les bibliothèques standard Node/Python et Playwright déjà installé. Deux champs locaux optionnels sont validés ; aucune migration destructive, table, colonne, RPC ou règle distante n'est modifiée.
 
-Les modifications précédentes de déconnexion/Coach/Premium ont été conservées et vérifiées. Les nouvelles fonctionnalités passent par les composants et validations existants. Les changements et les preuves sont préparés sur la branche dédiée ; aucun push ni fusion sur main. Aucun coût, abonnement, paiement, script publicitaire réel ou automatisation externe ajouté.
+Les modifications précédentes de déconnexion/Coach/Premium ont été conservées et vérifiées. Les nouvelles fonctionnalités passent par les composants et validations existants. Les développements et leurs preuves sont enregistrés dans le commit local `ae29883` sur la branche dédiée ; ce bilan est finalisé dans un commit documentaire distinct. Aucun push ni fusion sur main. Aucun coût, abonnement, paiement, script publicitaire réel ou automatisation externe ajouté.
 
 ## Prochains lots locaux
 
