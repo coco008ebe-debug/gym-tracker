@@ -2931,3 +2931,6 @@ html[data-performance=performance] :is(.mtThanksParticle,.m1067-credits-orbit){d
 .motion-food-row input[type=checkbox]{flex:none}
 .motion-food-row>button{width:auto;flex:none;padding:8px;font-size:12px;min-height:44px}
 @media(min-width:1024px){html body.d3-desktop #app .g99-details>.settings-card:has(.motion-quality-options){grid-column:1/-1}}
+html body .mtLegal .mtSocialLinks .mtSocialDiscord{grid-column:1/-1;color:#4752c4!important}
+html[data-appearance=dark] body .mtLegal .mtSocialLinks .mtSocialDiscord{color:#b9bdff!important}
+html body .mtLegal .mtSocialLinks .mtSocialDiscord circle{fill:currentColor;stroke:none}

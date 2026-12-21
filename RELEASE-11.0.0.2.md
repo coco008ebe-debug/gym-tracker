@@ -28,3 +28,8 @@ Le contrôle de production précédent confirme le projet Cloudflare **gymtracke
 Préparation vérifiée : syntaxe JavaScript, cohérence version/cache, passage de 11.0.0.1 à 11.0.0.2, absence de fenêtre automatique, consultation explicite des notes, contrôles unitaires, parcours Premium/Coach/Express/Recovery/Nutrition et fonctionnement PWA hors connexion réussis.
 
 Ce document décrit la préparation avant envoi. Le résultat effectif de la publication est donné par le contrôle Cloudflare Pages associé au commit de `main` et par le rapport final de la conversation ; il ne se déduit pas de la seule présence de ce fichier.
+
+## Ajout Discord
+
+Ajout et publication immédiate autorisés ensuite par l'utilisateur : `https://discord.gg/nhA2Nkryzp`.
+Le lien rejoint Instagram et TikTok dans le pied de page commun, avec ouverture dans un nouvel onglet et icône dédiée. Version conservée : **11.0.0.2** ; build/cache actualisés à **302** pour distribuer ce changement aux installations PWA.
