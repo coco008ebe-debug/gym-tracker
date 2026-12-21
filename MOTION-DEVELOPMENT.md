@@ -224,3 +224,31 @@ Ces tâches restent autorisées par la mission, mais ne sont pas déclarées ré
 | QA-02 — Appareils et navigateurs supplémentaires | BLOCKED | Outils/appareils disponibles | Exécuter WebKit/Firefox et les parcours physiques iOS/Android ; ne pas assimiler Chromium à ces plateformes |
 
 Les évolutions distantes, la vérification du domaine public protégé et la publication restent dans la liste des blocages/autorisations ci-dessus.
+
+## Lot MOTION-019 à MOTION-031 — intégration locale en cours
+
+Branch : `development/motion-foundation`. Version applicative ciblée : `11.0.0.3`. Aucun changement commercial, publication ou base distante.
+
+| ID | Etat | Perimetre realise | Fichiers / preuve |
+| --- | --- | --- | --- |
+| MOTION-020 | IN_PROGRESS | Export JSON categorise, import formatte v1, copie de securite avant remplacement, avertissements de confidentialite | `motion-next.js`, `motion-next.css`, test unitaire prévu |
+| MOTION-024 | IN_PROGRESS | Diagnostic local stockage, PWA, navigateur, ecran, service worker, rapport copie/téléchargement | `motion-next.js` |
+| MOTION-030 | IN_PROGRESS | Textes, contrastes, reduction mouvement/verre/flou, espacement et boutons persistants | `motion-next.js`, `motion-next.css`, `app.js` |
+| MOTION-027 | IN_PROGRESS | Profils de materiel multiples, inventaire local et suppression | `motion-next.js` |
+| MOTION-026 | IN_PROGRESS | Templates locaux, duplication/sauvegarde dans les programmes existants | `motion-next.js`, integration Sport |
+| MOTION-028 | IN_PROGRESS | Vue planning locale et export ICS | `motion-next.js` |
+| MOTION-021 | IN_PROGRESS | Recommandations fondees sur les charges historiques compatibles et historique des decisions | `motion-next.js` |
+| MOTION-019 | IN_PROGRESS | Creation locale de parcours, phases, durees, avancement et archivage | `motion-next.js` |
+| MOTION-023 | IN_PROGRESS | Preferences Gym Focus, distinctions Essential/Immersive/Night, reuse du moteur Live existant | `motion-next.js` |
+| MOTION-022 | IN_PROGRESS | Mesures locales, filtres dans l'ecran de progression, suppression et avertissements; photos strictement privées non encore incluses dans cette sauvegarde | `motion-next.js` |
+| MOTION-025 | IN_PROGRESS | Replay interactif base sur l'historique reel, scenes suivant/precedent/pause | `motion-next.js` |
+| MOTION-031 | IN_PROGRESS | Dictionnaire local accent-insensitive, categories, termes associes | `motion-next.js`, test unitaire |
+| MOTION-029 | IN_PROGRESS | Assistant local relie aux fonctions reelles et au centre d'aide | `motion-next.js`, integration Help |
+
+Tests attendus : syntaxe JS, `tests/motion_next_unit.cjs`, suites existantes motion/intelligence/nutrition/storage/PWA. Aucun test navigateur n'est declare réussi sans execution effective.
+
+Lot 11.0.0.3 : les intégrations initiales sont implémentées, mais plusieurs critères nécessitent encore des tests navigateur complets et des approfondissements fonctionnels avant statut VERIFIED.
+
+### Correction de la barre Sport
+
+La barre `Programme / Mes programmes / Exercices / Coach / Historique` reste maintenant sur une rangée unique, avec défilement horizontal discret sur les écrans où les cinq libellés ne peuvent pas tenir. Les règles mobiles à deux colonnes ont été supprimées. Correction vérifiée par syntaxe, suite de mise en page et absence d’erreur de whitespace.

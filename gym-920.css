@@ -794,3 +794,5 @@ body[data-screen=nutrition] #app .gn-v8:has(.nv8-library) .gn-header>button:last
 /* Sport shortcuts: final override after legacy responsive navigation rules. */
 @media(min-width:761px){html body #app[data-screen="program"] .gtsp-shell>.gtsp-tabs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;padding:8px!important;border:1px solid var(--line)!important;border-radius:16px!important;background:var(--panel)!important;}
 html body #app[data-screen="program"] .gtsp-shell>.gtsp-tabs>button{width:100%!important;min-width:0!important;max-width:none!important;white-space:nowrap!important}}
+html body #app .gtsp-shell>.gtsp-tabs{flex-wrap:nowrap!important}
+@media(max-width:760px){html body #app .gtsp-shell>.gtsp-tabs{grid-template-columns:repeat(5,minmax(92px,1fr))!important}}

@@ -550,9 +550,11 @@ html body #app .g99-personal .g99-save{border-radius:17px;padding:14px}
  html body.d3-desktop #app .hp3.home-v7>*{min-width:0}
 }
 /* Barre de raccourcis Sport : cinq accès alignés sur une seule rangée. */
-html body #app .gtsp-shell>.gtsp-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:stretch;width:100%;margin:0 0 12px;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
-html body #app .gtsp-shell>.gtsp-tabs>button{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:44px;padding:9px 10px;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--muted);white-space:nowrap}
+html body #app .gtsp-shell>.gtsp-tabs{display:grid;grid-template-columns:repeat(5,minmax(92px,1fr));gap:8px;align-items:stretch;width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;margin:0 0 12px;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--panel);scrollbar-width:none}
+html body #app .gtsp-shell>.gtsp-tabs::-webkit-scrollbar{display:none}
+html body #app .gtsp-shell>.gtsp-tabs>button{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;min-width:92px;min-height:44px;padding:9px 6px;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body #app .gtsp-shell>.gtsp-tabs>button.chosen{background:color-mix(in srgb,var(--gym-accent-solid) 13%,var(--panel));border-color:color-mix(in srgb,var(--gym-accent-solid) 20%,var(--line));color:var(--gym-accent-text)}
 html body #app .gtsp-shell>.gtsp-tabs>button svg{width:18px;height:18px;flex:none}
-@media(max-width:760px){html body #app .gtsp-shell>.gtsp-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px}html body #app .gtsp-shell>.gtsp-tabs>button{white-space:normal;min-height:46px;font-size:12px}}
-@media(max-width:420px){html body #app .gtsp-shell>.gtsp-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html body #app .gtsp-shell>.gtsp-tabs>button>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:760px){html body #app .gtsp-shell>.gtsp-tabs{grid-template-columns:repeat(5,minmax(92px,1fr));gap:5px;padding:6px}html body #app .gtsp-shell>.gtsp-tabs>button{white-space:nowrap;min-height:46px;font-size:12px}}
+@media(max-width:420px){html body #app .gtsp-shell>.gtsp-tabs{grid-template-columns:repeat(5,minmax(92px,1fr));gap:5px}}

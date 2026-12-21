@@ -4,7 +4,7 @@ Application personnelle de suivi de musculation.
 
 Le suivi de la mission MOTION du 21 décembre 2026, l'inventaire des modules,
 les vérifications et les limites sont dans [MOTION-DEVELOPMENT.md](MOTION-DEVELOPMENT.md).
-Le développement courant conserve la version applicative `11.0.0.2` ; aucune publication automatique.
+Le développement courant conserve la version applicative `11.0.0.3` ; aucune publication automatique.
 
 Les adaptateurs `motion-intelligence.js` et `motion-nutrition.js` réutilisent le
 catalogue, les bilans, les programmes, le planificateur alimentaire et Workout Live.
