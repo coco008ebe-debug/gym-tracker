@@ -1077,3 +1077,6 @@ html body.d3-desktop #app .g99-settings-shell .g99-settings-sidebar::-webkit-scr
 @media(min-width:680px) and (max-width:1023px),(min-width:680px) and (pointer:coarse){html body #app .hp3.home-v7.m12-compact-home{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
 @media(min-width:680px) and (max-width:1023px),(min-width:680px) and (pointer:coarse){html body #app .hp3.home-v7.m12-compact-home>[data-m12-width=half]:not(.m12-ghost){grid-column:span 1!important}html body #app .hp3.home-v7.m12-compact-home>[data-m12-width=full]:not(.m12-ghost){grid-column:1/-1!important}}
+
+/* Match the legacy ID-specific session rule; compact reading order wins. */
+@media (max-width:1023px), (pointer:coarse){html body #app .hp3.home-v7.m12-compact-home>#hp3Session{order:0!important;grid-row:auto!important;grid-column:1/-1!important}}
