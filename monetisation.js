@@ -251,6 +251,14 @@
     const wanted=[];
     clearRestExpiry();
     if(!premiumActive() && page==='work'){workoutPlacement(app,wanted)}
+    else if(!premiumActive() && !state.draft && page==='program'){
+      // One reserved slot, immediately before the weekly programme.
+      const week=app.querySelector('.gt91-week');
+      const heading=[...app.querySelectorAll('h2')].find(n=>n.textContent.trim()==='Programme habituel');
+      const base=heading?.nextElementSibling;
+      const anchor=base?.matches('.gtsp-card')?base:week?.previousElementSibling;
+      if(week&&anchor&&anchor!==week&&!anchor.matches('[data-gtm-card]'))wanted.push([anchor,'program-0','display']);
+    }
     else if(!premiumActive() && !state.draft && page==='library'){
       const grid=app.querySelector('#gtspResults .el3-results');
       if(grid){
@@ -258,7 +266,7 @@
         for(let i=catalogInterval-1;i<cards.length;i+=catalogInterval)
           {const slot=Math.floor(i/catalogInterval);wanted.push([cards[i],page+'-'+slot,slot%4===0?'video':'display'])}
       }
-    } else if(!premiumActive() && !state.draft && Object.hasOwn(limits,page) &&
+    } else if(!premiumActive() && !state.draft && Object.hasOwn(limits,page) && page!=='program' &&
       !(page==='sportDetail' && (typeof gtSport==='undefined'||gtSport.stage||gtSport.section!==0)) &&
       !(page==='nutrition' && (typeof gn==='undefined'||gn.view!=='main'||![0,3,4].includes(gn.tab))) &&
       !(['coach','sportCoach'].includes(page) && (typeof c2Tab==='undefined'||!['home','recs','plateaus','recovery','program'].includes(c2Tab)))) {
@@ -278,16 +286,10 @@
         }
       }
     }
-    if(!premiumActive()&&!state.draft&&['program','sportCoach','library'].includes(page)&&!wanted.length){
+    if(!premiumActive()&&!state.draft&&['sportCoach','library'].includes(page)&&!wanted.length){
       const host=flowHost(app)||app;
       const anchor=[...host.children].filter(n=>!n.matches(owned+',script,style,[hidden]')&&n.getClientRects().length&&n.offsetHeight>=24).find(n=>!n.matches('h1,h2,h3,.gtsp-tabs,.gym-unified,nav'))||host.lastElementChild;
       if(anchor&&!anchor.matches(owned))wanted.push([anchor,page+'-0','display']);
-    }
-    if(!premiumActive()&&!state.draft&&page==='program'){
-      const tools=app.querySelector('.m55-sport-tools');
-      const coach=tools?.previousElementSibling?.matches('.gtsp-coach')?tools.previousElementSibling:null;
-      const anchor=coach||tools;
-      if(tools&&tools.getClientRects().length&&tools.offsetHeight>=48&&!wanted.some(([a])=>a===anchor))wanted.push([anchor,'program-tools-0','display']);
     }
     const existing=new Map([...app.querySelectorAll('.gtm-ad[data-gtm-placement]')].map(n=>[n.dataset.gtmPlacement,n]));
     for(const [anchor,id,format='display'] of wanted){
