@@ -2979,3 +2979,38 @@ html body #app .m12-organized>.m12-ghost{position:fixed!important;box-sizing:bor
 .m12-ghost{box-sizing:border-box!important;max-width:none!important;max-height:none!important;margin:0!important;min-width:0!important;min-height:0!important;transform-origin:top left;pointer-events:none!important;animation:none!important;transition:none!important}
 
 @media(max-width:759px){html body #app .m12-organized>[data-m12-custom-size=true][data-m12-width=half]:not(.m12-ghost){width:88%!important;align-self:center;justify-self:center;margin-inline:auto!important}}
+
+/* Progression: one full-width dashboard; compact cards share a complete row. */
+html body #app .g92-progress #progressContent:has(>.m1085-overview),
+html body #app .g92-progress #progressContent.m12-progress-content{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:start;
+ width:100%;max-width:none;min-width:0;gap:14px
+}
+html body #app .g92-progress #progressContent>:is(.m1085-overview,.m1097-progress,.m12-unified-tools,.gtm-ad){
+ grid-column:1/-1!important;width:100%;max-width:none;min-width:0;box-sizing:border-box
+}
+html body #app .g92-progress .m12-progress-grid{width:100%;max-width:none;min-width:0;box-sizing:border-box;gap:14px}
+html body #app .g92-progress .m12-progress-grid>.m12-wrap>.m1085-fold{width:100%;box-sizing:border-box;margin:0}
+@media(min-width:760px){
+ html body #app .g92-progress .m12-progress-grid{grid-template-columns:repeat(12,minmax(0,1fr));align-items:stretch}
+ html body #app .g92-progress .m12-progress-grid>[data-m12-span=full]:not(.m12-ghost){grid-column:1/-1!important;width:100%!important;max-width:none;margin-inline:0!important}
+ html body #app .g92-progress .m12-progress-grid>[data-m12-span=half]:not(.m12-ghost){grid-column:span 6!important;width:100%!important;max-width:none;margin-inline:0!important}
+ html body #app .g92-progress .m12-progress-grid>.m12-wrap[data-m12-span=half]{display:flex;flex-direction:column}
+ html body #app .g92-progress .m12-progress-grid>.m12-wrap[data-m12-span=half]>.m1085-fold{flex:1}
+ html body #app .g92-progress .m12-progress-grid .mnext-actions{margin-bottom:0}
+ html body #app .g92-progress .m12-progress-grid .mnext-actions>button{flex:1 1 125px;min-width:0;white-space:normal}
+ html body #app .g92-progress .m12-progress-grid .m1085-overview-links{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html body #app .g92-progress .m12-progress-grid [data-m12-span=full] .m1085-muscles{
+  display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);column-gap:24px;align-items:start
+ }
+ html body #app .g92-progress .m12-progress-grid [data-m12-span=full] .m1085-muscles>h2,
+ html body #app .g92-progress .m12-progress-grid [data-m12-span=full] .m1085-muscles>small{grid-column:1/-1}
+ html body #app .g92-progress .m12-progress-grid [data-m12-span=full] .m1085-muscles>.motion-progress-anatomy{grid-column:1;grid-row:3;max-width:330px;align-self:center}
+ html body #app .g92-progress .m12-progress-grid [data-m12-span=full] .m1085-muscles>.m1085-muscle-legend{grid-column:1;grid-row:4}
+ html body #app .g92-progress .m12-progress-grid [data-m12-span=full] .m1085-muscles>.m1085-muscle-rows{grid-column:2;grid-row:3/span 2;align-self:center}
+ html body #app .g92-progress .m12-progress-grid [data-m12-span=full] .m1085-muscles>small:last-child{grid-row:5}
+ html body #app .g92-progress .m12-progress-grid>.progress-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:759px){
+ html body #app .g92-progress .m12-progress-grid{grid-template-columns:minmax(0,1fr)}
+}

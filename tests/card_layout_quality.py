@@ -18,6 +18,23 @@ with sync_playwright() as pw:
             p.evaluate('(x)=>go(x)',page)
             p.wait_for_selector('.m12-unified-tools')
             assert p.locator('.m12-unified-tools').count()==1,(width,page,'duplicate toolbar')
+            if page=='stats':
+                p.wait_for_selector('.m12-progress-grid > .m1097-progress')
+                metrics=p.evaluate("""()=>{
+                    const grid=document.querySelector('.m12-progress-grid'),outer=document.querySelector('#progressContent');
+                    return {grid:grid.getBoundingClientRect().width,outer:outer.getBoundingClientRect().width,
+                        spans:[...grid.children].filter(n=>!n.hidden&&n.dataset.m12Span).map(n=>n.dataset.m12Span)}
+                }""")
+                assert abs(metrics['grid']-metrics['outer'])<3,(width,'half-width overview',metrics)
+                if width>=760:
+                    spans=metrics['spans'];i=0
+                    while i<len(spans):
+                        if spans[i]=='half':
+                            assert i+1<len(spans) and spans[i+1]=='half',(width,'orphan half row',spans)
+                            i+=2
+                        else:i+=1
+                    assert 'half' in spans,(width,'no two-column widgets',spans)
+
             p.locator('.m12-unified-tools button').first.click()
             p.wait_for_selector('.m12-handle')
             assert p.locator('.m12-unified-tools').count()==1
