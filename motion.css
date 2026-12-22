@@ -2934,3 +2934,20 @@ html[data-performance=performance] :is(.mtThanksParticle,.m1067-credits-orbit){d
 html body .mtLegal .mtSocialLinks .mtSocialDiscord{grid-column:1/-1;color:#4752c4!important}
 html[data-appearance=dark] body .mtLegal .mtSocialLinks .mtSocialDiscord{color:#b9bdff!important}
 html body .mtLegal .mtSocialLinks .mtSocialDiscord circle{fill:currentColor;stroke:none}
+
+/* Shared card organization controls, on touch and desktop. */
+#app .m12-unified-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0;justify-content:flex-end}
+#app .m12-unified-tools small{color:var(--muted)}
+#app .m12-edit-card{position:relative;outline:1px dashed var(--line);outline-offset:-1px}
+#app .m12-edit-card>.m12-handle{position:absolute;top:6px;right:6px;z-index:5;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);touch-action:none;cursor:grab}
+#app .m12-dragging{opacity:.25}
+.m12-ghost{position:fixed!important;z-index:2000!important;pointer-events:none!important;overflow:hidden!important;opacity:.97!important;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px #0004;animation:none!important;rotate:0deg!important}
+.m12-ghost *{pointer-events:none!important}
+@media(prefers-reduced-motion:no-preference){
+ html[data-motion=on] #app .m12-editing>.m12-edit-card:not(.m12-dragging){animation:m12Wiggle .3s ease-in-out infinite alternate;transform-origin:50% 30%}
+ html[data-motion=on] #app .m12-editing>.m12-edit-card:nth-child(even){animation-direction:alternate-reverse}
+ @keyframes m12Wiggle{from{rotate:-.35deg}to{rotate:.35deg}}
+}
+#app .m12-wrap{min-width:0}
+#app .m12-wrap>.hp3-card{width:100%;height:100%}
+#app .m12-edit-card{padding-top:48px}
