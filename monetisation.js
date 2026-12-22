@@ -301,8 +301,8 @@
     existing.forEach(n=>n.remove());
   }
   const legacyRanks=[[0,'Bronze','#bd8a61'],[1,'Silver','#c4d2e0'],[3,'Gold','#efc46b'],[6,'Platinum','#b9ece7'],[12,'Diamond','#75d8ff'],[24,'Royal','#c19aff'],[36,'Elite','#ff6587'],[60,'Legend','#ffcb75'],[120,'Immortal','#e5d5ff']];
-  function legacyRead(){try{const v=JSON.parse(localStorage.getItem(trialKey()+'.legacy')||'{}');if(v.badge===false)v.ring=false;return v}catch{return {}}}
-  function legacySave(v){try{localStorage.setItem(trialKey()+'.legacy',JSON.stringify(v))}catch{}}
+  function legacyRead(){try{const v=JSON.parse(localStorage.getItem(trialKey()+'.legacy')||'{}');if(!v||typeof v!=='object'||Array.isArray(v))return {};if(v.badge===false)v.ring=false;return v}catch{return {}}}
+  function legacySave(v){try{localStorage.setItem(trialKey()+'.legacy',JSON.stringify(v));return true}catch{return false}}
   function legacyInfo(){
     const v=legacyRead(),ent=verified()?window.gymAdEntitlement?.():null;
     const start=Number(ent?.startedAt||(!verified()?v.start:0)),life=verified()?ent?.lifetime===true:v.life===true;
@@ -326,9 +326,40 @@
     if(i>=6)art+='<path d="M45 94L60 108L75 94L60 100Z" fill="'+c+'"/>';
     return art+'</svg>';
   }
-  function legacySettings(){const box=el('section','gtm-premium');box.dataset.gtmCard='legacy';box.style.cssText='display:grid;gap:12px;padding:16px';box.append(el('strong','','Personnaliser mon emblème Premium'));const v=legacyRead();let ring;
-    for(const [key,label] of [['badge','Afficher mon emblème'],['ring','Afficher le cercle de progression'],['time','Afficher mon ancienneté'],['pattern','Afficher le motif Premium'],['fx','Animations Premium']]){const row=el('label','',label),input=el('input');input.type='checkbox';input.checked=v[key]!==false&&(key!=='ring'||v.badge!==false);row.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:12px';row.append(input);box.append(row);if(key==='ring'){ring=input;input.disabled=v.badge===false}input.onchange=()=>{v[key]=input.checked;if(key==='badge'){if(!input.checked){v.ring=false;ring.checked=false}ring.disabled=!input.checked}legacySave(v);decoratePremiumHero(document.getElementById('app'))}}
-    return box;
+  const premiumPalettes={auto:['Évolution','#d6a5bd'],bordeaux:['Bordeaux','#b75685'],amethyst:['Améthyste','#a994ff'],ocean:['Océan','#5bb6ed'],emerald:['Émeraude','#57cfa2'],copper:['Cuivre','#e9a47e'],rose:['Quartz rose','#f2a5be'],ice:['Glacier','#a6e3ef'],gold:['Or','#f4ce79'],graphite:['Graphite','#b2b9cb'],coral:['Corail','#f28b91'],lime:['Olive','#bbd58b']};
+  const premiumPatterns={lines:['Diagonales','repeating-linear-gradient(135deg,transparent 0 24px,#ffffff15 25px 26px,transparent 27px 48px)'],dots:['Constellation','radial-gradient(circle,#ffffff22 1px,transparent 1.7px) 0 0/19px 19px'],grid:['Grille','linear-gradient(#ffffff15 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#ffffff15 1px,transparent 1px) 0 0/24px 24px'],waves:['Ondes','repeating-radial-gradient(ellipse at 100% 100%,transparent 0 22px,#ffffff19 23px 24px,transparent 25px 46px)'],none:['Uni','linear-gradient(transparent,transparent)']};
+  function premiumColor(key,fallback){return key&&key!=='auto'&&Object.hasOwn(premiumPalettes,key)?premiumPalettes[key][1]:fallback}
+  function premiumIdentity(target,x){
+    const v=x.v,p=v.pattern===false?'none':Object.hasOwn(premiumPatterns,v.motif)?v.motif:'lines';
+    target.style.setProperty('--legacy',premiumColor(v.emblemColor,x.c));
+    target.style.setProperty('--mt-cover',premiumColor(v.coverColor,x.c));
+    target.style.setProperty('--mt-pattern',premiumPatterns[p][1]);
+    target.dataset.mtSize=['compact','normal','large'].includes(v.size)?v.size:'normal';
+    target.dataset.mtLayout=['left','center','right'].includes(v.layout)?v.layout:'right';
+    target.classList.toggle('mtPremiumGlow',v.glow!==false);
+  }
+  function mountPremiumSettings(app){
+    const host=app.querySelector('#mtPremiumSettingsHost');if(!host)return;
+    const owner=trialKey(),active=premiumActive(),isVerified=verified(),key=JSON.stringify([owner,active,isVerified,trial()]);
+    if(host.dataset.mtMounted===key)return;
+    host.dataset.mtMounted=key;host.replaceChildren();
+    const status=el('div','mtPSStatus'),copy=el('div','mtPSStatusCopy');
+    copy.append(el('small','',active?(isVerified?'ABONNEMENT ACTIF':'SIMULATION LOCALE ACTIVE'):'OFFRE GRATUITE'),el('strong','',active?'MOTION Premium':'Découvre MOTION Premium'),el('p','',active?'Profite de ton espace sans publicité et personnalise ton profil.':'Une expérience sans publicité et des options exclusives de personnalisation.'));
+    status.append(copy,btn(active?'Gérer mon Premium':'Découvrir / simuler',openPremium));host.append(status);
+    if(!active){const info=el('div','mtPSLocked');info.append(el('strong','','Options réservées à Premium'),el('p','','Palette de la bannière et de l’emblème, motifs, effets lumineux, taille, position, ancienneté et animations. Active Premium ou sa simulation locale pour les personnaliser.'));host.append(info);return}
+    const preview=el('div','mtPSPreview'),previewTitle=el('small','mtPSPreviewLabel','APERÇU DE TON PROFIL'),signature=el('div','mtPremiumSignature');
+    preview.append(previewTitle,signature);host.append(preview);
+    let v=legacyRead();const feedback=el('p','mtPSFeedback');feedback.setAttribute('role','status');
+    function paint(){const x={...legacyInfo(),v};premiumIdentity(preview,x);preview.classList.toggle('mtLegacyFx',v.fx!==false);signature.replaceChildren();if(v.badge!==false)signature.innerHTML=legacySvg({...x,c:premiumColor(v.emblemColor,x.c)});const labels=el('div','mtPremiumSignatureCopy');labels.append(el('strong','','PREMIUM'));if(v.badge!==false)labels.append(el('small','',x.name.toUpperCase()));if(v.time!==false)labels.append(el('small','',x.age));if(!isVerified)labels.append(el('small','','Essai local'));signature.append(labels)}
+    function save(){if(owner!==trialKey()||!premiumActive()){host.dataset.mtMounted='';mountPremiumSettings(app);return}feedback.textContent=legacySave(v)?'Préférences enregistrées sur cet appareil.':'Impossible d’enregistrer sur cet appareil.';paint();decoratePremiumHero(app)}
+    function group(title,desc){const box=el('section','mtPSGroup');box.append(el('h3','',title),el('p','',desc));host.append(box);return box}
+    function palette(box,key,label){box.append(el('strong','mtPSLabel',label));const grid=el('div','mtPSSwatches');for(const [id,[name,color]] of Object.entries(premiumPalettes)){const b=el('button','mtPSSwatch');b.type='button';b.setAttribute('aria-label',name);b.setAttribute('aria-pressed',String((v[key]||'auto')===id));const dot=el('span','mtPSDot');dot.style.background=color;b.append(dot,el('small','',name));b.onclick=()=>{v[key]=id;for(const item of grid.children)item.setAttribute('aria-pressed',String(item===b));save()};grid.append(b)}box.append(grid)}
+    function choices(box,key,label,entries,fallback){const row=el('label','mtPSSelect');row.append(el('span','',label));const select=el('select');for(const [id,name] of entries){const opt=el('option','',name);opt.value=id;select.append(opt)}select.value=entries.some(([id])=>id===v[key])?v[key]:fallback;select.onchange=()=>{v[key]=select.value;if(key==='motif')v.pattern=select.value!=='none';save()};row.append(select);box.append(row)}
+    const colors=group('Couleurs Signature','L’évolution de ton rang reste basée sur ton ancienneté.');palette(colors,'coverColor','Bannière');palette(colors,'emblemColor','Emblème');
+    const look=group('Style de profil','Choisis une composition et un motif.');choices(look,'motif','Motif',Object.entries(premiumPatterns).map(([id,[label]])=>[id,label]),v.pattern===false?'none':'lines');choices(look,'size','Taille de l’emblème',[['compact','Compacte'],['normal','Standard'],['large','Grande']],'normal');choices(look,'layout','Position de la signature',[['left','Gauche'],['center','Centre'],['right','Droite']],'right');
+    const display=group('Visibilité et effets','Affiche uniquement les éléments que tu souhaites.');let ring;
+    for(const [k,label,desc] of [['badge','Emblème Premium','Symbolise ton rang.'],['ring','Cercle de progression','Suit ton ancienneté.'],['time','Ancienneté','Affiche la durée de ton abonnement.'],['glow','Halo lumineux','Ajoute un reflet autour de la signature.'],['fx','Animations','Anime subtilement ton emblème.']]){const row=el('label','mtPSToggle'),copy=el('span','mtPSToggleCopy'),input=el('input');copy.append(el('strong','',label),el('small','',desc));input.type='checkbox';input.checked=v[k]!==false;if(k==='ring'){ring=input;input.disabled=v.badge===false}input.onchange=()=>{v[k]=input.checked;if(k==='badge'&&ring){if(!input.checked){v.ring=false;ring.checked=false}ring.disabled=!input.checked}save()};row.append(copy,input);display.append(row)}
+    const actions=el('div','mtPSActions');actions.append(btn('Ouvrir Avatar Studio',()=>go('avatar')),btn('Réinitialiser la personnalisation',()=>{if(owner!==trialKey()||!premiumActive())return;if(!confirm('Rétablir les styles Premium par défaut ?'))return;for(const k of ['badge','ring','time','pattern','fx','coverColor','emblemColor','motif','size','layout','glow'])delete v[k];if(legacySave(v)){host.dataset.mtMounted='';mountPremiumSettings(app)}else feedback.textContent='Impossible d’enregistrer sur cet appareil.'}));host.append(actions,feedback);paint();
   }
   function decoratePremiumHero(app){
     if(!app)return;
@@ -341,7 +372,7 @@
       hero.classList.toggle('mtPremiumBanner',active);
       hero.classList.toggle('mtLegacyFx',active&&v.fx!==false);
       hero.classList.remove('mtLegacyPattern');
-      hero.style.setProperty('--legacy',active?x.c:'#a4a8b7');
+      if(active)premiumIdentity(hero,x);else{hero.style.setProperty('--legacy','#a4a8b7');hero.classList.remove('mtPremiumGlow');delete hero.dataset.mtSize;delete hero.dataset.mtLayout;}
       cover.classList.add('mtIdentityCover');
       cover.classList.toggle('mtIdentityPattern',active&&v.pattern!==false);
       let badge=hero.querySelector('.mtPremiumSignature');
@@ -349,7 +380,7 @@
       if(badge?.dataset.legacy===key&&badge.parentElement===cover)continue;
       if(badge)badge.remove();
       badge=el('div','mtPremiumSignature');badge.dataset.legacy=key;badge.dataset.gtmLegacy='1';
-      if(active&&v.badge!==false)badge.innerHTML=legacySvg(x);
+      if(active&&v.badge!==false)badge.innerHTML=legacySvg({...x,c:premiumColor(v.emblemColor,x.c)});
       const copy=el('div','mtPremiumSignatureCopy');
       copy.append(el('strong','',active?'PREMIUM':'MEMBRE'));
       if(active&&v.badge!==false)copy.append(el('small','mtIdentityRank',x.name.toUpperCase()));
@@ -575,7 +606,7 @@
     if(setup){clearRestExpiry();app.querySelectorAll('.gtm-ad').forEach(n=>n.remove());return;}
     if(typeof page==='undefined'||typeof state==='undefined'||!state.profile?.setupComplete){clearRestExpiry();app.querySelectorAll('.gtm-ad').forEach(n=>n.remove());return;}
     coachPrevention();
-    if(active&&['home','profile','settings'].includes(page)&&!(page==='profile'&&typeof gp3PublicPreview!=='undefined'&&gp3PublicPreview)){
+    if(premiumActive()&&['home','profile','settings'].includes(page)&&!(page==='profile'&&typeof gp3PublicPreview!=='undefined'&&gp3PublicPreview)){
       const banner=el('section','gtm-premium mtPass');banner.dataset.gtmCard='trial';
       const copy=el('div','gtm-copy');copy.append(el('small','gtm-kicker','MOTION. / PREMIUM'),el('strong','','Ton espace Premium'),el('p','','Profite de MOTION sans emplacement publicitaire.'));
       banner.append(mark(),copy,btn('Gérer',openPremium));
@@ -598,7 +629,7 @@
       
       if(typeof showcaseTarget!=='undefined' && typeof gymSession!=='undefined' && showcaseTarget===gymSession?.user.id && hero)hero.after(rewards());
     }
-    if(premiumActive()&&page==='settings')app.append(legacySettings());
+    if(page==='settings')mountPremiumSettings(app);
     decoratePremiumHero(app);
     placeAds(app);
   }

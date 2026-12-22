@@ -534,3 +534,51 @@ html body #d3Sidebar [data-mt-coach-time]{font-variant-numeric:tabular-nums}
  html[data-appearance] body #app .mtCoachTrialBar{flex-wrap:wrap;gap:8px 12px}
  html[data-appearance] body #app .mtCoachTrialBar>button{width:100%;min-height:44px}
 }
+
+/* MOTION Signature Premium — layout confined to the active settings panel. */
+html body #app #mtPremiumSettingsHost{display:grid;gap:16px;min-width:0;width:100%;box-sizing:border-box;color:var(--ink)}
+html body #app #mtPremiumSettingsHost :is(.mtPSStatus,.mtPSGroup,.mtPSLocked){display:grid;gap:12px;min-width:0;padding:16px;border:1px solid var(--signature-edge,var(--line));border-radius:16px;background:var(--signature-group,var(--panel));box-sizing:border-box}
+html body #app #mtPremiumSettingsHost .mtPSStatus{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;background:linear-gradient(130deg,#47162e,#733257);color:#fff;border-color:#a85c7b}
+html body #app #mtPremiumSettingsHost .mtPSStatusCopy{display:grid;gap:5px;flex:1 1 200px;min-width:0}
+html body #app #mtPremiumSettingsHost .mtPSStatusCopy>strong{font-size:21px;color:#fff}
+html body #app #mtPremiumSettingsHost .mtPSStatusCopy>small{font-size:10px;letter-spacing:.11em;color:#ffe4ef}
+html body #app #mtPremiumSettingsHost .mtPSStatusCopy>p{color:#fbe2ec;font-size:13px;margin:0}
+html body #app #mtPremiumSettingsHost .mtPSStatus .gtm-button{background:#fff!important;color:#591c38!important;border:0!important;white-space:normal}
+html body #app #mtPremiumSettingsHost :is(.gtm-button,.mtPSSwatch,.mtPSSelect select){min-height:44px;max-width:100%;box-sizing:border-box}
+html body #app #mtPremiumSettingsHost :is(.mtPSGroup,.mtPSLocked)>h3{margin:0;color:var(--ink);font-size:16px;font-weight:650}
+html body #app #mtPremiumSettingsHost :is(.mtPSGroup,.mtPSLocked)>p,.mtPSFeedback{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+html body #app #mtPremiumSettingsHost .mtPSLabel{font-size:13px;color:var(--ink);margin-top:5px}
+html body #app #mtPremiumSettingsHost .mtPSSwatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:7px;min-width:0}
+html body #app #mtPremiumSettingsHost .mtPSSwatch{display:grid;place-items:center;gap:5px;min-width:0;padding:8px 4px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);box-shadow:none;white-space:normal}
+html body #app #mtPremiumSettingsHost .mtPSSwatch[aria-pressed=true]{border:2px solid var(--signature-rose,#aa4b71);padding:7px 3px;background:var(--signature-selected,var(--panel))}
+html body #app #mtPremiumSettingsHost .mtPSDot{width:24px;height:24px;border-radius:50%;border:1px solid #80808066}
+html body #app #mtPremiumSettingsHost .mtPSSwatch small{font-size:10px;color:var(--ink);line-height:1.2;text-align:center;overflow-wrap:anywhere}
+html body #app #mtPremiumSettingsHost :is(.mtPSSelect,.mtPSToggle){display:flex;justify-content:space-between;align-items:center;gap:10px;min-width:0;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);font-size:13px}
+html body #app #mtPremiumSettingsHost .mtPSSelect select{width:min(50%,190px);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px}
+html body #app #mtPremiumSettingsHost .mtPSToggleCopy{display:grid;gap:3px;min-width:0}
+html body #app #mtPremiumSettingsHost .mtPSToggleCopy small{color:var(--muted);font-size:11px}
+html body #app #mtPremiumSettingsHost .mtPSToggle input{appearance:none!important;flex:0 0 42px;width:42px!important;height:25px!important;min-height:0!important;margin:0!important;border:1px solid var(--line)!important;border-radius:99px!important;background:#777!important;position:relative;cursor:pointer}
+html body #app #mtPremiumSettingsHost .mtPSToggle input:checked{background:#9a3e68!important}
+html body #app #mtPremiumSettingsHost .mtPSToggle input:before{content:'';position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005}
+html body #app #mtPremiumSettingsHost .mtPSToggle input:checked:before{transform:translateX(17px)}
+html body #app #mtPremiumSettingsHost .mtPSToggle input:disabled{opacity:.45;cursor:not-allowed}
+html body #app #mtPremiumSettingsHost .mtPSActions{display:flex;gap:8px;flex-wrap:wrap}
+html body #app #mtPremiumSettingsHost .mtPSActions button{flex:1 1 180px;white-space:normal}
+html body #app #mtPremiumSettingsHost .mtPSPreview{display:grid;gap:16px;min-width:0;min-height:145px;padding:16px;border-radius:16px;isolation:isolate;color:#fff;box-sizing:border-box;background:var(--mt-pattern,linear-gradient(transparent,transparent)),radial-gradient(ellipse at 92% 10%,color-mix(in srgb,var(--mt-cover) 28%,#251e25),transparent 72%),linear-gradient(125deg,#211522,color-mix(in srgb,var(--mt-cover) 32%,#201720))}
+html body #app #mtPremiumSettingsHost .mtPSPreviewLabel{font-size:10px;letter-spacing:.12em;color:#fff}
+html body #app #mtPremiumSettingsHost .mtPSPreview .mtPremiumSignature{display:flex;align-items:center;gap:10px;margin:0;padding:0;border:0;background:transparent;color:#fff;min-width:0;box-shadow:none}
+html body #app .g99-profile .gp3-hero.mtPremiumBanner>.g99-cover.mtIdentityCover,
+html body #app .g99-profile .gp3-hero.mtPremiumBanner>.g99-cover.mtIdentityCover.mtIdentityPattern,
+html body #app .motion-vitrine-hero.mtPremiumBanner>.motion-vitrine-cover.mtIdentityCover,
+html body #app .motion-vitrine-hero.mtPremiumBanner>.motion-vitrine-cover.mtIdentityCover.mtIdentityPattern{background:var(--mt-pattern,linear-gradient(transparent,transparent)),radial-gradient(ellipse at 92% 10%,color-mix(in srgb,var(--mt-cover,var(--legacy)) 28%,#251e25),transparent 72%),linear-gradient(125deg,#211522,color-mix(in srgb,var(--mt-cover,var(--legacy)) 32%,#201720))!important}
+html body #app .mtPremiumBanner>.mtIdentityCover.mtIdentityPattern:after{content:none!important}
+html body #app :is(.mtPremiumBanner,.mtPSPreview)[data-mt-layout=left] .mtPremiumSignature{justify-content:flex-start!important}
+html body #app :is(.mtPremiumBanner,.mtPSPreview)[data-mt-layout=center] .mtPremiumSignature{justify-content:center!important}
+html body #app :is(.mtPremiumBanner,.mtPSPreview)[data-mt-layout=right] .mtPremiumSignature{justify-content:flex-end!important}
+html body #app :is(.mtPremiumBanner,.mtPSPreview)[data-mt-size=compact] .mtPremiumSignature>svg{width:clamp(42px,11vw,62px)!important;height:auto!important}
+html body #app :is(.mtPremiumBanner,.mtPSPreview)[data-mt-size=normal] .mtPremiumSignature>svg{width:clamp(52px,14vw,82px)!important;height:auto!important}
+html body #app :is(.mtPremiumBanner,.mtPSPreview)[data-mt-size=large] .mtPremiumSignature>svg{width:clamp(65px,18vw,104px)!important;height:auto!important}
+html body #app .mtPremiumGlow .mtPremiumSignature>svg{filter:drop-shadow(0 0 9px var(--legacy))}
+html body #app .mtPremiumBanner:not(.mtPremiumGlow) .mtPremiumSignature>svg{animation:none!important;filter:none!important}
+@media(prefers-reduced-motion:no-preference){html:not(.mtNoFx) body #app .mtPSPreview.mtLegacyFx.mtPremiumGlow .mtPremiumSignature>svg{animation:av53Emblem 3s ease-in-out infinite alternate}}
+@media(max-width:480px){html body #app #mtPremiumSettingsHost :is(.mtPSStatus,.mtPSGroup,.mtPSLocked){padding:12px}html body #app #mtPremiumSettingsHost .mtPSStatus .gtm-button{width:100%}html body #app #mtPremiumSettingsHost .mtPSSwatches{grid-template-columns:repeat(3,minmax(0,1fr))}}

@@ -1,4 +1,4 @@
-/* MOTION 11.0.0.0.54 ‚Äî scoped readability and safe-area fixes. */
+/* MOTION 11.0.0.0.54 √¢‚Ç¨‚Äù scoped readability and safe-area fixes. */
 html[data-appearance]{--m54-bg:#f8f6f5;--m54-card:#fff;--m54-field:#f1eeef;--m54-ink:#211b20;--m54-muted:#5d5159;--m54-accent:#681b40;--m54-edge:#cbbcc3;--m54-danger:#ad2538;--m54-danger-bg:#fff2f3}
 html[data-appearance=dark]{--m54-bg:#201c20;--m54-card:#2b252b;--m54-field:#362d34;--m54-ink:#fff5fa;--m54-muted:#decfd8;--m54-accent:#ffbad5;--m54-edge:#76616d;--m54-danger:#ff9eaa;--m54-danger-bg:#3a232b}
 html[data-appearance=dark][data-g98-palette=oled]{--m54-bg:#000;--m54-card:#141014;--m54-field:#211a20}
@@ -72,7 +72,7 @@ html[data-appearance] body #app .progress-screen>#progressCalendarHost+.gu-empty
 }
 
 
-/* MOTION 55 ‚Äî Date express: date + daily status, a single compact week; expand on demand. */
+/* MOTION 55 √¢‚Ç¨‚Äù Date express: date + daily status, a single compact week; expand on demand. */
 html[data-appearance] body #app #progressCalendarHost{min-width:0;margin:0!important}
 html[data-appearance] body #app .motion-calendar-card.m55-express{
   display:block!important;box-sizing:border-box;min-width:0;width:100%;height:auto!important;min-height:0!important;
@@ -255,7 +255,7 @@ html[data-appearance] body dialog.ms-confirm-dialog [data-gx-cancel]{grid-row:1;
 html[data-appearance] body dialog.ms-confirm-dialog [data-gx-confirm]{grid-row:1;grid-column:2;background:#681b40!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid #681b40!important}
 html[data-appearance] body dialog.ms-confirm-dialog [data-gx-confirm].gx-danger{background:#a51d34!important;border-color:#a51d34!important;color:white!important;-webkit-text-fill-color:white!important}
 
-/* MOTION .55 ‚Äî navigation Coach verrouill√©e et espace Premium. */
+/* MOTION .55 √¢‚Ç¨‚Äù navigation Coach verrouill√É¬©e et espace Premium. */
 html[data-appearance] body :is(.m55-lock-cross,.m55-social-cross,.av50-coach-card>b,.m55-premium-close){
  position:relative;box-sizing:border-box;flex:none;aspect-ratio:1;border-radius:50%!important;font-size:0!important;line-height:0!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
 }
@@ -425,7 +425,7 @@ html body #app .ie-settings .ie-chevron{margin-left:auto}
  html body.d3-desktop #app .ie-settings>.de-settings-group{display:block!important;grid-column:1!important;width:100%;margin:0 0 12px}
 }
 
-/* RÈglages reprennent la prÈsentation groupÈe de Profil / Mon espace. */
+/* R√©glages reprennent la pr√©sentation group√©e de Profil / Mon espace. */
 html body #app .g99-settings .g99-grid{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:0;align-items:stretch}
 html body #app .g99-settings .g99-settings-category{margin:20px 0 9px!important}
 html body #app .g99-settings .g99-card{border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:none}
@@ -477,7 +477,7 @@ html body #app .g99-settings .g99-settings-card .g99-settings-icon-target,
 html body #app .g99-settings .g99-settings-card .g99-settings-icon-palette{background:color-mix(in srgb,var(--g99-setting-tint) 14%,var(--panel));color:var(--g99-setting-tint);border:1px solid color-mix(in srgb,var(--g99-setting-tint) 22%,var(--line));border-radius:12px}
 
 
-/* Compte : une grille dense, avec une hauteur propre ‡ chaque carte. */
+/* Compte : une grille dense, avec une hauteur propre √† chaque carte. */
 html body.d3-desktop #app .g99-account{max-width:1120px;margin-inline:auto}
 html body.d3-desktop #app .g99-account .g99-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:12px}
 html body.d3-desktop #app .g99-account .g99-card{height:auto;min-height:0;align-self:start;padding:14px;border-radius:16px}
@@ -494,7 +494,7 @@ html body.d3-desktop #app .g99-account .g99-card p{line-height:1.45}
 
 @media(max-width:620px){html body #app .g99-account .g99-grid{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:10px;align-items:start}html body #app .g99-account .g99-card{height:auto;min-height:0;padding:14px;border-radius:17px}html body #app .g99-account .g99-card .g99-section-head{gap:10px;margin-bottom:8px}html body #app .g99-account .g99-card .g99-section-head h2{font-size:16px;line-height:1.25}html body #app .g99-account .g99-card .g99-section-head small{font-size:12px;line-height:1.35}html body #app .g99-account .g99-action{min-height:56px;padding:9px 0}html body #app .g99-account .g99-action .g99-copy{min-width:0}html body #app .g99-account .g99-action .g99-copy b{font-size:13px;line-height:1.25}html body #app .g99-account .g99-action .g99-copy small{font-size:11px;line-height:1.35}html body #app .g99-account input:not([type=checkbox]):not([type=radio]),html body #app .g99-account button{max-width:100%;box-sizing:border-box}}
 
-/* Les panneaux de rÈglages gardent l'en-tÍte complet des cartes Compte. */
+/* Les panneaux de r√©glages gardent l'en-t√™te complet des cartes Compte. */
 html body #app .g99-settings .g99-card:not(.g99-section){padding:14px;overflow:visible}
 html body #app .g99-settings .g99-card:not(.g99-section)>.g99-section-head{display:flex;align-items:center;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 html body #app .g99-settings .g99-card:not(.g99-section)>.g99-action{min-height:58px;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:0}
@@ -503,7 +503,7 @@ html body #app .g99-settings .g99-section{padding:14px;border-radius:20px}
 html body #app .g99-settings .g99-section summary{min-height:58px}
 html body #app .g99-settings .g99-section[open]{margin-bottom:10px}
 
-/* Sous-pages SÈcuritÈ : mÍmes cartes et en-tÍtes que RÈglages. */
+/* Sous-pages S√©curit√© : m√™mes cartes et en-t√™tes que R√©glages. */
 html body #app .m1084-page{max-width:900px;margin-inline:auto}
 html body #app .m1084-page-head{margin:8px 0 16px}
 html body #app .m1084-page-head h1{margin:4px 0;font-size:clamp(24px,3vw,34px);line-height:1.15}
@@ -523,7 +523,7 @@ html body #app .m1084-settings .m1084-times{display:grid;grid-template-columns:r
 html body #app .m1084-settings input,html body #app .m1084-settings select{max-width:100%;box-sizing:border-box}
 @media(max-width:620px){html body #app .m1084-settings{grid-template-columns:minmax(0,1fr)}html body #app .m1084-page-head{margin-top:4px}html body #app .m1084-settings .m1084-setting-group,html body #app .m1084-settings .m1084-menu{padding:12px;border-radius:16px}}
 
-/* Palette douce des rubriques de rÈglages SÈcuritÈ. */
+/* Palette douce des rubriques de r√©glages S√©curit√©. */
 html body #app .m1084-settings .m108-setting:nth-of-type(4n+1) input{accent-color:#69b8ff}
 html body #app .m1084-settings .m108-setting:nth-of-type(4n+2) input{accent-color:#b49aff}
 html body #app .m1084-settings .m108-setting:nth-of-type(4n+3) input{accent-color:#ff9355}
@@ -537,14 +537,14 @@ html body #app .m1084-settings .m1084-setting-group:nth-child(4n+3){--m108-tint:
 html body #app .m1084-settings .m1084-setting-group:nth-child(4n){--m108-tint:#56cfa0}
 html body #app .m1084-settings .g99-action .g99-tile{background:color-mix(in srgb,var(--m108-tint,#69b8ff) 13%,var(--panel));color:var(--m108-tint,#69b8ff);border:1px solid color-mix(in srgb,var(--m108-tint,#69b8ff) 20%,var(--line));border-radius:11px}
 
-/* Palette pastel pour les cartes Compte / SÈcuritÈ et donnÈes. */
+/* Palette pastel pour les cartes Compte / S√©curit√© et donn√©es. */
 html body #app .g99-account .g99-grid>.g99-card:nth-child(1){--g99-item-tint:#ff9355}
 html body #app .g99-account .g99-grid>.g99-card:nth-child(2){--g99-item-tint:#69b8ff}
 html body #app .g99-account .g99-grid>.g99-card:nth-child(3){--g99-item-tint:#b49aff}
 html body #app .g99-account .g99-grid>.g99-card:nth-child(4){--g99-item-tint:#56cfa0}
 html body #app .g99-account .g99-card .g99-tile{background:color-mix(in srgb,var(--g99-item-tint,#69b8ff) 13%,var(--panel));color:var(--g99-item-tint,#69b8ff);border:1px solid color-mix(in srgb,var(--g99-item-tint,#69b8ff) 20%,var(--line));border-radius:11px}
 
-/* Infos perso : palette cohÈrente et champs organisÈs selon la largeur. */
+/* Infos perso : palette coh√©rente et champs organis√©s selon la largeur. */
 html body #app .g99-personal .g99-personal-preview{border-radius:20px;padding:16px;background:linear-gradient(135deg,color-mix(in srgb,#ff9355 12%,var(--panel)),var(--panel));border-color:color-mix(in srgb,#ff9355 22%,var(--line))}
 html body #app .g99-personal .g99-personal-preview>.g99-tile{background:color-mix(in srgb,#ff9355 14%,var(--panel));color:#ff9355;border:1px solid color-mix(in srgb,#ff9355 20%,var(--line));border-radius:12px}
 html body #app .g99-personal .g99-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:12px}
@@ -561,7 +561,7 @@ html body #app .g99-personal .g99-save{border-radius:17px;padding:14px}
 @media(max-width:900px){html body #app .g99-personal .g99-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){html body #app .g99-personal .g99-grid{grid-template-columns:minmax(0,1fr)}html body #app .g99-personal .g99-grid>.g99-card{padding:14px;border-radius:16px}html body #app .g99-personal .g99-personal-preview{padding:14px}}
 
-/* RÈpartition compacte des cartes de l'accueil sur ordinateur. */
+/* R√©partition compacte des cartes de l'accueil sur ordinateur. */
 @media(min-width:1024px) and (not (pointer:coarse)){
  html body.d3-desktop #app .hp3.home-v7{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:row dense;gap:12px;align-items:start}
  html body.d3-desktop #app .hp3.home-v7>.hp3-greeting{grid-column:1/-1;order:0!important}
@@ -574,7 +574,7 @@ html body #app .g99-personal .g99-save{border-radius:17px;padding:14px}
  html body.d3-desktop #app .hp3.home-v7>.hp3-league-section,html body.d3-desktop #app .hp3.home-v7>.hp3-habits{grid-column:span 6;order:7!important}
  html body.d3-desktop #app .hp3.home-v7>*{min-width:0}
 }
-/* Barre de raccourcis Sport : cinq accËs alignÈs sur une seule rangÈe. */
+/* Barre de raccourcis Sport : cinq acc√®s align√©s sur une seule rang√©e. */
 html body #app .gtsp-shell>.gtsp-tabs{display:grid;grid-template-columns:repeat(5,minmax(92px,1fr));gap:8px;align-items:stretch;width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;margin:0 0 12px;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--panel);scrollbar-width:none}
 html body #app .gtsp-shell>.gtsp-tabs::-webkit-scrollbar{display:none}
 html body #app .gtsp-shell>.gtsp-tabs>button{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;min-width:92px;min-height:44px;padding:9px 6px;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -946,7 +946,7 @@ html[data-appearance] body .m-library-compare :is(button,input,h3):focus-visible
 
 html[data-appearance] body .m-library-compare .el3-fallback:not([hidden]){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;height:100%;padding:8px;box-sizing:border-box;text-align:center;color:var(--m54-muted)}
 
-/* MOTION Signature ‚Äî the approved settings prototype, adapted to the real screens. */
+/* MOTION Signature √¢‚Ç¨‚Äù the approved settings prototype, adapted to the real screens. */
 html body #app .g99-settings-shell{
  --signature-group:color-mix(in srgb,var(--panel) 95%,#a64a6c 5%);
  --signature-selected:color-mix(in srgb,var(--panel) 88%,#a64a6c 12%);
@@ -1060,3 +1060,7 @@ html body #app .g99-settings-shell .g99-settings-content-heading h2{font-weight:
 @media(prefers-reduced-motion:no-preference){
  html body #app .g99-settings-shell :is(.g99-settings-sidebar-item,.g99-settings-mobile-item){transition:background .16s ease,border-color .16s ease}
 }
+
+/* MOTION 11.0.0.10 ‚Äî independent, scrollable settings navigation without a visible scrollbar. */
+html body.d3-desktop #app .g99-settings-shell .g99-settings-sidebar{scrollbar-width:none!important;-ms-overflow-style:none;scrollbar-gutter:auto!important;overflow-y:auto!important}
+html body.d3-desktop #app .g99-settings-shell .g99-settings-sidebar::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
