@@ -2,8 +2,8 @@
 
 Mission du 21 décembre 2026. Branche : `development/motion-foundation`.
 Commit local des développements et des preuves : `ae29883`.
-Mise à jour : publication **11.0.0.2** autorisée le 21 décembre 2026 et publication **11.0.0.4** autorisée le 22 décembre 2026. La préparation 11.0.0.2 est décrite dans [RELEASE-11.0.0.2.md](RELEASE-11.0.0.2.md). Les restrictions de publication ci-dessous décrivent la mission initiale ; les restrictions sur les bases et règles cloud restent applicables.
-Budget : 0 €. Publication du code de la version 11.0.0.4 autorisée ; aucune modification de base distante, dépense ou nouvelle automatisation externe.
+Mise à jour : publication **11.0.0.2** autorisée le 21 décembre 2026 et publication **11.0.0.5** autorisée le 22 décembre 2026. La préparation 11.0.0.2 est décrite dans [RELEASE-11.0.0.2.md](RELEASE-11.0.0.2.md). Les restrictions de publication ci-dessous décrivent la mission initiale ; les restrictions sur les bases et règles cloud restent applicables.
+Budget : 0 €. Publication du code de la version 11.0.0.5 autorisée ; aucune modification de base distante, dépense ou nouvelle automatisation externe.
 
 ## Point de départ vérifié
 
@@ -223,11 +223,11 @@ Ces tâches restent autorisées par la mission, mais ne sont pas déclarées ré
 | PREM-01 — Présentation d'avantages supplémentaires | TODO | MOTION-010, capacités effectivement disponibles | Aperçus clairement identifiés et réglages de visibilité ; aucun droit serveur ou paiement réel |
 | QA-02 — Appareils et navigateurs supplémentaires | BLOCKED | Outils/appareils disponibles | Exécuter WebKit/Firefox et les parcours physiques iOS/Android ; ne pas assimiler Chromium à ces plateformes |
 
-La publication statique de la version 11.0.0.4 est autorisée. La version effectivement servie par le domaine public protégé devra être vérifiée séparément après publication ; les évolutions de base et règles cloud restent bloquées.
+La publication statique de la version 11.0.0.5 est autorisée. La version effectivement servie par le domaine public protégé devra être vérifiée séparément après publication ; les évolutions de base et règles cloud restent bloquées.
 
 ## Lot MOTION-019 à MOTION-031 — intégration locale en cours
 
-Branch de développement initiale : `development/motion-foundation`. Version applicative de la présente publication : `11.0.0.4`. Aucun changement commercial ou de base distante.
+Branch de développement initiale : `development/motion-foundation`. Version applicative de la présente publication : `11.0.0.5`. Aucun changement commercial ou de base distante.
 
 | ID | Etat | Perimetre realise | Fichiers / preuve |
 | --- | --- | --- | --- |
