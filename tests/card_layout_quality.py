@@ -5,7 +5,7 @@ from local_app import URL, initial_storage, serve
 
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'), args=['--no-sandbox'])
-    for width in (390, 1280):
+    for width in (390, 820, 1280):
         ctx=browser.new_context(viewport={'width':width,'height':850}, reduced_motion='reduce', service_workers='block')
         ctx.route('**/*',serve)
         ctx.add_init_script(initial_storage())
@@ -21,12 +21,27 @@ with sync_playwright() as pw:
             p.locator('.m12-unified-tools button').first.click()
             p.wait_for_selector('.m12-handle')
             assert p.locator('.m12-unified-tools').count()==1
+            assert p.locator('.m12-resize').count()==p.locator('.m12-handle').count()
+            assert p.locator('.m12-widget-menu').count()==p.locator('.m12-handle').count()
+            assert p.locator('.m12-handle').count()>=3,(width,page,'nested widgets')
+            p.get_by_role('button',name='Dispositions',exact=True).click()
+            p.locator('[data-m12-apply]').click()
+            p.locator('.m12-widget-menu').first.click()
+            p.locator('[data-m12-visible]').click()
+            assert p.locator('[data-m12-hidden=true]').count()>=1
+            p.locator('.m12-resize').first.click()
+            assert p.locator('[data-m12-custom-size=true]').count()>=1
             h=p.locator('.m12-handle').first
             h.focus()
             h.press('ArrowDown')
             assert p.evaluate("Object.keys(localStorage).some(k=>k.startsWith('motion-card-order-v2:'))")
             p.locator('.m12-unified-tools button').first.click()
             assert p.locator('.m12-handle').count()==0
+            assert p.locator('[data-m12-hidden=true][hidden]').count()>=1
+            p.locator('.m12-unified-tools button').first.click()
+            p.get_by_role('button',name='Réinitialiser',exact=True).click()
+            assert p.locator('[data-m12-hidden=true]').count()==0
+            p.locator('.m12-unified-tools button').first.click()
         p.evaluate("go('program')")
         p.wait_for_selector('.gt91-week')
         p.wait_for_timeout(150)

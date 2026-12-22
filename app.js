@@ -961,7 +961,7 @@ v.addEventListener('loadeddata',()=>{cover.hidden=true;say('')});v.addEventListe
 
 function motionReplayRelease(){if(state.draft||qsModal||$('v8UpdateOverlay'))return;ieReleaseOpen();let el=$('v8UpdateOverlay');if(!el)return;el.dataset.motionReplay='yes';motionReleasePaint(true)}
 
-function releaseNotes(){return [{v:'11.0.0.6',date:'22 d\u00e9cembre 2026',add:['Connexion Gym Connect avec retour visuel et actualisation apr\u00e8s validation.','Fen\u00eatre Gym Equipment harmonis\u00e9e et cases mieux dispos\u00e9es sur mobile.','Notes de nouveaut\u00e9s affich\u00e9es automatiquement aux comptes comme aux invit\u00e9s.'],improve:[],fix:['Messages de connexion int\u00e9gr\u00e9s au style du site et distinction entre identifiants refus\u00e9s et compte confirm\u00e9.','Cache PWA et ressources versionn\u00e9es mis \u00e0 jour.']},{v:'11.0.0.5',date:'22 décembre 2026',add:["Centre d’aide : liens directs vers connexion, récupération du mot de passe, suppression du compte et modification des jours de repos."],improve:["Réglages, Compte et Infos perso harmonisés : navigation latérale sur ordinateur, menus groupés et retours au Profil sur mobile.","Panneaux de contenu à défilement indépendant sur ordinateur ; en-tête, Premium et navigation restent visibles.","Boutons de validation et d’annulation plus compacts."],fix:["Le repos entre les séries devient un compte à rebours selon la durée définie.","Rafraîchissement du jeton de session corrigé ; les conditions Gym Coach restent accessibles après déconnexion.","Version applicative, métadonnées et cache PWA alignés sur 11.0.0.5."]},{v:'11.0.0.3',date:'21 décembre 2026',add:["MOTION Journey : création locale de parcours, phases et avancement.","Gym Equipment : profils de matériel multiples.","Gym Studio : modèles locaux et sauvegarde des programmes.","Gym Calendar : export ICS local."],improve:["Sauvegarde restauration catégorisée MOTION Backup.","Diagnostic technique, accessibilité avancée et assistant local.","Évolution corporelle, Smart Evolution, MOTION Replay et Gym Focus.","Dictionnaire sportif intégrée aux surfaces Sport, Progression et Aide."],fix:["Version applicative, métadonnées PWA et cache alignés sur 11.0.0.3.","Aucun module cloud ou serveur nouveau ajouté.","Les nouveaux outils locaux restent accessibles sans compte ni paiement."]},{v:'11.0.0.2',date:'20 décembre 2026',add:['Liens Instagram et TikTok dans le pied de page.','Message de nouveautés masqué après confirmation.'],improve:['Accueil : répartition des cartes et conservation des emplacements publicitaires.','Sport et planning : cinq raccourcis alignés sur ordinateur.','Réglages, Compte et Infos perso : cartes harmonisées, icônes pastel et champs adaptés aux écrans.','Centre juridique : présentation adaptée aux petits écrans.'],fix:['Affichage des emplacements publicitaires à la fin du chargement initial.','Liens juridiques corrigés dans les menus, conditions et pieds de page.','Panneau Apparence fermé par défaut.','Cartes Compte et Infos perso sur une colonne sur téléphone.','Affichage des noms Instagram et TikTok.','Indicateurs de verrouillage Gym Connect et Gym Coach avant acceptation des conditions.']},{v:'11.0.0.0.57',date:'20 décembre 2026',add:[],improve:['Calendrier Date Express unifié dans Sport, Planning, Progression et Nutrition.','Bibliothèque d’exercices plus compacte avec tri direct et filtres réorganisés.','Explication détaillée de Gym Cloud et confirmation renforcée de la réinitialisation locale.'],fix:['Accès direct depuis l’accueil à Sport, Planning et Progression corrigé.','Disposition PC et tablette de Progression, Records et Bilans sans espaces vides.','Lisibilité, ouverture en haut et blocage de l’arrière-plan des conditions Gym Coach et Gym Connect.','Bulles de conversation Gym Coach lisibles dans tous les thèmes et logo non tronqué.','Synchronisation de l’avatar dans la barre latérale PC et cohérence du numéro de version.']},{v:'11.0.0.0.56',date:'20 décembre 2026',add:[],improve:['Accès aux programmes sauvegardés et disposition de la bibliothèque sur ordinateur.'],fix:['Navigation entre les onglets et défilement des conditions Gym Connect.']},{v:'11.0.0.0.55',date:'20 décembre 2026',add:[],improve:['La carte de récupération s’affiche immédiatement sous le calendrier de progression.'],fix:['Les conditions du Coach et les règles du Social sont redemandées après une réinitialisation locale réussie.','Suppression des grands espaces en bas des onglets, avec dégagement unique du Liquid Glass.']},{v:'11.0.0.0.54',date:'20 décembre 2026',add:[],improve:['Sécurité et sauvegardes : fenêtre compacte et sélecteurs de fichiers en français.'],fix:['Contrastes Gym Coach Safety et boutons.','Liens juridiques accessibles au-dessus de la navigation Liquid Glass.']},{v:'11.0.0.0.53',date:'20 décembre 2026',add:[],improve:['Avatar Studio : aperçu agrandi et commandes compactes.','Bannière Premium pleine largeur, teintée selon le niveau et sa progression.'],fix:['Suppression du cadre superflu de l’aperçu et du badge Premium détaché.']},{v:'11.0.0.0.52',date:'20 décembre 2026',add:[],improve:[],fix:['Ouverture des conditions Gym Coach au début du texte et blocage du défilement en arrière-plan.','Avatar personnalisé synchronisé avec le profil de la barre latérale sur ordinateur.']},{v:'11.0.0.0.51',date:'20 décembre 2026',add:[],improve:[],fix:['Statut et emblème Premium intégrés au bandeau coloré du profil et de la vitrine.']},{v:'11.0.0.0.50',date:'20 décembre 2026',add:['Avatar Lab : nouveaux styles, accessoires multiples, ambiances, animations et collection de looks.'],improve:['Proportions naturelles prédéfinies pour les femmes et les hommes.','Bannière Premium et verrouillage Gym Coach.'],fix:['Avatar de l’en-tête et cohérence de la version PWA.']},{v:'11.0.0.0.49',date:'19 décembre 2026',add:[],improve:['Bannière Premium et contrôle Gym Coach.'],fix:[]},{v:'11.0.0.0.48',date:'19 décembre 2026',add:[],improve:['Corrections du profil et de Gym Coach.'],fix:[]},{v:'11.0.0.0.47',date:'19 décembre 2026',add:[],improve:[],fix:['Analyse personnalisée de Gym Coach désactivée sur l’accueil tant que les conditions ne sont pas acceptées.']},{v:'11.0.0.0.46',date:'19 décembre 2026',add:['Acceptation obligatoire des conditions de Gym Coach.','Possibilité de refuser et de réactiver le Coach ultérieurement.'],improve:['Indicateur rouge lorsque le Coach est désactivé.'],fix:[]},
+function releaseNotes(){return [{v:'11.0.0.7',date:'22 décembre 2026',add:['Organisation commune des cartes Accueil, Nutrition et Progression.'],improve:['Déplacement, largeur, dispositions et visibilité personnalisables.'],fix:['Aperçu de déplacement stabilisé et emplacements publicitaires séparés.','Cache PWA actualisé.']},{v:'11.0.0.6',date:'22 d\u00e9cembre 2026',add:['Connexion Gym Connect avec retour visuel et actualisation apr\u00e8s validation.','Fen\u00eatre Gym Equipment harmonis\u00e9e et cases mieux dispos\u00e9es sur mobile.','Notes de nouveaut\u00e9s affich\u00e9es automatiquement aux comptes comme aux invit\u00e9s.'],improve:[],fix:['Messages de connexion int\u00e9gr\u00e9s au style du site et distinction entre identifiants refus\u00e9s et compte confirm\u00e9.','Cache PWA et ressources versionn\u00e9es mis \u00e0 jour.']},{v:'11.0.0.5',date:'22 décembre 2026',add:["Centre d’aide : liens directs vers connexion, récupération du mot de passe, suppression du compte et modification des jours de repos."],improve:["Réglages, Compte et Infos perso harmonisés : navigation latérale sur ordinateur, menus groupés et retours au Profil sur mobile.","Panneaux de contenu à défilement indépendant sur ordinateur ; en-tête, Premium et navigation restent visibles.","Boutons de validation et d’annulation plus compacts."],fix:["Le repos entre les séries devient un compte à rebours selon la durée définie.","Rafraîchissement du jeton de session corrigé ; les conditions Gym Coach restent accessibles après déconnexion.","Version applicative, métadonnées et cache PWA alignés sur 11.0.0.5."]},{v:'11.0.0.3',date:'21 décembre 2026',add:["MOTION Journey : création locale de parcours, phases et avancement.","Gym Equipment : profils de matériel multiples.","Gym Studio : modèles locaux et sauvegarde des programmes.","Gym Calendar : export ICS local."],improve:["Sauvegarde restauration catégorisée MOTION Backup.","Diagnostic technique, accessibilité avancée et assistant local.","Évolution corporelle, Smart Evolution, MOTION Replay et Gym Focus.","Dictionnaire sportif intégrée aux surfaces Sport, Progression et Aide."],fix:["Version applicative, métadonnées PWA et cache alignés sur 11.0.0.3.","Aucun module cloud ou serveur nouveau ajouté.","Les nouveaux outils locaux restent accessibles sans compte ni paiement."]},{v:'11.0.0.2',date:'20 décembre 2026',add:['Liens Instagram et TikTok dans le pied de page.','Message de nouveautés masqué après confirmation.'],improve:['Accueil : répartition des cartes et conservation des emplacements publicitaires.','Sport et planning : cinq raccourcis alignés sur ordinateur.','Réglages, Compte et Infos perso : cartes harmonisées, icônes pastel et champs adaptés aux écrans.','Centre juridique : présentation adaptée aux petits écrans.'],fix:['Affichage des emplacements publicitaires à la fin du chargement initial.','Liens juridiques corrigés dans les menus, conditions et pieds de page.','Panneau Apparence fermé par défaut.','Cartes Compte et Infos perso sur une colonne sur téléphone.','Affichage des noms Instagram et TikTok.','Indicateurs de verrouillage Gym Connect et Gym Coach avant acceptation des conditions.']},{v:'11.0.0.0.57',date:'20 décembre 2026',add:[],improve:['Calendrier Date Express unifié dans Sport, Planning, Progression et Nutrition.','Bibliothèque d’exercices plus compacte avec tri direct et filtres réorganisés.','Explication détaillée de Gym Cloud et confirmation renforcée de la réinitialisation locale.'],fix:['Accès direct depuis l’accueil à Sport, Planning et Progression corrigé.','Disposition PC et tablette de Progression, Records et Bilans sans espaces vides.','Lisibilité, ouverture en haut et blocage de l’arrière-plan des conditions Gym Coach et Gym Connect.','Bulles de conversation Gym Coach lisibles dans tous les thèmes et logo non tronqué.','Synchronisation de l’avatar dans la barre latérale PC et cohérence du numéro de version.']},{v:'11.0.0.0.56',date:'20 décembre 2026',add:[],improve:['Accès aux programmes sauvegardés et disposition de la bibliothèque sur ordinateur.'],fix:['Navigation entre les onglets et défilement des conditions Gym Connect.']},{v:'11.0.0.0.55',date:'20 décembre 2026',add:[],improve:['La carte de récupération s’affiche immédiatement sous le calendrier de progression.'],fix:['Les conditions du Coach et les règles du Social sont redemandées après une réinitialisation locale réussie.','Suppression des grands espaces en bas des onglets, avec dégagement unique du Liquid Glass.']},{v:'11.0.0.0.54',date:'20 décembre 2026',add:[],improve:['Sécurité et sauvegardes : fenêtre compacte et sélecteurs de fichiers en français.'],fix:['Contrastes Gym Coach Safety et boutons.','Liens juridiques accessibles au-dessus de la navigation Liquid Glass.']},{v:'11.0.0.0.53',date:'20 décembre 2026',add:[],improve:['Avatar Studio : aperçu agrandi et commandes compactes.','Bannière Premium pleine largeur, teintée selon le niveau et sa progression.'],fix:['Suppression du cadre superflu de l’aperçu et du badge Premium détaché.']},{v:'11.0.0.0.52',date:'20 décembre 2026',add:[],improve:[],fix:['Ouverture des conditions Gym Coach au début du texte et blocage du défilement en arrière-plan.','Avatar personnalisé synchronisé avec le profil de la barre latérale sur ordinateur.']},{v:'11.0.0.0.51',date:'20 décembre 2026',add:[],improve:[],fix:['Statut et emblème Premium intégrés au bandeau coloré du profil et de la vitrine.']},{v:'11.0.0.0.50',date:'20 décembre 2026',add:['Avatar Lab : nouveaux styles, accessoires multiples, ambiances, animations et collection de looks.'],improve:['Proportions naturelles prédéfinies pour les femmes et les hommes.','Bannière Premium et verrouillage Gym Coach.'],fix:['Avatar de l’en-tête et cohérence de la version PWA.']},{v:'11.0.0.0.49',date:'19 décembre 2026',add:[],improve:['Bannière Premium et contrôle Gym Coach.'],fix:[]},{v:'11.0.0.0.48',date:'19 décembre 2026',add:[],improve:['Corrections du profil et de Gym Coach.'],fix:[]},{v:'11.0.0.0.47',date:'19 décembre 2026',add:[],improve:[],fix:['Analyse personnalisée de Gym Coach désactivée sur l’accueil tant que les conditions ne sont pas acceptées.']},{v:'11.0.0.0.46',date:'19 décembre 2026',add:['Acceptation obligatoire des conditions de Gym Coach.','Possibilité de refuser et de réactiver le Coach ultérieurement.'],improve:['Indicateur rouge lorsque le Coach est désactivé.'],fix:[]},
 {v:'11.0.0.0.45',date:'19 décembre 2026',add:[],improve:[],fix:['Contraste du compte à rebours Coach en thème clair et sombre.','Synchronisation des versions et du cache PWA.']},
 {v:'11.0.0.0.44',date:'19 décembre 2026',add:['Transparence sur le fonctionnement automatisé de Gym Coach.'],improve:['Conditions d’utilisation complétées.'],fix:[]},
 {v:'11.0.0.0.43',date:'19 décembre 2026',add:['Coach Safety : prévention médicale et sportive à la première ouverture.'],improve:['Confirmation obligatoire après trois secondes.'],fix:[]},
@@ -1134,7 +1134,7 @@ function motionAnalysis(range){let t=progressTotals(range.rows),m=motionAnalysis
 function progressContent(range=progressRange()){let t=progressTotals(range.rows),old=progressTotals(range.previous);return motionAnalysis(range)+'<div class="progress-kpis">'+[['Volume soulevé',t.volume,old.volume,' kg','chart'],['Séances',t.sessions,old.sessions,'','calendar'],['Temps total',t.seconds,old.seconds,'','overview'],['Séries validées',t.sets,old.sets,'','trophy']].map(([n,v,b,u,i])=>'<div class="panel progress-kpi"><small class="g92-kpi-label"><span class="g92-kpi-icon">'+progressTabIcon(i)+'</span>'+n+'</small><b>'+(n==='Temps total'?formatDuration(v):progressFmt(v,0))+'<span>'+u+'</span></b><div>'+progressDelta(v,b,u)+'</div></div>').join('')+'</div><div id="progressExerciseHost">'+progressExercisePanel(range)+'</div>'+g97Monthly(range.all)+motion1085Muscles(range.rows)+progressComparisons(range) +g97Records(range.rows)+progressWeightPanel(range)+'<div class="panel progress-card"><h2>Évolution physique</h2><p>Compare tes photos privées et tes mensurations.</p><button onclick="go(\'body\')">Ouvrir mon suivi physique ›</button></div>'}
 function motionMusclesScreen(){let range=progressRange();return '<div class="progress-screen g92-progress"><div class="tag">MOTION / TRAVAIL MUSCULAIRE</div><h1>Les muscles.</h1><p class="muted">Séries validées par groupe principal.</p><div class="progress-segments" id="progressPeriods">'+[[7,'7 j'],[30,'30 j'],[90,'90 j'],[0,'Tout']].map(([n,t])=>'<button data-period="'+n+'" class="'+(progressPeriod===n?'chosen':'')+'" onclick="setProgressPeriod('+n+');render()">'+t+'</button>').join('')+'</div>'+motion1085Muscles(range.rows)+'</div>'}
 function progressScreen(){let range=progressRange();return '<div class="progress-screen g92-progress"><header class="m1086-progress-heading"><h1>Ma progression</h1><small>Analyse des performances</small></header><div class="panel mnext-progress-tools"><b>MOTION Experience</b><div class="mnext-actions"><button type="button" onclick="motionNext.open(\'body\')">Évolution corporelle</button><button type="button" onclick="motionNext.open(\'replay\')">MOTION Replay</button><button type="button" onclick="motionNext.open(\'evolution\')">Évolution du programme</button></div></div><div id="progressCalendarHost">'+progressCalendar(range)+'</div>'+(!range.all.length?emptyPanel('sport',emptyTiles()):'')+(range.all.length&&!range.rows.length?'<div class="panel"><p>Aucune séance sur cette période. Ton historique est toujours disponible.</p><button class="secondary" onclick="setProgressPeriod(0)">Voir tout mon historique</button></div>':'')+'<div class="progress-segments" id="progressPeriods">'+[[7,'7 j'],[30,'30 j'],[90,'90 j'],[0,'Tout']].map(([n,t])=>'<button data-period="'+n+'" class="'+(progressPeriod===n?'chosen':'')+'" onclick="setProgressPeriod('+n+')">'+t+'</button>').join('')+'</div><div id="progressContent">'+progressContent(range)+'</div></div>'}
-function refreshProgress(){let el=$('progressContent');if(el)el.innerHTML=page==='performance'||page==='records'||page==='monthly'?performanceContent():progressContent();if($('progressPeriods'))$('progressPeriods').querySelectorAll('button').forEach(b=>b.classList.toggle('chosen',Number(b.dataset.period)===progressPeriod))}
+function refreshProgress(){if(page==='stats'){render();return}let el=$('progressContent');if(el)el.innerHTML=page==='performance'||page==='records'||page==='monthly'?performanceContent():progressContent();if($('progressPeriods'))$('progressPeriods').querySelectorAll('button').forEach(b=>b.classList.toggle('chosen',Number(b.dataset.period)===progressPeriod))}
 function setProgressPeriod(n){if(![0,7,30,90].includes(n))return;progressPeriod=n;state.profile.progressPeriod=n;save();refreshProgress();navSchedule()}
 function changeProgressExercise(id){progressExerciseId=id;let el=$('progressExerciseHost');if(el)el.innerHTML=progressExercisePanel(progressRange());navSchedule()}
 function changeProgressMetric(m){if(!['load','reps','volume','e1rm'].includes(m))return;progressMetric=m;changeProgressExercise(progressExerciseId)}
@@ -2425,7 +2425,7 @@ function motion1067FilmClose(el){
  if(startup)motion1067ShowNotes();
 }
 function motion1067ShowNotes(){
- if(!motion1067Started||state.profile.seenVersion===releaseNotes()[0].v)return;
+ if(!motion1067Started||releaseNotes()[0].v==='11.0.0.7'||state.profile.seenVersion===releaseNotes()[0].v)return;
  if(state.draft||qsModal||gxDialog||$('v8UpdateOverlay')){clearTimeout(motion1067ShowTimer);motion1067ShowTimer=setTimeout(motion1067ShowNotes,1000);return}
  clearTimeout(motion1067ShowTimer);motion1067ShowTimer=0;ieReleaseOpen(false);
 }
@@ -2671,7 +2671,7 @@ function motion1082ItemTitle(x,d){let v=motion1082UpdateVersion(x);return ['a0',
 function motion1082ItemBody(x){if(['a0','a1'].includes(x.id)&&motion1082UpdateVersion(x)==='10.9.9.7')return 'MOTION s’adapte aux tablettes : navigation tactile, semaine et exercices simplifiés. Découvre les nouveautés.';return ['a0','a1'].includes(x.id)&&motion1082UpdateVersion(x)?'Découvre les nouveautés de Gym Tracker. Appuie pour consulter les notes de version.':motion108Detail(x.id)}
 var motion1082UpdateBusy=false,motion1082UpdateRetry=0;
 async function motion1082Update(){
- if(motion1082UpdateBusy||!state.profile.setupComplete||['11.0.0.0.21','11.0.0.0.22','11.0.0.0.23','11.0.0.0.24','11.0.0.0.25','11.0.0.0.26','11.0.0.0.27','11.0.0.0.28','11.0.0.0.29','11.0.0.0.30','11.0.0.0.31','11.0.0.0.32','11.0.0.0.33','11.0.0.0.34','11.0.0.0.35','11.0.0.0.36','11.0.0.0.37','11.0.0.0.38','11.0.0.0.39','11.0.0.0.40','11.0.0.0.41','11.0.0.0.42','11.0.0.0.43','11.0.0.0.44','11.0.0.0.45'].includes(releaseNotes()[0].v))return;
+ if(motion1082UpdateBusy||!state.profile.setupComplete||releaseNotes()[0].v==='11.0.0.7'||['11.0.0.0.21','11.0.0.0.22','11.0.0.0.23','11.0.0.0.24','11.0.0.0.25','11.0.0.0.26','11.0.0.0.27','11.0.0.0.28','11.0.0.0.29','11.0.0.0.30','11.0.0.0.31','11.0.0.0.32','11.0.0.0.33','11.0.0.0.34','11.0.0.0.35','11.0.0.0.36','11.0.0.0.37','11.0.0.0.38','11.0.0.0.39','11.0.0.0.40','11.0.0.0.41','11.0.0.0.42','11.0.0.0.43','11.0.0.0.44','11.0.0.0.45'].includes(releaseNotes()[0].v))return;
  let p=motion108Data(),v=releaseNotes()[0].v,owner=motion108Key(),id=p.events.a0!==false?'a0':p.events.a1!==false?'a1':null;
  if(!p.active||!id||p.version===v||motion108Quiet(p,id))return;
  let existing=p.items.find(x=>['a0','a1'].includes(x.id)&&motion1082UpdateVersion(x)===v);
@@ -3102,19 +3102,54 @@ window.visualViewport?.addEventListener('scroll',mxFitChat);
 
 // A single local card organizer for Home, Nutrition and Progress.
 let m12Editing=false,m12Drag=null,m12LastPage='';
-const m12Hosts={home:'.hp3',nutrition:'.gn-shell',stats:'.progress-screen'};
+const m12Hosts={home:'.hp3',nutrition:'.gn-shell',stats:'.m1085-overview'};
 function m12Host(){
  if(!state.profile.setupComplete||!m12Hosts[page])return null;
  if(page==='nutrition'&&(gn.view!=='main'||![0,3,4].includes(gn.tab)))return null;
- return $('app').querySelector(m12Hosts[page]);
+ const host=$('app').querySelector(m12Hosts[page]);
+ if(page==='stats'&&host){
+  const outer=host.closest('.progress-screen');
+  const leading=outer?[...outer.children].filter(n=>n.matches('.panel,section,#progressCalendarHost')):[];
+  host.prepend(...leading);
+ }
+ if(page==='nutrition'&&host){
+  const columns=host.querySelector(':scope > .gn6-columns');
+  if(columns){const widgets=[...columns.children].flatMap(col=>[...col.children]);widgets.forEach(n=>n.dataset.m12DefaultWidth='half');columns.replaceWith(...widgets)}
+ }
+ return host;
 }
 function m12Cards(host){
  const selectors={
  home:'.hp3-card,.hp3-metric-block,.hp3-volume,.hp3-muscle-section,.hp3-coach,.hp3-league-section,.hp3-habits,.hp3-last,.hp3-shortcuts',
- nutrition:'section,.panel,.gn-card,details',
- stats:'section,.panel,.progress-card,details'
+ nutrition:'section,.panel,.gn-card,details,.nv8-card,.gn6-card,[data-m12-default-width]',
+ stats:'section,.panel,.progress-card,details,#progressCalendarHost,#progressExerciseHost,.progress-kpis'
  };
  return [...host.children].filter(n=>n.matches(selectors[page])&&!n.matches('.gtm-ad,.m12-tools,[hidden]'));
+}
+function m12Label(card){return (card.querySelector('h2,h3,summary,b,small')?.textContent||'Carte').trim().slice(0,100)}
+function m12Settings(key){try{const x=JSON.parse(localStorage.getItem(key+':options')||'{}');return x&&typeof x==='object'&&!Array.isArray(x)?x:{}}catch{return {}}}
+function m12SetOption(key,id,option,value){const all=m12Settings(key);all[id]={...all[id],[option]:value};m12Write(key+':options',all)}
+function m12Reset(key,cards){m12Write(key,cards.map(n=>n.dataset.m12Id));m12Write(key+':options',{});render()}
+function m12Move(host,card,key,delta){
+ const current=[...host.children].filter(n=>n.dataset.m12Id),ids=current.map(n=>n.dataset.m12Id),i=ids.indexOf(card.dataset.m12Id),j=i+delta;
+ if(j<0||j>=ids.length)return;
+ ids.splice(j,0,ids.splice(i,1)[0]);m12Place(current,ids,true);m12Write(key,ids);
+}
+function m12Menu(host,card,key,cards){
+ const id=card.dataset.m12Id,hidden=m12Settings(key)[id]?.hidden===true;
+ const dlg=motion101Dialog('Organisation du widget','<h2>'+esc(m12Label(card))+'</h2><div class="m12-dialog-actions"><button type="button" data-m12-move="-1">Monter le widget</button><button type="button" data-m12-move="1">Descendre le widget</button><button type="button" data-m12-visible>'+(hidden?'Afficher le widget':'Masquer le widget')+'</button><button type="button" data-m12-reset>Réinitialiser la disposition</button><button type="button" data-m101-close>Fermer</button></div>');
+ if(!dlg)return;
+ dlg.d.querySelectorAll('[data-m12-move]').forEach(b=>b.onclick=()=>{dlg.close();m12Move(host,card,key,Number(b.dataset.m12Move))});
+ dlg.d.querySelector('[data-m12-visible]').onclick=()=>{dlg.close();m12SetOption(key,id,'hidden',!hidden);render()};
+ dlg.d.querySelector('[data-m12-reset]').onclick=()=>{dlg.close();m12Reset(key,cards)};
+ dlg.d.showModal()
+}
+function m12Presets(key,cards){
+ const choices={home:[['Séance d’abord',/hp3-session|home-activity/],['Progression d’abord',/hp3-metric-block|hp3-volume|hp3-muscle/]],nutrition:[['Bilan d’abord',/gn-hero|nv8-energy|gn-card/],['Hydratation d’abord',/water|hydrat/]],stats:[['Performances d’abord',/progress-kpis|progressExerciseHost|motion-analysis/],['Calendrier d’abord',/progressCalendarHost/]]}[page];
+ const dlg=motion101Dialog('Dispositions','<h2>Choisir une disposition</h2><div class="m12-dialog-actions">'+choices.map(([name],i)=>'<button type="button" data-m12-preset="'+i+'">'+esc(name)+'</button>').join('')+'<button type="button" data-m12-preset="2">Disposition initiale</button></div><h3>Aperçu des premières cartes</h3><ol data-m12-preview></ol><button class="primary" type="button" data-m12-apply>Appliquer cette disposition</button><button type="button" data-m101-close>Annuler</button>');
+ if(!dlg)return;
+ let next=cards.slice();const preview=i=>{const re=choices[i]?.[1];next=cards.slice();if(re)next.sort((a,b)=>Number(re.test(b.dataset.m12Id+' '+m12Label(b)))-Number(re.test(a.dataset.m12Id+' '+m12Label(a))));dlg.d.querySelector('[data-m12-preview]').replaceChildren(...next.slice(0,6).map(n=>{const li=document.createElement('li');li.textContent=m12Label(n);return li}));dlg.d.querySelectorAll('[data-m12-preset]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.m12Preset)===i)))};
+ dlg.d.querySelectorAll('[data-m12-preset]').forEach(b=>b.onclick=()=>preview(Number(b.dataset.m12Preset)));dlg.d.querySelector('[data-m12-apply]').onclick=()=>{dlg.close();m12Write(key,next.map(n=>n.dataset.m12Id));render()};preview(0);dlg.d.showModal();
 }
 function m12Key(){return 'motion-card-order-v2:'+page+(page==='nutrition'?':'+gn.tab:'')}
 function m12Read(key){
@@ -3125,10 +3160,10 @@ function m12Prepare(host){
  const cards=m12Cards(host).map(n=>{
   if(!n.matches('button,details'))return n;
   const wrap=document.createElement('div');wrap.className='m12-wrap';
-  wrap.dataset.m12Base=[...n.classList].find(c=>c.startsWith('hp3-')&&c!=='hp3-card')||[...n.classList][0]||n.tagName.toLowerCase();
-  n.replaceWith(wrap);wrap.append(n);return wrap;
+  wrap.dataset.m12Base=n.matches('details')?'fold-'+(n.querySelector('summary')?.textContent||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').toLowerCase():[...n.classList].find(c=>c.startsWith('hp3-')&&c!=='hp3-card')||[...n.classList][0]||n.tagName.toLowerCase();
+  if(n.dataset.m12DefaultWidth)wrap.dataset.m12DefaultWidth=n.dataset.m12DefaultWidth;n.replaceWith(wrap);wrap.append(n);return wrap;
  }),seen={};
- cards.forEach(n=>{const base=n.dataset.m12Base||[...n.classList].filter(c=>!c.startsWith('m12-'))[0]||n.tagName.toLowerCase();const i=seen[base]||0;seen[base]=i+1;n.dataset.m12Id=base+':'+i});
+ cards.forEach(n=>{const base=n.dataset.m12Base||n.id||[...n.classList].find(c=>!['panel','progress-card','gn-card','hp3-card'].includes(c)&&!c.startsWith('m12-'))||[...n.classList][0]||n.tagName.toLowerCase();const i=seen[base]||0;seen[base]=i+1;n.dataset.m12Id=base+':'+i});
  return cards;
 }
 function m12Order(cards,key){
@@ -3148,6 +3183,7 @@ function m12Order(cards,key){
    if(Array.isArray(legacy))saved=legacy.flatMap(name=>cards.filter(n=>n.matches('.'+CSS.escape(name))||n.firstElementChild?.classList.contains(name)).map(n=>n.dataset.m12Id));
   }catch{}
  }
+ if(saved){const oldCounts={},oldMap=new Map();cards.forEach(n=>{const base=n.dataset.m12Base||[...n.classList].filter(c=>!c.startsWith('m12-'))[0]||n.tagName.toLowerCase();const i=oldCounts[base]||0;oldCounts[base]=i+1;oldMap.set(base+':'+i,n.dataset.m12Id)});saved=saved.map(id=>ids.includes(id)?id:oldMap.get(id)||id)}
  return [...new Set([...(saved||[]).filter(id=>ids.includes(id)),...ids])];
 }
 function m12ReadOrder(key,n){
@@ -3158,7 +3194,7 @@ function m12Place(cards,ids,animate=false){
  const map=new Map(cards.map(n=>[n.dataset.m12Id,n]));
  const before=animate&&gxMotion()&&!matchMedia('(prefers-reduced-motion: reduce)').matches?new Map(cards.map(n=>[n,n.getBoundingClientRect()])):null;
  const slots=cards.map(n=>{const c=document.createComment('layout');n.replaceWith(c);return c});
- slots.forEach((s,i)=>s.replaceWith(map.get(ids[i])));
+ slots.forEach((s,i)=>{const n=map.get(ids[i]);n.style.setProperty('--m12-position',String(10+i));s.replaceWith(n)});
  if(before)cards.forEach(n=>{const a=before.get(n),b=n.getBoundingClientRect();if(a.left!==b.left||a.top!==b.top)n.animate?.([{transform:'translate('+(a.left-b.left)+'px,'+(a.top-b.top)+'px)'},{transform:'none'}],{duration:220,easing:'ease-out'})});
 }
 function m12Stop(commit=false){
@@ -3170,25 +3206,37 @@ function m12Stop(commit=false){
 function m12Arrange(){
  const host=m12Host();if(!host){m12Editing=false;return;}
  const cards=m12Prepare(host);if(cards.length<2)return;
- const key=m12Key(),order=m12Order(cards,key);m12Place(cards,order);
- const tools=document.createElement('div');tools.className='m12-tools m12-unified-tools';
+ const key=m12Key(),order=m12Order(cards,key),options=m12Settings(key);
+ host.classList.add('m12-organized');m12Place(cards,order);
+ cards.forEach(card=>{
+  const id=card.dataset.m12Id,option=options[id]||{};
+  if(['half','full'].includes(option.width))card.dataset.m12Width=option.width;else if(card.dataset.m12DefaultWidth)card.dataset.m12Width=card.dataset.m12DefaultWidth; if(option.width)card.dataset.m12CustomSize='true';
+  if(option.hidden===true){card.dataset.m12Hidden='true';if(!m12Editing)card.hidden=true}
+ });
+ const tools=document.createElement('div');tools.className='m12-tools m12-unified-tools d3-layout-tools';
  const toggle=document.createElement('button');toggle.type='button';mxLayoutToggle(toggle,m12Editing);
  toggle.onclick=()=>{m12Stop();m12Editing=!m12Editing;render()};tools.append(toggle);
  if(m12Editing){
   const hint=document.createElement('small');hint.textContent='Maintiens une poignée et déplace la carte. Les autres cartes suivent le geste.';tools.append(hint);
-  const reset=document.createElement('button');reset.type='button';reset.textContent='Ordre initial';reset.onclick=()=>{m12Stop();try{localStorage.removeItem(key)}catch{}render()};tools.append(reset);
+  const reset=document.createElement('button');reset.type='button';reset.textContent='Réinitialiser';reset.onclick=()=>{m12Stop();m12Reset(key,cards)};tools.append(reset);
+  const preset=document.createElement('button');preset.type='button';preset.textContent='Dispositions';preset.onclick=()=>m12Presets(key,cards);tools.append(preset);
  }
- host.before(tools);
+ if(m12Editing)host.before(tools);else host.after(tools);
  if(!m12Editing)return;
  host.classList.add('m12-editing');
  cards.forEach(card=>{
   card.classList.add('m12-edit-card');
   const handle=document.createElement('button');handle.type='button';handle.className='m12-handle';handle.setAttribute('aria-label','Déplacer '+(card.querySelector('h2,h3')?.textContent||'la carte')+'. Utilise les flèches.');handle.innerHTML=hp3Icon('overview',18);
-  card.prepend(handle);
+  const controls=document.createElement('div');controls.className='m12-edit-controls';
+  const resize=document.createElement('button');resize.type='button';resize.className='m12-resize';resize.setAttribute('aria-label','Modifier la largeur de la carte');resize.title='Modifier la largeur de la carte';resize.setAttribute('aria-pressed',String(card.dataset.m12Width==='full'));resize.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg>';
+  resize.onclick=()=>{const wide=card.dataset.m12Width==='full'||(!card.dataset.m12Width&&card.getBoundingClientRect().width>host.getBoundingClientRect().width*.75);m12SetOption(key,card.dataset.m12Id,'width',wide?'half':'full');card.dataset.m12Width=wide?'half':'full';card.dataset.m12CustomSize='true';resize.setAttribute('aria-pressed',String(!wide))};
+  const menu=document.createElement('button');menu.type='button';menu.className='m12-widget-menu';menu.setAttribute('aria-label','Options du widget');menu.textContent='⋯';menu.onclick=()=>m12Menu(host,card,key,cards);
+  card.addEventListener('contextmenu',e=>{e.preventDefault();m12Menu(host,card,key,cards)});
+  if(card.dataset.m12Hidden==='true'){const note=document.createElement('small');note.textContent='Masqué';controls.append(note)}
+  controls.append(resize,menu,handle);card.prepend(controls);
   handle.addEventListener('keydown',e=>{
    const delta=({ArrowUp:-1,ArrowLeft:-1,ArrowDown:1,ArrowRight:1})[e.key];if(!delta)return;e.preventDefault();
-   const current=[...host.children].filter(n=>n.dataset.m12Id),ids=current.map(n=>n.dataset.m12Id),i=ids.indexOf(card.dataset.m12Id),j=i+delta;if(j<0||j>=ids.length)return;
-   ids.splice(j,0,ids.splice(i,1)[0]);m12Place(current,ids,true);m12Write(key,ids);handle.focus();
+   m12Move(host,card,key,delta);handle.focus();
   });
   handle.addEventListener('pointerdown',e=>{
    if(e.button!==0||m12Drag)return;e.preventDefault();
@@ -3202,7 +3250,7 @@ function m12Arrange(){
    if(!d.active){
     if(Math.hypot(dx,dy)<6)return;d.active=true;
     const ghost=card.cloneNode(true);ghost.removeAttribute('id');ghost.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));ghost.removeAttribute('data-m12-id');ghost.inert=true;ghost.setAttribute('aria-hidden','true');ghost.classList.add('m12-ghost');
-    Object.assign(ghost.style,{left:d.rect.left+'px',top:d.rect.top+'px',width:d.rect.width+'px',height:d.rect.height+'px'});document.body.append(ghost);d.ghost=ghost;card.classList.add('m12-dragging');
+    Object.assign(ghost.style,{left:d.rect.left+'px',top:d.rect.top+'px',width:d.rect.width+'px',height:d.rect.height+'px'});const computed=getComputedStyle(card);for(const v of ['--ink','--panel','--line','--muted','--accent','--gym-accent-text','--gn-card','--gn-text','--gn-line'])ghost.style.setProperty(v,computed.getPropertyValue(v));host.append(ghost);d.ghost=ghost;card.classList.add('m12-dragging');
    }
    e.preventDefault();d.ghost.style.transform='translate3d('+dx+'px,'+dy+'px,0)';
    if(e.clientY<45)window.scrollBy(0,-12);else if(e.clientY>innerHeight-45)window.scrollBy(0,12);
@@ -3253,7 +3301,7 @@ window.addEventListener('resize',mxFloatCoach);
 const mxFloatObserver=typeof ResizeObserver==='function'?new ResizeObserver(mxFloatCoach):null;
 render=function(){
  if(m12Drag)m12Stop();
- if(page!==m12LastPage){$('mxChat')?.remove();mx={log:[],options:[]};m12Editing=false;m12LastPage=page}
+ if(m12LastPage!==page+(page==='nutrition'?':'+gn.tab:'')){$('mxChat')?.remove();mx={log:[],options:[]};m12Editing=false;m12LastPage=page+(page==='nutrition'?':'+gn.tab:'')}
  let out=m12PreviousRender();
 
  $('mxLaunch')?.remove();
