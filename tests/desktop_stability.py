@@ -53,7 +53,7 @@ with sync_playwright() as pw:
             if screen=="home":check(p.locator(".hp3").evaluate("e=>getComputedStyle(e).display==='grid'"),"dashboard grid")
             if screen=="program":check(p.locator(".gt91-daycard").count()==7 and p.locator(".motion-week-compact").is_visible() and p.locator(".gt91-week").is_visible(),"training columns")
             if screen=="settings":
-              check(p.locator(".g99-settings-sidebar").is_visible() and p.locator(".g99-settings-sidebar-item").count()==11 and p.locator(".g99-settings-detail").is_visible() and not p.locator(".g99-settings-mobile-index").is_visible() and p.locator("#g99SettingsSearchSidebar").is_visible(),"desktop settings navigation")
+              check(p.locator(".g99-settings-sidebar").is_visible() and p.locator(".g99-settings-sidebar-item").count()==12 and p.locator(".g99-settings-detail").is_visible() and not p.locator(".g99-settings-mobile-index").is_visible() and p.locator("#g99SettingsSearchSidebar").is_visible(),"desktop settings navigation")
               contrast=p.locator('.g99-settings-sidebar-item[aria-current="page"] .g99-settings-item-copy b').evaluate("""e=>{let cv=(s,k)=>{let c=getComputedStyle(s)[k].match(/[\\d.]+/g).slice(0,3).map(Number);return Math.max(...c)<=1?c.map(v=>v*255):c},l=c=>{c=c.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]},a=l(cv(e,'color')),b=l(cv(e.closest('button'),'backgroundColor'));return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)}""")
               check(contrast>=4.5,"desktop selected settings contrast")
               p.locator('.g99-settings-sidebar-item[data-setting-key="account"]').click()
