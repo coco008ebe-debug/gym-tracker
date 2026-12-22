@@ -48,7 +48,7 @@ function backupOpen(){
   d.querySelector('#mnextExport').onclick=()=>{
     const selected=[...d.querySelectorAll('[name=mnext-category]:checked')].map(x=>x.value);
     if(!selected.length)return toast('Sélection vide','Choisis au moins une catégorie.');
-    const all=selected.includes('all'),payload={format:'motion-backup',version:1,exportedAt:new Date().toISOString(),appVersion:root.GYM_VERSION||'11.0.0.3',categories:{}};
+    const all=selected.includes('all'),payload={format:'motion-backup',version:1,exportedAt:new Date().toISOString(),appVersion:root.GYM_VERSION||document.querySelector('meta[name="gym-build"]')?.content.split('-')[0]||'11.0.0.10',categories:{}};
     if(all||selected.includes('program'))payload.categories.program={program:st.program,planningOverrides:st.program};
     if(all||selected.includes('history'))payload.categories.history={history:st.history||[],draft:st.draft||null};
     if(all||selected.includes('weights'))payload.categories.weights={weights:st.weights||[],body:(ensure(st).body&&ensure(st).body.measurements)||[]};
@@ -107,7 +107,7 @@ function diagnosticsOpen(){
     tests.push(['Navigateur',navigator.userAgent]);
     tests.push(['Service worker actif',navigator.serviceWorker&&navigator.serviceWorker.controller?'Fonctionnel':'Non vérifié']);
     tests.push(['Cache PWA',typeof caches==='object'?'Disponible':'Non disponible']);
-    report=['MOTION Diagnostics', 'Version : '+(root.GYM_VERSION||'11.0.0.3'), ...tests.map(([n,v])=>n+' : '+v)].join('\n');
+    report=['MOTION Diagnostics', 'Version : '+(root.GYM_VERSION||document.querySelector('meta[name="gym-build"]')?.content.split('-')[0]||'11.0.0.10'), ...tests.map(([n,v])=>n+' : '+v)].join('\n');
     d.querySelector('#mnextDiagnostic').innerHTML='<div class="mnext-diagnostic">'+tests.map(([n,v])=>'<div><b>'+esc(n)+'</b><span>'+esc(v)+'</span></div>').join('')+'</div><small>Le rapport exclut les données sportives privées, photos, mots de passe et jetons.</small>';
   };
   d.querySelector('#mnextRun').onclick=run;run();
