@@ -1,0 +1,38 @@
+{
+  "url": "https://gymtracker-84u.pages.dev/",
+  "commit": "de1d4db82868561dcecc12cfabb0804ae00e36ce",
+  "assets": [
+    {
+      "asset": "index.html",
+      "matchesLocal": true
+    },
+    {
+      "asset": "boot.js",
+      "matchesLocal": true
+    },
+    {
+      "asset": "app.js",
+      "matchesLocal": true
+    },
+    {
+      "asset": "sw.js",
+      "matchesLocal": true
+    },
+    {
+      "asset": "motion-intelligence.js",
+      "matchesLocal": true
+    },
+    {
+      "asset": "motion-nutrition.js",
+      "matchesLocal": true
+    }
+  ],
+  "browser": {
+    "version": "11.0.0.2",
+    "notes": "11.0.0.2",
+    "build": "11.0.0.2-motion-cache301",
+    "intelligence": true,
+    "nutrition": true
+  },
+  "errors": []
+}

@@ -525,6 +525,7 @@ html[data-g98=on][data-appearance=light] :is(#nav,.g97-back,.gn-header>button:fi
 #app .g99-tabs button{display:flex;gap:10px;align-items:center;text-align:left;min-width:0;min-height:75px;border-radius:20px;padding:10px;background:linear-gradient(145deg,rgba(255,255,255,var(--g99-shine,.12)),transparent 60%),var(--g92-glass);border:1px solid var(--g99-border);box-shadow:var(--g99-shadow),inset 0 1px 0 #ffffff23;backdrop-filter:blur(var(--g98-blur,40px)) saturate(var(--g99-saturation,165%));-webkit-backdrop-filter:blur(var(--g98-blur,40px)) saturate(var(--g99-saturation,165%))}
 #app .g99-tabs button>span:last-child{min-width:0}
 #app .g99-tabs button b{display:block;font-size:14px;line-height:1.2}
+#app .g99-tabs button .g99-external-arrow{width:13px;height:13px;margin-left:4px;vertical-align:middle}
 #app .g99-tabs button small{display:block;font-size:10px;line-height:1.35;margin-top:3px;overflow-wrap:anywhere}
 #app .g99-tabs button.chosen{border-color:color-mix(in srgb,var(--accent) 65%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 18%,var(--panel)),var(--panel));color:var(--g92-accent-text)}
 #app .g99-tile{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;background:var(--g99-tile);color:var(--g92-accent-text);border-radius:14px}

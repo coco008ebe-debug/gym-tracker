@@ -24,10 +24,11 @@
   // Simulation locale uniquement. Aucun droit serveur ou achat.
   function trialKey(){return 'motion.demo.premium.v1.'+(gymSession?.user?.id||'guest')}
   function trial(){try{return !!gymSession?.user?.id&&localStorage.getItem(trialKey())==='on'}catch{return false}}
-  function requireAccount(){
+  function requireAccount(context='premium'){
     if(gymSession?.user?.id)return true;
     document.getElementById('gtm-dialog')?.close();
     if(coachNotice)closeCoachNotice(coachNotice);
+    gxToast('info','Connexion requise',context==='coach'?'Créez un compte ou connectez-vous pour continuer à profiter gratuitement de Gym Coach.':'Connecte-toi pour découvrir Premium. L’inscription est gratuite et sécurisée.');
     g99Go('account');
     return false;
   }
@@ -391,9 +392,28 @@
     coachAccepted.clear();coachRefused.clear();
     if(coachNotice)closeCoachNotice(coachNotice);
   };
-  window.mtCoachLocked=()=>'<div class="av50-coach-locked"><button type="button" class="av50-coach-card" onclick="window.mtCoachRequest()"><b aria-hidden="true">✕</b><span><strong>Gym Coach verrouillé</strong><small>'+(!gymSession?.user?.id&&coachDecision(coachKey())==='1'&&coachGuestExpired()?'Essai terminé. Connecte-toi pour continuer. L’inscription est gratuite et sécurisée.':'Accepte les conditions pour activer ton analyse personnalisée. Sans compte : essai gratuit de 10 minutes.')+'</small></span></button><button type="button" class="av50-coach-terms" onclick="window.mtCoachTerms()">Consulter les conditions de Gym Coach</button></div>';
-  window.mtCoachRequest=()=>{if(!gymSession?.user?.id&&coachDecision(coachKey())==='1'&&coachGuestExpired()){requireAccount();return}coachPrevention(true)};
+  const coachExpiredMessage='Vos 10 minutes gratuites de Gym Coach sont écoulées. Pour continuer à en profiter gratuitement, créez un compte ou connectez-vous.';
+  const coachAccountAction='Créer un compte / Se connecter';
+  window.mtCoachNeedsAccount=()=>!gymSession?.user?.id&&coachDecision(coachKey())==='1'&&coachGuestExpired();
+  window.mtCoachTrialRemaining=()=>!gymSession?.user?.id&&coachDecision(coachKey())==='1'?coachGuestRemaining():null;
+  window.mtCoachTrialTime=(remaining=window.mtCoachTrialRemaining())=>{if(remaining===null)return '';const seconds=Math.ceil(Math.max(0,remaining)/1000);return String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')};
+  window.mtCoachLocked=()=>{const expired=window.mtCoachNeedsAccount();return '<div class="av50-coach-locked"><button type="button" class="av50-coach-card" onclick="window.mtCoachRequest()"><b aria-hidden="true">✕</b><span><strong>'+(expired?'Essai gratuit terminé':'Gym Coach verrouillé')+'</strong><small>'+(expired?coachExpiredMessage:'Accepte les conditions pour activer ton analyse personnalisée. Sans compte : essai gratuit de 10 minutes.')+'</small></span></button><button type="button" class="av50-coach-terms" onclick="window.'+(expired?'mtCoachRequest':'mtCoachTerms')+'()">'+(expired?coachAccountAction:'Consulter les conditions de Gym Coach')+'</button></div>'};
+  window.mtCoachRequest=()=>{if(window.mtCoachNeedsAccount()){requireAccount('coach');return}coachPrevention(true)};
   window.mtCoachTerms=()=>coachPrevention(true,true);
+  let coachCountdownTimer=null;
+  function stopCoachCountdown(){clearInterval(coachCountdownTimer);coachCountdownTimer=null}
+  function updateCoachCountdown(){
+    const remaining=window.mtCoachTrialRemaining();
+    if(remaining===null||document.hidden){stopCoachCountdown();return}
+    const time=window.mtCoachTrialTime(remaining);
+    document.querySelectorAll('[data-mt-coach-time]').forEach(node=>{if(node.textContent!==time)node.textContent=time});
+    if(remaining===0)stopCoachCountdown();
+  }
+  function syncCoachCountdown(){
+    updateCoachCountdown();
+    const remaining=window.mtCoachTrialRemaining();
+    if(!document.hidden&&remaining>0&&coachCountdownTimer===null)coachCountdownTimer=setInterval(updateCoachCountdown,1000);
+  }
   // Coach modal: isolate scrolling from the page; restore the position and inline styles on exit.
   let backgroundLock=null;
   const backgroundDialogs=new Set();
@@ -504,7 +524,7 @@
     if(!viewOnly)d.append(label);
     d.append(accept);
     const refuse=()=>{if(viewOnly){closeCoachNotice(d);return}rememberCoachDecision(key,'refused');closeCoachNotice(d);window.render()};
-    const reject=btn(viewOnly?(gymSession?.user?.id?'Retour':'Se connecter'):'Refuser et quitter',()=>{if(viewOnly){if(gymSession?.user?.id)closeCoachNotice(d);else requireAccount();return}refuse()});reject.classList.add('mtCoachReject54');reject.style.cssText='width:100%;margin-top:8px;min-height:48px;color:inherit;background:var(--panel);border:1px solid currentColor';d.append(reject);d.addEventListener('cancel',e=>{e.preventDefault();refuse()});document.body.append(d);lockCoachBackground(d);try{d.showModal()}catch(error){d.mtCoachUnlock?.();d.remove();coachNotice=null;throw error}
+    const reject=btn(viewOnly?(gymSession?.user?.id?'Retour':'Se connecter'):'Refuser et quitter',()=>{if(viewOnly){if(gymSession?.user?.id)closeCoachNotice(d);else requireAccount('coach');return}refuse()});reject.classList.add('mtCoachReject54');reject.style.cssText='width:100%;margin-top:8px;min-height:48px;color:inherit;background:var(--panel);border:1px solid currentColor';d.append(reject);d.addEventListener('cancel',e=>{e.preventDefault();refuse()});document.body.append(d);lockCoachBackground(d);try{d.showModal()}catch(error){d.mtCoachUnlock?.();d.remove();coachNotice=null;throw error}
     const start=d.querySelector('[data-mt-coach-start]');start?.focus({preventScroll:true});d.scrollTop=0;
     requestAnimationFrame(()=>{if(d.open)d.scrollTop=0});
     setTimeout(()=>{if(d.open)d.scrollTop=0},40);
@@ -523,15 +543,24 @@
     if(lockedCard&&guestExpired){
       const copy=lockedCard.querySelectorAll('small');
       if(copy[0])copy[0].textContent='Essai gratuit terminé';
-      if(copy[1])copy[1].textContent='Connecte-toi pour continuer avec Gym Coach. L’inscription est gratuite et sécurisée.';
-      const action=lockedCard.querySelector('.hp3-violet b');if(action)action.textContent='Créer un compte / Se connecter';
+      if(copy[1])copy[1].textContent=coachExpiredMessage;
+      const action=lockedCard.querySelector('.hp3-violet b');if(action)action.textContent=coachAccountAction;
     }
+    const coachTab=app.querySelector('.m55-coach-tab-locked');
+    if(coachTab)coachTab.setAttribute('aria-label',guestExpired?'Gym Coach — créer un compte ou se connecter':'Gym Coach verrouillé — consulter les conditions');
+    const coachAction=document.getElementById('mxLaunchTerms');
+    if(coachAction){coachAction.textContent=guestExpired?coachAccountAction:'Consulter les conditions';coachAction.setAttribute('aria-label',guestExpired?coachAccountAction:'Consulter les conditions de Gym Coach');coachAction.onclick=()=>guestExpired?window.mtCoachRequest():window.mtCoachTerms()}
     const launcher=document.querySelector('#mxLaunch .av50-coach-lock small');
     if(launcher)launcher.textContent=guestExpired?'Connexion gratuite requise':'Accepte les conditions';
-    if(guestAccepted&&coachAllowed&&['coach','sportCoach'].includes(page)){
-      let note=app.querySelector('[data-gtm-card="coach-trial"]');
-      if(!note){note=el('section','gtm-premium');note.dataset.gtmCard='coach-trial';note.append(el('p','','Gym Coach : essai sans compte de 10 minutes. Connecte-toi pour continuer ensuite. L’inscription est gratuite et sécurisée.'),btn('Créer un compte gratuit / Se connecter',requireAccount));app.append(note)}
+    if(guestAccepted&&state.profile?.setupComplete&&!excludedPages.has(page)){
+      const note=el('section','mtCoachTrialBar');note.id='mtCoachTrialClock';note.dataset.gtmCard='coach-clock';
+      note.setAttribute('aria-label','Temps gratuit Gym Coach');
+      const copy=el('div','mtCoachTrialCopy');copy.append(el('strong','','Gym Coach'),el('small','',guestExpired?'Essai terminé':'Temps gratuit restant'));
+      const time=el('span','mtCoachTrialTime',window.mtCoachTrialTime());time.dataset.mtCoachTime='';time.setAttribute('role','timer');time.setAttribute('aria-live','off');time.setAttribute('aria-label','Temps gratuit restant, minutes et secondes');
+      note.append(copy,time,btn('Continuer gratuitement',()=>requireAccount('coach')));
+      const heading=app.querySelector(':scope > .gym-unified');if(heading)heading.after(note);else app.prepend(note);
     }
+    syncCoachCountdown();
     document.documentElement.classList.toggle('mtCoachConsentLocked',!coachAllowed);
     if(!document.getElementById('mtCoachConsentStyle')){
       const style=el('style');style.id='mtCoachConsentStyle';
@@ -646,7 +675,8 @@
       if(coachChanged){if(!e.key){coachAccepted.clear();coachRefused.clear()}else{coachAccepted.delete(e.key);coachRefused.delete(e.key)}}
       if(coachChanged||e.key===guestTrialKey||e.key==='gym-auth-v1'||e.key===trialKey())window.render();
     });
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden){scheduleCoachGuestExpiry();if(!gymSession?.user?.id&&coachDecision(coachKey())==='1'&&coachGuestExpired())window.render()}});
+    document.addEventListener('visibilitychange',()=>{syncCoachCountdown();if(!document.hidden){scheduleCoachGuestExpiry();if(!gymSession?.user?.id&&coachDecision(coachKey())==='1'&&coachGuestExpired())window.render()}});
+    window.addEventListener('pagehide',stopCoachCountdown);
     document.addEventListener('visibilitychange',()=>{if(typeof page!=='undefined'&&page==='work'&&document.getElementById('app'))placeAds(document.getElementById('app'))});
     window.addEventListener('pagehide',clearRestExpiry,{once:true});
     // Les recherches, filtres et sous-onglets modifient aussi le DOM sans render().

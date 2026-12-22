@@ -513,3 +513,24 @@ html body #app .mtPremiumBanner>.motion-vitrine-cover>svg{position:absolute!impo
   html:not(.mtNoFx) body #app .mtPremiumBanner.mtLegacyFx>.mtIdentityCover>.mtPremiumSignature>svg{animation:av53Emblem 3s ease-in-out infinite alternate}
   @keyframes av53Emblem{to{filter:drop-shadow(0 0 10px var(--legacy))}}
 }
+/* Guest Coach trial clock: one compact, persistent countdown across screens. */
+html[data-appearance] body #app .mtCoachTrialBar{
+ display:flex;align-items:center;gap:12px;flex:0 0 auto;grid-column:1/-1;
+ width:100%;min-width:0;box-sizing:border-box;margin:0 0 12px;padding:10px 12px;
+ border:1px solid var(--m54-edge);border-radius:14px;background:var(--m54-card);color:var(--m54-ink);
+}
+html[data-appearance] body #app .mtCoachTrialCopy{display:grid;gap:2px;min-width:0;margin-right:auto}
+html[data-appearance] body #app .mtCoachTrialCopy strong{font-size:13px;line-height:1.3;color:var(--m54-ink)}
+html[data-appearance] body #app .mtCoachTrialCopy small{font-size:11px;line-height:1.4;color:var(--m54-muted)}
+html[data-appearance] body #app .mtCoachTrialTime{font-size:20px;line-height:1.2;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--m54-accent)}
+html[data-appearance] body #app .mtCoachTrialBar>button{
+ min-height:44px;width:auto;max-width:100%;padding:8px 12px;margin:0;border:1px solid var(--m54-edge);
+ border-radius:10px;background:var(--m54-field);color:var(--m54-accent);font-size:12px;line-height:1.3;font-weight:650;cursor:pointer;
+}
+html[data-appearance] body #app .mtCoachTrialBar>button:focus-visible{outline:2px solid var(--m54-accent);outline-offset:3px}
+html body #d3Sidebar .m55-coach-nav-locked .d3-label small{white-space:normal;line-height:1.4;overflow:visible;text-overflow:clip}
+html body #d3Sidebar [data-mt-coach-time]{font-variant-numeric:tabular-nums}
+@media(max-width:480px){
+ html[data-appearance] body #app .mtCoachTrialBar{flex-wrap:wrap;gap:8px 12px}
+ html[data-appearance] body #app .mtCoachTrialBar>button{width:100%;min-height:44px}
+}

@@ -12,7 +12,7 @@ function scenario(values=new Map()){
   let now=1000000,timer=null,rendered=0,navigated=null;
   const ctx={gymSession:null,window:{},Date:{now:()=>now},
     localStorage:{getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v)},
-    document:{getElementById:()=>null},g99Go:k=>navigated=k,
+    document:{getElementById:()=>null},g99Go:k=>navigated=k,gxToast:(...args)=>{ctx.toast=args},
     setTimeout:(fn,delay)=>{timer={fn,delay};return 1},clearTimeout:()=>{timer=null},
     closeCoachNotice:()=>{},coachPrevention:(...args)=>{ctx.prompted=args}};
   ctx.window=ctx;ctx.render=()=>rendered++;
@@ -23,22 +23,37 @@ function scenario(values=new Map()){
 {
   const s=scenario();
   assert.equal(s.ctx.mtCoachAllowed(),false);
+  assert.equal(s.ctx.mtCoachNeedsAccount(),false);
+  assert.equal(s.ctx.mtCoachTrialRemaining(),null);
+  assert.equal(s.ctx.mtCoachTrialTime(),'');
+  assert.match(s.ctx.mtCoachLocked(),/onclick="window.mtCoachTerms\(\)"/);
   assert.equal(s.values.has('motion.coach.guestTrial.v1'),false,'conditions must precede trial');
   s.run("rememberCoachDecision(coachKey(),'1')");
   assert.equal(s.ctx.mtCoachAllowed(),true);
+  assert.equal(s.ctx.mtCoachTrialRemaining(),600000);
+  assert.equal(s.ctx.mtCoachTrialTime(),'10:00');
   s.run('scheduleCoachGuestExpiry()');assert.equal(s.timer.delay,600020);
   s.advance(599999);assert.equal(s.ctx.mtCoachAllowed(),true);
+  assert.equal(s.ctx.mtCoachTrialTime(),'00:01');
   s.advance(1);assert.equal(s.ctx.mtCoachAllowed(),false);
+  assert.equal(s.ctx.mtCoachTrialTime(),'00:00');
   s.timer.fn();assert.equal(s.rendered,1,'expiry refreshes displayed coach');
-  assert.match(s.ctx.mtCoachLocked(),/Essai terminé/);
+  assert.equal(s.ctx.mtCoachNeedsAccount(),true);
+  assert.match(s.ctx.mtCoachLocked(),/Vos 10 minutes gratuites de Gym Coach sont écoulées/);
+  assert.match(s.ctx.mtCoachLocked(),/onclick="window.mtCoachRequest\(\)">Créer un compte \/ Se connecter/);
+  assert.ok(!s.ctx.mtCoachLocked().includes('Consulter les conditions'));
   const trialStart=s.values.get('motion.coach.guestTrial.v1');
   s.ctx.mtCoachTerms();assert.deepEqual(s.ctx.prompted,[true,true]);
   assert.equal(s.navigated,null,'reading conditions does not force account navigation');
   assert.equal(s.values.get('motion.coach.guestTrial.v1'),trialStart,'reading conditions does not restart the guest trial');
   s.ctx.mtCoachRequest();assert.equal(s.navigated,'account','expired trial retains its login path');
+  assert.match(s.ctx.toast[2],/gratuitement de Gym Coach/);
+  assert.ok(!s.ctx.toast[2].includes('Premium'));
   const reloaded=scenario(s.values);reloaded.advance(600000);
   assert.equal(reloaded.ctx.mtCoachAllowed(),false,'reload cannot restart the trial');
   s.ctx.gymSession={user:{id:'member'}};
+  assert.equal(s.ctx.mtCoachNeedsAccount(),false);
+  assert.equal(s.ctx.mtCoachTrialRemaining(),null,'connected accounts do not display a guest timer');
   assert.equal(s.ctx.mtCoachAllowed(),false,'account must accept its own terms');
   s.run("rememberCoachDecision(coachKey(),'1')");
   assert.equal(s.ctx.mtCoachAllowed(),true,'free connected account has continued access');
