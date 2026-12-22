@@ -3244,14 +3244,25 @@ function m12PackProgress(host){
  const spans=m12ProgressSpans(preferences);
  nodes.forEach((n,i)=>{const span=spans[i]===1?'half':'full';if(n.dataset.m12Span!==span)n.dataset.m12Span=span});
 }
+function m12PackCompactHome(host){
+ if(!host?.classList.contains('m12-compact-home'))return;
+ const nodes=[...host.children].filter(n=>!n.hidden&&!n.classList.contains('m12-ghost'));
+ const preferences=nodes.map(n=>{
+  if(!n.dataset.m12Id||n.matches('#hp3Session,.home-activity,.hp3-metric-block'))return 2;
+  if(n.dataset.m12CustomSize==='true')return n.dataset.m12Width==='half'?1:2;
+  return n.matches('.hp3-volume,.hp3-muscle-section,.hp3-coach,.hp3-league-section,.hp3-habits,.hp3-last')?1:2;
+ });
+ m12ProgressSpans(preferences).forEach((span,i)=>{const value=span===1?'half':'full';if(nodes[i].dataset.m12Span!==value)nodes[i].dataset.m12Span=value});
+}
 function m12ObserveProgress(host){
  m12ProgressObserver?.disconnect();m12ProgressObserver=null;
- if(!host?.classList.contains('m12-progress-grid'))return;
- m12PackProgress(host);
+ if(!host?.matches('.m12-progress-grid,.m12-compact-home'))return;
+ const pack=()=>host.classList.contains('m12-compact-home')?m12PackCompactHome(host):m12PackProgress(host);
+ pack();
  // Advertisement insertion, resizing, folding and drag/drop can change row boundaries.
  if(typeof MutationObserver==='function'){
   m12ProgressObserver=new MutationObserver(records=>{
-   if(records.some(r=>r.target===host||r.attributeName==='open'||r.target.parentElement===host))m12PackProgress(host)
+   if(records.some(r=>r.target===host||r.attributeName==='open'||r.target.parentElement===host))pack()
   });
   m12ProgressObserver.observe(host,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','open','data-m12-width','data-m12-custom-size']});
  }
