@@ -36,6 +36,9 @@ body[data-screen=help] #app{width:min(100%,1320px);max-width:1320px;padding:12px
 .mh-answer-body{padding:0 16px 16px;border-top:1px solid var(--mh-line)}
 .mh-answer-body>p{line-height:1.65;color:var(--mh-ink);margin:14px 0}
 .mh-actions{display:flex;gap:8px}
+.mh-action-link{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px;margin:0 0 14px;padding:10px 15px;border-radius:13px;background:var(--mh-accent);color:#fff;font-weight:750;text-decoration:none}
+.mh-action-link:hover{filter:brightness(1.08)}
+.mh-action-link:focus-visible{outline:3px solid var(--mh-accent);outline-offset:3px}
 .mh-actions button{border:1px solid var(--mh-line);border-radius:11px;min-height:44px;background:var(--mh-field);color:var(--mh-accent);padding:8px 12px}
 .mh-feedback{margin-top:14px;padding-top:12px;border-top:1px solid var(--mh-line)}
 .mh-feedback>div{display:flex;gap:8px;margin:8px 0}

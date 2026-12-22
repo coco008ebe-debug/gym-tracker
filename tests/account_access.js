@@ -14,7 +14,7 @@ function scenario(values=new Map()){
     localStorage:{getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v)},
     document:{getElementById:()=>null},g99Go:k=>navigated=k,
     setTimeout:(fn,delay)=>{timer={fn,delay};return 1},clearTimeout:()=>{timer=null},
-    closeCoachNotice:()=>{},coachPrevention:()=>{ctx.prompted=true}};
+    closeCoachNotice:()=>{},coachPrevention:(...args)=>{ctx.prompted=args}};
   ctx.window=ctx;ctx.render=()=>rendered++;
   vm.createContext(ctx);vm.runInContext(premium+verified+decisions,ctx);
   return {ctx,values,run:s=>vm.runInContext(s,ctx),advance:ms=>now+=ms,
@@ -30,8 +30,12 @@ function scenario(values=new Map()){
   s.advance(599999);assert.equal(s.ctx.mtCoachAllowed(),true);
   s.advance(1);assert.equal(s.ctx.mtCoachAllowed(),false);
   s.timer.fn();assert.equal(s.rendered,1,'expiry refreshes displayed coach');
-  s.ctx.mtCoachRequest();assert.equal(s.navigated,'account');
   assert.match(s.ctx.mtCoachLocked(),/Essai terminé/);
+  const trialStart=s.values.get('motion.coach.guestTrial.v1');
+  s.ctx.mtCoachTerms();assert.deepEqual(s.ctx.prompted,[true,true]);
+  assert.equal(s.navigated,null,'reading conditions does not force account navigation');
+  assert.equal(s.values.get('motion.coach.guestTrial.v1'),trialStart,'reading conditions does not restart the guest trial');
+  s.ctx.mtCoachRequest();assert.equal(s.navigated,'account','expired trial retains its login path');
   const reloaded=scenario(s.values);reloaded.advance(600000);
   assert.equal(reloaded.ctx.mtCoachAllowed(),false,'reload cannot restart the trial');
   s.ctx.gymSession={user:{id:'member'}};
@@ -56,7 +60,7 @@ function scenario(values=new Map()){
 {
   const s=scenario();
   // Stop at dialog creation: reaching this point proves forced requests can reopen.
-  const start=mt.indexOf('  function coachPrevention(force=false)');
+  const start=mt.indexOf('  function coachPrevention(force=false,viewOnly=false)');
   const body=mt.slice(start,mt.indexOf("    const d=coachNotice=el('dialog'",start));
   s.ctx.page='home';s.ctx.document.querySelector=()=>null;
   s.ctx.opened=0;s.run(body+'opened++;}');

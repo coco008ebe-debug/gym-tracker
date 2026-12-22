@@ -238,7 +238,7 @@ html[data-appearance] body #app .m1067-week .m1067-coach-session{margin:6px 0!im
 html[data-appearance] body dialog.gx-dialog.ms-confirm-dialog[open]{
  position:fixed!important;inset:0!important;margin:auto!important;width:min(420px,calc(100vw - 24px))!important;
  max-height:calc(100dvh - max(24px,env(safe-area-inset-top,0px)) - max(24px,env(safe-area-inset-bottom,0px)))!important;
- min-height:0!important;height:auto!important;box-sizing:border-box!important;display:grid!important;grid-template-rows:auto auto!important;
+ min-height:0!important;height:fit-content!important;box-sizing:border-box!important;display:grid!important;grid-template-rows:auto auto!important;
  gap:12px!important;padding:clamp(14px,4vw,24px)!important;background:var(--m54-card)!important;color:var(--m54-ink)!important;
  border:1px solid var(--m54-edge)!important;border-radius:22px!important;overflow:auto!important;overscroll-behavior:contain;
 }
@@ -450,6 +450,31 @@ html body #app .g99-settings .g99-grid>.g99-card:nth-child(8) .g99-tile{--g99-it
 html body #app .g99-settings .g99-grid>.g99-card:nth-child(11) .g99-tile{--g99-item-tint:#56d9a1}
 html body #app .g99-settings .g99-grid>.g99-card .g99-tile{background:color-mix(in srgb,var(--g99-item-tint,var(--gym-accent-solid)) 13%,var(--panel));color:var(--g99-item-tint,var(--gym-accent-text));border:1px solid color-mix(in srgb,var(--g99-item-tint,var(--gym-accent-solid)) 13%,var(--line));border-radius:12px}
 @media(min-width:700px){html body #app .g99-settings .g99-grid{grid-template-columns:minmax(0,1fr)!important}}
+html body #app .g99-settings .g99-settings-card{padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;overflow:visible!important}
+html body #app .g99-settings .g99-settings-card>.g99-section-head{gap:12px;margin:0;padding:4px 2px 9px;border:0;align-items:center}
+html body #app .g99-settings .g99-settings-card>.g99-section-head h2{font-size:17px;line-height:1.25;letter-spacing:-.2px}
+html body #app .g99-settings .g99-settings-card>.g99-section-head small{margin-top:3px}
+html body #app .g99-settings .g99-settings-card-actions{padding:2px 12px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+html body #app .g99-settings .g99-settings-card-actions>.g99-action{min-height:58px;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-bottom:0;border-radius:0}
+html body #app .g99-settings .g99-settings-card-actions>.g99-action:first-child{border-top:0}
+html body #app .g99-settings .g99-settings-icon-cloud{--g99-setting-tint:#69b8ff}
+html body #app .g99-settings .g99-settings-icon-shield{--g99-setting-tint:#56cfa0}
+html body #app .g99-settings .g99-settings-icon-book{--g99-setting-tint:#b49aff}
+html body #app .g99-settings .g99-settings-icon-spark{--g99-setting-tint:#ff9355}
+html body #app .g99-settings .g99-settings-icon-profile{--g99-setting-tint:#ff82a6}
+html body #app .g99-settings .g99-settings-icon-bell{--g99-setting-tint:#ffb84d}
+html body #app .g99-settings .g99-settings-icon-headphones{--g99-setting-tint:#51c6d8}
+html body #app .g99-settings .g99-settings-icon-target{--g99-setting-tint:#ff9355}
+html body #app .g99-settings .g99-settings-icon-palette{--g99-setting-tint:#b49aff}
+html body #app .g99-settings .g99-settings-card .g99-settings-icon-cloud,
+html body #app .g99-settings .g99-settings-card .g99-settings-icon-shield,
+html body #app .g99-settings .g99-settings-card .g99-settings-icon-book,
+html body #app .g99-settings .g99-settings-card .g99-settings-icon-spark,
+html body #app .g99-settings .g99-settings-card .g99-settings-icon-profile,
+html body #app .g99-settings .g99-settings-card .g99-settings-icon-bell,
+html body #app .g99-settings .g99-settings-card .g99-settings-icon-headphones,
+html body #app .g99-settings .g99-settings-card .g99-settings-icon-target,
+html body #app .g99-settings .g99-settings-card .g99-settings-icon-palette{background:color-mix(in srgb,var(--g99-setting-tint) 14%,var(--panel));color:var(--g99-setting-tint);border:1px solid color-mix(in srgb,var(--g99-setting-tint) 22%,var(--line));border-radius:12px}
 
 
 /* Compte : une grille dense, avec une hauteur propre à chaque carte. */
@@ -558,3 +583,156 @@ html body #app .gtsp-shell>.gtsp-tabs>button svg{width:18px;height:18px;flex:non
 html body #app .gtsp-shell>.gtsp-tabs>button>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:760px){html body #app .gtsp-shell>.gtsp-tabs{grid-template-columns:repeat(5,minmax(92px,1fr));gap:5px;padding:6px}html body #app .gtsp-shell>.gtsp-tabs>button{white-space:nowrap;min-height:46px;font-size:12px}}
 @media(max-width:420px){html body #app .gtsp-shell>.gtsp-tabs{grid-template-columns:repeat(5,minmax(92px,1fr));gap:5px}}
+
+/* Responsive settings hub: persistent navigation on desktop, grouped index on touch screens. */
+html body #app .g99-settings-shell{display:grid;grid-template-columns:minmax(0,1fr);gap:0;max-width:none;width:100%;margin:0;padding:0;color:var(--ink)}
+html body #app .g99-settings-shell [hidden]{display:none!important}
+html body #app .g99-settings-mobile-header{display:flex;align-items:center;gap:10px;margin:0 0 16px;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.11em}
+html body #app .g99-settings-mark,html body #app .g99-settings-brand>span{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#8d3558,#59162e);color:#fff;font-size:21px;font-weight:900;box-shadow:0 6px 18px #641b3a30}
+html body #app .g99-settings-sidebar{display:none}
+html body #app .g99-settings-main{min-width:0}
+html body #app .g99-settings-mobile-index{max-width:760px;margin:0 auto}
+html body #app .g99-settings-mobile-intro{margin:0 0 18px}
+html body #app .g99-settings-mobile-intro>small{color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.12em}
+html body #app .g99-settings-mobile-intro h1{margin:5px 0 3px;color:var(--ink);font-size:clamp(26px,5vw,36px);line-height:1.12;letter-spacing:-.04em}
+html body #app .g99-settings-mobile-intro p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+html body #app .g99-settings-search{display:grid;gap:7px;margin:0 0 18px;color:var(--muted);font-size:12px;font-weight:700}
+html body #app .g99-settings-search input{width:100%;min-width:0;min-height:44px;box-sizing:border-box;padding:10px 13px;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--ink);font:inherit;font-weight:500;box-shadow:inset 0 1px 2px #00000008}
+html body #app .g99-settings-search input::placeholder{color:var(--muted);opacity:.85}
+html body #app .g99-settings-search-count{min-height:0;color:var(--muted);font-size:11px;font-weight:500}
+html body #app .g99-settings-mobile-group{margin:18px 0 0}
+html body #app .g99-settings-mobile-group h3,html body #app .g99-settings-sidebar-group h3{margin:0 0 9px;padding:0 2px;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+html body #app .g99-settings-mobile-group{padding:0 0 2px}
+html body #app .g99-settings-mobile-item{display:flex;align-items:center;gap:11px;width:100%;min-height:68px;padding:10px 12px;border:1px solid var(--line);border-radius:0;background:var(--panel);color:var(--ink);text-align:left;box-shadow:0 4px 14px #00000008}
+html body #app .g99-settings-mobile-item+.g99-settings-mobile-item{margin-top:-1px}
+html body #app .g99-settings-mobile-item:first-of-type{border-radius:15px 15px 0 0}
+html body #app .g99-settings-mobile-item:last-of-type{border-radius:0 0 15px 15px}
+html body #app .g99-settings-mobile-item:only-of-type{border-radius:15px}
+html body #app .g99-settings-item-copy{display:grid;flex:1;min-width:0;gap:3px}
+html body #app .g99-settings-item-copy b{color:var(--ink);font-size:14px;line-height:1.25}
+html body #app .g99-settings-item-copy small{color:var(--muted);font-size:11px;line-height:1.35}
+html body #app .g99-settings-item-arrow{display:grid;place-items:center;flex:0 0 18px;color:var(--muted)}
+html body #app .g99-settings-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border:1px solid color-mix(in srgb,var(--g99-setting-tint,#69b8ff) 25%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--g99-setting-tint,#69b8ff) 13%,var(--panel));color:var(--g99-setting-tint,#69b8ff)}
+html body #app .g99-settings-icon-profile{--g99-setting-tint:#ff82a6}
+html body #app .g99-settings-icon-spark{--g99-setting-tint:#b49aff}
+html body #app .g99-settings-icon-target{--g99-setting-tint:#ff9355}
+html body #app .g99-settings-icon-bell{--g99-setting-tint:#ffb84d}
+html body #app .g99-settings-icon-headphones{--g99-setting-tint:#51c6d8}
+html body #app .g99-settings-icon-cloud{--g99-setting-tint:#69b8ff}
+html body #app .g99-settings-icon-trophy{--g99-setting-tint:#e2ae42}
+html body #app .g99-settings-detail{display:none;min-width:0}
+html body #app .g99-settings-detail-heading{display:flex;align-items:flex-start;gap:15px;margin:0 0 20px}
+html body #app .g99-settings-detail-heading>div{min-width:0}
+html body #app .g99-settings-detail-heading>div>small{color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.12em}
+html body #app .g99-settings-detail-heading h1{margin:4px 0;color:var(--ink);font-size:clamp(25px,3vw,34px);line-height:1.15;letter-spacing:-.04em}
+html body #app .g99-settings-detail-heading p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+html body #app .g99-settings-back{display:none;align-items:center;gap:7px;min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font-size:12px;font-weight:700;white-space:nowrap}
+html body #app .g99-settings-detail-content{display:grid;gap:14px;min-width:0}
+html body #app .g99-settings-content-section{min-width:0;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:0 8px 24px #00000008}
+html body #app .g99-settings-content-heading{margin:0 0 13px;padding:0 0 11px;border-bottom:1px solid var(--line)}
+html body #app .g99-settings-content-heading h2{margin:0;color:var(--ink);font-size:17px;line-height:1.25}
+html body #app .g99-settings-content-heading p{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.45}
+html body #app .g99-settings-appearance-mode{margin:0 0 14px;padding:0 0 13px;border-bottom:1px solid var(--line)}
+html body #app .g99-settings-appearance-mode h3{margin:0;color:var(--ink);font-size:14px}
+html body #app .g99-settings-appearance-mode>p{margin:3px 0 10px;color:var(--muted);font-size:12px}
+html body #app .g99-settings-content-section .setting-row span small{display:block;margin-top:3px;color:var(--muted);line-height:1.4}
+html body #app .g99-settings-content-section>.g99-action{min-height:60px;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:0}
+html body #app .g99-settings-content-section>.g99-action:first-of-type{border-top:0}
+html body #app .g99-settings-content-section .g99-copy{min-width:0}
+html body #app .g99-settings-content-section .g99-copy b{color:var(--ink)}
+html body #app .g99-settings-content-section .g99-copy small{color:var(--muted)}
+html body #app .g99-settings-content-section>.panel,html body #app .g99-settings-content-section .panel{max-width:100%;box-sizing:border-box;margin:10px 0;border-color:var(--line);background:var(--panel);color:var(--ink)}
+html body #app .g99-settings-content-section .g98-display{padding:14px}
+html body #app .g99-settings-content-section .g98-display p,html body #app .g99-settings-content-section .g98-display small{color:var(--muted)}
+html body #app .g99-settings-content-section .g98-display h2{color:var(--ink)}
+html body #app .g99-settings-content-section .audio-group summary{color:var(--ink)}
+html body #app .g99-settings-navigation{display:grid;gap:17px}
+html body #app .g99-settings-sidebar-group h3{font-size:10px;letter-spacing:.1em}
+html body #app .g99-settings-sidebar-item{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:7px 8px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--ink);text-align:left}
+html body #app .g99-settings-sidebar-item+.g99-settings-sidebar-item{margin-top:2px}
+html body #app .g99-settings-sidebar-item .g99-settings-icon{flex-basis:34px;width:34px;height:34px;border-radius:10px}
+html body #app .g99-settings-sidebar-item .g99-settings-item-copy b{font-size:12px}
+html body #app .g99-settings-sidebar-item .g99-settings-item-copy small{font-size:10px}
+html body #app .g99-settings-sidebar-item .g99-settings-item-arrow{display:none}
+html body #app .g99-settings-sidebar-item[aria-current="page"]{border-color:color-mix(in srgb,var(--g99-setting-tint,#69b8ff) 30%,var(--line));background:color-mix(in srgb,var(--g99-setting-tint,#69b8ff) 10%,var(--panel))}
+html body #app .g99-settings-sidebar-item[aria-current="page"] .g99-settings-item-copy b{color:var(--ink)}
+html body #app .g99-settings-brand{display:flex;align-items:center;gap:10px;margin:0 0 18px}
+html body #app .g99-settings-brand>div{display:grid;gap:2px}
+html body #app .g99-settings-brand b{color:var(--ink);font-size:14px;letter-spacing:.11em}
+html body #app .g99-settings-brand small{color:var(--muted);font-size:9px;font-weight:700;letter-spacing:.12em}
+html body #app .g99-settings-sidebar .g99-settings-search{margin-bottom:20px}
+html body #app .g99-settings-sidebar .g99-settings-search input{min-height:40px;padding:8px 10px;font-size:12px}
+html body #app .g99-settings-sidebar .g99-settings-search>span{font-size:11px}
+html body #app .g99-settings-version{display:block;margin-top:18px;color:var(--muted);font-size:10px}
+html body #app .g99-settings-shell>.g99-settings-main>.m1067-signature{margin-top:25px}
+html body.d3-desktop:has(#app .g99-settings-shell) #d3Coach{position:relative;right:auto;bottom:auto;width:min(380px,calc(100vw - var(--d3-side) - 48px));margin:12px 22px 110px auto;z-index:2}
+@media(min-width:1024px) and (not (pointer:coarse)){
+ html body.d3-desktop #app .g99-settings-shell{grid-template-columns:minmax(220px,260px) minmax(0,1fr);align-items:start;gap:24px;padding:8px 4px}
+ html body.d3-desktop #app .g99-settings-sidebar{position:sticky;top:14px;display:block;min-width:0;max-height:calc(100vh - 28px);overflow:auto;padding:17px;border:1px solid var(--line);border-radius:19px;background:var(--panel);box-shadow:0 8px 24px #00000009;scrollbar-width:thin}
+ html body.d3-desktop #app .g99-settings-mobile-header,html body.d3-desktop #app .g99-settings-mobile-index{display:none!important}
+ html body.d3-desktop #app .g99-settings-detail{display:block}
+ html body.d3-desktop #app .g99-settings-main{padding:7px 4px}
+ html body.d3-desktop #app .g99-settings-content-section{padding:18px}
+ html body.d3-desktop #app .g99-settings-detail-content{grid-template-columns:minmax(0,1fr)}
+ html body.d3-desktop #app .g99-settings-shell[data-active-setting="accessibility"] .g99-settings-content-section:first-child .g98-display{max-width:none}
+}
+@media(max-width:1023px),(min-width:1024px) and (pointer:coarse){
+ html body #app .g99-settings-shell[data-active-setting=""] .g99-settings-detail{display:none}
+ html body #app .g99-settings-shell:not([data-active-setting=""]) .g99-settings-mobile-index{display:none}
+ html body #app .g99-settings-shell:not([data-active-setting=""]) .g99-settings-detail{display:block}
+ html body #app .g99-settings-shell:not([data-active-setting=""]) .g99-settings-back{display:inline-flex}
+ html body #app .g99-settings-shell:not([data-active-setting=""]) .g99-settings-detail-heading{gap:10px;align-items:center;margin-bottom:15px}
+ html body #app .g99-settings-shell:not([data-active-setting=""]) .g99-settings-detail-heading h1{font-size:25px}
+ html body #app .g99-settings-content-section{padding:13px;border-radius:16px}
+}
+@media(max-width:520px){
+ html body #app .g99-settings-mobile-item{min-height:64px;padding:9px 10px}
+ html body #app .g99-settings-icon{flex-basis:36px;width:36px;height:36px}
+ html body #app .g99-settings-content-section .g98-modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+html body #app .g99-settings-profile-return{display:inline-flex;align-items:center;gap:7px;min-height:38px;margin:12px 0 0;padding:7px 11px;border:1px solid color-mix(in srgb,var(--gym-accent-solid) 25%,var(--line));border-radius:11px;background:color-mix(in srgb,var(--gym-accent-solid) 8%,var(--panel));color:var(--gym-accent-text);font-size:12px;font-weight:750}
+html body #app .g99-profile-area-shell .g99-settings-detail-content{gap:14px}
+html body #app .g99-profile-area-shell .g99-personal-preview{display:flex;align-items:center;gap:13px;margin:0;padding:15px}
+html body #app .g99-profile-area-shell .g99-personal-preview h2{margin:3px 0;color:var(--ink)}
+html body #app .g99-profile-area-shell .g99-personal-preview small{color:var(--muted)}
+html body #app .g99-profile-area-shell .g99-save{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0;padding:14px}
+html body #app .g99-profile-area-shell .g99-save small{color:var(--muted);line-height:1.45}
+html body #app .g99-profile-area-shell .g99-save button{flex:0 0 auto;min-height:42px}
+html body #app .g99-profile-area-shell.g99-account .g99-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+html body #app .g99-profile-area-shell.g99-account .g99-card{min-width:0}
+@media(min-width:1024px) and (not (pointer:coarse)){
+ html body.d3-desktop:is([data-screen=settings],[data-screen=personal]){height:100dvh;min-height:0;overflow:hidden}
+ html body.d3-desktop:is([data-screen=settings],[data-screen=personal]) #app{display:flex;flex-direction:column;height:100dvh;max-height:100dvh;min-height:0;overflow:hidden;padding:0 clamp(16px,2.4vw,36px) 0!important;box-sizing:border-box}
+ html body.d3-desktop:is([data-screen=settings],[data-screen=personal]) #app>.gym-unified{position:relative;top:auto;flex:0 0 auto;margin:0 0 10px}
+ html body.d3-desktop:is([data-screen=settings],[data-screen=personal]) #app>.gtm-premium{flex:0 0 auto;margin:0 0 10px}
+ html body.d3-desktop:is([data-screen=settings],[data-screen=personal]) #app>:is(.g99-settings-shell,.g99-profile-area-shell){flex:1 1 auto;height:auto;min-height:0;overflow:hidden}
+ html body.d3-desktop:is([data-screen=settings],[data-screen=personal]) #app>.mtLegal{display:none!important}
+ html body.d3-desktop:is([data-screen=settings],[data-screen=personal]) #d3Coach{display:none!important}
+ html body.d3-desktop #app .g99-settings-shell{grid-template-columns:minmax(210px,250px) minmax(0,1fr);align-items:stretch;gap:18px;height:100%;min-height:0;padding:7px 3px;box-sizing:border-box}
+ html body.d3-desktop #app .g99-settings-sidebar{position:relative;top:auto;align-self:stretch;height:100%;max-height:none;overflow:hidden;padding:12px;border-radius:17px}
+ html body.d3-desktop #app .g99-settings-brand{margin-bottom:6px}
+ html body.d3-desktop #app .g99-settings-sidebar .g99-settings-search{margin-bottom:5px}
+ html body.d3-desktop #app .g99-settings-navigation{gap:4px}
+ html body.d3-desktop #app .g99-settings-sidebar-group h3{margin-bottom:4px;font-size:9px}
+ html body.d3-desktop #app .g99-settings-sidebar-item{min-height:28px;gap:7px;padding:2px 5px;border-radius:9px}
+ html body.d3-desktop #app .g99-settings-sidebar-item+.g99-settings-sidebar-item{margin-top:0}
+ html body.d3-desktop #app .g99-settings-sidebar-item .g99-settings-icon{flex-basis:24px;width:24px;height:24px;border-radius:7px}
+ html body.d3-desktop #app .g99-settings-sidebar-item .g99-settings-item-copy b{font-size:11px}
+ html body.d3-desktop #app .g99-settings-sidebar-item .g99-settings-item-copy small{display:none}
+ html body.d3-desktop #app .g99-settings-version{display:none}
+ html body.d3-desktop #app .g99-settings-main{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:0;height:100%;min-height:0;overflow:hidden;padding:0}
+ html body.d3-desktop #app .g99-settings-detail{height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:9px 10px 24px}
+ html body.d3-desktop #app .g99-settings-detail-heading{margin-bottom:16px}
+ html body.d3-desktop #app .g99-settings-shell>.g99-settings-main>.m1067-signature{margin:0;padding:8px 4px 4px}
+ html body.d3-desktop #app .g99-profile-area-shell.g99-account .g99-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1024px) and (max-height:700px) and (not (pointer:coarse)){
+ html body.d3-desktop #app .g99-settings-sidebar{overflow-y:auto;scrollbar-width:thin}
+ html body.d3-desktop #app .g99-settings-version{display:none}
+ html body.d3-desktop #app .g99-settings-sidebar-item{min-height:30px}
+}
+@media(max-width:760px){
+ html body #app .g99-profile-area-shell.g99-account .g99-grid{grid-template-columns:minmax(0,1fr)}
+ html body #app .g99-profile-area-shell .g99-save{align-items:stretch;flex-direction:column}
+ html body #app .g99-profile-area-shell .g99-save button{width:100%}
+}

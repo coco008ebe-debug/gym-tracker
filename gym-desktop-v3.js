@@ -173,8 +173,9 @@ function coach(){
  let n=document.getElementById('d3Coach');if(page==='work'||page==='coach'){n?.remove();return}if(!n){n=el('aside','d3Coach','d3-coach');document.body.append(n)}
  if(window.mtCoachAllowed?.()!==true){
   coachOpen=false;
-  n.innerHTML='<button type="button" class="d3-coach-toggle m55-coach-float-lock" aria-label="Gym Coach verrouillé — consulter les conditions"><span class="d3-coach-mark m55-locked-art" aria-hidden="true">'+icon('spark')+'</span><span class="m55-locked-art" aria-hidden="true">Gym Coach</span><span class="d3-coach-chevron m55-locked-art" aria-hidden="true">'+icon('plus')+'</span><span class="m55-lock-cross" aria-hidden="true"></span></button><div class="m55-coach-lock-note">Accepte les conditions pour activer Gym Coach</div>';
+  n.innerHTML='<button type="button" class="d3-coach-toggle m55-coach-float-lock" aria-label="Gym Coach verrouillé — ouvrir la connexion"><span class="d3-coach-mark m55-locked-art" aria-hidden="true">'+icon('spark')+'</span><span class="m55-locked-art" aria-hidden="true">Gym Coach</span><span class="d3-coach-chevron m55-locked-art" aria-hidden="true">'+icon('plus')+'</span><span class="m55-lock-cross" aria-hidden="true"></span></button><button type="button" class="m55-coach-lock-note">Consulter les conditions</button>';
   n.firstElementChild.onclick=()=>window.mtCoachRequest?.();
+  n.lastElementChild.onclick=()=>window.mtCoachTerms?.();
   return;
  }
  let content='<button type="button" class="d3-coach-toggle" data-d3-coach aria-expanded="'+coachOpen+'"><span class="d3-coach-mark">'+icon('spark')+'</span><span>Gym Coach</span><span class="d3-coach-chevron">'+icon(coachOpen?'minus':'plus')+'</span></button>';

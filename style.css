@@ -1627,7 +1627,8 @@ body.ms-keyboard #app .gc-chat .chat-stream{max-height:clamp(80px,calc(var(--ms-
 .ud-actions>.primary{grid-column:1/-1}
 .ud-actions>button{min-width:0;white-space:normal;overflow-wrap:anywhere}
 .gx-dialog{max-height:calc(var(--ms-vh) - 12px);overflow-y:auto;overscroll-behavior:contain}
-.gx-dialog.ms-confirm-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;gap:8px}
+.gx-dialog.ms-confirm-dialog[open]{display:grid;height:auto;grid-template-rows:auto auto auto;align-content:start;overflow:hidden;gap:8px}
+.gx-dialog.ms-confirm-dialog .ms-dialog-content{max-height:min(55dvh,420px)}
 .ms-dialog-content{min-height:0;overflow-y:auto;overflow-wrap:anywhere;overscroll-behavior:contain}
 .ms-dialog-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .ms-dialog-actions>button{margin:0;min-width:0;white-space:normal;overflow-wrap:anywhere}

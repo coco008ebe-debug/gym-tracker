@@ -2,6 +2,13 @@
  const root=window.motionHelpData;
  if(!root)return;
  const cats=root.categories,qs=root.questions;
+ const actionLinks={
+  'question-10':['Ouvrir la connexion','login'],
+  'question-11':['Réinitialiser mon mot de passe','recover'],
+  'question-18':['Gérer mon compte','delete'],
+  'question-24':['Organiser mes jours','rest'],
+  'question-25':['Modifier mes jours de repos','rest']
+ };
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
  const words=s=>norm(s).split(/\s+/).filter(Boolean);
@@ -33,12 +40,16 @@
  function popular(){
   return qs.filter(q=>q.popular).slice(0,3)
  }
+ function actionMarkup(id){
+  const action=actionLinks[id];
+  return action?'<a class="mh-action-link" href="/?helpAction='+encodeURIComponent(action[1])+'">'+esc(action[0])+' <span aria-hidden="true">→</span></a>':''
+ }
  function accordion(q,query,expanded=false){
   const answer=q.answer||'Réponse indisponible.';
   let related=(q.associated||[]).map(id=>qs.find(x=>x.id===id)).filter(Boolean);
   if(!related.length)related=qs.filter(x=>x.category===q.category&&x.id!==q.id).slice(0,3);
   let vote='';try{vote=localStorage.getItem(voteKey(q.id))||''}catch{}
-  return '<details class="mh-answer" id="mh-'+esc(q.id)+'" '+(expanded?'open':'')+'><summary><span><small>'+esc(categoryName(q.category))+'</small><b>'+highlight(q.question,query)+'</b></span><i aria-hidden="true">+</i></summary><div class="mh-answer-body"><p>'+highlight(answer,query).replace(/\n/g,'<br>')+'</p><div class="mh-actions"><button type="button" data-mh-copy="'+esc(q.id)+'" aria-label="Copier la réponse">Copier</button><button type="button" data-mh-share="'+esc(q.id)+'" aria-label="Partager un lien direct vers cette question">Partager le lien</button></div><div class="mh-feedback" data-mh-feedback="'+esc(q.id)+'"><b>Cette réponse vous a-t-elle été utile ?</b><div><button type="button" data-mh-vote="yes">Oui</button><button type="button" data-mh-vote="no">Non</button></div><p role="status">'+(vote?'Merci pour votre retour.':'')+'</p></div>'+ (related.length?'<div class="mh-related"><b>Questions associées</b>'+related.map(r=>'<a href="'+internalLink(r.id)+'" data-mh-open="'+esc(r.id)+'">'+esc(r.question)+'</a>').join('')+'</div>':'')+'</div></details>'
+  return '<details class="mh-answer" id="mh-'+esc(q.id)+'" '+(expanded?'open':'')+'><summary><span><small>'+esc(categoryName(q.category))+'</small><b>'+highlight(q.question,query)+'</b></span><i aria-hidden="true">+</i></summary><div class="mh-answer-body"><p>'+highlight(answer,query).replace(/\n/g,'<br>')+'</p>'+actionMarkup(q.id)+'<div class="mh-actions"><button type="button" data-mh-copy="'+esc(q.id)+'" aria-label="Copier la réponse">Copier</button><button type="button" data-mh-share="'+esc(q.id)+'" aria-label="Partager un lien direct vers cette question">Partager le lien</button></div><div class="mh-feedback" data-mh-feedback="'+esc(q.id)+'"><b>Cette réponse vous a-t-elle été utile ?</b><div><button type="button" data-mh-vote="yes">Oui</button><button type="button" data-mh-vote="no">Non</button></div><p role="status">'+(vote?'Merci pour votre retour.':'')+'</p></div>'+ (related.length?'<div class="mh-related"><b>Questions associées</b>'+related.map(r=>'<a href="'+internalLink(r.id)+'" data-mh-open="'+esc(r.id)+'">'+esc(r.question)+'</a>').join('')+'</div>':'')+'</div></details>'
  }
  function categoriesMarkup(){
   return cats.map(c=>'<button type="button" class="mh-category" data-mh-category="'+esc(c.id)+'"><span>'+esc(c.title)+'</span><small>'+qs.filter(q=>q.category===c.id).length+' questions</small></button>').join('')

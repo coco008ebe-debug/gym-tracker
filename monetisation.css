@@ -301,10 +301,15 @@ html:not(.mtNoFx) #mtPremiumWelcome h2,html:not(.mtNoFx) #mtPremiumWelcome .mtTh
 html.mtCoachConsentLocked #mxLaunch .av50-coach-label{filter:blur(4px);opacity:.25;pointer-events:none}
 html.mtCoachConsentLocked #mxLaunch .av50-coach-lock{display:flex;align-items:center;gap:8px;position:absolute;inset:0;justify-content:center;line-height:1.15;color:var(--text,#fff);padding:4px;pointer-events:none}
 html.mtCoachConsentLocked #mxLaunch{position:fixed;min-width:180px;min-height:54px}
+html.mtCoachConsentLocked #mxLaunchTerms{display:block;position:fixed;right:14px;bottom:152px;z-index:2000;min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--gym-accent-text);font-size:12px;font-weight:650;box-shadow:0 6px 20px #27071925}
+html.mtCoachConsentLocked #mxLaunchTerms.mxLeft{left:14px;right:auto}
+body.d3-desktop #mxLaunchTerms{display:none!important}
 .av50-coach-lock b,.av50-coach-card>b{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:11px;color:#ffe9f0;background:linear-gradient(145deg,#8e2948,#3c1227);border:1px solid #d66e91;box-shadow:0 3px 12px #51142955;font-size:17px}
 .av50-coach-lock small,.av50-coach-card small{display:block;font-size:10px;opacity:.85}
 .av50-coach-card{display:flex!important;align-items:center;gap:12px;text-align:left;width:100%;padding:14px!important;border-radius:18px!important;border:1px solid #b6537370!important;background:linear-gradient(120deg,#8e29481c,transparent)!important}
 .av50-coach-card small{font-size:12px}
+.av50-coach-locked{display:grid;gap:8px}
+.av50-coach-terms{width:100%;min-height:44px;padding:10px 12px;border:1px solid color-mix(in srgb,#b65373 45%,var(--line));border-radius:12px;background:var(--panel);color:var(--gym-accent-text);font-weight:650}
 .mtPremiumBanner{position:relative;isolation:isolate;overflow:hidden}
 .mtPremiumBanner.mtLegacyPattern:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(135deg,transparent 0 22px,color-mix(in srgb,var(--legacy) 16%,transparent) 23px 24px,transparent 25px 48px),radial-gradient(ellipse at 80% 10%,color-mix(in srgb,var(--legacy) 30%,transparent),transparent 65%);border-radius:inherit}
 .mtPremiumBanner .g99-cover,.mtPremiumBanner .motion-vitrine-cover{background-image:repeating-linear-gradient(135deg,transparent 0 26px,#ffffff15 27px 28px,transparent 29px 52px),linear-gradient(125deg,#2c1724,color-mix(in srgb,var(--legacy) 45%,#22151f))!important}

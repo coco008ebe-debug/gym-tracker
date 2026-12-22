@@ -52,7 +52,22 @@ with sync_playwright() as pw:
             if screen=="profile":check(p.locator(".g92-profile").count()==1,"profile visual module")
             if screen=="home":check(p.locator(".hp3").evaluate("e=>getComputedStyle(e).display==='grid'"),"dashboard grid")
             if screen=="program":check(p.locator(".gt91-daycard").count()==7 and p.locator(".motion-week-compact").is_visible() and p.locator(".gt91-week").is_visible(),"training columns")
-            if screen=="settings":check(p.locator(".g99-settings .g99-grid > *").count()>=7 and p.locator("#m1098SettingsQuery").is_visible(),"settings groups")
+            if screen=="settings":
+              check(p.locator(".g99-settings-sidebar").is_visible() and p.locator(".g99-settings-sidebar-item").count()==11 and p.locator(".g99-settings-detail").is_visible() and not p.locator(".g99-settings-mobile-index").is_visible() and p.locator("#g99SettingsSearchSidebar").is_visible(),"desktop settings navigation")
+              contrast=p.locator('.g99-settings-sidebar-item[aria-current="page"] .g99-settings-item-copy b').evaluate("""e=>{let cv=(s,k)=>{let c=getComputedStyle(s)[k].match(/[\\d.]+/g).slice(0,3).map(Number);return Math.max(...c)<=1?c.map(v=>v*255):c},l=c=>{c=c.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]},a=l(cv(e,'color')),b=l(cv(e.closest('button'),'backgroundColor'));return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)}""")
+              check(contrast>=4.5,"desktop selected settings contrast")
+              p.locator('.g99-settings-sidebar-item[data-setting-key="account"]').click()
+              check(p.locator(".g99-profile-area-shell.g99-account .g99-settings-detail").is_visible(),"desktop account detail")
+              p.locator('.g99-profile-area-shell .g99-settings-sidebar-item[data-setting-key="personal"]').click()
+              check(p.evaluate("page==='personal'&&!!$('personalName')") and p.locator(".g99-profile-area-shell.g99-personal .g99-settings-sidebar").is_visible(),"desktop personal detail and navigation")
+              p.locator('.g99-profile-area-shell .g99-settings-sidebar-item[data-setting-key="profile"]').click()
+              check(p.evaluate("page==='profile'"),"desktop profile navigation")
+              p.evaluate("go('settings')")
+            if screen in ["settings","personal"] and (w,h) in [(1024,600),(1366,768)]:
+              frame=p.evaluate("""()=>{let app=$('app'),detail=app.querySelector('.g99-settings-detail'),side=app.querySelector('.g99-settings-sidebar'),header=app.querySelector('.gym-unified'),banner=app.querySelector('.gtm-premium'),before={side:side.getBoundingClientRect().top,header:header.getBoundingClientRect().top,banner:banner?.getBoundingClientRect().top};detail.scrollTop=detail.scrollHeight;return{viewport:innerHeight,document:document.documentElement.scrollHeight,app:app.getBoundingClientRect().height,scrolled:detail.scrollTop>0,sideTop:side.getBoundingClientRect().top,headerTop:header.getBoundingClientRect().top,bannerTop:banner?.getBoundingClientRect().top,before}}""")
+              check(frame["app"]<=frame["viewport"]+1 and frame["document"]<=frame["viewport"]+1 and frame["scrolled"] and frame["sideTop"]==frame["before"]["side"] and frame["headerTop"]==frame["before"]["header"] and frame["bannerTop"]==frame["before"]["banner"],"only profile detail scrolls while navigation and header stay fixed")
+            if screen=="personal":
+              check(p.locator(".g99-profile-area-shell.g99-personal .g99-settings-detail").is_visible() and p.locator("#personalName").is_visible(),"personal information uses profile detail layout")
             if screen=="avatar" and p.locator(".av2-strip").count():check(p.locator(".av2-strip").evaluate("e=>getComputedStyle(e).display==='grid'&&e.scrollWidth<=e.clientWidth+2"),"avatar grid constrained")
             if screen=="messages":check(p.locator("#gymEmail").evaluate("e=>e.getBoundingClientRect().width<500"),"login width")
             if screen in ["home","program","stats","messages","profile","settings"] and w in [1366,1920]:

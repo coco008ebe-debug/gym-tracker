@@ -247,11 +247,16 @@ window.motionHelpData={categories:[
     "id": "question-10",
     "category": "cat-2",
     "question": "Comment me connecter ?",
-    "answer": "Ouvrez l'écran de connexion, renseignez les informations associées à votre compte et validez.",
+    "answer": "Ouvrez l’écran de connexion, saisissez l’adresse e-mail et le mot de passe de votre compte, puis appuyez sur « Me connecter ». Si vous n’avez pas encore de compte, choisissez « Créer un compte gratuit ».",
     "keywords": [
       "comment me connecter"
     ],
-    "synonyms": [],
+    "synonyms": [
+      "je veux me connecter",
+      "je n'arrive pas a me connecter",
+      "comment acceder a mon compte",
+      "j ai oublie de me connecter"
+    ],
     "associated": [],
     "links": [],
     "order": 10,
@@ -262,11 +267,16 @@ window.motionHelpData={categories:[
     "id": "question-11",
     "category": "cat-2",
     "question": "J'ai oublié mon mot de passe. Que faire ?",
-    "answer": "Utilisez la fonctionnalité de récupération de mot de passe lorsqu'elle est disponible. Suivez les instructions envoyées à votre adresse électronique.",
+    "answer": "Appuyez sur « Réinitialiser mon mot de passe », saisissez l’adresse e-mail de votre compte et envoyez la demande. Ouvrez ensuite le lien reçu par e-mail pour choisir un nouveau mot de passe. Pensez à vérifier les courriers indésirables.",
     "keywords": [
       "j ai oblie mon mot de passe qe aire"
     ],
-    "synonyms": [],
+    "synonyms": [
+      "mot de passe oublie",
+      "reinitialiser mon mot de passe",
+      "changer mot de passe perdu",
+      "je n arrive plus a me connecter"
+    ],
     "associated": [],
     "links": [],
     "order": 11,
@@ -367,11 +377,15 @@ window.motionHelpData={categories:[
     "id": "question-18",
     "category": "cat-2",
     "question": "Comment supprimer mon compte ?",
-    "answer": "Consultez les options de gestion du compte ou le Centre juridique et confidentialité. Si aucune suppression directe n'est disponible, utilisez le moyen de contact indiqué pour effectuer votre demande.\n---",
+    "answer": "Connectez-vous au compte concerné, ouvrez Profil puis Compte. Faites défiler jusqu’à « Zone sensible » et choisissez « Supprimer définitivement mon compte ». L’application vous demandera de confirmer cette action. La suppression est irréversible ; exportez vos données avant de continuer.",
     "keywords": [
       "comment spprimer mon compte"
     ],
-    "synonyms": [],
+    "synonyms": [
+      "effacer mon compte",
+      "fermer mon compte",
+      "supprimer mon profil"
+    ],
     "associated": [],
     "links": [],
     "order": 18,
@@ -472,11 +486,16 @@ window.motionHelpData={categories:[
     "id": "question-25",
     "category": "cat-3",
     "question": "Puis-je modifier mes jours de repos ?",
-    "answer": "Oui. Les jours de repos peuvent être personnalisés depuis les options de votre planning.",
+    "answer": "Dans Sport, choisissez le jour à modifier puis appuyez sur « Modifier ». Sélectionnez « Repos » ou « Entraînement », puis enregistrez la journée. La modification ne touche qu’au jour choisi.",
     "keywords": [
       "pis je modiier mes jors de repos"
     ],
-    "synonyms": [],
+    "synonyms": [
+      "changer mes jours de repos",
+      "ajouter un jour de repos",
+      "enlever un jour de repos",
+      "modifier mon planning"
+    ],
     "associated": [],
     "links": [],
     "order": 25,
