@@ -1064,3 +1064,16 @@ html body #app .g99-settings-shell .g99-settings-content-heading h2{font-weight:
 /* MOTION 11.0.0.10 — independent, scrollable settings navigation without a visible scrollbar. */
 html body.d3-desktop #app .g99-settings-shell .g99-settings-sidebar{scrollbar-width:none!important;-ms-overflow-style:none;scrollbar-gutter:auto!important;overflow-y:auto!important}
 html body.d3-desktop #app .g99-settings-shell .g99-settings-sidebar::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+
+/* Compact home only — retain DOM reading order and separate ad reservations by content. */
+@media (max-width:1023px), (pointer:coarse){
+ html body #app .hp3.home-v7.m12-compact-home{grid-auto-flow:row!important;align-items:start;gap:12px;min-width:0}
+ html body #app .hp3.home-v7.m12-compact-home>*{order:0!important;grid-row:auto!important;min-width:0}
+ html body #app .hp3.home-v7.m12-compact-home>:is(.hp3-greeting,#hp3Session,.home-activity,.hp3-metric-block,.gtm-ad){grid-column:1/-1!important;width:100%;max-width:100%;box-sizing:border-box}
+ html body #app .hp3.home-v7.m12-compact-home>.gtm-ad{margin:0!important;align-self:start;min-height:84px;max-width:100%;min-width:0}
+ html body #app .hp3.home-v7.m12-compact-home>.gtm-ad.gtm-video-reserve{min-height:96px}
+}
+@media(max-width:679px){html body #app .hp3.home-v7.m12-compact-home{grid-template-columns:minmax(0,1fr)!important}html body #app .hp3.home-v7.m12-compact-home>*{grid-column:1/-1!important}}
+@media(min-width:680px) and (max-width:1023px),(min-width:680px) and (pointer:coarse){html body #app .hp3.home-v7.m12-compact-home{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+@media(min-width:680px) and (max-width:1023px),(min-width:680px) and (pointer:coarse){html body #app .hp3.home-v7.m12-compact-home>[data-m12-width=half]:not(.m12-ghost){grid-column:span 1!important}html body #app .hp3.home-v7.m12-compact-home>[data-m12-width=full]:not(.m12-ghost){grid-column:1/-1!important}}

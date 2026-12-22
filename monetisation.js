@@ -279,7 +279,10 @@
         // Spare at least two content blocks between ads, and keep the last content/control separate.
         const count=Math.min(limits[page],Math.floor(items.length/2));
         for(let slot=0;slot<count;slot++){
-          const index=count===1?Math.max(0,items.length-2):Math.floor(slot*(items.length-2)/(count-1));
+          const compactHome=page==='home'&&matchMedia('(max-width:1023px), (pointer:coarse)').matches;
+          // Default compact home: training, ad, weekly target, ad, performances; the last slot stays farther down.
+          // Anchors follow visible content order, including a user's custom compact arrangement.
+          const index=compactHome?(slot<2?slot:Math.max(2,Math.floor((items.length-2)*.7))):count===1?Math.max(0,items.length-2):Math.floor(slot*(items.length-2)/(count-1));
           const id=page==='nutrition'?page+'-tab'+gn.tab+'-'+slot:page+'-'+slot;
           const video=(page==='home'||page==='nutrition'||page==='sportDetail')&&slot===0;
           wanted.push([items[index],id,video?'video':'display']);
