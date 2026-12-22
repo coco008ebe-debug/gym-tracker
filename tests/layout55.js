@@ -31,7 +31,7 @@ assert.deepEqual([...vm.runInContext("m12ReadOrder('"+emptyKey+"',5)",ctx)],[4,1
 values.set(emptyKey,JSON.stringify([3,1,2,0,4]));
 assert.deepEqual([...vm.runInContext("m12ReadOrder('"+emptyKey+"',5)",ctx)],[3,1,2,0,4]);
 assert.deepEqual([...vm.runInContext("m12ReadOrder('"+k+"',6)",ctx)],[5,3,1,0,4,2]);
-assert.ok(app.includes("if(footer)footer.before(tools)"));
+assert.ok(app.includes("host.before(tools)"));
 assert.match(css,/#app>\.mtLegal:not\(\.mtCard\)\{\s*padding:12px 6px 6px!important/);
 assert.ok(!css.includes('max(150px,var(--motion-nav-clearance'));
 for(const [height,safe,timer] of [[54,0,0],[62,34,0],[70,20,0],[62,34,48],[80,0,0]]){
