@@ -37,6 +37,8 @@ try:
         page.goto(url, wait_until="domcontentloaded")
         page.locator('html[data-gym-ready="true"]').wait_for(state="attached")
         page.locator('html[data-motion-boot="ready"]').wait_for(state="attached")
+        page.locator("#v8UpdateOverlay").wait_for(state="visible")
+        page.get_by_role("button", name="Entrer sur le site", exact=True).click()
         assert page.locator('link[rel="apple-touch-icon"]').get_attribute("href") == "motion-icon-180.png"
         assert page.locator('link[rel="icon"][type="image/svg+xml"]').get_attribute("href") == "motion-icon.svg"
         for size in (180, 192, 512):
