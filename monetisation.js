@@ -259,6 +259,10 @@
       const anchor=base?.matches('.gtsp-card')?base:week?.previousElementSibling;
       if(week&&anchor&&anchor!==week&&!anchor.matches('[data-gtm-card]'))wanted.push([anchor,'program-0','display']);
     }
+    else if(!premiumActive() && !state.draft && page==='nutrition' && typeof gn!=='undefined' && gn.view==='main' && gn.tab===2){
+      const grid=app.querySelector('#gnResults.nv8-foodgrid');
+      if(grid){const cards=[...grid.children].filter(n=>n.matches('.nv8-food'));for(let i=catalogInterval-1;i<cards.length-1;i+=catalogInterval){const slot=Math.floor(i/catalogInterval);wanted.push([cards[i],'food-'+slot,'display'])}}
+    }
     else if(!premiumActive() && !state.draft && page==='library'){
       const grid=app.querySelector('#gtspResults .el3-results');
       if(grid){
