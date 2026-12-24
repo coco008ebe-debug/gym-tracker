@@ -16,3 +16,38 @@
  html body #app .gt81-shell[data-m109-stage="0"] .m993-intro .gt81-lead{font-size:15px!important;line-height:1.5!important;margin:0!important}
  html body #app .gt81-shell[data-m109-stage="0"] .m996-choice{min-height:58px!important}
 }
+
+/* Signature welcome: clear hierarchy and accessible contrast on small screens. */
+@media(max-width:600px){
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"]{background:var(--bg)!important}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .gt81-head{border-bottom:0!important;padding:14px 18px 4px!important}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .gt81-scroll{padding:18px 20px 14px!important;text-align:center!important}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .m993-intro{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:0!important}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .motion-setup-welcome{margin:0 0 15px!important;display:flex!important;flex-direction:column!important;align-items:center!important}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .gt81-logo{width:72px!important;height:72px!important;border-radius:20px!important;background:#631b3b!important;color:#fff!important;box-shadow:0 10px 24px #631b3b33}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .gt81-logo svg{width:48px!important;height:48px!important}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .gt81-word{font-size:23px!important;color:var(--ink)!important}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .gt81-word span{font-size:10px!important;letter-spacing:.14em}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .motion-setup-welcome .gt81-eyebrow{display:none!important}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .m993-intro h1{max-width:310px;font-size:clamp(25px,7vw,31px)!important;line-height:1.13!important;margin:0 0 8px!important;color:var(--ink)!important}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .gt81-lead{max-width:310px;font-size:14px!important;line-height:1.48!important;color:var(--ink)!important;opacity:.86}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .m-signature-benefits{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .m-signature-benefits span{border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font-size:12px;padding:7px 10px}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .gt81-footer{border-top:0!important;padding:4px 16px calc(18px + env(safe-area-inset-bottom,0px))!important}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .m996-actions{display:grid!important;gap:8px!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .m996-choice{width:100%;min-height:64px!important;padding:10px 12px!important;border-radius:15px!important}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .m996-choice.main{background:#631b3b!important;border-color:#631b3b!important;color:#fff!important}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .m996-choice.main :is(b,small,.m996-arrow){color:#fff!important;opacity:1!important}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .m996-choice.quick{background:var(--panel)!important;border:1px solid var(--line)!important;color:var(--ink)!important}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .m996-choice.quick :is(b,small,.m996-arrow){color:var(--ink)!important;opacity:1!important}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .m996-choice .m996-copy small{display:block!important;font-size:12px!important;line-height:1.3!important;white-space:normal!important}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] :is(.m996-restore,.m996-existing-account){min-height:44px!important;width:100%;border:0!important;background:transparent!important;color:var(--gym-accent-text,#721b40)!important;font-size:13px;font-weight:650;text-align:center}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .mtLegal{margin:4px 0 0!important;padding:14px 0 0!important;border-top:1px solid var(--line)!important}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .mtLegal a{color:var(--gym-accent-text,#721b40)!important}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .mtSocialLinks{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .mtSocialLinks>div{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .mtSocialLinks a{min-width:0!important;min-height:46px!important;display:flex!important;justify-content:center!important;align-items:center!important;gap:5px!important;padding:7px 3px!important;color:var(--ink)!important}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .mtSocialLinks a svg{width:18px!important;height:18px!important;flex:none}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .mtSocialLinks a b{display:none!important}
+ html[data-appearance] body #app .motion-setup[data-m109-stage="0"] .mtSocialLinks a span{font-size:11px!important;color:inherit!important}
+}
