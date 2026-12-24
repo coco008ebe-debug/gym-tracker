@@ -30,12 +30,36 @@
  };
  if(wait)setTimeout(reveal,wait);else reveal();
  if(!window.gym913Ready||!window.gym914Ready||!window.gym915Ready||!window.motionIntelligenceReady||!window.motionNutritionReady||!window.motionNextReady){document.documentElement.dataset.gym913Error='true';let b=document.createElement('p');b.setAttribute('role','status');b.textContent='Module Gym Tracker '+(window.GYM_VERSION||'11.0.0.6')+' non chargé. Actualise en ligne. Tes données restent intactes.';document.getElementById('app')?.prepend(b)}}; const load=(url,done)=>{let extra=document.createElement('script');extra.src=url;extra.async=false;extra.onload=done;extra.onerror=()=>{document.documentElement.dataset.gym913Error='true';ready()};document.body.appendChild(extra)};load('gym-913-data.js?v=153',()=>load('gym-913.js?v=212',()=>load('gym-914.js?v=154',()=>load('gym-915.js?v=217',()=>load('motion-1097.js?v=210',()=>load('avatar-lab.js?v=7',()=>load('motion-intelligence.js?v=1',()=>load('motion-nutrition.js?v=1',()=>load('motion-next.js?v=3',ready)))))))))};js.onerror=()=>{document.documentElement.dataset.motionBoot='ready';document.getElementById('nav').hidden=true;document.getElementById('app').textContent='Chargement impossible. Actualise en ligne. Tes données restent intactes.'};document.body.appendChild(js);return}
- document.getElementById('motionLaunch187')?.remove();document.getElementById('nav').hidden=true;document.getElementById('refreshApp').hidden=true;
- const main=document.getElementById('app');main.innerHTML='<section class="panel qs-recovery" role="alert"><h1>Protection de tes données</h1><p id="qsRecoveryMessage"></p><button id="qsExport" class="primary">Exporter les données brutes</button><button id="qsRestore">Restaurer la copie de secours</button><button id="qsRetry">Réessayer</button><small>Aucune donnée n’a été remplacée. Conserve une copie avant toute restauration.</small></section>';
- document.getElementById('qsRecoveryMessage').textContent=unavailable?'Le stockage local est inaccessible. Vérifie les réglages du navigateur.':'Les données locales sont illisibles ou incomplètes. Gym Tracker ne les remplacera pas automatiquement.';
- let exported=false,exportBtn=document.getElementById('qsExport'),restoreBtn=document.getElementById('qsRestore');exportBtn.disabled=unavailable||typeof raw!=='string';
- exportBtn.onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([raw],{type:'application/json'}));a.href=u;a.download='gym-donnees-brutes.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);exported=true};
- let recovery=null;try{recovery=localStorage.getItem('gym-restore-recovery')}catch{}restoreBtn.disabled=unavailable||!recovery||!readable(recovery);
- restoreBtn.onclick=()=>{if(!exported)return alert('Exporte d’abord les données brutes.');if(!confirm('As-tu conservé le fichier brut ? Restaurer la copie de secours remplacera les données locales.'))return;try{if(localStorage.getItem(key)!==raw||localStorage.getItem('gym-restore-recovery')!==recovery)throw Error('Données modifiées ailleurs');localStorage.setItem(key,recovery);location.reload()}catch{alert('Restauration impossible. Les données n’ont pas été remplacées.')}};
- document.getElementById('qsRetry').onclick=()=>location.reload();document.documentElement.dataset.motionBoot='ready';
+
+ document.getElementById('motionLaunch187')?.remove();
+ const nav=document.getElementById('nav'),refresh=document.getElementById('refreshApp');
+ if(nav){nav.hidden=true;nav.style.setProperty('display','none','important');nav.style.setProperty('pointer-events','none','important')}
+ if(refresh)refresh.hidden=true;
+ const main=document.getElementById('app');
+ main.innerHTML='<section class="panel qs-recovery" role="region" aria-labelledby="qsRecoveryTitle"><h1 id="qsRecoveryTitle">Protection de tes données</h1><p id="qsRecoveryMessage"></p><button type="button" id="qsExport" class="primary">Exporter les données brutes</button><button type="button" id="qsRestore">Restaurer la copie de secours</button><small id="qsRestoreNote"></small><button type="button" id="qsRetry">Réessayer</button><button type="button" id="qsReset">Tout supprimer sur cet appareil</button><p id="qsRecoveryStatus" role="status" aria-live="polite"></p><small>La suppression est facultative. Ton compte et tes données Gym Cloud en ligne ne sont pas supprimés.</small></section>';
+ const message=document.getElementById('qsRecoveryMessage'),status=document.getElementById('qsRecoveryStatus');
+ message.textContent=unavailable?'Le stockage local est inaccessible. Vérifie les réglages du navigateur ; les opérations sur les données locales ne sont pas disponibles.':'Les données locales sont illisibles ou incomplètes. Exporte-les si tu veux en conserver une copie, ou repars de zéro sur cet appareil.';
+ let exported=false,exportBtn=document.getElementById('qsExport'),restoreBtn=document.getElementById('qsRestore'),resetBtn=document.getElementById('qsReset');
+ exportBtn.disabled=unavailable||typeof raw!=='string';
+ document.getElementById('qsRestoreNote').textContent='Recherche de la copie de secours…';
+ exportBtn.onclick=()=>{try{const blob=new Blob([raw],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='motion-donnees-brutes.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);exported=true;status.textContent='Téléchargement demandé. Vérifie que le fichier est bien enregistré.'}catch{status.textContent='Export impossible sur cet appareil. Tes données restent intactes.'}};
+ let recovery=null;try{recovery=localStorage.getItem('gym-restore-recovery')}catch{}
+ const hasRecovery=!unavailable&&typeof recovery==='string'&&readable(recovery);
+ restoreBtn.disabled=!hasRecovery;document.getElementById('qsRestoreNote').textContent=hasRecovery?'Une copie compatible est disponible.':'Aucune copie de secours compatible disponible.';
+ restoreBtn.onclick=()=>{if(!hasRecovery)return;if(!exported&&!confirm('Tu n’as pas encore exporté les données brutes. Restaurer la copie remplacera les données locales actuelles. Continuer ?'))return;if(!confirm('Restaurer la copie locale ? Le compte et les données en ligne ne seront pas modifiés.'))return;try{if(localStorage.getItem(key)!==raw||localStorage.getItem('gym-restore-recovery')!==recovery)throw Error('Données modifiées ailleurs');localStorage.setItem(key,recovery);if(localStorage.getItem(key)!==recovery)throw Error('Vérification impossible');location.reload()}catch{status.textContent='Restauration impossible ou données modifiées ailleurs. Réessaie sans effacer tes données.'}};
+ document.getElementById('qsRetry').onclick=()=>location.reload();
+ resetBtn.disabled=unavailable;
+ resetBtn.onclick=()=>{
+  if(unavailable)return;
+  if(!confirm('Tout supprimer sur cet appareil ? Le programme, l’historique, les repas, les mesures, les réglages et la connexion locale seront effacés. Les données non synchronisées peuvent être perdues. Ton compte et tes données Gym Cloud en ligne ne seront pas supprimés.'))return;
+  if(!confirm('Dernière confirmation : effacer les données locales de ce site et revenir à la configuration ? Exporte une copie avant si tu souhaites les conserver.'))return;
+  try{
+   if(localStorage.getItem(key)!==raw)throw Error('Données modifiées ailleurs');
+   localStorage.clear();
+   try{sessionStorage.clear()}catch{}
+   if(localStorage.getItem(key)!==null)throw Error('Suppression non confirmée');
+   location.reload();
+  }catch{status.textContent='Suppression impossible ou données modifiées dans un autre onglet. Réessaie ou vérifie les réglages de stockage.'}
+ };
+ document.documentElement.dataset.motionBoot='ready';
 })();
